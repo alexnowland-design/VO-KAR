@@ -1776,6 +1776,7 @@
  FRA_bk_union_of_european_sss_desc:0 "From Lisbon to Amsterdam the workers rule. It is time to give the new Europe a single state."
  FRA_bk_union_of_european_sss_tt:0 "Unlocks the decisions §YThe Union of Western European Soviet Socialist States§! and §YThe Union of European Soviet Socialist States§!.\n"
  FRA_owns_or_puppets_iberia_tt:0 "We or our puppets own every mainland Spanish and Portuguese state"
+ FRA_owns_or_puppets_iberia_no_gibraltar_tt:0 "We or our puppets own every mainland Spanish and Portuguese state (Gibraltar not required)"
  FRA_owns_benelux_tt:0 "We own every Belgian, Dutch and Luxembourgish state"
  FRA_owns_or_puppets_germany_tt:0 "We or our puppets own every German state"
  FRA_owns_or_puppets_italy_tt:0 "We or our puppets own every Italian state in Europe"

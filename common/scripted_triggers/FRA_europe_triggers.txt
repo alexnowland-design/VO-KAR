@@ -19,6 +19,24 @@ FRA_owns_or_puppets_iberia = {
     }
 }
 
+
+# Same as above, but Gibraltar (state 118) is never required
+# (used by the focus "Union of European Soviet Socialist States")
+FRA_owns_or_puppets_iberia_no_gibraltar = {
+    custom_trigger_tooltip = {
+        tooltip = FRA_owns_or_puppets_iberia_no_gibraltar_tt
+        all_state = {
+            OR = {
+                state = 118
+                NOT = { is_on_continent = europe }
+                NOT = { OR = { is_core_of = SPR is_core_of = POR } }
+                is_owned_by = ROOT
+                owner = { is_subject_of = ROOT }
+            }
+        }
+    }
+}
+
 # Every Belgian, Dutch and Luxembourgish core state in Europe
 FRA_owns_benelux = {
     custom_trigger_tooltip = {
