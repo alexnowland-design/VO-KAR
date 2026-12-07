@@ -22,15 +22,24 @@ explain changes in plain language, short, and say what was and wasn't tested.
    then commit with its mtime).
 3. Rebuild `/mnt/project-files/VO-KAR.zip` from the full mod.
 
-## Rules
+## Rules (mirror of the project instructions; Alex's settings win if they differ)
+- Explain every change to Alex in plain language, and say what was and wasn't tested.
+- Never change implemented rules, balance or other existing behaviour without telling Alex
+  and getting approval first.
+- Point out inconsistencies: policies that don't fit a path, misread history, broken links
+  between focuses/events/decisions.
+- Be meticulous about research; propose detailed paths, events and decisions. Use every
+  available resource (vanilla files and docs on the PC, error.log, web research).
 - Keep Alex's `descriptor.mod` exactly (incl. `replace_path="gfx/loadingscreens"`).
 - Script `.txt` / `.gfx` / `.gui` / `.asset`: **no BOM**. Localisation `.yml`: UTF-8 **with BOM**.
 - Preserve each file's line endings (many VO-KAR files are CRLF).
-- Factories only in core mainland-Europe states.
-- Focus icons only from Alex's own icon pack. No vanilla icons, no Bonaparte, no foreign
-  flags in the right-path trees.
+- European powers get focus factories only in core mainland-Europe states, unless the focus
+  is a dedicated colonial / off-continent development focus.
+- Focus icons only from Alex's own icon pack. No vanilla icons. No Bonaparte icons outside
+  Bonapartist paths. Avoid foreign flags in focus trees; use the nation's own flag where fitting.
 - Stacking spirits: coloured per-focus descriptions, `§Y` name and `§G` value on each line.
 - Never download from YouTube; ask Alex for audio files.
+- Check `logs/error.log` after each test before guessing.
 - Our own FRA events must stay visible. Unimportant vanilla news events are silenced with
   `hidden = yes # news cut` (vanilla files copied into `events/` for that).
 
