@@ -160,7 +160,7 @@ mountaineers_ROM = {
 			modifier = {
 				factor = 0
 				NOT = {
-					has_tech = mountaineers_combat_1
+					has_tech = tech_mountaineers2
 				}
 			}
 		}
