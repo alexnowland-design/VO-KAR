@@ -1,0 +1,59 @@
+#ELO tutaj stawiam jakies syf rzeczy itp itd 
+
+askar_clownfront = { #STATE MODIFIER
+	enable = { always = yes }
+
+	icon = GFX_modifiers_SOV_armored_battery
+	army_core_defence_factor = 0.75
+	dig_in_speed_factor = 0.5
+	max_dig_in = 10
+}
+
+POL_anti_soviet_offensive = {
+	enable = { always = yes }
+
+	icon = GFX_modifiers_sabotaged_resource
+
+	army_defence_factor = 0.1
+}
+
+POL_anti_german_offensive = {
+	enable = { always = yes }
+
+	icon = GFX_modifiers_sabotaged_resource
+
+	army_defence_factor = 0.1
+}
+
+SOV_capital_of_the_tsars = {
+	enable = { always = yes }
+	icon = GFX_modifiers_SOV_capital_of_the_tsars
+
+	state_production_speed_buildings_factor = 0.25
+	army_core_attack_factor = 0.1
+	army_core_defence_factor = 0.15
+	max_dig_in = 5
+	dig_in_speed_factor = 0.5
+	local_supplies = 0.5
+}
+
+SOV_capital_of_the_tsars_garrison = {
+	enable = { always = yes }
+	icon = GFX_modifiers_SOV_capital_of_the_tsars
+
+	army_core_attack_factor = 0.1
+	army_core_defence_factor = 0.15
+	dig_in_speed_factor = 0.25
+	local_supplies = 0.25
+}
+
+POL_peasant_communities = {
+	enable = { always = yes }
+	icon = GFX_modifiers_SOV_armored_battery
+	
+	production_speed_industrial_complex_factor = 0.25
+	production_speed_infrastructure_factor = 0.33
+	production_speed_rail_way_factor = 0.5
+	production_speed_supply_node_factor = 2.0
+	
+}

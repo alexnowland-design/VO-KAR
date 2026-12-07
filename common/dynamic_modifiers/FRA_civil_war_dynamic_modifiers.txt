@@ -1,0 +1,304 @@
+############################################################
+#  DYNAMIC MODIFIERS
+#  File: common/dynamic_modifiers/FRA_civil_war_dynamic_modifiers.txt
+#
+#  A dynamic modifier is a national spirit whose numbers come
+#  from VARIABLES instead of fixed values, so they can change
+#  during the game. It is added with add_dynamic_modifier and
+#  shows in the national spirits row like a normal spirit.
+############################################################
+
+# Every civil war faction: -5% defence and -5% organization
+# for every state it has lost since the war began.
+# The variable FRA_cw_loss_mod is recalculated every day by the
+# hidden event FRA_cw.10 (e.g. 3 states lost -> -0.15).
+FRA_cw_territorial_losses = {
+    icon = GFX_idea_FRA_cw_territorial_losses
+    army_defence_factor = FRA_cw_loss_mod
+    army_org_factor = FRA_cw_loss_mod
+}
+
+# ----------------------------------------------------------
+# NEP ECONOMY (Bukharinist Commune): one spirit that grows with
+# every finance / light industry / agriculture focus. Each focus
+# adds its share to the variables below, so the order in which
+# the focuses are taken does not matter. Effects:
+# common/scripted_effects/FRA_nep_effects.txt
+# ----------------------------------------------------------
+FRA_nep_economy = {
+    icon = GFX_idea_FRA_nep_economy
+    consumer_goods_factor = FRA_eco_cg
+    production_lack_of_resource_penalty_factor = FRA_eco_res_pen
+    local_resources_factor = FRA_eco_res_gain
+    offensive_war_stability_factor = FRA_eco_war_stab
+    defensive_war_stability_factor = FRA_eco_war_stab
+    political_power_gain = FRA_eco_pp
+    stability_weekly = FRA_eco_stab_weekly
+    industrial_capacity_factory = FRA_eco_output
+    industrial_capacity_dockyard = FRA_eco_dockyard
+}
+
+# ----------------------------------------------------------
+# MILITARY ACCELERATION PROGRAM (Bukharinist Commune): the same
+# idea for the defence industry column.
+# ----------------------------------------------------------
+FRA_military_acceleration = {
+    icon = GFX_idea_FRA_military_acceleration
+    production_speed_arms_factory_factor = FRA_mil_arms_speed
+    army_defence_factor = FRA_mil_div_def
+    conscription_factor = FRA_mil_consc_factor
+    conscription = FRA_mil_consc
+    research_speed_factor = FRA_mil_research
+    industrial_capacity_factory = FRA_mil_output
+}
+
+# ----------------------------------------------------------
+# HEAVY INDUSTRY DRIVE (Stalinist Commune): grows with every
+# planning / heavy industry / countryside / mining focus, in any
+# order. Effects: common/scripted_effects/FRA_fyp_effects.txt
+# ----------------------------------------------------------
+FRA_fyp_industry = {
+    icon = GFX_idea_FRA_fyp_industry
+    production_factory_efficiency_gain_factor = FRA_fyp_eff_gain
+    industrial_capacity_factory = FRA_fyp_output
+    production_factory_max_efficiency_factor = FRA_fyp_max_eff
+    consumer_goods_factor = FRA_fyp_cg
+    local_resources_factor = FRA_fyp_res
+    production_speed_industrial_complex_factor = FRA_fyp_civ_speed
+}
+
+# ----------------------------------------------------------
+# DEFENCE OF THE SOCIALIST FATHERLAND (Stalinist Commune): the
+# same for the defence industry column.
+# ----------------------------------------------------------
+FRA_fyp_defence = {
+    icon = GFX_idea_FRA_fyp_defence
+    production_speed_arms_factory_factor = FRA_fyp_arms_speed
+    research_speed_factor = FRA_fyp_research
+    conscription = FRA_fyp_consc
+    army_attack_factor = FRA_fyp_attack
+}
+
+# ----------------------------------------------------------
+# REVOLUTIONARY STRUGGLE (Trotskyist Commune): agency and home
+# front focuses, in any order. common/scripted_effects/FRA_trot_effects.txt
+# ----------------------------------------------------------
+FRA_trot_struggle = {
+    icon = GFX_idea_FRA_trot_struggle
+    drift_defence_factor = FRA_trot_drift
+    offensive_war_stability_factor = FRA_trot_war_stab
+    defensive_war_stability_factor = FRA_trot_war_stab
+    agency_upgrade_time = FRA_trot_agency
+    operative_slot = FRA_trot_operatives
+    intel_network_gain_factor = FRA_trot_intel
+}
+
+# ----------------------------------------------------------
+# RED AIR FLEET AND RED GUARD (Trotskyist Commune): air force and
+# army focuses, in any order.
+# ----------------------------------------------------------
+FRA_trot_arms = {
+    icon = GFX_idea_FRA_trot_arms
+    air_superiority_efficiency = FRA_trot_air_sup
+    air_training_xp_gain_factor = FRA_trot_air_training
+    experience_gain_air_factor = FRA_trot_air_xp
+    air_ace_generation_chance_factor = FRA_trot_aces
+    air_agility_factor = FRA_trot_air_agility
+    army_org_factor = FRA_trot_org
+    air_mission_efficiency = FRA_trot_air_mission
+    production_speed_air_base_factor = FRA_trot_air_base
+}
+
+# ----------------------------------------------------------
+# THE ALLIED PARTNERSHIP (independent Commune): grows with the
+# trade and investment focuses, in any order.
+# ----------------------------------------------------------
+FRA_ind_partnership = {
+    icon = GFX_idea_FRA_ind_partnership
+    consumer_goods_factor = FRA_ind_cg
+    industrial_capacity_factory = FRA_ind_output
+    production_speed_buildings_factor = FRA_ind_build
+    research_speed_factor = FRA_ind_research
+}
+
+# ----------------------------------------------------------
+# TOTAL REARMAMENT and THE AUTARKY PLAN (fascist path): grow
+# with the focuses of the Rapid Rearmament Programme, in any order.
+# ----------------------------------------------------------
+FRA_fas_rearm = {
+    icon = GFX_idea_FRA_fas_rearm
+    production_speed_arms_factory_factor = FRA_fas_milspeed
+    industrial_capacity_factory = FRA_fas_output
+    production_speed_dockyard_factor = FRA_fas_dockspeed
+    industrial_capacity_dockyard = FRA_fas_dockout
+    conversion_cost_civ_to_mil_factor = FRA_fas_conversion
+    industry_air_damage_factor = FRA_fas_bombing
+    static_anti_air_damage_factor = FRA_fas_aa
+}
+
+FRA_fas_autarky = {
+    icon = GFX_idea_FRA_fas_autarky
+    local_resources_factor = FRA_fas_resources
+    production_speed_synthetic_refinery_factor = FRA_fas_synth
+    production_speed_infrastructure_factor = FRA_fas_infra
+    production_lack_of_resource_penalty_factor = FRA_fas_missing_res
+}
+
+# ----------------------------------------------------------
+# THE REAL COUNTRY and THE CORPORATIONS (monarchist path): grow
+# with the focuses of the corporatist economy, in any order.
+# ----------------------------------------------------------
+FRA_corp_real = {
+    icon = GFX_idea_FRA_corp_real
+    monthly_population = FRA_corp_pop
+    stability_factor = FRA_corp_stab
+    local_resources_factor = FRA_corp_res
+    production_speed_infrastructure_factor = FRA_corp_infra
+}
+
+FRA_corp_guilds = {
+    icon = GFX_idea_FRA_corp_guilds
+    production_factory_max_efficiency_factor = FRA_corp_max_eff
+    production_factory_efficiency_gain_factor = FRA_corp_eff_gain
+    research_speed_factor = FRA_corp_research
+    war_stability_factor = FRA_corp_war_stab
+    consumer_goods_factor = FRA_corp_cg
+    production_speed_arms_factory_factor = FRA_corp_milspeed
+}
+
+# ----------------------------------------------------------
+# THE WORKERS' AND PEASANTS' ARMY (Bukharinist army branch):
+# grows with every focus of the branch, in any order.
+# ----------------------------------------------------------
+FRA_bk_army = {
+    icon = GFX_idea_FRA_bk_army
+    army_org_factor = FRA_bk_army_org
+    land_reinforce_rate = FRA_bk_army_reinforce
+    experience_gain_army_unit_factor = FRA_bk_army_unit_xp
+    planning_speed = FRA_bk_army_plan_speed
+    max_planning = FRA_bk_army_plan_cap
+    max_command_power = FRA_bk_army_cp_cap
+    land_doctrine_cost_factor = FRA_bk_army_doctrine_cost
+    army_speed_factor = FRA_bk_army_speed
+    war_support_factor = FRA_bk_army_ws
+    army_attack_factor = FRA_bk_army_atk
+    army_defence_factor = FRA_bk_army_def
+    research_speed_factor = FRA_bk_army_research
+    industrial_capacity_dockyard = FRA_bk_army_dock_output
+    production_speed_dockyard_factor = FRA_bk_army_dock_speed
+    navy_org_factor = FRA_bk_army_navy_org
+}
+
+FRA_st_army = {
+    icon = GFX_idea_FRA_st_army
+    army_org_factor = FRA_st_army_org
+    land_reinforce_rate = FRA_st_army_reinforce
+    experience_gain_army_unit_factor = FRA_st_army_unit_xp
+    planning_speed = FRA_st_army_plan_speed
+    max_planning = FRA_st_army_plan_cap
+    max_command_power = FRA_st_army_cp_cap
+    land_doctrine_cost_factor = FRA_st_army_doctrine_cost
+    army_speed_factor = FRA_st_army_speed
+    war_support_factor = FRA_st_army_ws
+    army_attack_factor = FRA_st_army_atk
+    army_defence_factor = FRA_st_army_def
+    research_speed_factor = FRA_st_army_research
+    industrial_capacity_dockyard = FRA_st_army_dock_output
+    production_speed_dockyard_factor = FRA_st_army_dock_speed
+    navy_org_factor = FRA_st_army_navy_org
+}
+
+FRA_tr_army = {
+    icon = GFX_idea_FRA_tr_army
+    army_org_factor = FRA_tr_army_org
+    land_reinforce_rate = FRA_tr_army_reinforce
+    experience_gain_army_unit_factor = FRA_tr_army_unit_xp
+    planning_speed = FRA_tr_army_plan_speed
+    max_planning = FRA_tr_army_plan_cap
+    max_command_power = FRA_tr_army_cp_cap
+    land_doctrine_cost_factor = FRA_tr_army_doctrine_cost
+    army_speed_factor = FRA_tr_army_speed
+    war_support_factor = FRA_tr_army_ws
+    army_attack_factor = FRA_tr_army_atk
+    army_defence_factor = FRA_tr_army_def
+    research_speed_factor = FRA_tr_army_research
+    industrial_capacity_dockyard = FRA_tr_army_dock_output
+    production_speed_dockyard_factor = FRA_tr_army_dock_speed
+    navy_org_factor = FRA_tr_army_navy_org
+}
+
+FRA_in_army = {
+    icon = GFX_idea_FRA_in_army
+    army_org_factor = FRA_in_army_org
+    land_reinforce_rate = FRA_in_army_reinforce
+    experience_gain_army_unit_factor = FRA_in_army_unit_xp
+    planning_speed = FRA_in_army_plan_speed
+    max_planning = FRA_in_army_plan_cap
+    max_command_power = FRA_in_army_cp_cap
+    land_doctrine_cost_factor = FRA_in_army_doctrine_cost
+    army_speed_factor = FRA_in_army_speed
+    war_support_factor = FRA_in_army_ws
+    army_attack_factor = FRA_in_army_atk
+    army_defence_factor = FRA_in_army_def
+    research_speed_factor = FRA_in_army_research
+    industrial_capacity_dockyard = FRA_in_army_dock_output
+    production_speed_dockyard_factor = FRA_in_army_dock_speed
+    navy_org_factor = FRA_in_army_navy_org
+}
+
+FRA_fa_army = {
+    icon = GFX_idea_FRA_fa_army
+    army_org_factor = FRA_fa_army_org
+    land_reinforce_rate = FRA_fa_army_reinforce
+    experience_gain_army_unit_factor = FRA_fa_army_unit_xp
+    planning_speed = FRA_fa_army_plan_speed
+    max_planning = FRA_fa_army_plan_cap
+    max_command_power = FRA_fa_army_cp_cap
+    land_doctrine_cost_factor = FRA_fa_army_doctrine_cost
+    army_speed_factor = FRA_fa_army_speed
+    war_support_factor = FRA_fa_army_ws
+    army_attack_factor = FRA_fa_army_atk
+    army_defence_factor = FRA_fa_army_def
+    research_speed_factor = FRA_fa_army_research
+    industrial_capacity_dockyard = FRA_fa_army_dock_output
+    production_speed_dockyard_factor = FRA_fa_army_dock_speed
+    navy_org_factor = FRA_fa_army_navy_org
+}
+
+FRA_mo_army = {
+    icon = GFX_idea_FRA_mo_army
+    army_org_factor = FRA_mo_army_org
+    land_reinforce_rate = FRA_mo_army_reinforce
+    experience_gain_army_unit_factor = FRA_mo_army_unit_xp
+    planning_speed = FRA_mo_army_plan_speed
+    max_planning = FRA_mo_army_plan_cap
+    max_command_power = FRA_mo_army_cp_cap
+    land_doctrine_cost_factor = FRA_mo_army_doctrine_cost
+    army_speed_factor = FRA_mo_army_speed
+    war_support_factor = FRA_mo_army_ws
+    army_attack_factor = FRA_mo_army_atk
+    army_defence_factor = FRA_mo_army_def
+    research_speed_factor = FRA_mo_army_research
+    industrial_capacity_dockyard = FRA_mo_army_dock_output
+    production_speed_dockyard_factor = FRA_mo_army_dock_speed
+    navy_org_factor = FRA_mo_army_navy_org
+}
+
+FRA_ce_army = {
+    icon = GFX_idea_FRA_ce_army
+    army_org_factor = FRA_ce_army_org
+    land_reinforce_rate = FRA_ce_army_reinforce
+    experience_gain_army_unit_factor = FRA_ce_army_unit_xp
+    planning_speed = FRA_ce_army_plan_speed
+    max_planning = FRA_ce_army_plan_cap
+    max_command_power = FRA_ce_army_cp_cap
+    land_doctrine_cost_factor = FRA_ce_army_doctrine_cost
+    army_speed_factor = FRA_ce_army_speed
+    war_support_factor = FRA_ce_army_ws
+    army_attack_factor = FRA_ce_army_atk
+    army_defence_factor = FRA_ce_army_def
+    research_speed_factor = FRA_ce_army_research
+    industrial_capacity_dockyard = FRA_ce_army_dock_output
+    production_speed_dockyard_factor = FRA_ce_army_dock_speed
+    navy_org_factor = FRA_ce_army_navy_org
+}

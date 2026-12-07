@@ -1,0 +1,20 @@
+############################################################
+#  NOUVELLE POLITIQUE ECONOMIQUE - weekly guard
+#  File: events/FRA_nep_events.txt
+#
+#  Hidden. Runs every 7 days once the NEP has started. If the
+#  NEP economy law was replaced somehow, it is put back.
+############################################################
+
+add_namespace = FRA_nep
+
+country_event = {
+    id = FRA_nep.1
+    hidden = yes
+    is_triggered_only = yes
+
+    immediate = {
+        FRA_nep_set_law = yes
+        country_event = { id = FRA_nep.1 days = 7 }
+    }
+}

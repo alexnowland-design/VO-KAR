@@ -1,0 +1,32 @@
+############################################################
+#  FRANCE - LOCKED STARTING TEMPLATES (like the Soviet NKVD)
+#  File: common/scripted_effects/FRA_template_lock_effects.txt
+#
+#  Locked templates cannot be edited, and their divisions
+#  cannot be disbanded. France's eight starting templates
+#  (history/units/FRA_1936.txt and FRA_1936_nsb.txt) are locked
+#  at game start and unlocked with the training block: when the
+#  civil war starts, or when the Centre path averts it.
+############################################################
+
+FRA_lock_starting_templates = {
+    set_division_template_lock = { division_template = "Division d'Infanterie" is_locked = yes }
+    set_division_template_lock = { division_template = "Division Coloniale" is_locked = yes }
+    set_division_template_lock = { division_template = "Division d'Infanterie Motorisée" is_locked = yes }
+    set_division_template_lock = { division_template = "Division d'Infanterie Alpine" is_locked = yes }
+    set_division_template_lock = { division_template = "Division de Cavalerie" is_locked = yes }
+    set_division_template_lock = { division_template = "Division Légère Mécanique" is_locked = yes }
+    set_division_template_lock = { division_template = "Brigade de Chars de Combat" is_locked = yes }
+    set_division_template_lock = { division_template = "Brigade Coloniale" is_locked = yes }
+}
+
+FRA_unlock_starting_templates = {
+    set_division_template_lock = { division_template = "Division d'Infanterie" is_locked = no }
+    set_division_template_lock = { division_template = "Division Coloniale" is_locked = no }
+    set_division_template_lock = { division_template = "Division d'Infanterie Motorisée" is_locked = no }
+    set_division_template_lock = { division_template = "Division d'Infanterie Alpine" is_locked = no }
+    set_division_template_lock = { division_template = "Division de Cavalerie" is_locked = no }
+    set_division_template_lock = { division_template = "Division Légère Mécanique" is_locked = no }
+    set_division_template_lock = { division_template = "Brigade de Chars de Combat" is_locked = no }
+    set_division_template_lock = { division_template = "Brigade Coloniale" is_locked = no }
+}

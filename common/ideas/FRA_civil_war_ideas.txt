@@ -1,0 +1,1515 @@
+############################################################
+#  FRANCE - CIVIL WAR NATIONAL SPIRITS
+#  File: common/ideas/FRA_civil_war_ideas.txt
+#
+#  A national spirit is an "idea" in the "country" category.
+#  Give one with   add_ideas = NAME   and take it away with
+#  remove_ideas = NAME.
+############################################################
+
+ideas = {
+    country = {
+
+        # ---- Chosen side: Path of the Left (France as the Commune) ----
+        FRA_defenders_of_the_commune = {
+            picture = FRA_defenders_of_the_commune
+            allowed_civil_war = { always = yes }   # survives the war
+            modifier = {
+                army_core_attack_factor = 0.10     # +10% attack on core territory
+                army_core_defence_factor = 0.10    # +10% defence on core territory
+            }
+        }
+
+        # ---- Chosen side: Path of the Right (France as the National State) ----
+        FRA_national_awakening = {
+            picture = FRA_national_awakening
+            allowed_civil_war = { always = yes }
+            modifier = {
+                army_core_attack_factor = 0.10
+                army_core_defence_factor = 0.10
+            }
+        }
+
+        # ---- Shared by every faction while the civil war lasts ----
+        FRA_france_divided = {
+            picture = FRA_france_divided
+            allowed_civil_war = { always = yes }
+            # Game rules switched off while this spirit is active
+            rule = {
+                can_join_factions = no
+                can_create_factions = no
+            }
+            modifier = {
+                surrender_limit = 1.0               # +100% surrender limit
+            }
+        }
+
+        # ---- Every faction, while the civil war lasts ----
+        # AI France only: added when a path is chosen
+        FRA_ai_aggressive = {
+            picture = FRA_cw_short_supply_lines
+            allowed_civil_war = { always = yes }
+            removal_cost = -1
+            modifier = {
+                ai_focus_aggressive_factor = 0.5   # +50% desire to attack
+            }
+        }
+
+        FRA_cw_short_supply_lines = {
+            picture = FRA_cw_short_supply_lines
+            allowed_civil_war = { always = yes }
+            modifier = {
+                supply_consumption_factor = -0.50   # -50% supply consumption
+            }
+        }
+
+        # ---- Every faction, while the civil war lasts ----
+        # Marks that this faction is asking the world for volunteers.
+        # In HOI4 the decision to send volunteers is made by the
+        # SENDING country, so the real incentive is the spirit below,
+        # given to the supporting nations.
+        FRA_cw_call_for_volunteers = {
+            picture = FRA_cw_call_for_volunteers
+            allowed_civil_war = { always = yes }
+            modifier = {
+                experience_gain_army_factor = 0.10  # volunteers bring experience
+            }
+        }
+
+        # ---- Supporting nations (USSR, Germany, Italy, Japan, USA, UK) ----
+        # Lets them send volunteers even when world tension is low,
+        # and lets them send more divisions.
+        FRA_cw_volunteers_for_france = {
+            picture = FRA_cw_volunteers_for_france
+            allowed_civil_war = { always = yes }
+            modifier = {
+                send_volunteers_tension = -1        # no world tension needed
+                send_volunteer_size = 2             # +2 volunteer divisions
+            }
+        }
+
+        # ---- French Commune, if it promises decolonization ----
+        FRA_cw_anticolonial_pledge = {
+            picture = FRA_cw_anticolonial_pledge
+            allowed_civil_war = { always = yes }
+            modifier = {
+                army_core_attack_factor = 0.15      # +15% core attack
+                conscription = 0.01                 # +1% recruitable population
+            }
+        }
+
+        # ---- Fascist side, if it lets in foreign paramilitaries ----
+        # Exactly the same bonus as the Commune's Anti-Colonial Pledge
+        FRA_cw_foreign_paramilitaries = {
+            picture = FRA_cw_foreign_paramilitaries
+            allowed_civil_war = { always = yes }
+            modifier = {
+                army_core_attack_factor = 0.15      # +15% core attack
+                conscription = 0.01                 # +1% recruitable population
+            }
+        }
+
+        # ---- Fascist France: 5% of its industry works for Germany ----
+        # "cancel" removes the spirit by itself as soon as the
+        # condition is true: here, when Germany stops being fascist.
+        FRA_cw_german_concessions = {
+            picture = FRA_cw_german_concessions
+            allowed_civil_war = { always = yes }
+            cancel = {
+                NOT = { GER = { has_government = fascism } }
+            }
+            modifier = {
+                industrial_capacity_factory = -0.05   # -5% factory output
+                industrial_capacity_dockyard = -0.05  # -5% dockyard output
+            }
+        }
+
+        # ---- Germany's side of the deal ----
+        FRA_cw_french_concessions = {
+            picture = FRA_cw_french_concessions
+            cancel = {
+                NOT = { has_government = fascism }
+            }
+            modifier = {
+                industrial_capacity_factory = 0.05    # +5% factory output
+                industrial_capacity_dockyard = 0.05   # +5% dockyard output
+            }
+        }
+
+        # ---- Fascist side, if it allies with the monarchists ----
+        FRA_cw_royalist_alliance = {
+            picture = FRA_cw_royalist_alliance
+            allowed_civil_war = { always = yes }
+            modifier = {
+                production_factory_max_efficiency_factor = 0.05  # +5% production efficiency cap
+                army_defence_factor = 0.05                       # +5% division defence
+                industrial_capacity_factory = 0.05               # +5% factory output
+            }
+        }
+
+        # ---- FAC only: anarchists can't organize, after all ----
+        FRA_cw_anarchist_disorder = {
+            picture = FRA_cw_anarchist_disorder
+            allowed_civil_war = { always = yes }
+            modifier = {
+                army_org_factor = -0.25       # -25% division organization
+                army_defence_factor = -0.10   # -10% division defence
+            }
+        }
+
+        # Anarchists: free militias (+10% militia attack and defence)
+        FRA_cw_anarchist_militias = {
+            picture = YUG_local_militias
+            allowed_civil_war = { always = yes }
+            modifier = {
+                modifier_army_sub_unit_militia_attack_factor = 0.10
+                modifier_army_sub_unit_militia_defence_factor = 0.10
+            }
+        }
+
+        # ---------- Bukharinist economy (NEP) spirits ----------
+        # "The Worker-Peasant Alliance"
+        FRA_agri_industrial_union = {
+            picture = FRA_agri_industrial_union
+            allowed = { always = no }
+            modifier = {
+                local_resources_factor = 0.05
+                industrial_capacity_factory = 0.05
+            }
+        }
+        # "The Red Gold Franc"
+        FRA_red_gold_franc = {
+            picture = FRA_red_gold_franc
+            allowed = { always = no }
+            modifier = {
+                consumer_goods_factor = -0.10
+                drift_defence_factor = 0.80
+            }
+        }
+        # "Rebuild the Railways"
+        FRA_rail_reconstruction = {
+            picture = FRA_rail_reconstruction
+            allowed = { always = no }
+            modifier = {
+                production_speed_supply_node_factor = 0.10
+                production_speed_rail_way_factor = 0.10
+            }
+        }
+        # "Enrichissez-vous !" (France alone)
+        FRA_enrichissez_vous = {
+            picture = FRA_enrichissez_vous
+            allowed = { always = no }
+            modifier = {
+                stability_factor = 0.05
+                war_support_factor = 0.05
+            }
+        }
+        # "Enrichissez-vous !" when the Soviets took the Right
+        # Opposition path: France AND the Soviet Union get this one
+        FRA_enrichissez_vous_2 = {
+            name = FRA_enrichissez_vous
+            picture = FRA_enrichissez_vous
+            allowed = { always = no }
+            modifier = {
+                stability_factor = 0.05
+                war_support_factor = 0.05
+                production_speed_industrial_complex_factor = 0.10
+            }
+        }
+        # Soviet Union, after accepting "Accelerated Rearmament"
+        SOV_french_soviet_armament = {
+            picture = SOV_french_soviet_armament
+            allowed = { always = no }
+            modifier = {
+                production_speed_arms_factory_factor = 0.15
+            }
+        }
+        # Soviet Union, after "The French-Soviet Design Bureau"
+        FRA_french_soviet_design_bureau = {
+            picture = FRA_french_soviet_design_bureau
+            allowed = { always = no }
+            modifier = {
+                research_speed_factor = 0.05
+            }
+        }
+
+        # ---------- THE FIVE-YEAR PLAN (Stalinist Commune) ----------
+        # One national spirit in 7 stages. Each star focus replaces
+        # the current stage with the next (FRA_fyp_upgrade).
+        FRA_fyp_plan_1 = {
+            name = FRA_fyp_law
+            picture = FRA_fyp_law
+            allowed = { always = no }
+            removal_cost = -1
+            modifier = {
+                industrial_capacity_factory = 0.03
+                production_factory_max_efficiency_factor = 0.05
+                local_resources_factor = 0.05
+                production_speed_buildings_factor = 0.05
+                factory_energy_consumption = 0.20
+                stability_factor = -0.05
+            }
+        }
+        FRA_fyp_plan_2 = {
+            name = FRA_fyp_law
+            picture = FRA_fyp_law
+            allowed = { always = no }
+            removal_cost = -1
+            modifier = {
+                industrial_capacity_factory = 0.05
+                production_factory_max_efficiency_factor = 0.08
+                local_resources_factor = 0.10
+                production_speed_buildings_factor = 0.07
+                factory_energy_consumption = 0.25
+                stability_factor = -0.05
+            }
+        }
+        FRA_fyp_plan_3 = {
+            name = FRA_fyp_law
+            picture = FRA_fyp_law
+            allowed = { always = no }
+            removal_cost = -1
+            modifier = {
+                consumer_goods_factor = -0.03
+                industrial_capacity_factory = 0.07
+                production_factory_max_efficiency_factor = 0.10
+                local_resources_factor = 0.15
+                production_speed_buildings_factor = 0.09
+                factory_energy_consumption = 0.30
+                stability_factor = -0.05
+            }
+        }
+        FRA_fyp_plan_4 = {
+            name = FRA_fyp_law
+            picture = FRA_fyp_law
+            allowed = { always = no }
+            removal_cost = -1
+            modifier = {
+                consumer_goods_factor = -0.03
+                industrial_capacity_factory = 0.09
+                production_factory_max_efficiency_factor = 0.12
+                local_resources_factor = 0.20
+                production_speed_buildings_factor = 0.10
+                factory_energy_consumption = 0.35
+                stability_factor = -0.08
+            }
+        }
+        FRA_fyp_plan_5 = {
+            name = FRA_fyp_law
+            picture = FRA_fyp_law
+            allowed = { always = no }
+            removal_cost = -1
+            modifier = {
+                consumer_goods_factor = -0.05
+                industrial_capacity_factory = 0.11
+                production_factory_max_efficiency_factor = 0.15
+                local_resources_factor = 0.25
+                production_speed_buildings_factor = 0.12
+                factory_energy_consumption = 0.40
+                stability_factor = -0.08
+            }
+        }
+        FRA_fyp_plan_6 = {
+            name = FRA_fyp_law
+            picture = FRA_fyp_law
+            allowed = { always = no }
+            removal_cost = -1
+            modifier = {
+                consumer_goods_factor = -0.05
+                industrial_capacity_factory = 0.13
+                production_factory_max_efficiency_factor = 0.18
+                local_resources_factor = 0.30
+                production_speed_buildings_factor = 0.13
+                factory_energy_consumption = 0.45
+                stability_factor = -0.10
+            }
+        }
+        FRA_fyp_plan_7 = {
+            name = FRA_fyp_law
+            picture = FRA_fyp_law
+            allowed = { always = no }
+            removal_cost = -1
+            modifier = {
+                consumer_goods_factor = -0.07
+                industrial_capacity_factory = 0.15
+                production_factory_max_efficiency_factor = 0.20
+                local_resources_factor = 0.35
+                production_speed_buildings_factor = 0.15
+                factory_energy_consumption = 0.50
+                stability_factor = -0.10
+            }
+        }
+
+        # ---------- Five-Year Plan (Stalinist) spirits ----------
+        # "Total Collectivisation"
+        FRA_fyp_collective_farms = {
+            picture = FRA_fyp_collective_farms
+            allowed = { always = no }
+            modifier = {
+                local_resources_factor = 0.05
+                conscription_factor = 0.03
+                stability_factor = -0.05
+            }
+        }
+        # "The State Planning Commission"
+        FRA_fyp_gosplan = {
+            picture = FRA_fyp_gosplan
+            allowed = { always = no }
+            modifier = {
+                political_power_gain = 0.10
+                production_factory_start_efficiency_factor = 0.10
+            }
+        }
+        # "The Stakhanovite Movement"
+        FRA_fyp_stakhanovites = {
+            picture = FRA_fyp_stakhanovites
+            allowed = { always = no }
+            modifier = {
+                industrial_capacity_factory = 0.10
+                production_factory_max_efficiency_factor = 0.05
+                stability_factor = -0.03
+            }
+        }
+
+        # ---------- Cooperation with Stalin (both France and SOV) ----------
+        FRA_fypsov_coordination_1 = {
+            name = FRA_fypsov_coordination
+            picture = FRA_fypsov_coordination
+            allowed = { always = no }
+            modifier = {
+                industrial_capacity_factory = 0.03
+                production_factory_max_efficiency_factor = 0.05
+                local_resources_factor = 0.05
+            }
+        }
+        FRA_fypsov_coordination_2 = {
+            name = FRA_fypsov_coordination
+            picture = FRA_fypsov_coordination
+            allowed = { always = no }
+            modifier = {
+                industrial_capacity_factory = 0.05
+                production_factory_max_efficiency_factor = 0.10
+                local_resources_factor = 0.10
+            }
+        }
+        FRA_fypsov_joint_research = {
+            picture = FRA_fypsov_joint_research
+            allowed = { always = no }
+            modifier = {
+                research_speed_factor = 0.05
+            }
+        }
+
+        # ---------- THE PERMANENT REVOLUTION (Trotskyist Commune) ----------
+        # One national spirit in 7 stages (FRA_trot_upgrade).
+        FRA_trot_rev_1 = {
+            name = FRA_trot_rev
+            picture = FRA_trot_revolution
+            allowed = { always = no }
+            removal_cost = -1
+            modifier = {
+                consumer_goods_factor = 0.05
+                war_support_weekly = 0.001
+                industrial_capacity_factory = 0.02
+            }
+            equipment_bonus = {
+                infantry_equipment = { build_cost_ic = -0.05 instant = yes }
+                support_equipment = { build_cost_ic = -0.05 instant = yes }
+                artillery_equipment = { build_cost_ic = -0.02 instant = yes }
+            }
+        }
+        FRA_trot_rev_2 = {
+            name = FRA_trot_rev
+            picture = FRA_trot_revolution
+            allowed = { always = no }
+            removal_cost = -1
+            modifier = {
+                consumer_goods_factor = 0.06
+                war_support_weekly = 0.001
+                industrial_capacity_factory = 0.02
+            }
+            equipment_bonus = {
+                infantry_equipment = { build_cost_ic = -0.10 instant = yes }
+                support_equipment = { build_cost_ic = -0.10 instant = yes }
+                artillery_equipment = { build_cost_ic = -0.05 instant = yes }
+            }
+        }
+        FRA_trot_rev_3 = {
+            name = FRA_trot_rev
+            picture = FRA_trot_revolution
+            allowed = { always = no }
+            removal_cost = -1
+            modifier = {
+                consumer_goods_factor = 0.07
+                war_support_weekly = 0.002
+                industrial_capacity_factory = 0.03
+            }
+            equipment_bonus = {
+                infantry_equipment = { build_cost_ic = -0.14 instant = yes }
+                support_equipment = { build_cost_ic = -0.14 instant = yes }
+                artillery_equipment = { build_cost_ic = -0.07 instant = yes }
+            }
+        }
+        FRA_trot_rev_4 = {
+            name = FRA_trot_rev
+            picture = FRA_trot_revolution
+            allowed = { always = no }
+            removal_cost = -1
+            modifier = {
+                consumer_goods_factor = 0.08
+                war_support_weekly = 0.002
+                industrial_capacity_factory = 0.04
+            }
+            equipment_bonus = {
+                infantry_equipment = { build_cost_ic = -0.18 instant = yes }
+                support_equipment = { build_cost_ic = -0.18 instant = yes }
+                artillery_equipment = { build_cost_ic = -0.09 instant = yes }
+            }
+        }
+        FRA_trot_rev_5 = {
+            name = FRA_trot_rev
+            picture = FRA_trot_revolution
+            allowed = { always = no }
+            removal_cost = -1
+            modifier = {
+                consumer_goods_factor = 0.08
+                war_support_weekly = 0.003
+                industrial_capacity_factory = 0.04
+            }
+            equipment_bonus = {
+                infantry_equipment = { build_cost_ic = -0.22 instant = yes }
+                support_equipment = { build_cost_ic = -0.22 instant = yes }
+                artillery_equipment = { build_cost_ic = -0.11 instant = yes }
+            }
+        }
+        FRA_trot_rev_6 = {
+            name = FRA_trot_rev
+            picture = FRA_trot_revolution
+            allowed = { always = no }
+            removal_cost = -1
+            modifier = {
+                consumer_goods_factor = 0.09
+                war_support_weekly = 0.003
+                industrial_capacity_factory = 0.05
+            }
+            equipment_bonus = {
+                infantry_equipment = { build_cost_ic = -0.26 instant = yes }
+                support_equipment = { build_cost_ic = -0.26 instant = yes }
+                artillery_equipment = { build_cost_ic = -0.13 instant = yes }
+            }
+        }
+        FRA_trot_rev_7 = {
+            name = FRA_trot_rev
+            picture = FRA_trot_revolution
+            allowed = { always = no }
+            removal_cost = -1
+            modifier = {
+                consumer_goods_factor = 0.10
+                war_support_weekly = 0.004
+                industrial_capacity_factory = 0.06
+            }
+            equipment_bonus = {
+                infantry_equipment = { build_cost_ic = -0.30 instant = yes }
+                support_equipment = { build_cost_ic = -0.30 instant = yes }
+                artillery_equipment = { build_cost_ic = -0.15 instant = yes }
+            }
+        }
+        # "Arm the Proletariat"
+        FRA_trot_armed_proletariat = {
+            picture = FRA_trot_armed_proletariat
+            allowed = { always = no }
+            modifier = {
+                war_support_factor = 0.05
+                conscription_factor = 0.03
+                consumer_goods_factor = 0.03
+            }
+        }
+        # "Export the Revolution"
+        FRA_trot_export_revolution = {
+            picture = FRA_trot_export_revolution
+            allowed = { always = no }
+            modifier = {
+                send_volunteer_size = 2
+                offensive_war_stability_factor = 0.10
+                army_attack_factor = 0.05
+            }
+        }
+        # Trotskyist France + Left Opposition Soviet Union
+        FRA_trotsov_solidarity = {
+            picture = FRA_trotsov_solidarity
+            allowed = { always = no }
+            modifier = {
+                drift_defence_factor = 0.15
+                offensive_war_stability_factor = 0.10
+                defensive_war_stability_factor = 0.10
+            }
+        }
+
+        # ---------- THE FRENCH ROAD TO SOCIALISM (independent Commune) ----------
+        # One national spirit in 7 stages (FRA_ind_upgrade).
+        FRA_ind_road_1 = {
+            name = FRA_ind_road
+            picture = FRA_ind_road
+            allowed = { always = no }
+            removal_cost = -1
+            modifier = {
+                stability_factor = 0.02
+                production_speed_buildings_factor = 0.03
+                industrial_capacity_factory = 0.02
+            }
+        }
+        FRA_ind_road_2 = {
+            name = FRA_ind_road
+            picture = FRA_ind_road
+            allowed = { always = no }
+            removal_cost = -1
+            modifier = {
+                stability_factor = 0.03
+                production_speed_buildings_factor = 0.04
+                industrial_capacity_factory = 0.02
+                consumer_goods_factor = -0.01
+            }
+        }
+        FRA_ind_road_3 = {
+            name = FRA_ind_road
+            picture = FRA_ind_road
+            allowed = { always = no }
+            removal_cost = -1
+            modifier = {
+                stability_factor = 0.04
+                production_speed_buildings_factor = 0.05
+                industrial_capacity_factory = 0.03
+                consumer_goods_factor = -0.02
+            }
+        }
+        FRA_ind_road_4 = {
+            name = FRA_ind_road
+            picture = FRA_ind_road
+            allowed = { always = no }
+            removal_cost = -1
+            modifier = {
+                stability_factor = 0.05
+                production_speed_buildings_factor = 0.06
+                industrial_capacity_factory = 0.04
+                consumer_goods_factor = -0.02
+            }
+        }
+        FRA_ind_road_5 = {
+            name = FRA_ind_road
+            picture = FRA_ind_road
+            allowed = { always = no }
+            removal_cost = -1
+            modifier = {
+                stability_factor = 0.06
+                production_speed_buildings_factor = 0.07
+                industrial_capacity_factory = 0.04
+                consumer_goods_factor = -0.03
+            }
+        }
+        FRA_ind_road_6 = {
+            name = FRA_ind_road
+            picture = FRA_ind_road
+            allowed = { always = no }
+            removal_cost = -1
+            modifier = {
+                stability_factor = 0.07
+                production_speed_buildings_factor = 0.08
+                industrial_capacity_factory = 0.05
+                consumer_goods_factor = -0.04
+            }
+        }
+        FRA_ind_road_7 = {
+            name = FRA_ind_road
+            picture = FRA_ind_road
+            allowed = { always = no }
+            removal_cost = -1
+            modifier = {
+                stability_factor = 0.08
+                production_speed_buildings_factor = 0.10
+                industrial_capacity_factory = 0.06
+                consumer_goods_factor = -0.05
+            }
+        }
+        # "Self-Management"
+        FRA_ind_self_management = {
+            picture = FRA_ind_self_management
+            allowed = { always = no }
+            modifier = {
+                stability_factor = 0.05
+                production_factory_efficiency_gain_factor = 0.05
+            }
+        }
+        # "A Socialist Democracy"
+        FRA_ind_socialist_democracy = {
+            picture = FRA_ind_socialist_democracy
+            allowed = { always = no }
+            modifier = {
+                stability_factor = 0.10
+                political_power_gain = 0.10
+                drift_defence_factor = 0.20
+            }
+        }
+
+        # ---------- PRET AU MARIAGE (monarchist economy) ----------
+        # Replaces "Full Employment" (-25% recruitable population).
+        # Every 3 months (event FRA_pret.1) the penalty shrinks by 5%:
+        # _1 -25%, _2 -20%, _3 -15%, _4 -10%, _5 -5%, then the final
+        # version: +5% recruitable population, +0.20% weekly stability.
+        FRA_pret_au_mariage_1 = {
+            name = FRA_pret_au_mariage
+            picture = FRA_pret_au_mariage
+            allowed = { always = no }
+            removal_cost = -1
+            modifier = {
+                conscription_factor = -0.25
+            }
+        }
+        FRA_pret_au_mariage_2 = {
+            name = FRA_pret_au_mariage
+            picture = FRA_pret_au_mariage
+            allowed = { always = no }
+            removal_cost = -1
+            modifier = {
+                conscription_factor = -0.20
+            }
+        }
+        FRA_pret_au_mariage_3 = {
+            name = FRA_pret_au_mariage
+            picture = FRA_pret_au_mariage
+            allowed = { always = no }
+            removal_cost = -1
+            modifier = {
+                conscription_factor = -0.15
+            }
+        }
+        FRA_pret_au_mariage_4 = {
+            name = FRA_pret_au_mariage
+            picture = FRA_pret_au_mariage
+            allowed = { always = no }
+            removal_cost = -1
+            modifier = {
+                conscription_factor = -0.10
+            }
+        }
+        FRA_pret_au_mariage_5 = {
+            name = FRA_pret_au_mariage
+            picture = FRA_pret_au_mariage
+            allowed = { always = no }
+            removal_cost = -1
+            modifier = {
+                conscription_factor = -0.05
+            }
+        }
+        FRA_pret_au_mariage_final = {
+            name = FRA_pret_au_mariage
+            picture = FRA_pret_au_mariage
+            allowed = { always = no }
+            removal_cost = -1
+            modifier = {
+                conscription_factor = 0.05
+                stability_weekly = 0.002
+            }
+        }
+
+        # ---------- The Rapid Rearmament Programme (fascist path), stages 1-7 ----------
+        FRA_fas_rrp_1 = {
+            name = FRA_fas_rrp
+            picture = FRA_fas_rrp
+            allowed = { always = no }
+            removal_cost = -1
+            modifier = {
+                production_speed_arms_factory_factor = 0.02
+                industrial_capacity_factory = 0.02
+                industrial_capacity_dockyard = 0.02
+                production_speed_dockyard_factor = 0.02
+                consumer_goods_factor = 0.03
+            }
+        }
+        FRA_fas_rrp_2 = {
+            name = FRA_fas_rrp
+            picture = FRA_fas_rrp
+            allowed = { always = no }
+            removal_cost = -1
+            modifier = {
+                production_speed_arms_factory_factor = 0.03
+                industrial_capacity_factory = 0.03
+                industrial_capacity_dockyard = 0.03
+                production_speed_dockyard_factor = 0.04
+                consumer_goods_factor = 0.05
+            }
+        }
+        FRA_fas_rrp_3 = {
+            name = FRA_fas_rrp
+            picture = FRA_fas_rrp
+            allowed = { always = no }
+            removal_cost = -1
+            modifier = {
+                production_speed_arms_factory_factor = 0.04
+                industrial_capacity_factory = 0.05
+                industrial_capacity_dockyard = 0.05
+                production_speed_dockyard_factor = 0.06
+                consumer_goods_factor = 0.07
+            }
+        }
+        FRA_fas_rrp_4 = {
+            name = FRA_fas_rrp
+            picture = FRA_fas_rrp
+            allowed = { always = no }
+            removal_cost = -1
+            modifier = {
+                production_speed_arms_factory_factor = 0.05
+                industrial_capacity_factory = 0.06
+                industrial_capacity_dockyard = 0.06
+                production_speed_dockyard_factor = 0.07
+                consumer_goods_factor = 0.09
+            }
+        }
+        FRA_fas_rrp_5 = {
+            name = FRA_fas_rrp
+            picture = FRA_fas_rrp
+            allowed = { always = no }
+            removal_cost = -1
+            modifier = {
+                production_speed_arms_factory_factor = 0.06
+                industrial_capacity_factory = 0.08
+                industrial_capacity_dockyard = 0.08
+                production_speed_dockyard_factor = 0.08
+                consumer_goods_factor = 0.11
+            }
+        }
+        FRA_fas_rrp_6 = {
+            name = FRA_fas_rrp
+            picture = FRA_fas_rrp
+            allowed = { always = no }
+            removal_cost = -1
+            modifier = {
+                production_speed_arms_factory_factor = 0.08
+                industrial_capacity_factory = 0.09
+                industrial_capacity_dockyard = 0.09
+                production_speed_dockyard_factor = 0.09
+                consumer_goods_factor = 0.13
+            }
+        }
+        FRA_fas_rrp_7 = {
+            name = FRA_fas_rrp
+            picture = FRA_fas_rrp
+            allowed = { always = no }
+            removal_cost = -1
+            modifier = {
+                production_speed_arms_factory_factor = 0.1
+                industrial_capacity_factory = 0.1
+                industrial_capacity_dockyard = 0.1
+                production_speed_dockyard_factor = 0.1
+                consumer_goods_factor = 0.15
+            }
+        }
+
+        # ---------- French legions in Spain (given to the Spanish side) ----------
+        FRA_spain_nat_legion_idea = {
+            picture = FRA_spain_legion
+            allowed = { always = no }
+            removal_cost = -1
+            modifier = {
+                army_attack_factor = 0.05
+                army_defence_factor = 0.05
+                war_support_factor = 0.05
+            }
+        }
+        FRA_spain_car_legion_idea = {
+            picture = FRA_spain_legion
+            allowed = { always = no }
+            removal_cost = -1
+            modifier = {
+                army_attack_factor = 0.05
+                army_defence_factor = 0.05
+                stability_factor = 0.05
+            }
+        }
+
+        # ---------- The Corporative Monarchy (monarchist path), stages 1-6 ----------
+        FRA_corp_mon_1 = {
+            name = FRA_corp_mon
+            picture = FRA_corp_mon
+            allowed = { always = no }
+            removal_cost = -1
+            modifier = {
+                stability_factor = 0.02
+                political_power_factor = 0.05
+                production_factory_efficiency_gain_factor = 0.02
+                production_factory_max_efficiency_factor = 0.01
+                industrial_capacity_factory = 0.01
+                consumer_goods_factor = -0.01
+            }
+        }
+        FRA_corp_mon_2 = {
+            name = FRA_corp_mon
+            picture = FRA_corp_mon
+            allowed = { always = no }
+            removal_cost = -1
+            modifier = {
+                stability_factor = 0.04
+                political_power_factor = 0.07
+                production_factory_efficiency_gain_factor = 0.04
+                production_factory_max_efficiency_factor = 0.02
+                industrial_capacity_factory = 0.02
+                consumer_goods_factor = -0.01
+            }
+        }
+        FRA_corp_mon_3 = {
+            name = FRA_corp_mon
+            picture = FRA_corp_mon
+            allowed = { always = no }
+            removal_cost = -1
+            modifier = {
+                stability_factor = 0.05
+                political_power_factor = 0.09
+                production_factory_efficiency_gain_factor = 0.05
+                production_factory_max_efficiency_factor = 0.03
+                industrial_capacity_factory = 0.03
+                consumer_goods_factor = -0.02
+            }
+        }
+        FRA_corp_mon_4 = {
+            name = FRA_corp_mon
+            picture = FRA_corp_mon
+            allowed = { always = no }
+            removal_cost = -1
+            modifier = {
+                stability_factor = 0.07
+                political_power_factor = 0.11
+                production_factory_efficiency_gain_factor = 0.07
+                production_factory_max_efficiency_factor = 0.03
+                industrial_capacity_factory = 0.03
+                consumer_goods_factor = -0.02
+            }
+        }
+        FRA_corp_mon_5 = {
+            name = FRA_corp_mon
+            picture = FRA_corp_mon
+            allowed = { always = no }
+            removal_cost = -1
+            modifier = {
+                stability_factor = 0.08
+                political_power_factor = 0.13
+                production_factory_efficiency_gain_factor = 0.08
+                production_factory_max_efficiency_factor = 0.04
+                industrial_capacity_factory = 0.04
+                consumer_goods_factor = -0.03
+            }
+        }
+        FRA_corp_mon_6 = {
+            name = FRA_corp_mon
+            picture = FRA_corp_mon
+            allowed = { always = no }
+            removal_cost = -1
+            modifier = {
+                stability_factor = 0.1
+                political_power_factor = 0.15
+                production_factory_efficiency_gain_factor = 0.1
+                production_factory_max_efficiency_factor = 0.05
+                industrial_capacity_factory = 0.05
+                consumer_goods_factor = -0.03
+            }
+        }
+
+        # ---------- Right-path economy reward spirits ----------
+        FRA_fas_bread_and_circuses = {
+            picture = FRA_fas_bread_and_circuses
+            allowed = { always = no }
+            removal_cost = -1
+            modifier = {
+                stability_factor = 0.05
+                war_support_factor = 0.05
+                consumer_goods_factor = 0.02
+            }
+        }
+        FRA_fas_labour_service = {
+            picture = FRA_fas_labour_service
+            allowed = { always = no }
+            removal_cost = -1
+            modifier = {
+                production_speed_buildings_factor = 0.05
+                line_change_production_efficiency_factor = 0.15
+                conscription_factor = 0.02
+            }
+        }
+        FRA_corp_chamber = {
+            picture = FRA_corp_chamber
+            allowed = { always = no }
+            removal_cost = -1
+            modifier = {
+                political_power_gain = 0.10
+                stability_weekly = 0.001
+            }
+        }
+        FRA_corp_social_order = {
+            picture = FRA_corp_social_order
+            allowed = { always = no }
+            removal_cost = -1
+            modifier = {
+                drift_defence_factor = 0.15
+                stability_factor = 0.03
+                monthly_population = 0.05
+            }
+        }
+
+        # ---------- Civil war: 100-day order spirits ----------
+        FRA_left_cw_order = {
+            picture = FRA_left_cw_order
+            allowed = { always = no }
+            removal_cost = -1
+            modifier = {
+                resistance_target = -0.50
+                compliance_growth = 0.10
+            }
+        }
+        FRA_rs_cw_order = {
+            picture = FRA_rs_cw_order
+            allowed = { always = no }
+            removal_cost = -1
+            modifier = {
+                resistance_target = -0.50
+                compliance_growth = 0.10
+            }
+        }
+
+        # ---------- Convene the Commune (Bukharinist) ----------
+        FRA_bk_reinstated_concerns = {
+            picture = FRA_bk_reinstated_concerns
+            allowed = { always = no }
+            removal_cost = -1
+            modifier = {
+                production_factory_max_efficiency_factor = 0.05
+                production_speed_buildings_factor = 0.05
+                stability_factor = 0.03
+            }
+        }
+        FRA_bk_industrial_exchange = {
+            picture = FRA_bk_industrial_exchange
+            allowed = { always = no }
+            removal_cost = -1
+            modifier = {
+                research_speed_factor = 0.03
+                production_factory_efficiency_gain_factor = 0.05
+                industrial_capacity_factory = 0.03
+            }
+        }
+
+        # ---------- Civil war battle spirits (removed when the war ends) ----------
+        FRA_left_cw_time_is_now_idea = {
+            picture = FRA_left_cw_time_is_now
+            allowed = { always = no }
+            removal_cost = -1
+            modifier = {
+                army_speed_factor = 0.25
+            }
+        }
+        FRA_left_cw_eradicate_anarchists_idea = {
+            picture = FRA_left_cw_eradicate_anarchists
+            allowed = { always = no }
+            removal_cost = -1
+            targeted_modifier = {
+                tag = FAC
+                attack_bonus_against = 0.25
+            }
+        }
+        FRA_left_cw_out_with_the_old_idea = {
+            picture = FRA_left_cw_out_with_the_old
+            allowed = { always = no }
+            removal_cost = -1
+            targeted_modifier = {
+                tag = FRR
+                attack_bonus_against = 0.25
+            }
+        }
+        FRA_left_cw_purge_nationalists_idea = {
+            picture = FRA_left_cw_purge_nationalists
+            allowed = { always = no }
+            removal_cost = -1
+            targeted_modifier = {
+                tag = FNS
+                attack_bonus_against = 0.35
+            }
+        }
+        FRA_rs_cw_time_is_now_idea = {
+            picture = FRA_rs_cw_time_is_now
+            allowed = { always = no }
+            removal_cost = -1
+            modifier = {
+                army_speed_factor = 0.25
+            }
+        }
+        FRA_rs_cw_crush_the_collective_idea = {
+            picture = FRA_rs_cw_crush_the_collective
+            allowed = { always = no }
+            removal_cost = -1
+            targeted_modifier = {
+                tag = FAC
+                attack_bonus_against = 0.25
+            }
+        }
+        FRA_rs_cw_cure_mind_virus_idea = {
+            picture = FRA_rs_cw_cure_mind_virus
+            allowed = { always = no }
+            removal_cost = -1
+            targeted_modifier = {
+                tag = FCM
+                attack_bonus_against = 0.25
+            }
+        }
+        FRA_rs_cw_decapitate_republic_idea = {
+            picture = FRA_rs_cw_decapitate_republic
+            allowed = { always = no }
+            removal_cost = -1
+            targeted_modifier = {
+                tag = FRR
+                attack_bonus_against = 0.25
+            }
+        }
+
+        # Blocks division training before the civil war, so players
+        # cannot bank manpower and equipment and deploy it all at once.
+        # Removed by FRA_civil_war_start, or when the Centre path
+        # averts the civil war.
+        FRA_no_training_before_cw = {
+            picture = FRA_no_training_before_cw
+            allowed_civil_war = { always = yes }
+            removal_cost = -1
+            modifier = {
+                training_time_factor = 99
+            }
+        }
+        # French Colonial Administration (FCA): the colonies that
+        # seceded when the Third Republic fell to the right
+        FCA_colonial_administration = {
+            picture = FCA_colonial_administration
+            allowed = { tag = FCA }
+            removal_cost = -1
+            modifier = {
+                compliance_growth = 0.10
+                resistance_decay = 0.25
+                local_resources_factor = 0.10
+            }
+        }
+        # Iberian Union (UOI, or POUM Spain as the Iberian Union)
+        UOI_iberian_communism = {
+            picture = UOI_iberian_communism
+            allowed_civil_war = { always = yes }
+            removal_cost = -1
+            modifier = {
+                local_resources_factor = 0.15
+                communism_drift = 0.20
+                army_attack_factor = 0.15
+                army_defence_factor = 0.15
+                army_speed_factor = 0.10
+                production_speed_buildings_factor = 0.10
+                industrial_capacity_factory = 0.15
+            }
+        }
+        # Spirits that last only while a path focus is in progress
+        FRA_political_violence_spirit = {
+            picture = FRA_political_violence_spirit
+            allowed_civil_war = { always = yes }
+            removal_cost = -1
+            modifier = {
+                communism_drift = 0.10
+                democratic_drift = -0.15
+                neutrality_drift = 0.07
+                fascism_drift = 0.02
+            }
+        }
+        FRA_path_left_spirit = {
+            picture = FRA_path_left_spirit
+            allowed_civil_war = { always = yes }
+            removal_cost = -1
+            modifier = {
+                communism_drift = 0.3
+            }
+        }
+        FRA_path_right_spirit = {
+            picture = FRA_path_right_spirit
+            allowed_civil_war = { always = yes }
+            removal_cost = -1
+            modifier = {
+                fascism_drift = 0.1
+                neutrality_drift = 0.2
+            }
+        }
+        # Decision "Seize Swiss Gold" (Swiss puppet of the Commune)
+        FRA_bk_swiss_gold = {
+            picture = FRA_bk_swiss_gold
+            allowed_civil_war = { always = yes }
+            removal_cost = -1
+            modifier = {
+                consumer_goods_factor = -0.10
+                production_factory_max_efficiency_factor = 0.15
+                production_factory_efficiency_gain_factor = 0.10
+            }
+        }
+        # ---- Bukharinist "Operations in Central Europe" branch ----
+        FRA_bk_central_europe_armor = {
+            picture = FRA_bk_char_production
+            allowed_civil_war = { always = yes }
+            removal_cost = -1
+            modifier = {
+                army_armor_attack_factor = 0.10
+                army_armor_defence_factor = 0.10
+            }
+        }
+        FRA_bk_war_on_germany = {
+            picture = FRA_political_violence_spirit
+            allowed_civil_war = { always = yes }
+            removal_cost = -1
+            targeted_modifier = {
+                tag = GER
+                attack_bonus_against = 0.10
+                defense_bonus_against = 0.10
+            }
+        }
+        FRA_bk_war_on_italy = {
+            picture = FRA_political_violence_spirit
+            allowed_civil_war = { always = yes }
+            removal_cost = -1
+            targeted_modifier = {
+                tag = ITA
+                attack_bonus_against = 0.10
+                defense_bonus_against = 0.10
+            }
+        }
+        FRA_bk_war_on_britain = {
+            picture = FRA_political_violence_spirit
+            allowed_civil_war = { always = yes }
+            removal_cost = -1
+            targeted_modifier = {
+                tag = ENG
+                attack_bonus_against = 0.10
+                defense_bonus_against = 0.10
+            }
+        }
+        # Same modifiers as the Iberian Union spirit
+        GCU_cultural_union = {
+            picture = UOI_iberian_communism
+            allowed_civil_war = { always = yes }
+            removal_cost = -1
+            modifier = {
+                local_resources_factor = 0.15
+                communism_drift = 0.20
+                army_attack_factor = 0.15
+                army_defence_factor = 0.15
+                army_speed_factor = 0.10
+                production_speed_buildings_factor = 0.10
+                industrial_capacity_factory = 0.15
+            }
+        }
+        # Same modifiers as the Iberian Union spirit
+        ISS_italian_communism = {
+            picture = UOI_iberian_communism
+            allowed_civil_war = { always = yes }
+            removal_cost = -1
+            modifier = {
+                local_resources_factor = 0.15
+                communism_drift = 0.20
+                army_attack_factor = 0.15
+                army_defence_factor = 0.15
+                army_speed_factor = 0.10
+                production_speed_buildings_factor = 0.10
+                industrial_capacity_factory = 0.15
+            }
+        }
+        # Same modifiers as the Iberian Union spirit
+        BSS_british_communism = {
+            picture = UOI_iberian_communism
+            allowed_civil_war = { always = yes }
+            removal_cost = -1
+            modifier = {
+                local_resources_factor = 0.15
+                communism_drift = 0.20
+                army_attack_factor = 0.15
+                army_defence_factor = 0.15
+                army_speed_factor = 0.10
+                production_speed_buildings_factor = 0.10
+                industrial_capacity_factory = 0.15
+            }
+        }
+        # Bukharinist army branch
+        FRA_bk_char_production = {
+            picture = FRA_bk_char_production
+            allowed_civil_war = { always = yes }
+            equipment_bonus = {
+                heavy_tank_chassis = { build_cost_ic = -0.10 instant = yes }
+            }
+        }
+        # ---------- Focus reward spirits ----------
+        FRA_idea_liberal_recovery = {
+            picture = FRA_idea_liberal_recovery
+            modifier = {
+                consumer_goods_factor = -0.05
+                research_speed_factor = 0.03
+            }
+        }
+        FRA_idea_social_reform = {
+            picture = FRA_idea_social_reform
+            modifier = {
+                stability_factor = 0.1
+                political_power_factor = 0.1
+            }
+        }
+        FRA_idea_guild_corporatism = {
+            picture = FRA_idea_guild_corporatism
+            modifier = {
+                production_factory_max_efficiency_factor = 0.05
+                stability_factor = 0.05
+            }
+        }
+        FRA_idea_command_economy = {
+            picture = FRA_idea_command_economy
+            modifier = {
+                industrial_capacity_factory = 0.1
+                stability_factor = -0.05
+            }
+        }
+        FRA_idea_stronger_executive = {
+            picture = FRA_idea_stronger_executive
+            modifier = {
+                political_power_factor = 0.15
+            }
+        }
+        FRA_idea_republic_reborn = {
+            picture = FRA_idea_republic_reborn
+            modifier = {
+                stability_factor = 0.1
+                war_support_factor = 0.05
+            }
+        }
+        FRA_idea_integral_nationalism = {
+            picture = FRA_idea_integral_nationalism
+            modifier = {
+                war_support_factor = 0.1
+                conscription = 0.01
+            }
+        }
+        FRA_idea_leader_principle = {
+            picture = FRA_idea_leader_principle
+            modifier = {
+                political_power_factor = 0.15
+                stability_factor = 0.05
+            }
+        }
+        FRA_idea_political_commissars = {
+            picture = FRA_idea_political_commissars
+            modifier = {
+                army_org_factor = 0.05
+                stability_factor = 0.05
+            }
+        }
+        FRA_idea_world_revolution = {
+            picture = FRA_idea_world_revolution
+            modifier = {
+                army_attack_factor = 0.05
+                war_support_factor = 0.05
+            }
+        }
+        FRA_idea_assault_battalions = {
+            picture = FRA_idea_assault_battalions
+            modifier = {
+                army_attack_factor = 0.05
+                army_org_factor = 0.05
+            }
+        }
+        FRA_idea_new_french_state = {
+            picture = FRA_idea_new_french_state
+            modifier = {
+                war_support_factor = 0.05
+                army_defence_factor = 0.05
+            }
+        }
+        FRA_idea_commune_of_europe = {
+            picture = FRA_idea_commune_of_europe
+            modifier = {
+                political_power_factor = 0.1
+                army_attack_factor = 0.05
+            }
+        }
+        FRA_idea_greater_france = {
+            picture = FRA_idea_greater_france
+            modifier = {
+                stability_factor = 0.05
+                army_attack_factor = 0.05
+            }
+        }
+        FRA_idea_stalinist_state = {
+            picture = FRA_idea_stalinist_state
+            modifier = {
+                political_power_factor = 0.1
+                conscription = 0.01
+                stability_factor = -0.03
+            }
+        }
+        FRA_idea_permanent_revolution = {
+            picture = FRA_idea_permanent_revolution
+            modifier = {
+                war_support_factor = 0.1
+                army_attack_factor = 0.05
+                stability_factor = -0.05
+            }
+        }
+        FRA_idea_new_economic_policy = {
+            picture = FRA_idea_new_economic_policy
+            modifier = {
+                stability_factor = 0.1
+                consumer_goods_factor = -0.05
+                conscription = -0.005
+            }
+        }
+    }
+
+    # ============================================================
+    #  ECONOMY LAW: NOUVELLE POLITIQUE ECONOMIQUE (7 stages)
+    #  Built like the vanilla Soviet "new_economic_policy" law
+    #  (common/ideas/_economic.txt) and uses its picture.
+    #  Sits in the "economy" law slot, so it replaces Civilian /
+    #  War economy etc. and never stacks with them.
+    #  - allowed = no: nobody can pick it in the law menu, only
+    #    the Bukharinist focuses add it (FRA_nep_upgrade).
+    #  - allowed_to_remove = no: can't be switched away from.
+    #    Backup: hidden event FRA_nep.1 puts it back every week.
+    #  - All 7 stages share one name (name = FRA_nep_law).
+    # ============================================================
+    economy = {
+
+
+        FRA_nep_law_1 = {
+            name = FRA_nep_law
+            picture = new_economic_policy
+            allowed = { always = no }
+            allowed_to_remove = { always = no }
+            removal_cost = -1
+            modifier = {
+                consumer_goods_expected_value = 0.2
+                production_speed_buildings_factor = 0.2
+                industrial_capacity_factory = 0.1
+                factory_energy_consumption = 0.25   # FRA CW: NEP capped at 50% energy
+            }
+            cancel_if_invalid = no
+            ai_will_do = { factor = 0 }
+        }
+
+        FRA_nep_law_2 = {
+            name = FRA_nep_law
+            picture = new_economic_policy
+            allowed = { always = no }
+            allowed_to_remove = { always = no }
+            removal_cost = -1
+            modifier = {
+                consumer_goods_expected_value = 0.2
+                production_speed_buildings_factor = 0.2
+                industrial_capacity_factory = 0.1
+                global_building_slots_factor = 0.05
+                factory_energy_consumption = 0.3   # FRA CW: NEP capped at 50% energy
+            }
+            cancel_if_invalid = no
+            ai_will_do = { factor = 0 }
+        }
+
+        FRA_nep_law_3 = {
+            name = FRA_nep_law
+            picture = new_economic_policy
+            allowed = { always = no }
+            allowed_to_remove = { always = no }
+            removal_cost = -1
+            modifier = {
+                consumer_goods_expected_value = 0.2
+                production_speed_buildings_factor = 0.22
+                industrial_capacity_factory = 0.12
+                global_building_slots_factor = 0.05
+                factory_energy_consumption = 0.4   # FRA CW: NEP capped at 50% energy
+            }
+            cancel_if_invalid = no
+            ai_will_do = { factor = 0 }
+        }
+
+        FRA_nep_law_4 = {
+            name = FRA_nep_law
+            picture = new_economic_policy
+            allowed = { always = no }
+            allowed_to_remove = { always = no }
+            removal_cost = -1
+            modifier = {
+                consumer_goods_expected_value = 0.2
+                production_speed_buildings_factor = 0.22
+                industrial_capacity_factory = 0.14
+                global_building_slots_factor = 0.1
+                production_speed_arms_factory_factor = 0.05
+                factory_energy_consumption = 0.5   # FRA CW: NEP capped at 50% energy
+            }
+            cancel_if_invalid = no
+            ai_will_do = { factor = 0 }
+        }
+
+        FRA_nep_law_5 = {
+            name = FRA_nep_law
+            picture = new_economic_policy
+            allowed = { always = no }
+            allowed_to_remove = { always = no }
+            removal_cost = -1
+            modifier = {
+                consumer_goods_expected_value = 0.2
+                production_speed_buildings_factor = 0.24
+                industrial_capacity_factory = 0.15
+                global_building_slots_factor = 0.15
+                production_speed_arms_factory_factor = 0.05
+                factory_energy_consumption = 0.5   # FRA CW: NEP capped at 50% energy
+            }
+            cancel_if_invalid = no
+            ai_will_do = { factor = 0 }
+        }
+
+        FRA_nep_law_6 = {
+            name = FRA_nep_law
+            picture = new_economic_policy
+            allowed = { always = no }
+            allowed_to_remove = { always = no }
+            removal_cost = -1
+            modifier = {
+                consumer_goods_expected_value = 0.2
+                production_speed_buildings_factor = 0.24
+                industrial_capacity_factory = 0.15
+                global_building_slots_factor = 0.15
+                production_speed_arms_factory_factor = 0.08
+                factory_energy_consumption = 0.5   # FRA CW: NEP capped at 50% energy
+            }
+            cancel_if_invalid = no
+            ai_will_do = { factor = 0 }
+        }
+
+        FRA_nep_law_7 = {
+            name = FRA_nep_law
+            picture = new_economic_policy
+            allowed = { always = no }
+            allowed_to_remove = { always = no }
+            removal_cost = -1
+            modifier = {
+                consumer_goods_expected_value = 0.15
+                production_speed_buildings_factor = 0.25
+                industrial_capacity_factory = 0.2
+                global_building_slots_factor = 0.2
+                production_speed_arms_factory_factor = 0.1
+                factory_energy_consumption = 0.5   # FRA CW: NEP capped at 50% energy
+            }
+            cancel_if_invalid = no
+            ai_will_do = { factor = 0 }
+        }
+    }
+
+    country = {
+        # ---- FRR after de Gaulle's coup ----
+        FRA_cw_gaullist_junta = {
+            picture = FRA_cw_gaullist_junta
+            allowed_civil_war = { always = yes }
+            modifier = {
+                army_core_attack_factor = 0.20     # +20% attack on core territory
+                army_core_defence_factor = 0.20    # +20% defence on core territory
+            }
+        }
+    }
+}

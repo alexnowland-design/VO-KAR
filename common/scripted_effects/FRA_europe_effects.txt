@@ -1,0 +1,155 @@
+############################################################
+#  BUKHARINIST EUROPE - effects
+#  File: common/scripted_effects/FRA_europe_effects.txt
+#  The three new Soviet states (made by decisions in the
+#  category FRA_europe_category) and the two European unions.
+############################################################
+
+# Scope: France. Creates the Germanic Cultural Union (GCU) as a puppet.
+FRA_create_GCU = {
+    every_state = {
+        limit = { OR = {
+            AND = { is_on_continent = europe OR = { is_core_of = GER is_core_of = AUS is_core_of = DEN is_core_of = NOR is_core_of = SWE } }
+            is_core_of = ICE
+            AND = { is_on_continent = north_america OR = { is_core_of = DEN is_owned_by = DEN is_claimed_by = DEN } }   # Greenland
+        } }
+        add_core_of = GCU
+    }
+    every_owned_state = {
+        limit = { is_core_of = GCU NOT = { is_core_of = ROOT } }
+        GCU = { transfer_state = PREV }
+    }
+    if = {
+        limit = { country_exists = GCU }
+        GCU = {
+            FRA_puppet_inherit_from_france = yes
+            set_politics = { ruling_party = communism elections_allowed = no }
+            set_popularities = { communism = 80 democratic = 10 neutrality = 5 fascism = 5 }
+            create_country_leader = {
+                name = "Supreme Soviet of the Germanic Cultural Union"
+                picture = "gfx/leaders/SOV/portrait_SOV_supreme_soviet.dds"
+                desc = ""
+                expire = "1965.1.1"
+                ideology = marxism
+                traits = { strong_party_discipline }
+            }
+            add_ideas = GCU_cultural_union
+            if = { limit = { 64 = { is_owned_by = GCU } } set_capital = { state = 64 } }
+        }
+        set_autonomy = { target = GCU autonomy_state = autonomy_puppet }
+        set_global_flag = FRA_GCU_created
+    }
+}
+
+# Scope: France. Creates the Italian Soviet Socialist State (ISS) as a puppet.
+FRA_create_ISS = {
+    every_state = {
+        limit = { is_on_continent = europe is_core_of = ITA }
+        add_core_of = ISS
+    }
+    every_owned_state = {
+        limit = { is_core_of = ISS NOT = { is_core_of = ROOT } }
+        ISS = { transfer_state = PREV }
+    }
+    if = {
+        limit = { country_exists = ISS }
+        ISS = {
+            FRA_puppet_inherit_from_france = yes
+            set_politics = { ruling_party = communism elections_allowed = no }
+            set_popularities = { communism = 80 democratic = 10 neutrality = 5 fascism = 5 }
+            create_country_leader = {
+                name = "Supreme Soviet of the Italian Soviet Socialist State"
+                picture = "gfx/leaders/SOV/portrait_SOV_supreme_soviet.dds"
+                desc = ""
+                expire = "1965.1.1"
+                ideology = marxism
+                traits = { strong_party_discipline }
+            }
+            add_ideas = ISS_italian_communism
+            if = { limit = { 2 = { is_owned_by = ISS } } set_capital = { state = 2 } }
+        }
+        set_autonomy = { target = ISS autonomy_state = autonomy_puppet }
+        set_global_flag = FRA_ISS_created
+    }
+}
+
+# Scope: France. Creates the British Soviet Socialist State (BSS) as a puppet.
+FRA_create_BSS = {
+    every_state = {
+        limit = { is_on_continent = europe is_core_of = ENG }
+        add_core_of = BSS
+    }
+    every_owned_state = {
+        limit = { is_core_of = BSS NOT = { is_core_of = ROOT } }
+        BSS = { transfer_state = PREV }
+    }
+    if = {
+        limit = { country_exists = BSS }
+        BSS = {
+            FRA_puppet_inherit_from_france = yes
+            set_politics = { ruling_party = communism elections_allowed = no }
+            set_popularities = { communism = 80 democratic = 10 neutrality = 5 fascism = 5 }
+            create_country_leader = {
+                name = "Supreme Soviet of the British Soviet Socialist State"
+                picture = "gfx/leaders/SOV/portrait_SOV_supreme_soviet.dds"
+                desc = ""
+                expire = "1965.1.1"
+                ideology = marxism
+                traits = { strong_party_discipline }
+            }
+            add_ideas = BSS_british_communism
+            if = { limit = { 126 = { is_owned_by = BSS } } set_capital = { state = 126 } }
+        }
+        set_autonomy = { target = BSS autonomy_state = autonomy_puppet }
+        set_global_flag = FRA_BSS_created
+    }
+}
+
+# Scope: France. "The Union of Western European Soviet Socialist
+# States": cores on mainland France, the Benelux and Iberia.
+FRA_form_western_union = {
+    every_state = {
+        limit = {
+            is_on_continent = europe
+            OR = {
+                is_core_of = FRA
+                is_core_of = BEL is_core_of = HOL is_core_of = LUX
+                is_core_of = SPR is_core_of = POR
+            }
+        }
+        add_core_of = ROOT
+    }
+    118 = { add_core_of = ROOT }   # Gibraltar
+    set_cosmetic_tag = FRA_UWESSS
+    set_country_flag = FRA_western_union_formed
+    # Annex the Iberian puppet, or leave it be?
+    if = {
+        limit = {
+            has_global_flag = FRA_iberian_state_exists
+            event_target:FRA_iberian_state = { exists = yes is_subject_of = ROOT }
+        }
+        country_event = { id = FRA_europe.1 }
+    }
+}
+
+# Scope: France. "The Union of European Soviet Socialist States":
+# cores on Germany and Italy, every European puppet is annexed
+# with its army and navy.
+FRA_form_european_union = {
+    every_state = {
+        limit = {
+            is_on_continent = europe
+            OR = { is_core_of = GER is_core_of = ITA }
+        }
+        add_core_of = ROOT
+    }
+    every_country = {
+        limit = {
+            is_subject_of = ROOT
+            capital_scope = { is_on_continent = europe }
+        }
+        ROOT = { annex_country = { target = PREV transfer_troops = yes } }
+    }
+    set_cosmetic_tag = FRA_UESSS
+    set_country_flag = FRA_european_union_formed
+}

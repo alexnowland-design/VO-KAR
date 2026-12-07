@@ -1,0 +1,149 @@
+############################################################
+#  NOUVELLE POLITIQUE ECONOMIQUE - upgrade effect
+#  File: common/scripted_effects/FRA_nep_effects.txt
+#
+#  Every star focus of the Bukharinist economic branch runs
+#  FRA_nep_upgrade = yes. It raises the stage counter by one and
+#  puts the matching economy law in place (a new law in the same
+#  slot replaces the old one automatically).
+#  The law numbers are in common/ideas/FRA_civil_war_ideas.txt.
+############################################################
+
+FRA_nep_upgrade = {
+    custom_effect_tooltip = FRA_nep_upgrade_tt
+    # Only the first stage: +15% resource gain and -5% lack of
+    # resources penalty, added once to the NEP Economy spirit
+    if = {
+        limit = { NOT = { has_country_flag = FRA_nep_resources_added } }
+        custom_effect_tooltip = FRA_nep_resources_tt
+        hidden_effect = {
+            set_country_flag = FRA_nep_resources_added
+            set_variable = { FRA_eco_res_gain = 0.15 }
+            add_to_variable = { FRA_eco_res_pen = -0.05 }
+            FRA_nep_economy_refresh = yes
+        }
+    }
+    hidden_effect = {
+        add_to_variable = { FRA_nep_stage = 1 }
+        FRA_nep_set_law = yes
+        # Start the weekly guard the first time
+        if = {
+            limit = { NOT = { has_country_flag = FRA_nep_active } }
+            set_country_flag = FRA_nep_active
+            country_event = { id = FRA_nep.1 days = 7 }
+        }
+    }
+}
+
+# Puts the law that matches FRA_nep_stage in place
+FRA_nep_set_law = {
+    if = {
+        limit = { check_variable = { FRA_nep_stage = 1 } NOT = { has_idea = FRA_nep_law_1 } }
+        add_ideas = FRA_nep_law_1
+    }
+    if = {
+        limit = { check_variable = { FRA_nep_stage = 2 } NOT = { has_idea = FRA_nep_law_2 } }
+        add_ideas = FRA_nep_law_2
+    }
+    if = {
+        limit = { check_variable = { FRA_nep_stage = 3 } NOT = { has_idea = FRA_nep_law_3 } }
+        add_ideas = FRA_nep_law_3
+    }
+    if = {
+        limit = { check_variable = { FRA_nep_stage = 4 } NOT = { has_idea = FRA_nep_law_4 } }
+        add_ideas = FRA_nep_law_4
+    }
+    if = {
+        limit = { check_variable = { FRA_nep_stage = 5 } NOT = { has_idea = FRA_nep_law_5 } }
+        add_ideas = FRA_nep_law_5
+    }
+    if = {
+        limit = { check_variable = { FRA_nep_stage = 6 } NOT = { has_idea = FRA_nep_law_6 } }
+        add_ideas = FRA_nep_law_6
+    }
+    if = {
+        limit = { check_variable = { FRA_nep_stage = 7 } NOT = { has_idea = FRA_nep_law_7 } }
+        add_ideas = FRA_nep_law_7
+    }
+}
+
+# ==========================================================
+#  STACKING SPIRITS
+#  Add the dynamic modifier the first time any of its focuses
+#  is completed. The focuses themselves add to the variables.
+# ==========================================================
+FRA_nep_economy_refresh = {
+    if = {
+        limit = { NOT = { has_dynamic_modifier = { modifier = FRA_nep_economy } } }
+        add_dynamic_modifier = { modifier = FRA_nep_economy }
+    }
+}
+FRA_military_acceleration_refresh = {
+    if = {
+        limit = { NOT = { has_dynamic_modifier = { modifier = FRA_military_acceleration } } }
+        add_dynamic_modifier = { modifier = FRA_military_acceleration }
+    }
+}
+
+# ==========================================================
+#  "Enrichissez-vous !"
+#  France gets the spirit. If the Soviet Union took the Right
+#  Opposition path (vanilla focus SOV_the_right_opposition),
+#  both countries get the stronger version with +10% civilian
+#  factory construction speed.
+# ==========================================================
+FRA_nep_enrichissez_vous_effect = {
+    if = {
+        limit = {
+            country_exists = SOV
+            SOV = { has_completed_focus = SOV_the_right_opposition }
+        }
+        add_ideas = FRA_enrichissez_vous_2
+        SOV = {
+            if = {
+                limit = { NOT = { has_idea = FRA_enrichissez_vous_2 } }
+                add_ideas = FRA_enrichissez_vous_2
+            }
+        }
+    }
+    else = {
+        add_ideas = FRA_enrichissez_vous
+    }
+}
+
+# ==========================================================
+#  "Accelerated Rearmament": offer a partnership to Moscow
+#  (event FRA_nepsov.1, answered by the Soviet Union)
+# ==========================================================
+FRA_nep_soviet_offer_effect = {
+    custom_effect_tooltip = FRA_nep_soviet_offer_tt
+    hidden_effect = {
+        if = {
+            limit = {
+                country_exists = SOV
+                NOT = { has_war_with = SOV }
+            }
+            SOV = { country_event = { id = FRA_nepsov.1 days = 1 } }
+        }
+    }
+}
+
+# ==========================================================
+#  "The French-Soviet Design Bureau": the Soviet half
+#  Only if Moscow accepted the rearmament partnership.
+# ==========================================================
+FRA_nep_design_bureau_soviet_effect = {
+    custom_effect_tooltip = FRA_nep_design_bureau_soviet_tt
+    hidden_effect = {
+        if = {
+            limit = {
+                has_country_flag = FRA_soviet_partnership
+                country_exists = SOV
+            }
+            SOV = {
+                add_research_slot = 1
+                add_ideas = FRA_french_soviet_design_bureau
+            }
+        }
+    }
+}

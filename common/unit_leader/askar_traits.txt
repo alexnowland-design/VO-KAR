@@ -1,0 +1,39 @@
+leader_traits = {
+
+	askar_last_stand_button_trait = {
+		type = land
+		trait_type = personality_trait
+		
+		modifier = {
+			non_shared_modifier = {
+				experience_gain_factor = -9.99
+			}
+		}
+		
+		new_commander_weight = {
+			factor = 0
+		}
+
+		enable_ability = askar_last_stand
+	}
+	
+	askar_force_attack_button_trait = {
+		type = land
+		trait_type = personality_trait
+		
+		modifier = {
+			non_shared_modifier = {
+				experience_gain_factor = -9.99
+			}
+		}
+		
+		new_commander_weight = {
+			factor = 0
+		}
+
+		enable_ability = askar_force_attack
+	}
+
+
+
+}

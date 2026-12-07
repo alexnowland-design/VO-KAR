@@ -1,0 +1,699 @@
+############################################################
+#  DECISIONS
+#  File: common/decisions/FRA_civil_war_decisions.txt
+############################################################
+
+FRA_corsica_category = {
+
+    # Free decision for the winner of the civil war:
+    # sends a demand to whoever owns Corsica (state 1).
+    FRA_demand_corsica = {
+        icon = generic_political_discourse
+        cost = 0                       # free
+        fire_only_once = yes
+
+        visible = {
+            has_country_flag = FRA_civil_war_winner
+            # Not if we let in Italy's paramilitaries during the war
+            NOT = { has_country_flag = FRA_fascist_paramilitaries }
+        }
+        available = {
+            # Only if someone else owns Corsica
+            NOT = { 1 = { is_owned_by = ROOT } }
+            NOT = { has_war_with = COR }
+        }
+
+        complete_effect = {
+            # The demand goes to the current owner of state 1
+            # (Corsica itself, or Italy if it annexed the island)
+            1 = { owner = { country_event = { id = FRA_corsica.2 } } }
+        }
+
+        ai_will_do = { factor = 100 }
+    }
+
+    # Any path, after the civil war: Syria must come back
+    FRA_demand_SYR = {
+        icon = generic_political_discourse
+        cost = 25
+        days_re_enable = 180
+
+        visible = {
+            has_country_flag = FRA_civil_war_winner
+            country_exists = SYR
+            NOT = { SYR = { is_subject_of = ROOT } }
+        }
+        available = {
+            NOT = { has_war_with = SYR }
+            SYR = { is_subject = no }
+        }
+        complete_effect = {
+            SYR = { country_event = { id = FRA_levant.1 } }
+        }
+        ai_will_do = { factor = 50 }
+    }
+
+    # Any path, after the civil war: Lebanon must come back
+    FRA_demand_LEB = {
+        icon = generic_political_discourse
+        cost = 25
+        days_re_enable = 180
+
+        visible = {
+            has_country_flag = FRA_civil_war_winner
+            country_exists = LEB
+            NOT = { LEB = { is_subject_of = ROOT } }
+        }
+        available = {
+            NOT = { has_war_with = LEB }
+            LEB = { is_subject = no }
+        }
+        complete_effect = {
+            LEB = { country_event = { id = FRA_levant.1 } }
+        }
+        ai_will_do = { factor = 50 }
+    }
+
+}
+
+
+# ==========================================================
+#  CIVIL WAR MILITIAS
+#  Every faction (France, FAC, FNS, FCM, FRR) can raise militia in
+#  each French state it holds, once per state. The number of
+#  8-width militia divisions (4 militia battalions) depends on the
+#  state's population: 1 per 250,000 people, at least 1, at most 8.
+#  The state flag FRA_cw_militia_raised makes sure each state is
+#  only drained once, even if it later changes hands.
+# ==========================================================
+FRA_cw_militia_category = {
+
+    FRA_cw_raise_militia = {
+        icon = generic_prepare_civil_war
+        cost = 10
+        state_target = yes
+        on_map_mode = map_and_decisions_view
+
+        allowed = {
+            OR = { original_tag = FRA tag = FAC tag = FNS tag = FCM tag = FRR }
+        }
+        visible = {
+            has_global_flag = FRA_civil_war_active
+        }
+        # Which states show the decision: French mainland states this
+        # faction owns and controls, not yet drained.
+        target_trigger = {
+            FROM = {
+                is_owned_by = ROOT
+                is_controlled_by = ROOT
+                is_core_of = ROOT
+                is_on_continent = europe
+                NOT = { has_state_flag = FRA_cw_militia_raised }
+            }
+        }
+        available = {
+            has_global_flag = FRA_civil_war_active
+            # Only one state at a time: recruiting takes 14 days
+            NOT = { has_country_flag = FRA_cw_militia_recruiting }
+        }
+
+        complete_effect = {
+            custom_effect_tooltip = FRA_cw_raise_militia_tt
+            # Lock every other state for 14 days
+            set_country_flag = FRA_cw_militia_recruiting
+            FROM = { set_state_flag = FRA_cw_militia_raised }
+            hidden_effect = {
+                # Remember the state; event FRA_militia.1 spawns the
+                # divisions there 14 days from now
+                set_variable = { FRA_cw_militia_state = FROM }
+                country_event = { id = FRA_militia.1 days = 14 }
+            }
+        }
+
+        ai_will_do = { factor = 50 }
+    }
+}
+
+
+# ==========================================================
+#  THE ALLIED PARTNERSHIP (independent Commune only)
+#  Unlocked by focuses of the Souvarine economic branch. Each
+#  deal offers Britain or the USA colonies or resource rights.
+#  If they accept (event FRA_ind.1-4), France gets a share of
+#  their civilian and military factories, built in France's own
+#  core states (FRA_ind_build_shared_factories).
+#  If they refuse, the deal can be offered again later.
+# ==========================================================
+FRA_ind_allies_category = {
+
+    FRA_ind_rights_britain = {
+        icon = generic_industry
+        cost = 25
+        visible = {
+            has_country_flag = FRA_independent_communism
+            has_country_flag = FRA_ind_britain_talks
+            NOT = { has_country_flag = FRA_ind_rights_britain_done }
+        }
+        available = {
+            NOT = { has_country_flag = FRA_ind_rights_britain_pending }
+            country_exists = ENG
+            NOT = { has_war_with = ENG }
+            ENG = { NOT = { has_government = fascism } }
+            any_owned_state = { OR = { state = 459 state = 460 state = 513 } }
+        }
+        complete_effect = {
+            custom_effect_tooltip = FRA_ind_rights_britain_tt
+            set_country_flag = FRA_ind_rights_britain_pending
+            ENG = { country_event = { id = FRA_ind.1 days = 2 } }
+        }
+        ai_will_do = { factor = 1 }
+    }
+
+    FRA_ind_cede_africa_britain = {
+        icon = generic_political_discourse
+        cost = 25
+        visible = {
+            has_country_flag = FRA_independent_communism
+            has_country_flag = FRA_ind_cede_africa
+            NOT = { has_country_flag = FRA_ind_cede_africa_britain_done }
+        }
+        available = {
+            NOT = { has_country_flag = FRA_ind_cede_africa_britain_pending }
+            country_exists = ENG
+            NOT = { has_war_with = ENG }
+            ENG = { NOT = { has_government = fascism } }
+            any_owned_state = { OR = { state = 272 state = 780 state = 556 state = 779 state = 778 state = 781 state = 776 state = 777 } }
+        }
+        complete_effect = {
+            custom_effect_tooltip = FRA_ind_cede_africa_britain_tt
+            set_country_flag = FRA_ind_cede_africa_britain_pending
+            ENG = { country_event = { id = FRA_ind.2 days = 2 } }
+        }
+        ai_will_do = { factor = 1 }
+    }
+
+    FRA_ind_rights_usa = {
+        icon = generic_industry
+        cost = 25
+        visible = {
+            has_country_flag = FRA_independent_communism
+            has_country_flag = FRA_ind_usa_talks
+            NOT = { has_country_flag = FRA_ind_rights_usa_done }
+        }
+        available = {
+            NOT = { has_country_flag = FRA_ind_rights_usa_pending }
+            country_exists = USA
+            NOT = { has_war_with = USA }
+            USA = { NOT = { has_government = fascism } }
+            any_owned_state = { OR = { state = 741 state = 286 state = 671 state = 670 state = 1017 state = 1066 state = 1067 state = 1068 state = 1069 } }
+        }
+        complete_effect = {
+            custom_effect_tooltip = FRA_ind_rights_usa_tt
+            set_country_flag = FRA_ind_rights_usa_pending
+            USA = { country_event = { id = FRA_ind.3 days = 2 } }
+        }
+        ai_will_do = { factor = 1 }
+    }
+
+    FRA_ind_cede_indochina_usa = {
+        icon = generic_political_discourse
+        cost = 25
+        visible = {
+            has_country_flag = FRA_independent_communism
+            has_country_flag = FRA_ind_cede_indochina
+            NOT = { has_country_flag = FRA_ind_cede_indochina_usa_done }
+        }
+        available = {
+            NOT = { has_country_flag = FRA_ind_cede_indochina_usa_pending }
+            country_exists = USA
+            NOT = { has_war_with = USA }
+            USA = { NOT = { has_government = fascism } }
+            any_owned_state = { OR = { state = 741 state = 286 state = 671 state = 670 state = 1017 state = 1066 state = 1067 state = 1068 state = 1069 } }
+        }
+        complete_effect = {
+            custom_effect_tooltip = FRA_ind_cede_indochina_usa_tt
+            set_country_flag = FRA_ind_cede_indochina_usa_pending
+            USA = { country_event = { id = FRA_ind.4 days = 2 } }
+        }
+        ai_will_do = { factor = 1 }
+    }
+}
+
+# The Axis trade deals: fascist path, once a focus opened talks
+FRA_fas_axis_category = {
+
+    FRA_fas_deal_germany = {
+        icon = generic_industry
+        cost = 25
+        visible = {
+            has_country_flag = FRA_fascist_path
+            has_country_flag = FRA_fas_germany_talks
+            NOT = { has_country_flag = FRA_fas_deal_germany_done }
+        }
+        available = {
+            NOT = { has_country_flag = FRA_fas_deal_germany_pending }
+            country_exists = GER
+            NOT = { has_war_with = GER }
+            GER = { has_government = fascism }
+        }
+        complete_effect = {
+            custom_effect_tooltip = FRA_fas_deal_germany_tt
+            set_country_flag = FRA_fas_deal_germany_pending
+            GER = { country_event = { id = FRA_fasaxis.1 days = 2 } }
+        }
+        ai_will_do = { factor = 1 }
+    }
+
+    FRA_fas_deal_italy = {
+        icon = generic_industry
+        cost = 25
+        visible = {
+            has_country_flag = FRA_fascist_path
+            has_country_flag = FRA_fas_italy_talks
+            NOT = { has_country_flag = FRA_fas_deal_italy_done }
+        }
+        available = {
+            NOT = { has_country_flag = FRA_fas_deal_italy_pending }
+            country_exists = ITA
+            NOT = { has_war_with = ITA }
+            ITA = { has_government = fascism }
+        }
+        complete_effect = {
+            custom_effect_tooltip = FRA_fas_deal_italy_tt
+            set_country_flag = FRA_fas_deal_italy_pending
+            ITA = { country_event = { id = FRA_fasaxis.2 days = 2 } }
+        }
+        ai_will_do = { factor = 1 }
+    }
+
+    FRA_fas_deal_japan = {
+        icon = generic_industry
+        cost = 25
+        visible = {
+            has_country_flag = FRA_fascist_path
+            has_country_flag = FRA_fas_japan_talks
+            NOT = { has_country_flag = FRA_fas_deal_japan_done }
+        }
+        available = {
+            NOT = { has_country_flag = FRA_fas_deal_japan_pending }
+            country_exists = JAP
+            NOT = { has_war_with = JAP }
+            JAP = { has_government = fascism }
+        }
+        complete_effect = {
+            custom_effect_tooltip = FRA_fas_deal_japan_tt
+            set_country_flag = FRA_fas_deal_japan_pending
+            JAP = { country_event = { id = FRA_fasaxis.3 days = 2 } }
+        }
+        ai_will_do = { factor = 1 }
+    }
+}
+
+# Support for the Spanish right in the Spanish Civil War:
+# Nationalists for fascist France, Carlists for royalist France.
+FRA_spain_category = {
+
+    FRA_spain_nat_recognise = {
+        icon = generic_political_discourse
+        cost = 25
+        visible = { has_country_flag = FRA_fascist_path NOT = { has_country_flag = FRA_spain_nat_recognised } }
+        available = { any_country = { original_tag = SPR has_government = fascism has_civil_war = yes NOT = { has_war_with = ROOT } } }
+        complete_effect = {
+            set_country_flag = FRA_spain_nat_recognised
+            random_country = { limit = { original_tag = SPR has_government = fascism has_civil_war = yes NOT = { has_war_with = ROOT } } save_event_target_as = FRA_spain_target }
+            add_opinion_modifier = { target = event_target:FRA_spain_target modifier = FRA_spain_support }
+            reverse_add_opinion_modifier = { target = event_target:FRA_spain_target modifier = FRA_spain_support }
+            custom_effect_tooltip = FRA_spain_nat_recognise_tt
+        }
+        ai_will_do = { factor = 1 }
+    }
+
+    FRA_spain_nat_rifles = {
+        icon = generic_industry
+        cost = 25
+        days_re_enable = 60
+        visible = { has_country_flag = FRA_fascist_path has_country_flag = FRA_spain_nat_recognised }
+        available = {
+            any_country = { original_tag = SPR has_government = fascism has_civil_war = yes NOT = { has_war_with = ROOT } }
+            has_equipment = { infantry_equipment > 999 }
+        }
+        complete_effect = {
+            random_country = { limit = { original_tag = SPR has_government = fascism has_civil_war = yes NOT = { has_war_with = ROOT } } save_event_target_as = FRA_spain_target }
+            send_equipment = { equipment = infantry_equipment amount = 1000 target = event_target:FRA_spain_target }
+        }
+        ai_will_do = { factor = 1 }
+    }
+
+    FRA_spain_nat_guns = {
+        icon = generic_industry
+        cost = 35
+        days_re_enable = 90
+        visible = { has_country_flag = FRA_fascist_path has_country_flag = FRA_spain_nat_recognised }
+        available = {
+            any_country = { original_tag = SPR has_government = fascism has_civil_war = yes NOT = { has_war_with = ROOT } }
+            has_equipment = { artillery_equipment > 99 }
+            has_equipment = { support_equipment > 199 }
+        }
+        complete_effect = {
+            random_country = { limit = { original_tag = SPR has_government = fascism has_civil_war = yes NOT = { has_war_with = ROOT } } save_event_target_as = FRA_spain_target }
+            send_equipment = { equipment = artillery_equipment amount = 100 target = event_target:FRA_spain_target }
+            send_equipment = { equipment = support_equipment amount = 200 target = event_target:FRA_spain_target }
+        }
+        ai_will_do = { factor = 1 }
+    }
+
+    FRA_spain_nat_legion = {
+        icon = generic_political_discourse
+        cost = 50
+        visible = { has_country_flag = FRA_fascist_path has_country_flag = FRA_spain_nat_recognised NOT = { has_country_flag = FRA_spain_nat_legion_sent } }
+        available = {
+            any_country = { original_tag = SPR has_government = fascism has_civil_war = yes NOT = { has_war_with = ROOT } }
+            has_manpower > 20000
+        }
+        complete_effect = {
+            set_country_flag = FRA_spain_nat_legion_sent
+            add_manpower = -20000
+            random_country = { limit = { original_tag = SPR has_government = fascism has_civil_war = yes NOT = { has_war_with = ROOT } } save_event_target_as = FRA_spain_target }
+            event_target:FRA_spain_target = {
+                add_manpower = 20000
+                add_timed_idea = { idea = FRA_spain_nat_legion_idea days = 365 }
+            }
+        }
+        ai_will_do = { factor = 1 }
+    }
+
+    FRA_spain_car_recognise = {
+        icon = generic_political_discourse
+        cost = 25
+        visible = { has_country_flag = FRA_monarchist_path NOT = { has_country_flag = FRA_spain_car_recognised } }
+        available = { any_country = { original_tag = SPR has_government = neutrality has_civil_war = yes NOT = { has_war_with = ROOT } } }
+        complete_effect = {
+            set_country_flag = FRA_spain_car_recognised
+            random_country = { limit = { original_tag = SPR has_government = neutrality has_civil_war = yes NOT = { has_war_with = ROOT } } save_event_target_as = FRA_spain_target }
+            add_opinion_modifier = { target = event_target:FRA_spain_target modifier = FRA_spain_support }
+            reverse_add_opinion_modifier = { target = event_target:FRA_spain_target modifier = FRA_spain_support }
+            custom_effect_tooltip = FRA_spain_car_recognise_tt
+        }
+        ai_will_do = { factor = 1 }
+    }
+
+    FRA_spain_car_rifles = {
+        icon = generic_industry
+        cost = 25
+        days_re_enable = 60
+        visible = { has_country_flag = FRA_monarchist_path has_country_flag = FRA_spain_car_recognised }
+        available = {
+            any_country = { original_tag = SPR has_government = neutrality has_civil_war = yes NOT = { has_war_with = ROOT } }
+            has_equipment = { infantry_equipment > 999 }
+        }
+        complete_effect = {
+            random_country = { limit = { original_tag = SPR has_government = neutrality has_civil_war = yes NOT = { has_war_with = ROOT } } save_event_target_as = FRA_spain_target }
+            send_equipment = { equipment = infantry_equipment amount = 1000 target = event_target:FRA_spain_target }
+        }
+        ai_will_do = { factor = 1 }
+    }
+
+    FRA_spain_car_guns = {
+        icon = generic_industry
+        cost = 35
+        days_re_enable = 90
+        visible = { has_country_flag = FRA_monarchist_path has_country_flag = FRA_spain_car_recognised }
+        available = {
+            any_country = { original_tag = SPR has_government = neutrality has_civil_war = yes NOT = { has_war_with = ROOT } }
+            has_equipment = { artillery_equipment > 99 }
+            has_equipment = { support_equipment > 199 }
+        }
+        complete_effect = {
+            random_country = { limit = { original_tag = SPR has_government = neutrality has_civil_war = yes NOT = { has_war_with = ROOT } } save_event_target_as = FRA_spain_target }
+            send_equipment = { equipment = artillery_equipment amount = 100 target = event_target:FRA_spain_target }
+            send_equipment = { equipment = support_equipment amount = 200 target = event_target:FRA_spain_target }
+        }
+        ai_will_do = { factor = 1 }
+    }
+
+    FRA_spain_car_legion = {
+        icon = generic_political_discourse
+        cost = 50
+        visible = { has_country_flag = FRA_monarchist_path has_country_flag = FRA_spain_car_recognised NOT = { has_country_flag = FRA_spain_car_legion_sent } }
+        available = {
+            any_country = { original_tag = SPR has_government = neutrality has_civil_war = yes NOT = { has_war_with = ROOT } }
+            has_manpower > 20000
+        }
+        complete_effect = {
+            set_country_flag = FRA_spain_car_legion_sent
+            add_manpower = -20000
+            random_country = { limit = { original_tag = SPR has_government = neutrality has_civil_war = yes NOT = { has_war_with = ROOT } } save_event_target_as = FRA_spain_target }
+            event_target:FRA_spain_target = {
+                add_manpower = 20000
+                add_timed_idea = { idea = FRA_spain_car_legion_idea days = 365 }
+            }
+        }
+        ai_will_do = { factor = 1 }
+    }
+}
+
+# ==========================================================
+#  IBERIA (Bukharinist Commune, Western European Hegemony)
+# ==========================================================
+FRA_iberia_category = {
+
+    # Not POUM: once France holds mainland Spain and no Spanish
+    # faction is left, it creates the Iberian Union (UOI)
+    FRA_proclaim_iberian_union = {
+        icon = generic_political_discourse
+        cost = 50
+        visible = {
+            has_completed_focus = FRA_bk_establish_iberian_communism
+            NOT = { has_global_flag = FRA_iberian_state_exists }
+        }
+        available = {
+            NOT = { any_country = { FRA_is_spanish_faction = yes } }
+            any_owned_state = {
+                is_core_of = SPR
+                is_on_continent = europe
+            }
+        }
+        complete_effect = {
+            custom_effect_tooltip = FRA_proclaim_iberian_union_tt
+            hidden_effect = { FRA_create_iberian_union = yes }
+        }
+        ai_will_do = { factor = 10 }
+    }
+
+    # Switzerland is our puppet: its gold goes to Paris
+    FRA_seize_swiss_gold = {
+        icon = generic_industry
+        cost = 50
+        visible = {
+            has_completed_focus = FRA_bk_red_helvetia
+            NOT = { has_idea = FRA_bk_swiss_gold }
+        }
+        available = {
+            country_exists = SWI
+            SWI = { is_subject_of = ROOT }
+        }
+        complete_effect = {
+            add_ideas = FRA_bk_swiss_gold
+        }
+        ai_will_do = { factor = 10 }
+    }
+
+    # Ask the owner of Gibraltar to hand it to the Iberian state
+    FRA_demand_gibraltar = {
+        icon = generic_territorial_claim
+        cost = 50
+        days_re_enable = 180
+        visible = {
+            has_global_flag = FRA_iberian_state_exists
+            NOT = { 118 = { is_owned_by = event_target:FRA_iberian_state } }
+        }
+        available = {
+            118 = {
+                NOT = { is_owned_by = ROOT }
+                NOT = { is_owned_by = event_target:FRA_iberian_state }
+            }
+            NOT = { 118 = { owner = { has_war_with = ROOT } } }
+        }
+        complete_effect = {
+            118 = { owner = { country_event = { id = FRA_iberia.1 } } }
+        }
+        ai_will_do = { factor = 5 }
+    }
+}
+
+FRA_europe_category = {
+
+    # Workers of Germany: core the Rhineland once it is ours
+    FRA_core_rhineland = {
+        icon = generic_territorial_claim
+        cost = 50
+        visible = {
+            has_completed_focus = FRA_bk_workers_of_germany
+            NOT = { has_country_flag = FRA_rhineland_cored }
+        }
+        available = {
+            42 = { is_owned_by = ROOT }    # Rhineland
+            51 = { is_owned_by = ROOT }    # Mosselland
+            978 = { is_owned_by = ROOT }   # Baden
+        }
+        complete_effect = {
+            42 = { add_core_of = ROOT }
+            51 = { add_core_of = ROOT }
+            978 = { add_core_of = ROOT }
+            set_country_flag = FRA_rhineland_cored
+        }
+        ai_will_do = { factor = 10 }
+    }
+
+    # The End of Roman Fascism: core Piemonte, Sardinia and Sicily
+    FRA_core_italian_states = {
+        icon = generic_territorial_claim
+        cost = 50
+        visible = {
+            has_completed_focus = FRA_bk_end_of_roman_fascism
+            NOT = { has_country_flag = FRA_italian_states_cored }
+        }
+        available = {
+            158 = { is_owned_by = ROOT }   # Piemonte
+            114 = { is_owned_by = ROOT }   # Sardinia
+            115 = { is_owned_by = ROOT }   # Sicily
+        }
+        complete_effect = {
+            158 = { add_core_of = ROOT }
+            114 = { add_core_of = ROOT }
+            115 = { add_core_of = ROOT }
+            set_country_flag = FRA_italian_states_cored
+        }
+        ai_will_do = { factor = 10 }
+    }
+
+    # Create the GCU once France owns at least one of its states
+    FRA_create_GCU_decision = {
+        icon = generic_political_discourse
+        cost = 50
+        visible = {
+            has_completed_focus = FRA_bk_workers_of_germany
+            NOT = { has_global_flag = FRA_GCU_created }
+            NOT = { has_country_flag = FRA_european_union_formed }
+        }
+        available = {
+            any_owned_state = {
+                OR = { is_core_of = GER is_core_of = AUS is_core_of = DEN is_core_of = NOR is_core_of = SWE is_core_of = ICE }
+                NOT = { is_core_of = ROOT }
+            }
+        }
+        complete_effect = {
+            custom_effect_tooltip = FRA_create_GCU_decision_tt
+            hidden_effect = { FRA_create_GCU = yes }
+        }
+        ai_will_do = { factor = 10 }
+    }
+
+    # Create the ISS once France owns at least one of its states
+    FRA_create_ISS_decision = {
+        icon = generic_political_discourse
+        cost = 50
+        visible = {
+            has_completed_focus = FRA_bk_end_of_roman_fascism
+            NOT = { has_global_flag = FRA_ISS_created }
+            NOT = { has_country_flag = FRA_european_union_formed }
+        }
+        available = {
+            any_owned_state = {
+                is_core_of = ITA
+                NOT = { is_core_of = ROOT }
+            }
+        }
+        complete_effect = {
+            custom_effect_tooltip = FRA_create_ISS_decision_tt
+            hidden_effect = { FRA_create_ISS = yes }
+        }
+        ai_will_do = { factor = 10 }
+    }
+
+    # Create the BSS once France owns at least one of its states
+    FRA_create_BSS_decision = {
+        icon = generic_political_discourse
+        cost = 50
+        visible = {
+            has_completed_focus = FRA_bk_british_soviet_socialist_state
+            NOT = { has_global_flag = FRA_BSS_created }
+            NOT = { has_country_flag = FRA_european_union_formed }
+        }
+        available = {
+            any_owned_state = {
+                is_core_of = ENG
+                NOT = { is_core_of = ROOT }
+            }
+        }
+        complete_effect = {
+            custom_effect_tooltip = FRA_create_BSS_decision_tt
+            hidden_effect = { FRA_create_BSS = yes }
+        }
+        ai_will_do = { factor = 10 }
+    }
+
+    # Disappears once the big union is formed first
+    FRA_form_western_union_decision = {
+        icon = generic_political_discourse
+        cost = 100
+        visible = {
+            has_completed_focus = FRA_bk_union_of_european_sss
+            NOT = { has_country_flag = FRA_western_union_formed }
+            NOT = { has_country_flag = FRA_european_union_formed }
+        }
+        available = {
+            FRA_owns_or_puppets_iberia = yes
+            FRA_owns_benelux = yes
+        }
+        complete_effect = {
+            custom_effect_tooltip = FRA_form_western_union_decision_tt
+            hidden_effect = { FRA_form_western_union = yes }
+        }
+        ai_will_do = { factor = 10 }
+    }
+
+    FRA_form_european_union_decision = {
+        icon = generic_political_discourse
+        cost = 150
+        visible = {
+            has_completed_focus = FRA_bk_union_of_european_sss
+            NOT = { has_country_flag = FRA_european_union_formed }
+        }
+        available = {
+            FRA_owns_or_puppets_germany = yes
+            FRA_owns_or_puppets_italy = yes
+        }
+        complete_effect = {
+            custom_effect_tooltip = FRA_form_european_union_decision_tt
+            hidden_effect = { FRA_form_european_union = yes }
+        }
+        ai_will_do = { factor = 10 }
+    }
+
+    # After the union: core any other European state we own
+    FRA_integrate_european_lands = {
+        icon = generic_territorial_claim
+        cost = 50
+        days_re_enable = 30
+        visible = {
+            has_country_flag = FRA_european_union_formed
+        }
+        available = {
+            any_owned_state = {
+                is_on_continent = europe
+                NOT = { is_core_of = ROOT }
+            }
+        }
+        complete_effect = {
+            custom_effect_tooltip = FRA_integrate_european_lands_tt
+            hidden_effect = {
+                every_owned_state = {
+                    limit = { is_on_continent = europe NOT = { is_core_of = ROOT } }
+                    add_core_of = ROOT
+                }
+            }
+        }
+        ai_will_do = { factor = 10 }
+    }
+}

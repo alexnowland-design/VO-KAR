@@ -1,0 +1,83 @@
+askar_relocate_capital_cat = {
+	askar_FRA_relocate_capital_to_casablanca = {
+		icon = GFX_decision_faction_tur_traditionalist
+		fire_only_once = yes
+		available = {
+			tag = FRA
+			NOT = {
+				controls_state = 16
+			}
+		}
+		visible = {
+			tag = FRA
+			controls_state = 461
+		}
+		complete_effect = {
+			set_capital = {
+				state = 461
+			}
+		}
+	}
+
+	askar_FRA_relocate_capital_to_gabon = {
+		icon = GFX_decision_generic_orginization_of_african_unity
+		fire_only_once = yes
+		available = {
+			tag = FRA
+			NOT = {
+				controls_state = 16
+			}
+		}
+		visible = {
+			tag = FRA
+			controls_state = 539
+		}
+		complete_effect = {
+			set_capital = {
+				state = 539
+			}
+		}
+	}
+	
+	askar_FRA_relocate_capital_to_guiana = {
+		icon = GFX_decision_CHL_mapuche_liberate_maya
+		fire_only_once = yes
+		available = {
+			tag = FRA
+			NOT = {
+				controls_state = 16
+			}
+		}
+		visible = {
+			tag = FRA
+			controls_state = 310
+		}
+		complete_effect = {
+			set_capital = {
+				state = 310
+			}
+		}
+	}
+	
+	askar_FRA_relocate_capital_to_madagascar = {	
+		icon = GFX_decision_faction_gre_venezelist
+		fire_only_once = yes
+		available = {
+			tag = FRA
+			NOT = {
+				controls_state = 16
+			}
+		}
+		visible = {
+			tag = FRA
+			controls_state = 543
+		}
+		complete_effect = {
+			set_capital = {
+				state = 543
+			}
+		}
+	}
+	
+
+}

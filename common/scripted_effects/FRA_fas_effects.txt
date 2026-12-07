@@ -1,0 +1,103 @@
+############################################################
+#  THE RAPID REARMAMENT PROGRAMME (fascist path) - effects
+#  File: common/scripted_effects/FRA_fas_effects.txt
+#
+#  Every star focus runs FRA_fas_upgrade = yes: the stage counter
+#  goes up and the "Rapid Rearmament Programme" national spirit is swapped to
+#  the next stage (FRA_fas_rrp_1 to _7).
+############################################################
+
+FRA_fas_upgrade = {
+    custom_effect_tooltip = FRA_fas_upgrade_tt
+    hidden_effect = {
+        add_to_variable = { FRA_fas_stage = 1 }
+        FRA_fas_set_spirit = yes
+    }
+}
+
+FRA_fas_set_spirit = {
+    if = {
+        limit = { check_variable = { FRA_fas_stage = 1 } NOT = { has_idea = FRA_fas_rrp_1 } }
+        if = { limit = { has_idea = FRA_fas_rrp_2 } remove_ideas = FRA_fas_rrp_2 }
+        if = { limit = { has_idea = FRA_fas_rrp_3 } remove_ideas = FRA_fas_rrp_3 }
+        if = { limit = { has_idea = FRA_fas_rrp_4 } remove_ideas = FRA_fas_rrp_4 }
+        if = { limit = { has_idea = FRA_fas_rrp_5 } remove_ideas = FRA_fas_rrp_5 }
+        if = { limit = { has_idea = FRA_fas_rrp_6 } remove_ideas = FRA_fas_rrp_6 }
+        if = { limit = { has_idea = FRA_fas_rrp_7 } remove_ideas = FRA_fas_rrp_7 }
+        add_ideas = FRA_fas_rrp_1
+    }
+    if = {
+        limit = { check_variable = { FRA_fas_stage = 2 } NOT = { has_idea = FRA_fas_rrp_2 } }
+        if = { limit = { has_idea = FRA_fas_rrp_1 } remove_ideas = FRA_fas_rrp_1 }
+        if = { limit = { has_idea = FRA_fas_rrp_3 } remove_ideas = FRA_fas_rrp_3 }
+        if = { limit = { has_idea = FRA_fas_rrp_4 } remove_ideas = FRA_fas_rrp_4 }
+        if = { limit = { has_idea = FRA_fas_rrp_5 } remove_ideas = FRA_fas_rrp_5 }
+        if = { limit = { has_idea = FRA_fas_rrp_6 } remove_ideas = FRA_fas_rrp_6 }
+        if = { limit = { has_idea = FRA_fas_rrp_7 } remove_ideas = FRA_fas_rrp_7 }
+        add_ideas = FRA_fas_rrp_2
+    }
+    if = {
+        limit = { check_variable = { FRA_fas_stage = 3 } NOT = { has_idea = FRA_fas_rrp_3 } }
+        if = { limit = { has_idea = FRA_fas_rrp_1 } remove_ideas = FRA_fas_rrp_1 }
+        if = { limit = { has_idea = FRA_fas_rrp_2 } remove_ideas = FRA_fas_rrp_2 }
+        if = { limit = { has_idea = FRA_fas_rrp_4 } remove_ideas = FRA_fas_rrp_4 }
+        if = { limit = { has_idea = FRA_fas_rrp_5 } remove_ideas = FRA_fas_rrp_5 }
+        if = { limit = { has_idea = FRA_fas_rrp_6 } remove_ideas = FRA_fas_rrp_6 }
+        if = { limit = { has_idea = FRA_fas_rrp_7 } remove_ideas = FRA_fas_rrp_7 }
+        add_ideas = FRA_fas_rrp_3
+    }
+    if = {
+        limit = { check_variable = { FRA_fas_stage = 4 } NOT = { has_idea = FRA_fas_rrp_4 } }
+        if = { limit = { has_idea = FRA_fas_rrp_1 } remove_ideas = FRA_fas_rrp_1 }
+        if = { limit = { has_idea = FRA_fas_rrp_2 } remove_ideas = FRA_fas_rrp_2 }
+        if = { limit = { has_idea = FRA_fas_rrp_3 } remove_ideas = FRA_fas_rrp_3 }
+        if = { limit = { has_idea = FRA_fas_rrp_5 } remove_ideas = FRA_fas_rrp_5 }
+        if = { limit = { has_idea = FRA_fas_rrp_6 } remove_ideas = FRA_fas_rrp_6 }
+        if = { limit = { has_idea = FRA_fas_rrp_7 } remove_ideas = FRA_fas_rrp_7 }
+        add_ideas = FRA_fas_rrp_4
+    }
+    if = {
+        limit = { check_variable = { FRA_fas_stage = 5 } NOT = { has_idea = FRA_fas_rrp_5 } }
+        if = { limit = { has_idea = FRA_fas_rrp_1 } remove_ideas = FRA_fas_rrp_1 }
+        if = { limit = { has_idea = FRA_fas_rrp_2 } remove_ideas = FRA_fas_rrp_2 }
+        if = { limit = { has_idea = FRA_fas_rrp_3 } remove_ideas = FRA_fas_rrp_3 }
+        if = { limit = { has_idea = FRA_fas_rrp_4 } remove_ideas = FRA_fas_rrp_4 }
+        if = { limit = { has_idea = FRA_fas_rrp_6 } remove_ideas = FRA_fas_rrp_6 }
+        if = { limit = { has_idea = FRA_fas_rrp_7 } remove_ideas = FRA_fas_rrp_7 }
+        add_ideas = FRA_fas_rrp_5
+    }
+    if = {
+        limit = { check_variable = { FRA_fas_stage = 6 } NOT = { has_idea = FRA_fas_rrp_6 } }
+        if = { limit = { has_idea = FRA_fas_rrp_1 } remove_ideas = FRA_fas_rrp_1 }
+        if = { limit = { has_idea = FRA_fas_rrp_2 } remove_ideas = FRA_fas_rrp_2 }
+        if = { limit = { has_idea = FRA_fas_rrp_3 } remove_ideas = FRA_fas_rrp_3 }
+        if = { limit = { has_idea = FRA_fas_rrp_4 } remove_ideas = FRA_fas_rrp_4 }
+        if = { limit = { has_idea = FRA_fas_rrp_5 } remove_ideas = FRA_fas_rrp_5 }
+        if = { limit = { has_idea = FRA_fas_rrp_7 } remove_ideas = FRA_fas_rrp_7 }
+        add_ideas = FRA_fas_rrp_6
+    }
+    if = {
+        limit = { check_variable = { FRA_fas_stage = 7 } NOT = { has_idea = FRA_fas_rrp_7 } }
+        if = { limit = { has_idea = FRA_fas_rrp_1 } remove_ideas = FRA_fas_rrp_1 }
+        if = { limit = { has_idea = FRA_fas_rrp_2 } remove_ideas = FRA_fas_rrp_2 }
+        if = { limit = { has_idea = FRA_fas_rrp_3 } remove_ideas = FRA_fas_rrp_3 }
+        if = { limit = { has_idea = FRA_fas_rrp_4 } remove_ideas = FRA_fas_rrp_4 }
+        if = { limit = { has_idea = FRA_fas_rrp_5 } remove_ideas = FRA_fas_rrp_5 }
+        if = { limit = { has_idea = FRA_fas_rrp_6 } remove_ideas = FRA_fas_rrp_6 }
+        add_ideas = FRA_fas_rrp_7
+    }
+}
+
+# Stacking spirits: added the first time any of their focuses is done
+FRA_fas_rearm_refresh = {
+    if = {
+        limit = { NOT = { has_dynamic_modifier = { modifier = FRA_fas_rearm } } }
+        add_dynamic_modifier = { modifier = FRA_fas_rearm }
+    }
+}
+FRA_fas_autarky_refresh = {
+    if = {
+        limit = { NOT = { has_dynamic_modifier = { modifier = FRA_fas_autarky } } }
+        add_dynamic_modifier = { modifier = FRA_fas_autarky }
+    }
+}

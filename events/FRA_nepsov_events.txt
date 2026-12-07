@@ -1,0 +1,72 @@
+############################################################
+#  FRANCE - THE FRENCH-SOVIET REARMAMENT PARTNERSHIP
+#  File: events/FRA_nepsov_events.txt
+#
+#  Fired by the Bukharinist focus "Accelerated Rearmament".
+#  FRA_nepsov.1  Soviet Union: France offers a partnership
+#  FRA_nepsov.2  France: Moscow accepted
+#  FRA_nepsov.3  France: Moscow refused
+#  In events sent by France, FROM = France.
+############################################################
+
+add_namespace = FRA_nepsov
+
+country_event = {
+    id = FRA_nepsov.1
+    title = FRA_nepsov.1.t
+    desc = FRA_nepsov.1.desc
+    picture = GFX_report_event_generic_factory
+    is_triggered_only = yes
+
+    # Accept
+    option = {
+        name = FRA_nepsov.1.a
+        # Both nations: 1x 200% research bonus on heavy tanks
+        add_tech_bonus = { name = FRA_nepsov_heavy_tanks bonus = 2.0 uses = 1 category = cat_heavy_armor }
+        FROM = { add_tech_bonus = { name = FRA_nepsov_heavy_tanks bonus = 2.0 uses = 1 category = cat_heavy_armor } }
+        # Right Opposition Soviet Union: also 4x 50% on armor for both
+        if = {
+            limit = { has_completed_focus = SOV_the_right_opposition }
+            add_tech_bonus = { name = FRA_nepsov_armor bonus = 0.5 uses = 4 category = armor }
+            FROM = { add_tech_bonus = { name = FRA_nepsov_armor bonus = 0.5 uses = 4 category = armor } }
+        }
+        # The Soviet Union's own spirit: +15% military factory construction
+        add_ideas = SOV_french_soviet_armament
+        FROM = {
+            set_country_flag = FRA_soviet_partnership
+            country_event = { id = FRA_nepsov.2 hours = 6 }
+        }
+        ai_chance = {
+            base = 50
+            modifier = { factor = 3 has_completed_focus = SOV_the_right_opposition }
+        }
+    }
+
+    # Refuse
+    option = {
+        name = FRA_nepsov.1.b
+        FROM = { country_event = { id = FRA_nepsov.3 hours = 6 } }
+        ai_chance = {
+            base = 20
+            modifier = { factor = 0 has_completed_focus = SOV_the_right_opposition }
+        }
+    }
+}
+
+country_event = {
+    id = FRA_nepsov.2
+    title = FRA_nepsov.2.t
+    desc = FRA_nepsov.2.desc
+    picture = GFX_report_event_generic_sign_treaty1
+    is_triggered_only = yes
+    option = { name = FRA_nepsov.2.a }
+}
+
+country_event = {
+    id = FRA_nepsov.3
+    title = FRA_nepsov.3.t
+    desc = FRA_nepsov.3.desc
+    picture = GFX_report_event_generic_sign_treaty1
+    is_triggered_only = yes
+    option = { name = FRA_nepsov.3.a }
+}

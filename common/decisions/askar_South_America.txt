@@ -1,0 +1,62 @@
+Askar_Trial_of_Allegiance_SA = {
+	Askar_SA_Research_Slot_Super_Major = {
+		fire_only_once = yes
+		activation = {
+			OR = {
+				original_tag = ARG
+				original_tag = BRA
+				original_tag = CHL
+				original_tag = PRU
+				original_tag = COL
+				original_tag = VEN
+				original_tag = URG
+				original_tag = PAR
+				original_tag = BOL
+				original_tag = ECU
+				original_tag = WLA
+			}
+		}
+		available = {
+			num_of_controlled_factories > 300
+			controls_state = 500
+			controls_state = 279
+			controls_state = 278
+		}
+		cancel_trigger = {
+
+		}
+		icon = GFX_decision_generic_protection     
+		is_good = no
+		days_mission_timeout = 2555
+		selectable_mission = no
+		complete_effect = {
+			news_event = { id = askar_SA.1 hours = 5 }
+			add_ideas = askar_SA_unifier_ascended_buff
+			add_research_slot = 1
+			every_core_state = {
+				limit = {
+					is_fully_controlled_by = ROOT
+					free_building_slots = {
+						building = industrial_complex
+						size > 0
+						include_locked = yes
+					}
+				}
+				random_select_amount = 30
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+			}
+			set_rule = {
+				can_create_factions = yes
+				can_join_factions = yes
+				can_join_opposite_factions = yes
+				can_only_justify_war_on_threat_country = no
+				can_send_volunteers = yes
+			}
+		}
+	}
+}

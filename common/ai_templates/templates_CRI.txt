@@ -1,0 +1,40 @@
+
+infantry_CRI = {
+
+	available_for = {
+		CRI UKR BLR UBD GEO
+	}
+
+	role = infantry
+	
+	upgrade_prio = {
+		factor = 2
+
+		modifier = {
+			factor = 5
+		}
+	}
+	
+	infantry_CRI = {
+	
+		upgrade_prio = {
+			factor = 2
+
+			modifier = {
+				factor = 1
+			}
+		}
+		
+		target_template = {
+			
+			support = {
+				anti_tank = 1
+			}
+			
+			regiments = {
+				militia = 10
+				anti_tank_brigade = 1
+			}
+		}
+	}
+}

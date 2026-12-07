@@ -1,0 +1,164 @@
+guiTypes = {
+
+	containerWindowType = {
+		name = "FRA_se_cw_start_window"
+		size = { width = 512 height = 384 }
+		position = { x = 0 y = 0 }
+		Orientation = center
+		Origo = center
+		clipping = no
+		moveable = yes
+		show_sound = FRA_se_cw_start_music
+
+		iconType = {
+			name = "FRA_se_picture"
+			spriteType = "GFX_FRA_se_pic_cw_start"
+			position = { x = 6 y = 36 }
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "FRA_se_frame"
+			spriteType = "GFX_FRA_se_frame"
+			position = { x = 0 y = 0 }
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "FRA_se_title"
+			position = { x = 101 y = 5 }
+			font = "FRA_se_font_24"
+			borderSize = { x = 0 y = 0 }
+			text = "FRA_se_cw_start_title"
+			maxWidth = 310
+			maxHeight = 26
+			fixedsize = yes
+			format = center
+		}
+		instantTextBoxType = {
+			name = "FRA_se_quote"
+			position = { x = 46 y = 258 }
+			font = "FRA_se_font_16"
+			borderSize = { x = 0 y = 0 }
+			text = "FRA_se_cw_start_quote"
+			maxWidth = 420
+			maxHeight = 64
+			fixedsize = yes
+			format = center
+		}
+		buttonType = {
+			name = "FRA_se_close"
+			position = { x = 136 y = 346 }
+			spriteType = "GFX_FRA_se_button"
+			buttonText = "FRA_se_cw_start_close"
+			buttonFont = "FRA_se_font_16"
+			clicksound = click_ok
+		}
+	}
+
+	containerWindowType = {
+		name = "FRA_se_commune_victory_window"
+		size = { width = 512 height = 384 }
+		position = { x = 0 y = 0 }
+		Orientation = center
+		Origo = center
+		clipping = no
+		moveable = yes
+		show_sound = FRA_se_commune_victory_music
+
+		iconType = {
+			name = "FRA_se_picture"
+			spriteType = "GFX_FRA_se_pic_commune_victory"
+			position = { x = 6 y = 36 }
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "FRA_se_frame"
+			spriteType = "GFX_FRA_se_frame"
+			position = { x = 0 y = 0 }
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "FRA_se_title"
+			position = { x = 101 y = 5 }
+			font = "FRA_se_font_24"
+			borderSize = { x = 0 y = 0 }
+			text = "FRA_se_commune_victory_title"
+			maxWidth = 310
+			maxHeight = 26
+			fixedsize = yes
+			format = center
+		}
+		instantTextBoxType = {
+			name = "FRA_se_quote"
+			position = { x = 46 y = 258 }
+			font = "FRA_se_font_16"
+			borderSize = { x = 0 y = 0 }
+			text = "FRA_se_commune_victory_quote"
+			maxWidth = 420
+			maxHeight = 64
+			fixedsize = yes
+			format = center
+		}
+		buttonType = {
+			name = "FRA_se_close"
+			position = { x = 136 y = 346 }
+			spriteType = "GFX_FRA_se_button"
+			buttonText = "FRA_se_commune_victory_close"
+			buttonFont = "FRA_se_font_16"
+			clicksound = click_ok
+		}
+	}
+
+	containerWindowType = {
+		name = "FRA_se_national_victory_window"
+		size = { width = 512 height = 384 }
+		position = { x = 0 y = 0 }
+		Orientation = center
+		Origo = center
+		clipping = no
+		moveable = yes
+		show_sound = FRA_se_national_victory_music
+
+		iconType = {
+			name = "FRA_se_picture"
+			spriteType = "GFX_FRA_se_pic_national_victory"
+			position = { x = 6 y = 36 }
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "FRA_se_frame"
+			spriteType = "GFX_FRA_se_frame"
+			position = { x = 0 y = 0 }
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "FRA_se_title"
+			position = { x = 101 y = 5 }
+			font = "FRA_se_font_24"
+			borderSize = { x = 0 y = 0 }
+			text = "FRA_se_national_victory_title"
+			maxWidth = 310
+			maxHeight = 26
+			fixedsize = yes
+			format = center
+		}
+		instantTextBoxType = {
+			name = "FRA_se_quote"
+			position = { x = 46 y = 258 }
+			font = "FRA_se_font_16"
+			borderSize = { x = 0 y = 0 }
+			text = "FRA_se_national_victory_quote"
+			maxWidth = 420
+			maxHeight = 64
+			fixedsize = yes
+			format = center
+		}
+		buttonType = {
+			name = "FRA_se_close"
+			position = { x = 136 y = 346 }
+			spriteType = "GFX_FRA_se_button"
+			buttonText = "FRA_se_national_victory_close"
+			buttonFont = "FRA_se_font_16"
+			clicksound = click_ok
+		}
+	}
+}

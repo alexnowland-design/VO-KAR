@@ -1,0 +1,376 @@
+############################################################
+#  FRANCE - CIVIL WAR AND CORSICA EVENTS
+#  File: events/FRA_civil_war_events.txt
+#
+#  FRA_cw.1      winner of a capitulation: victory reward
+#  FRA_cw.2      the French Commune: promise decolonization?
+#  FRA_cw.3      the Commune won: keep the promise or not?
+#  FRA_cw.4      fascist side: let in foreign paramilitaries?
+#  FRA_cw.5      fascist side: ally with the monarchists?
+#  FRA_cw.6      fascist winner who took the paramilitaries: hand Savoy to Italy
+#  FRA_cw.7      the Commune or the National State won: +30% war support
+#  FRA_cw.10     hidden, daily: recalculate the territorial losses spirit
+#  FRA_corsica.1 Italy: Corsica is independent - act?
+#  FRA_corsica.2 owner of Corsica: France demands it back
+#  FRA_corsica.3 winner: the demand was accepted
+#  FRA_corsica.4 winner: the demand was refused -> war goal
+############################################################
+
+add_namespace = FRA_cw
+add_namespace = FRA_corsica
+
+# ----------------------------------------------------------
+#  Victory reward, after every faction capitulation
+#  ROOT = winner, FROM = the faction that capitulated
+# ----------------------------------------------------------
+country_event = {
+    id = FRA_cw.1
+    title = FRA_cw.1.t
+    desc = FRA_cw.1.d
+    picture = GFX_report_event_generic_rally_1
+    is_triggered_only = yes
+
+    option = {
+        name = FRA_cw.1.a
+        add_war_support = 0.05        # +5% war support
+        add_manpower = 100000         # +100,000 manpower
+    }
+}
+
+# ----------------------------------------------------------
+#  The French Commune (France on the left path, FCM on the
+#  right path) may promise independence to the colonies
+# ----------------------------------------------------------
+country_event = {
+    id = FRA_cw.2
+    title = FRA_cw.2.t
+    desc = FRA_cw.2.d
+    picture = GFX_report_event_generic_rally_1
+    is_triggered_only = yes
+
+    # Promise decolonization
+    option = {
+        name = FRA_cw.2.a
+        add_ideas = FRA_cw_anticolonial_pledge   # +15% core attack, +1% recruitable pop
+        # The colonial economy is gone: Full Employment ends
+        if = { limit = { has_idea = FRA_full_employment } remove_ideas = FRA_full_employment }
+        add_manpower = 100000                    # colonial volunteers arrive
+        set_country_flag = FRA_promised_decolonization   # for future events
+        ai_chance = { factor = 80 }
+    }
+    # Refuse
+    option = {
+        name = FRA_cw.2.b
+        ai_chance = { factor = 20 }
+    }
+}
+
+# ----------------------------------------------------------
+#  The Commune won the war after promising decolonization.
+#  "Colonies" = every state it owns outside Europe.
+# ----------------------------------------------------------
+country_event = {
+    id = FRA_cw.3
+    title = FRA_cw.3.t
+    desc = FRA_cw.3.d
+    picture = GFX_report_event_generic_rally_1
+    is_triggered_only = yes
+
+    # Keep the promise: release every colony that can be released
+    option = {
+        name = FRA_cw.3.a
+        # every_possible_country also loops over countries that do
+        # not exist yet (like Algeria or Vietnam before release)
+        every_possible_country = {
+            limit = {
+                exists = no
+                any_core_state = {
+                    is_owned_by = ROOT
+                    NOT = { is_on_continent = europe }
+                }
+            }
+            ROOT = { release = PREV }
+        }
+        clr_country_flag = FRA_promised_decolonization
+        ai_chance = { factor = 70 }
+    }
+
+    # Break the promise: +30 resistance in every colony
+    option = {
+        name = FRA_cw.3.b
+        every_owned_state = {
+            limit = { NOT = { is_on_continent = europe } }
+            add_resistance = 30
+        }
+        clr_country_flag = FRA_promised_decolonization
+        ai_chance = { factor = 30 }
+    }
+}
+
+# ----------------------------------------------------------
+#  Fascist side (FNS on the left path, France on the right):
+#  foreign fascist paramilitaries offer to fight
+# ----------------------------------------------------------
+country_event = {
+    id = FRA_cw.4
+    title = FRA_cw.4.t
+    desc = FRA_cw.4.d
+    picture = GFX_report_event_generic_rally_1
+    is_triggered_only = yes
+
+    trigger = { has_global_flag = FRA_civil_war_active }
+
+    # Accept
+    option = {
+        name = FRA_cw.4.a
+        add_ideas = FRA_cw_foreign_paramilitaries   # same as the Anti-Colonial Pledge
+        add_manpower = 100000
+        # Remember the deal: Savoy goes to Italy after the war, and
+        # the Corsica decision is blocked
+        set_country_flag = FRA_fascist_paramilitaries
+        custom_effect_tooltip = FRA_cw.4.a_tt
+        # 5% of the economy works for Germany while it stays fascist
+        if = {
+            limit = { GER = { has_government = fascism } }
+            add_ideas = FRA_cw_german_concessions
+            GER = { add_ideas = FRA_cw_french_concessions }
+        }
+        country_event = { id = FRA_cw.5 days = 14 }
+        ai_chance = { factor = 60 }
+    }
+    # Refuse
+    option = {
+        name = FRA_cw.4.b
+        country_event = { id = FRA_cw.5 days = 14 }
+        ai_chance = { factor = 40 }
+    }
+}
+
+# ----------------------------------------------------------
+#  Fascist side: the monarchists offer an alliance
+# ----------------------------------------------------------
+country_event = {
+    id = FRA_cw.5
+    title = FRA_cw.5.t
+    desc = FRA_cw.5.d
+    picture = GFX_report_event_generic_rally_1
+    is_triggered_only = yes
+
+    trigger = { has_global_flag = FRA_civil_war_active }
+
+    # Accept
+    option = {
+        name = FRA_cw.5.a
+        add_ideas = FRA_cw_royalist_alliance
+        ai_chance = { factor = 60 }
+    }
+    # Refuse: remembered, unlocks the National Socialist focus later
+    option = {
+        name = FRA_cw.5.b
+        set_country_flag = FRA_refused_monarchists
+        custom_effect_tooltip = FRA_cw.5.b_tt
+        mark_focus_tree_layout_dirty = yes   # show the new focus right away
+        ai_chance = { factor = 40 }
+    }
+}
+
+# ----------------------------------------------------------
+#  After the war: Rome collects its price
+# ----------------------------------------------------------
+country_event = {
+    id = FRA_cw.6
+    title = FRA_cw.6.t
+    desc = FRA_cw.6.d
+    picture = GFX_report_event_generic_rally_1
+    is_triggered_only = yes
+
+    option = {
+        name = FRA_cw.6.a
+        ITA = { transfer_state = 735 }
+    }
+}
+
+# ----------------------------------------------------------
+#  Italy sees an independent Corsica
+# ----------------------------------------------------------
+country_event = {
+    id = FRA_corsica.1
+    title = FRA_corsica.1.t
+    desc = FRA_corsica.1.d
+    picture = GFX_report_event_generic_rally_1
+    is_triggered_only = yes
+
+    trigger = {
+        country_exists = COR
+        NOT = { has_war_with = COR }
+    }
+
+    # Puppet war goal
+    option = {
+        name = FRA_corsica.1.a
+        create_wargoal = { type = puppet_wargoal_focus target = COR }
+        ai_chance = { factor = 40 }
+    }
+    # Annexation war goal
+    option = {
+        name = FRA_corsica.1.b
+        create_wargoal = { type = annex_everything target = COR }
+        ai_chance = { factor = 30 }
+    }
+    # Do nothing
+    option = {
+        name = FRA_corsica.1.c
+        ai_chance = { factor = 30 }
+    }
+}
+
+# ----------------------------------------------------------
+#  The owner of Corsica receives the winner's demand
+#  ROOT = owner of state 1
+# ----------------------------------------------------------
+country_event = {
+    id = FRA_corsica.2
+    title = FRA_corsica.2.t
+    desc = FRA_corsica.2.d
+    picture = GFX_report_event_generic_rally_1
+    is_triggered_only = yes
+
+    immediate = {
+        hidden_effect = { save_global_event_target_as = FRA_corsica_owner }
+    }
+
+    # Give it back
+    option = {
+        name = FRA_corsica.2.a
+        if = {
+            limit = { tag = COR }
+            # Corsica itself: the winner takes over the whole country
+            event_target:FRA_cw_winner = { annex_country = { target = ROOT transfer_troops = yes } }
+            event_target:FRA_cw_winner = { FRA_corsica_strip_core = yes }
+        }
+        else = {
+            # Someone else (e.g. Italy) hands back the state
+            event_target:FRA_cw_winner = { transfer_state = 1 }
+            event_target:FRA_cw_winner = { FRA_corsica_strip_core = yes }
+        }
+        event_target:FRA_cw_winner = { country_event = { id = FRA_corsica.3 } }
+        ai_chance = {
+            factor = 40
+            modifier = { factor = 2 tag = COR }        # Corsica alone gives in more often
+            modifier = { factor = 0.25 is_major = yes } # a major power rarely does
+        }
+    }
+    # Refuse
+    option = {
+        name = FRA_corsica.2.b
+        trigger = { NOT = { tag = COR } }   # Corsica always accepts
+        event_target:FRA_cw_winner = { country_event = { id = FRA_corsica.4 } }
+        ai_chance = { factor = 60 }
+    }
+}
+
+# ----------------------------------------------------------
+#  The winner: demand accepted
+# ----------------------------------------------------------
+country_event = {
+    id = FRA_corsica.3
+    title = FRA_corsica.3.t
+    desc = FRA_corsica.3.d
+    picture = GFX_report_event_generic_rally_1
+    is_triggered_only = yes
+
+    option = {
+        name = FRA_corsica.3.a
+    }
+}
+
+# ----------------------------------------------------------
+#  The winner: demand refused -> war goal
+# ----------------------------------------------------------
+country_event = {
+    id = FRA_corsica.4
+    title = FRA_corsica.4.t
+    desc = FRA_corsica.4.d
+    picture = GFX_report_event_generic_rally_1
+    is_triggered_only = yes
+
+    option = {
+        name = FRA_corsica.4.a
+        if = {
+            limit = { event_target:FRA_corsica_owner = { tag = COR } }
+            # Refused by Corsica: war goal to annex it
+            create_wargoal = { type = annex_everything target = event_target:FRA_corsica_owner }
+        }
+        else = {
+            # Refused by e.g. Italy: war goal to take state 1 back
+            create_wargoal = {
+                type = take_state_focus
+                target = event_target:FRA_corsica_owner
+                generator = { 1 }
+            }
+        }
+    }
+}
+
+
+# ----------------------------------------------------------
+#  Hidden, every day, for every civil war faction:
+#  states lost = states at the start - states held now
+#  modifier    = states lost x -0.05  (so -5% per state)
+#  Gaining states never gives a bonus (minimum 0 lost), and the
+#  penalty stops at 15 states (-75%).
+# ----------------------------------------------------------
+country_event = {
+    id = FRA_cw.10
+    hidden = yes
+    is_triggered_only = yes
+
+    # Stops by itself when the civil war is over
+    trigger = { has_global_flag = FRA_civil_war_active }
+
+    immediate = {
+        set_variable = { FRA_cw_lost = FRA_cw_start_states }
+        subtract_from_variable = { FRA_cw_lost = num_owned_controlled_states }
+        clamp_variable = { var = FRA_cw_lost min = 0 max = 15 }
+
+        set_variable = { FRA_cw_loss_mod = FRA_cw_lost }
+        multiply_variable = { FRA_cw_loss_mod = -0.05 }
+
+        country_event = { id = FRA_cw.10 days = 1 }
+    }
+}
+
+
+# ----------------------------------------------------------
+#  Victory in the civil war for the Commune (France on the left
+#  path, FCM on the right) or the National State (France on the
+#  right path, FNS on the left). The text depends on who won.
+# ----------------------------------------------------------
+country_event = {
+    id = FRA_cw.7
+    title = FRA_cw.7.t
+    desc = {
+        text = FRA_cw.7.d_commune
+        trigger = { has_government = communism }
+    }
+    desc = {
+        text = FRA_cw.7.d_national
+        trigger = { NOT = { has_government = communism } }
+    }
+    picture = GFX_report_event_generic_rally_1
+    is_triggered_only = yes
+
+    option = {
+        name = FRA_cw.7.a
+        add_war_support = 0.30       # +30% war support
+        # 100 days of order in the reconquered towns
+        if = {
+            limit = { has_government = communism }
+            add_timed_idea = { idea = FRA_left_cw_order days = 100 }
+        }
+        else = {
+            add_timed_idea = { idea = FRA_rs_cw_order days = 100 }
+        }
+    }
+}
+

@@ -1,0 +1,51 @@
+############################################################
+#  IBERIA - Gibraltar demand
+#  File: events/FRA_iberia_events.txt
+#  FRA_iberia.1: the owner of Gibraltar is asked (FROM = France)
+#  FRA_iberia.2: France hears the answer was no
+############################################################
+
+add_namespace = FRA_iberia
+
+country_event = {
+    id = FRA_iberia.1
+    title = FRA_iberia.1.t
+    desc = FRA_iberia.1.desc
+    picture = GFX_report_event_generic_sign_treaty2
+
+    is_triggered_only = yes
+
+    # Hand it over
+    option = {
+        name = FRA_iberia.1.a
+        ai_chance = {
+            base = 20
+            modifier = { factor = 0 has_war = yes NOT = { has_war_with = FROM } }
+            modifier = { factor = 3 FROM = { strength_ratio = { tag = ROOT ratio > 2 } } }
+        }
+        event_target:FRA_iberian_state = { transfer_state = 118 }
+    }
+
+    # Refuse: France gets a war goal on us
+    option = {
+        name = FRA_iberia.1.b
+        ai_chance = { base = 80 }
+        FROM = {
+            create_wargoal = { type = take_state_focus target = ROOT generator = { 118 } }
+            country_event = { id = FRA_iberia.2 }
+        }
+    }
+}
+
+country_event = {
+    id = FRA_iberia.2
+    title = FRA_iberia.2.t
+    desc = FRA_iberia.2.desc
+    picture = GFX_report_event_generic_sign_treaty2
+
+    is_triggered_only = yes
+
+    option = {
+        name = FRA_iberia.2.a
+    }
+}

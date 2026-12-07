@@ -1,0 +1,48 @@
+############################################################
+#  PRET AU MARIAGE (monarchist economy) - effects
+#  File: common/scripted_effects/FRA_pret_effects.txt
+#
+#  Full Employment is not removed at once on this path. It is
+#  replaced by "Pret au mariage" stage 1 (same -25% recruitable
+#  population), which loses 5% of the penalty every 90 days
+#  (event FRA_pret.1). When the penalty reaches 0 the spirit
+#  turns into a buff. Without Full Employment the buff comes
+#  at once.
+############################################################
+
+FRA_pret_start = {
+    if = {
+        limit = { has_idea = FRA_full_employment }
+        swap_ideas = { remove_idea = FRA_full_employment add_idea = FRA_pret_au_mariage_1 }
+        set_variable = { FRA_pret_stage = 1 }
+        country_event = { id = FRA_pret.1 days = 90 }
+    }
+    else = {
+        add_ideas = FRA_pret_au_mariage_final
+    }
+}
+
+# Next step, every 90 days
+FRA_pret_step = {
+    add_to_variable = { FRA_pret_stage = 1 }
+    if = {
+        limit = { check_variable = { FRA_pret_stage = 2 } }
+        swap_ideas = { remove_idea = FRA_pret_au_mariage_1 add_idea = FRA_pret_au_mariage_2 }
+    }
+    else_if = {
+        limit = { check_variable = { FRA_pret_stage = 3 } }
+        swap_ideas = { remove_idea = FRA_pret_au_mariage_2 add_idea = FRA_pret_au_mariage_3 }
+    }
+    else_if = {
+        limit = { check_variable = { FRA_pret_stage = 4 } }
+        swap_ideas = { remove_idea = FRA_pret_au_mariage_3 add_idea = FRA_pret_au_mariage_4 }
+    }
+    else_if = {
+        limit = { check_variable = { FRA_pret_stage = 5 } }
+        swap_ideas = { remove_idea = FRA_pret_au_mariage_4 add_idea = FRA_pret_au_mariage_5 }
+    }
+    else = {
+        # Penalty is gone: Full Employment is over, the buff begins
+        swap_ideas = { remove_idea = FRA_pret_au_mariage_5 add_idea = FRA_pret_au_mariage_final }
+    }
+}

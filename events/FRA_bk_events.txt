@@ -1,0 +1,96 @@
+############################################################
+#  CONVENE THE COMMUNE (Bukharinist France) - events
+#  File: events/FRA_bk_events.txt
+#  FRA_bk.1  France: reinstate the French industrial concerns,
+#            or share them with the Soviet Union
+#  FRA_bk.2  Soviet Union: France shares its industrial concerns
+#  FRA_bk.3  France: the Soviets accepted
+#  FRA_bk.4  France: the Soviets refused
+############################################################
+
+add_namespace = FRA_bk
+
+country_event = {
+    id = FRA_bk.1
+    title = FRA_bk.1.t
+    desc = FRA_bk.1.desc
+    picture = GFX_report_event_generic_factory
+    is_triggered_only = yes
+
+    # Reinstate the French concerns under workers' management
+    option = {
+        name = FRA_bk.1.a
+        custom_effect_tooltip = FRA_bk.1.a_tt
+        hidden_effect = {
+            every_military_industrial_organization = {
+                add_mio_size = 1
+            }
+        }
+        add_ideas = FRA_bk_reinstated_concerns
+        ai_chance = { base = 50 }
+    }
+    # Share them with the Soviet Union
+    option = {
+        name = FRA_bk.1.b
+        trigger = {
+            country_exists = SOV
+            SOV = { has_government = communism NOT = { has_war_with = ROOT } }
+        }
+        custom_effect_tooltip = FRA_bk.1.b_tt
+        SOV = { country_event = { id = FRA_bk.2 days = 2 } }
+        ai_chance = { base = 50 }
+    }
+}
+
+country_event = {
+    id = FRA_bk.2
+    title = FRA_bk.2.t
+    desc = FRA_bk.2.desc
+    picture = GFX_report_event_generic_sign_treaty1
+    is_triggered_only = yes
+
+    option = {
+        name = FRA_bk.2.a
+        add_timed_idea = { idea = FRA_bk_industrial_exchange days = 730 }
+        add_opinion_modifier = { target = FROM modifier = FRA_bk_shared_concerns }
+        FROM = {
+            add_timed_idea = { idea = FRA_bk_industrial_exchange days = 730 }
+            add_opinion_modifier = { target = ROOT modifier = FRA_bk_shared_concerns }
+            country_event = { id = FRA_bk.3 hours = 6 }
+        }
+        ai_chance = { base = 85 }
+    }
+    option = {
+        name = FRA_bk.2.b
+        FROM = { country_event = { id = FRA_bk.4 hours = 6 } }
+        ai_chance = { base = 15 }
+    }
+}
+
+country_event = {
+    id = FRA_bk.3
+    title = FRA_bk.3.t
+    desc = FRA_bk.3.desc
+    picture = GFX_report_event_generic_sign_treaty1
+    is_triggered_only = yes
+    option = { name = FRA_bk.3.a }
+}
+
+# Refused: the concerns are reinstated at home instead
+country_event = {
+    id = FRA_bk.4
+    title = FRA_bk.4.t
+    desc = FRA_bk.4.desc
+    picture = GFX_report_event_generic_factory
+    is_triggered_only = yes
+    option = {
+        name = FRA_bk.4.a
+        custom_effect_tooltip = FRA_bk.1.a_tt
+        hidden_effect = {
+            every_military_industrial_organization = {
+                add_mio_size = 1
+            }
+        }
+        add_ideas = FRA_bk_reinstated_concerns
+    }
+}

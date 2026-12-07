@@ -1,0 +1,97 @@
+############################################################
+#  DECISION CATEGORY
+#  File: common/decisions/categories/FRA_civil_war_categories.txt
+#  A category is the box the decisions are listed in.
+############################################################
+
+FRA_corsica_category = {
+    icon = generic_political_actions
+    # Only the winner of the civil war sees this category
+    allowed = {
+        OR = { tag = FRA tag = FAC tag = FNS tag = FCM tag = FRR }
+    }
+    visible = {
+        has_country_flag = FRA_civil_war_winner
+    }
+}
+
+# Raise militias: every faction, while the civil war lasts
+FRA_cw_militia_category = {
+    icon = generic_prepare_civil_war
+    allowed = {
+        OR = { original_tag = FRA tag = FAC tag = FNS tag = FCM tag = FRR }
+    }
+    visible = {
+        has_global_flag = FRA_civil_war_active
+    }
+}
+
+# The Allied Partnership: independent Commune only, once one of
+# its focuses opened talks with London or Washington
+FRA_ind_allies_category = {
+    icon = generic_political_actions
+    allowed = { original_tag = FRA }
+    visible = {
+        has_country_flag = FRA_independent_communism
+        OR = {
+            has_country_flag = FRA_ind_britain_talks
+            has_country_flag = FRA_ind_usa_talks
+        }
+    }
+}
+
+# The Axis trade deals: fascist path only, once one of its focuses
+# opened talks with Berlin, Rome or Tokyo
+FRA_fas_axis_category = {
+    icon = generic_political_actions
+    allowed = { original_tag = FRA }
+    visible = {
+        has_country_flag = FRA_fascist_path
+        OR = {
+            has_country_flag = FRA_fas_germany_talks
+            has_country_flag = FRA_fas_italy_talks
+            has_country_flag = FRA_fas_japan_talks
+        }
+    }
+}
+
+# Support for the Spanish right: only after our civil war is won,
+# and only while a matching Spanish side is fighting its own
+FRA_spain_category = {
+    icon = generic_political_actions
+    allowed = { original_tag = FRA }
+    visible = {
+        has_country_flag = FRA_civil_war_winner
+        OR = {
+            AND = { has_country_flag = FRA_fascist_path any_country = { original_tag = SPR has_government = fascism has_civil_war = yes } }
+            AND = { has_country_flag = FRA_monarchist_path any_country = { original_tag = SPR has_government = neutrality has_civil_war = yes } }
+        }
+    }
+}
+
+# Iberia: the Bukharinist Commune's Western European Hegemony
+FRA_iberia_category = {
+    icon = generic_political_actions
+    allowed = { original_tag = FRA }
+    visible = {
+        OR = {
+            has_completed_focus = FRA_bk_establish_iberian_communism
+            has_completed_focus = FRA_bk_stabilize_spanish_situation
+            has_completed_focus = FRA_bk_red_helvetia
+        }
+    }
+}
+
+# Bukharinist Europe: new Soviet states and the European unions
+FRA_europe_category = {
+    icon = generic_political_actions
+    allowed = { original_tag = FRA }
+    visible = {
+        OR = {
+            has_completed_focus = FRA_bk_workers_of_germany
+            has_completed_focus = FRA_bk_end_of_roman_fascism
+            has_completed_focus = FRA_bk_british_soviet_socialist_state
+            has_completed_focus = FRA_bk_union_of_european_sss
+        }
+    }
+}

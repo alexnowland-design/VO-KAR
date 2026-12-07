@@ -1,0 +1,25 @@
+characters={
+	ISR_Chadxd = {
+		name = ISR_Chadxd
+		portraits = {
+			army = {
+				small = "GFX_idea_mikhail_frinovsky"
+			}
+		}
+
+		advisor = {
+			slot = army_chief
+			idea_token = ISR_Chadxd
+			allowed = {
+				original_tag = ISR
+			}
+			traits = {
+				army_chief_reform_2
+			}
+			cost = 100
+			ai_will_do = {
+				factor = 0.200
+			}
+		}
+	}
+}

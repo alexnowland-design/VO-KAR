@@ -1,0 +1,87 @@
+############################################################
+#  THE CORPORATIVE MONARCHY (monarchist path) - effects
+#  File: common/scripted_effects/FRA_corp_effects.txt
+#
+#  Every star focus runs FRA_corp_upgrade = yes: the stage counter
+#  goes up and the "Corporative Monarchy" national spirit is
+#  swapped to the next stage (FRA_corp_mon_1 to _6).
+############################################################
+
+FRA_corp_upgrade = {
+    custom_effect_tooltip = FRA_corp_upgrade_tt
+    hidden_effect = {
+        add_to_variable = { FRA_corp_stage = 1 }
+        FRA_corp_set_spirit = yes
+    }
+}
+
+FRA_corp_set_spirit = {
+    if = {
+        limit = { check_variable = { FRA_corp_stage = 1 } NOT = { has_idea = FRA_corp_mon_1 } }
+        if = { limit = { has_idea = FRA_corp_mon_2 } remove_ideas = FRA_corp_mon_2 }
+        if = { limit = { has_idea = FRA_corp_mon_3 } remove_ideas = FRA_corp_mon_3 }
+        if = { limit = { has_idea = FRA_corp_mon_4 } remove_ideas = FRA_corp_mon_4 }
+        if = { limit = { has_idea = FRA_corp_mon_5 } remove_ideas = FRA_corp_mon_5 }
+        if = { limit = { has_idea = FRA_corp_mon_6 } remove_ideas = FRA_corp_mon_6 }
+        add_ideas = FRA_corp_mon_1
+    }
+    if = {
+        limit = { check_variable = { FRA_corp_stage = 2 } NOT = { has_idea = FRA_corp_mon_2 } }
+        if = { limit = { has_idea = FRA_corp_mon_1 } remove_ideas = FRA_corp_mon_1 }
+        if = { limit = { has_idea = FRA_corp_mon_3 } remove_ideas = FRA_corp_mon_3 }
+        if = { limit = { has_idea = FRA_corp_mon_4 } remove_ideas = FRA_corp_mon_4 }
+        if = { limit = { has_idea = FRA_corp_mon_5 } remove_ideas = FRA_corp_mon_5 }
+        if = { limit = { has_idea = FRA_corp_mon_6 } remove_ideas = FRA_corp_mon_6 }
+        add_ideas = FRA_corp_mon_2
+    }
+    if = {
+        limit = { check_variable = { FRA_corp_stage = 3 } NOT = { has_idea = FRA_corp_mon_3 } }
+        if = { limit = { has_idea = FRA_corp_mon_1 } remove_ideas = FRA_corp_mon_1 }
+        if = { limit = { has_idea = FRA_corp_mon_2 } remove_ideas = FRA_corp_mon_2 }
+        if = { limit = { has_idea = FRA_corp_mon_4 } remove_ideas = FRA_corp_mon_4 }
+        if = { limit = { has_idea = FRA_corp_mon_5 } remove_ideas = FRA_corp_mon_5 }
+        if = { limit = { has_idea = FRA_corp_mon_6 } remove_ideas = FRA_corp_mon_6 }
+        add_ideas = FRA_corp_mon_3
+    }
+    if = {
+        limit = { check_variable = { FRA_corp_stage = 4 } NOT = { has_idea = FRA_corp_mon_4 } }
+        if = { limit = { has_idea = FRA_corp_mon_1 } remove_ideas = FRA_corp_mon_1 }
+        if = { limit = { has_idea = FRA_corp_mon_2 } remove_ideas = FRA_corp_mon_2 }
+        if = { limit = { has_idea = FRA_corp_mon_3 } remove_ideas = FRA_corp_mon_3 }
+        if = { limit = { has_idea = FRA_corp_mon_5 } remove_ideas = FRA_corp_mon_5 }
+        if = { limit = { has_idea = FRA_corp_mon_6 } remove_ideas = FRA_corp_mon_6 }
+        add_ideas = FRA_corp_mon_4
+    }
+    if = {
+        limit = { check_variable = { FRA_corp_stage = 5 } NOT = { has_idea = FRA_corp_mon_5 } }
+        if = { limit = { has_idea = FRA_corp_mon_1 } remove_ideas = FRA_corp_mon_1 }
+        if = { limit = { has_idea = FRA_corp_mon_2 } remove_ideas = FRA_corp_mon_2 }
+        if = { limit = { has_idea = FRA_corp_mon_3 } remove_ideas = FRA_corp_mon_3 }
+        if = { limit = { has_idea = FRA_corp_mon_4 } remove_ideas = FRA_corp_mon_4 }
+        if = { limit = { has_idea = FRA_corp_mon_6 } remove_ideas = FRA_corp_mon_6 }
+        add_ideas = FRA_corp_mon_5
+    }
+    if = {
+        limit = { check_variable = { FRA_corp_stage = 6 } NOT = { has_idea = FRA_corp_mon_6 } }
+        if = { limit = { has_idea = FRA_corp_mon_1 } remove_ideas = FRA_corp_mon_1 }
+        if = { limit = { has_idea = FRA_corp_mon_2 } remove_ideas = FRA_corp_mon_2 }
+        if = { limit = { has_idea = FRA_corp_mon_3 } remove_ideas = FRA_corp_mon_3 }
+        if = { limit = { has_idea = FRA_corp_mon_4 } remove_ideas = FRA_corp_mon_4 }
+        if = { limit = { has_idea = FRA_corp_mon_5 } remove_ideas = FRA_corp_mon_5 }
+        add_ideas = FRA_corp_mon_6
+    }
+}
+
+# Stacking spirits: added the first time any of their focuses is done
+FRA_corp_real_refresh = {
+    if = {
+        limit = { NOT = { has_dynamic_modifier = { modifier = FRA_corp_real } } }
+        add_dynamic_modifier = { modifier = FRA_corp_real }
+    }
+}
+FRA_corp_guilds_refresh = {
+    if = {
+        limit = { NOT = { has_dynamic_modifier = { modifier = FRA_corp_guilds } } }
+        add_dynamic_modifier = { modifier = FRA_corp_guilds }
+    }
+}

@@ -1,0 +1,29 @@
+# History file: the starting setup of the country.
+# FCA does not exist at game start. It is created when the
+# Third Republic (FRR) capitulates to the right (see
+# FRA_create_FCA in common/scripted_effects/FRA_fca_effects.txt).
+capital = 459
+
+set_research_slots = 3
+set_stability = 0.6
+set_war_support = 0.4
+
+set_politics = {
+    ruling_party = neutrality
+    elections_allowed = no
+}
+set_popularities = {
+    neutrality = 70
+    democratic = 20
+    fascism = 5
+    communism = 5
+}
+
+create_country_leader = {
+    name = "Charles de Gaulle"
+    picture = "gfx/leaders/FRA/Portrait_France_Charles_De_Gaulle.dds"
+    desc = ""
+    expire = "1970.1.1"
+    ideology = despotism
+    traits = { }
+}

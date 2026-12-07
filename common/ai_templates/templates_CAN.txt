@@ -1,0 +1,35 @@
+mechanized_CAN = {
+
+	available_for = {
+		CAN
+	}
+
+	role = mechanized
+
+	upgrade_prio = {
+		base = 5
+	}
+
+	mech_brics = {
+
+		upgrade_prio = {
+			base = 2
+		}
+
+		target_template = {
+
+			support = {
+				armored_engineer = 1
+				light_tank_recon = 1
+				medium_flame_tank = 1
+				anti_air = 1
+				field_hospital = 1
+			}
+
+			regiments = {
+				anti_tank_brigade = 4
+				mechanized = 16
+			}
+		}
+	}
+}

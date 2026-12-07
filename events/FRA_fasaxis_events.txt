@@ -1,0 +1,132 @@
+############################################################
+#  THE AXIS TRADE DEALS (fascist path) - events
+#  File: events/FRA_fasaxis_events.txt
+#  FRA_fasaxis.1  Germany: Franco-German clearing agreement
+#  FRA_fasaxis.2  Italy: Franco-Italian naval exchange
+#  FRA_fasaxis.3  Japan: Franco-Japanese commercial treaty
+#  FRA_fasaxis.10 France: the deal is accepted
+#  FRA_fasaxis.11 France: the deal is refused
+#  In the partner's events, ROOT = partner, FROM = France.
+############################################################
+
+add_namespace = FRA_fasaxis
+
+country_event = {
+    id = FRA_fasaxis.1
+    title = FRA_fasaxis.1.t
+    desc = FRA_fasaxis.1.desc
+    picture = GFX_report_event_generic_sign_treaty1
+    is_triggered_only = yes
+
+    option = {
+        name = FRA_fasaxis.1.a
+        add_opinion_modifier = { target = FROM modifier = FRA_fas_axis_trade }
+        FROM = {
+            clr_country_flag = FRA_fas_deal_germany_pending
+            set_country_flag = FRA_fas_deal_germany_done
+            add_opinion_modifier = { target = ROOT modifier = FRA_fas_axis_trade }
+            custom_effect_tooltip = FRA_fas_deal_germany_tt
+            hidden_effect = {
+                add_tech_bonus = { name = FRA_fas_deal_germany bonus = 1.0 uses = 2 category = synth_resources }
+                add_to_variable = { FRA_fas_resources = 0.05 }
+                FRA_fas_autarky_refresh = yes
+            }
+            country_event = { id = FRA_fasaxis.10 hours = 6 }
+        }
+        ai_chance = { base = 85 }
+    }
+    option = {
+        name = FRA_fasaxis.1.b
+        FROM = {
+            clr_country_flag = FRA_fas_deal_germany_pending
+            country_event = { id = FRA_fasaxis.11 hours = 6 }
+        }
+        ai_chance = { base = 15 }
+    }
+}
+
+country_event = {
+    id = FRA_fasaxis.2
+    title = FRA_fasaxis.2.t
+    desc = FRA_fasaxis.2.desc
+    picture = GFX_report_event_generic_sign_treaty1
+    is_triggered_only = yes
+
+    option = {
+        name = FRA_fasaxis.2.a
+        add_opinion_modifier = { target = FROM modifier = FRA_fas_axis_trade }
+        FROM = {
+            clr_country_flag = FRA_fas_deal_italy_pending
+            set_country_flag = FRA_fas_deal_italy_done
+            add_opinion_modifier = { target = ROOT modifier = FRA_fas_axis_trade }
+            custom_effect_tooltip = FRA_fas_deal_italy_tt
+            hidden_effect = {
+                add_tech_bonus = { name = FRA_fas_deal_italy bonus = 1.0 uses = 1 category = naval_equipment }
+                add_to_variable = { FRA_fas_dockspeed = 0.05 }
+                FRA_fas_rearm_refresh = yes
+            }
+            country_event = { id = FRA_fasaxis.10 hours = 6 }
+        }
+        ai_chance = { base = 85 }
+    }
+    option = {
+        name = FRA_fasaxis.2.b
+        FROM = {
+            clr_country_flag = FRA_fas_deal_italy_pending
+            country_event = { id = FRA_fasaxis.11 hours = 6 }
+        }
+        ai_chance = { base = 15 }
+    }
+}
+
+country_event = {
+    id = FRA_fasaxis.3
+    title = FRA_fasaxis.3.t
+    desc = FRA_fasaxis.3.desc
+    picture = GFX_report_event_generic_sign_treaty1
+    is_triggered_only = yes
+
+    option = {
+        name = FRA_fasaxis.3.a
+        add_opinion_modifier = { target = FROM modifier = FRA_fas_axis_trade }
+        FROM = {
+            clr_country_flag = FRA_fas_deal_japan_pending
+            set_country_flag = FRA_fas_deal_japan_done
+            add_opinion_modifier = { target = ROOT modifier = FRA_fas_axis_trade }
+            custom_effect_tooltip = FRA_fas_deal_japan_tt
+            hidden_effect = {
+                add_tech_bonus = { name = FRA_fas_deal_japan bonus = 0.5 uses = 1 category = industry }
+                add_to_variable = { FRA_fas_resources = 0.05 }
+                FRA_fas_autarky_refresh = yes
+            }
+            country_event = { id = FRA_fasaxis.10 hours = 6 }
+        }
+        ai_chance = { base = 85 }
+    }
+    option = {
+        name = FRA_fasaxis.3.b
+        FROM = {
+            clr_country_flag = FRA_fas_deal_japan_pending
+            country_event = { id = FRA_fasaxis.11 hours = 6 }
+        }
+        ai_chance = { base = 15 }
+    }
+}
+
+country_event = {
+    id = FRA_fasaxis.10
+    title = FRA_fasaxis.10.t
+    desc = FRA_fasaxis.10.desc
+    picture = GFX_report_event_generic_sign_treaty1
+    is_triggered_only = yes
+    option = { name = FRA_fasaxis.10.a }
+}
+
+country_event = {
+    id = FRA_fasaxis.11
+    title = FRA_fasaxis.11.t
+    desc = FRA_fasaxis.11.desc
+    picture = GFX_report_event_generic_sign_treaty1
+    is_triggered_only = yes
+    option = { name = FRA_fasaxis.11.a }
+}

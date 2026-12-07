@@ -1,0 +1,124 @@
+############################################################
+#  BUKHARINIST PUPPETS - shared setup
+#  File: common/scripted_effects/FRA_puppet_effects.txt
+############################################################
+
+# Scope: the new puppet. PREV: France.
+# Copies France's technology and number of research slots and
+# gives it a standard set of division templates (HOI4 has no
+# effect that copies another country's own templates).
+FRA_puppet_inherit_from_france = {
+    inherit_technology = PREV
+    if = { limit = { PREV = { amount_research_slots > 1 } } set_research_slots = 2 }
+    if = { limit = { PREV = { amount_research_slots > 2 } } set_research_slots = 3 }
+    if = { limit = { PREV = { amount_research_slots > 3 } } set_research_slots = 4 }
+    if = { limit = { PREV = { amount_research_slots > 4 } } set_research_slots = 5 }
+    if = { limit = { PREV = { amount_research_slots > 5 } } set_research_slots = 6 }
+    if = { limit = { PREV = { amount_research_slots > 6 } } set_research_slots = 7 }
+    if = { limit = { PREV = { amount_research_slots > 7 } } set_research_slots = 8 }
+    if = { limit = { PREV = { amount_research_slots > 8 } } set_research_slots = 9 }
+    if = { limit = { PREV = { amount_research_slots > 9 } } set_research_slots = 10 }
+    if = {
+        limit = { NOT = { has_country_flag = FRA_puppet_templates_added } }
+        set_country_flag = FRA_puppet_templates_added
+        division_template = {
+            name = "Red Rifle Division"
+            regiments = {
+                infantry = { x = 0 y = 0 }
+                infantry = { x = 0 y = 1 }
+                infantry = { x = 0 y = 2 }
+                infantry = { x = 1 y = 0 }
+                infantry = { x = 1 y = 1 }
+                infantry = { x = 1 y = 2 }
+                artillery_brigade = { x = 2 y = 0 }
+                artillery_brigade = { x = 2 y = 1 }
+            }
+            support = {
+                engineer = { x = 0 y = 0 }
+                recon = { x = 0 y = 1 }
+                artillery = { x = 0 y = 2 }
+            }
+        }
+        division_template = {
+            name = "Red Motorized Division"
+            regiments = {
+                motorized = { x = 0 y = 0 }
+                motorized = { x = 0 y = 1 }
+                motorized = { x = 0 y = 2 }
+                motorized = { x = 1 y = 0 }
+                motorized = { x = 1 y = 1 }
+                motorized = { x = 1 y = 2 }
+                mot_artillery_brigade = { x = 2 y = 0 }
+            }
+            support = {
+                engineer = { x = 0 y = 0 }
+                recon = { x = 0 y = 1 }
+            }
+        }
+        division_template = {
+            name = "Red Tank Division"
+            regiments = {
+                medium_armor = { x = 0 y = 0 }
+                medium_armor = { x = 0 y = 1 }
+                medium_armor = { x = 0 y = 2 }
+                medium_armor = { x = 0 y = 3 }
+                motorized = { x = 1 y = 0 }
+                motorized = { x = 1 y = 1 }
+                motorized = { x = 1 y = 2 }
+                motorized = { x = 1 y = 3 }
+            }
+            support = {
+                engineer = { x = 0 y = 0 }
+                recon = { x = 0 y = 1 }
+            }
+        }
+    }
+}
+
+# Scope: the country that is annexed. PREV: France.
+# Hands France its whole stockpile and its navy, then France
+# annexes it together with all of its divisions.
+FRA_annex_puppet_with_everything = {
+    set_temp_variable = { FRA_eq = num_equipment@infantry_equipment }
+    if = { limit = { check_variable = { FRA_eq > 0 } } send_equipment = { type = infantry_equipment amount = FRA_eq target = PREV } }
+    set_temp_variable = { FRA_eq = num_equipment@support_equipment }
+    if = { limit = { check_variable = { FRA_eq > 0 } } send_equipment = { type = support_equipment amount = FRA_eq target = PREV } }
+    set_temp_variable = { FRA_eq = num_equipment@artillery_equipment }
+    if = { limit = { check_variable = { FRA_eq > 0 } } send_equipment = { type = artillery_equipment amount = FRA_eq target = PREV } }
+    set_temp_variable = { FRA_eq = num_equipment@anti_tank_equipment }
+    if = { limit = { check_variable = { FRA_eq > 0 } } send_equipment = { type = anti_tank_equipment amount = FRA_eq target = PREV } }
+    set_temp_variable = { FRA_eq = num_equipment@anti_air_equipment }
+    if = { limit = { check_variable = { FRA_eq > 0 } } send_equipment = { type = anti_air_equipment amount = FRA_eq target = PREV } }
+    set_temp_variable = { FRA_eq = num_equipment@motorized_equipment }
+    if = { limit = { check_variable = { FRA_eq > 0 } } send_equipment = { type = motorized_equipment amount = FRA_eq target = PREV } }
+    set_temp_variable = { FRA_eq = num_equipment@mechanized_equipment }
+    if = { limit = { check_variable = { FRA_eq > 0 } } send_equipment = { type = mechanized_equipment amount = FRA_eq target = PREV } }
+    set_temp_variable = { FRA_eq = num_equipment@light_tank_chassis }
+    if = { limit = { check_variable = { FRA_eq > 0 } } send_equipment = { type = light_tank_chassis amount = FRA_eq target = PREV } }
+    set_temp_variable = { FRA_eq = num_equipment@medium_tank_chassis }
+    if = { limit = { check_variable = { FRA_eq > 0 } } send_equipment = { type = medium_tank_chassis amount = FRA_eq target = PREV } }
+    set_temp_variable = { FRA_eq = num_equipment@heavy_tank_chassis }
+    if = { limit = { check_variable = { FRA_eq > 0 } } send_equipment = { type = heavy_tank_chassis amount = FRA_eq target = PREV } }
+    set_temp_variable = { FRA_eq = num_equipment@train_equipment }
+    if = { limit = { check_variable = { FRA_eq > 0 } } send_equipment = { type = train_equipment amount = FRA_eq target = PREV } }
+    set_temp_variable = { FRA_eq = num_equipment@convoy }
+    if = { limit = { check_variable = { FRA_eq > 0 } } send_equipment = { type = convoy amount = FRA_eq target = PREV } }
+    set_temp_variable = { FRA_eq = num_equipment@small_plane_airframe }
+    if = { limit = { check_variable = { FRA_eq > 0 } } send_equipment = { type = small_plane_airframe amount = FRA_eq target = PREV } }
+    set_temp_variable = { FRA_eq = num_equipment@small_plane_cas_airframe }
+    if = { limit = { check_variable = { FRA_eq > 0 } } send_equipment = { type = small_plane_cas_airframe amount = FRA_eq target = PREV } }
+    set_temp_variable = { FRA_eq = num_equipment@small_plane_naval_bomber_airframe }
+    if = { limit = { check_variable = { FRA_eq > 0 } } send_equipment = { type = small_plane_naval_bomber_airframe amount = FRA_eq target = PREV } }
+    set_temp_variable = { FRA_eq = num_equipment@medium_plane_airframe }
+    if = { limit = { check_variable = { FRA_eq > 0 } } send_equipment = { type = medium_plane_airframe amount = FRA_eq target = PREV } }
+    set_temp_variable = { FRA_eq = num_equipment@large_plane_airframe }
+    if = { limit = { check_variable = { FRA_eq > 0 } } send_equipment = { type = large_plane_airframe amount = FRA_eq target = PREV } }
+    set_temp_variable = { FRA_eq = num_equipment@cv_small_plane_airframe }
+    if = { limit = { check_variable = { FRA_eq > 0 } } send_equipment = { type = cv_small_plane_airframe amount = FRA_eq target = PREV } }
+    set_temp_variable = { FRA_eq = num_equipment@cv_small_plane_cas_airframe }
+    if = { limit = { check_variable = { FRA_eq > 0 } } send_equipment = { type = cv_small_plane_cas_airframe amount = FRA_eq target = PREV } }
+    set_temp_variable = { FRA_eq = num_equipment@cv_small_plane_naval_bomber_airframe }
+    if = { limit = { check_variable = { FRA_eq > 0 } } send_equipment = { type = cv_small_plane_naval_bomber_airframe amount = FRA_eq target = PREV } }
+    transfer_navy = { target = PREV }
+    PREV = { annex_country = { target = PREV transfer_troops = yes } }
+}

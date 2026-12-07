@@ -1,0 +1,192 @@
+############################################################
+#  THE FIVE-YEAR PLAN (Stalinist Commune) - effects
+#  File: common/scripted_effects/FRA_fyp_effects.txt
+#
+#  Every star focus runs FRA_fyp_upgrade = yes, which raises the
+#  stage counter and swaps the Five-Year Plan national spirit to
+#  the next stage. Spirits: FRA_fyp_plan_1 to _7 in common/ideas/FRA_civil_war_ideas.txt
+############################################################
+
+FRA_fyp_upgrade = {
+    custom_effect_tooltip = FRA_fyp_upgrade_tt
+    hidden_effect = {
+        add_to_variable = { FRA_fyp_stage = 1 }
+        FRA_fyp_set_spirit = yes
+    }
+}
+
+# Swaps the Five-Year Plan spirit to the stage in FRA_fyp_stage
+FRA_fyp_set_spirit = {
+    if = {
+        limit = { check_variable = { FRA_fyp_stage = 1 } NOT = { has_idea = FRA_fyp_plan_1 } }
+        if = { limit = { has_idea = FRA_fyp_plan_2 } remove_ideas = FRA_fyp_plan_2 }
+        if = { limit = { has_idea = FRA_fyp_plan_3 } remove_ideas = FRA_fyp_plan_3 }
+        if = { limit = { has_idea = FRA_fyp_plan_4 } remove_ideas = FRA_fyp_plan_4 }
+        if = { limit = { has_idea = FRA_fyp_plan_5 } remove_ideas = FRA_fyp_plan_5 }
+        if = { limit = { has_idea = FRA_fyp_plan_6 } remove_ideas = FRA_fyp_plan_6 }
+        if = { limit = { has_idea = FRA_fyp_plan_7 } remove_ideas = FRA_fyp_plan_7 }
+        add_ideas = FRA_fyp_plan_1
+    }
+    if = {
+        limit = { check_variable = { FRA_fyp_stage = 2 } NOT = { has_idea = FRA_fyp_plan_2 } }
+        if = { limit = { has_idea = FRA_fyp_plan_1 } remove_ideas = FRA_fyp_plan_1 }
+        if = { limit = { has_idea = FRA_fyp_plan_3 } remove_ideas = FRA_fyp_plan_3 }
+        if = { limit = { has_idea = FRA_fyp_plan_4 } remove_ideas = FRA_fyp_plan_4 }
+        if = { limit = { has_idea = FRA_fyp_plan_5 } remove_ideas = FRA_fyp_plan_5 }
+        if = { limit = { has_idea = FRA_fyp_plan_6 } remove_ideas = FRA_fyp_plan_6 }
+        if = { limit = { has_idea = FRA_fyp_plan_7 } remove_ideas = FRA_fyp_plan_7 }
+        add_ideas = FRA_fyp_plan_2
+    }
+    if = {
+        limit = { check_variable = { FRA_fyp_stage = 3 } NOT = { has_idea = FRA_fyp_plan_3 } }
+        if = { limit = { has_idea = FRA_fyp_plan_1 } remove_ideas = FRA_fyp_plan_1 }
+        if = { limit = { has_idea = FRA_fyp_plan_2 } remove_ideas = FRA_fyp_plan_2 }
+        if = { limit = { has_idea = FRA_fyp_plan_4 } remove_ideas = FRA_fyp_plan_4 }
+        if = { limit = { has_idea = FRA_fyp_plan_5 } remove_ideas = FRA_fyp_plan_5 }
+        if = { limit = { has_idea = FRA_fyp_plan_6 } remove_ideas = FRA_fyp_plan_6 }
+        if = { limit = { has_idea = FRA_fyp_plan_7 } remove_ideas = FRA_fyp_plan_7 }
+        add_ideas = FRA_fyp_plan_3
+    }
+    if = {
+        limit = { check_variable = { FRA_fyp_stage = 4 } NOT = { has_idea = FRA_fyp_plan_4 } }
+        if = { limit = { has_idea = FRA_fyp_plan_1 } remove_ideas = FRA_fyp_plan_1 }
+        if = { limit = { has_idea = FRA_fyp_plan_2 } remove_ideas = FRA_fyp_plan_2 }
+        if = { limit = { has_idea = FRA_fyp_plan_3 } remove_ideas = FRA_fyp_plan_3 }
+        if = { limit = { has_idea = FRA_fyp_plan_5 } remove_ideas = FRA_fyp_plan_5 }
+        if = { limit = { has_idea = FRA_fyp_plan_6 } remove_ideas = FRA_fyp_plan_6 }
+        if = { limit = { has_idea = FRA_fyp_plan_7 } remove_ideas = FRA_fyp_plan_7 }
+        add_ideas = FRA_fyp_plan_4
+    }
+    if = {
+        limit = { check_variable = { FRA_fyp_stage = 5 } NOT = { has_idea = FRA_fyp_plan_5 } }
+        if = { limit = { has_idea = FRA_fyp_plan_1 } remove_ideas = FRA_fyp_plan_1 }
+        if = { limit = { has_idea = FRA_fyp_plan_2 } remove_ideas = FRA_fyp_plan_2 }
+        if = { limit = { has_idea = FRA_fyp_plan_3 } remove_ideas = FRA_fyp_plan_3 }
+        if = { limit = { has_idea = FRA_fyp_plan_4 } remove_ideas = FRA_fyp_plan_4 }
+        if = { limit = { has_idea = FRA_fyp_plan_6 } remove_ideas = FRA_fyp_plan_6 }
+        if = { limit = { has_idea = FRA_fyp_plan_7 } remove_ideas = FRA_fyp_plan_7 }
+        add_ideas = FRA_fyp_plan_5
+    }
+    if = {
+        limit = { check_variable = { FRA_fyp_stage = 6 } NOT = { has_idea = FRA_fyp_plan_6 } }
+        if = { limit = { has_idea = FRA_fyp_plan_1 } remove_ideas = FRA_fyp_plan_1 }
+        if = { limit = { has_idea = FRA_fyp_plan_2 } remove_ideas = FRA_fyp_plan_2 }
+        if = { limit = { has_idea = FRA_fyp_plan_3 } remove_ideas = FRA_fyp_plan_3 }
+        if = { limit = { has_idea = FRA_fyp_plan_4 } remove_ideas = FRA_fyp_plan_4 }
+        if = { limit = { has_idea = FRA_fyp_plan_5 } remove_ideas = FRA_fyp_plan_5 }
+        if = { limit = { has_idea = FRA_fyp_plan_7 } remove_ideas = FRA_fyp_plan_7 }
+        add_ideas = FRA_fyp_plan_6
+    }
+    if = {
+        limit = { check_variable = { FRA_fyp_stage = 7 } NOT = { has_idea = FRA_fyp_plan_7 } }
+        if = { limit = { has_idea = FRA_fyp_plan_1 } remove_ideas = FRA_fyp_plan_1 }
+        if = { limit = { has_idea = FRA_fyp_plan_2 } remove_ideas = FRA_fyp_plan_2 }
+        if = { limit = { has_idea = FRA_fyp_plan_3 } remove_ideas = FRA_fyp_plan_3 }
+        if = { limit = { has_idea = FRA_fyp_plan_4 } remove_ideas = FRA_fyp_plan_4 }
+        if = { limit = { has_idea = FRA_fyp_plan_5 } remove_ideas = FRA_fyp_plan_5 }
+        if = { limit = { has_idea = FRA_fyp_plan_6 } remove_ideas = FRA_fyp_plan_6 }
+        add_ideas = FRA_fyp_plan_7
+    }
+}
+
+# Stacking spirits: added the first time any of their focuses is done
+FRA_fyp_industry_refresh = {
+    if = {
+        limit = { NOT = { has_dynamic_modifier = { modifier = FRA_fyp_industry } } }
+        add_dynamic_modifier = { modifier = FRA_fyp_industry }
+    }
+}
+FRA_fyp_defence_refresh = {
+    if = {
+        limit = { NOT = { has_dynamic_modifier = { modifier = FRA_fyp_defence } } }
+        add_dynamic_modifier = { modifier = FRA_fyp_defence }
+    }
+}
+
+# ==========================================================
+#  COOPERATION WITH STALIN'S SOVIET UNION
+#  "The First Five-Year Plan" asks Moscow to coordinate the two
+#  plans (event FRA_fypsov.1). If Moscow agrees, the flag
+#  FRA_fyp_soviet_pact is set and later focuses buff BOTH
+#  countries. A Right Opposition Soviet Union refuses.
+# ==========================================================
+FRA_fypsov_offer_effect = {
+    custom_effect_tooltip = FRA_fypsov_offer_tt
+    hidden_effect = {
+        if = {
+            limit = { country_exists = SOV SOV = { has_government = communism NOT = { has_war_with = ROOT } } }
+            SOV = { country_event = { id = FRA_fypsov.1 days = 1 } }
+        }
+    }
+}
+
+# "Foreign Specialists": engineers go both ways
+FRA_fypsov_specialists_effect = {
+    custom_effect_tooltip = FRA_fypsov_specialists_tt
+    hidden_effect = {
+        if = {
+            limit = { has_country_flag = FRA_fyp_soviet_pact country_exists = SOV SOV = { has_government = communism NOT = { has_war_with = ROOT } } }
+            add_tech_bonus = { name = FRA_fypsov_specialists bonus = 1.0 uses = 1 category = industry }
+            SOV = { add_tech_bonus = { name = FRA_fypsov_specialists bonus = 1.0 uses = 2 category = industry } }
+        }
+    }
+}
+
+# "The Great Tank Programme": shared tank designs
+FRA_fypsov_tanks_effect = {
+    custom_effect_tooltip = FRA_fypsov_tanks_tt
+    hidden_effect = {
+        if = {
+            limit = { has_country_flag = FRA_fyp_soviet_pact country_exists = SOV SOV = { has_government = communism NOT = { has_war_with = ROOT } } }
+            add_tech_bonus = { name = FRA_fypsov_tanks bonus = 1.0 uses = 1 category = cat_medium_armor }
+            SOV = { add_tech_bonus = { name = FRA_fypsov_tanks bonus = 1.0 uses = 2 category = armor } }
+        }
+    }
+}
+
+# "The Sharashkas": joint weapons research
+FRA_fypsov_research_effect = {
+    custom_effect_tooltip = FRA_fypsov_research_tt
+    hidden_effect = {
+        if = {
+            limit = { has_country_flag = FRA_fyp_soviet_pact country_exists = SOV SOV = { has_government = communism NOT = { has_war_with = ROOT } } }
+            add_ideas = FRA_fypsov_joint_research
+            SOV = { if = { limit = { NOT = { has_idea = FRA_fypsov_joint_research } } add_ideas = FRA_fypsov_joint_research } }
+        }
+    }
+}
+
+# "The Plan Fulfilled": the coordinated plans reach stage 2
+FRA_fypsov_plan_fulfilled_effect = {
+    custom_effect_tooltip = FRA_fypsov_plan_fulfilled_tt
+    hidden_effect = {
+        if = {
+            limit = { has_country_flag = FRA_fyp_soviet_pact country_exists = SOV SOV = { has_government = communism NOT = { has_war_with = ROOT } } }
+            swap_ideas = { remove_idea = FRA_fypsov_coordination_1 add_idea = FRA_fypsov_coordination_2 }
+            SOV = {
+                if = {
+                    limit = { has_idea = FRA_fypsov_coordination_1 }
+                    swap_ideas = { remove_idea = FRA_fypsov_coordination_1 add_idea = FRA_fypsov_coordination_2 }
+                }
+            }
+        }
+    }
+}
+
+# "The Mobilisation Reserves": ask to join Moscow's alliance
+# (only after the civil war, when factions are allowed again)
+FRA_fypsov_comintern_effect = {
+    custom_effect_tooltip = FRA_fypsov_comintern_tt
+    hidden_effect = {
+        if = {
+            limit = {
+                has_country_flag = FRA_fyp_soviet_pact
+                country_exists = SOV SOV = { has_government = communism NOT = { has_war_with = ROOT } }
+                SOV = { is_faction_leader = yes }
+                is_in_faction = no
+                NOT = { has_idea = FRA_france_divided }
+            }
+            SOV = { country_event = { id = FRA_fypsov.4 days = 1 } }
+        }
+    }
+}

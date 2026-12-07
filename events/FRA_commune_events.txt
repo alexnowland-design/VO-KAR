@@ -1,0 +1,106 @@
+############################################################
+#  FRANCE - THE COMMUNE PICKS ITS ROAD
+#  File: events/FRA_commune_events.txt
+#
+#  Fired when the focus "The Commune Endures" is completed.
+#  Four choices, one per sub-ideology. Each one:
+#   - sets the cosmetic tag (name, flag, colour)
+#   - creates the new leader
+#   - sets a country flag that unlocks that ideology's own
+#     branches in the focus tree (allow_branch checks the flag)
+############################################################
+
+add_namespace = FRA_commune
+
+country_event = {
+    id = FRA_commune.1
+    title = FRA_commune.1.t
+    desc = FRA_commune.1.desc
+    picture = GFX_report_event_generic_rally_1
+
+    is_triggered_only = yes
+
+    option = {
+        name = FRA_commune.1.a
+        ai_chance = {
+            factor = 25
+            modifier = { factor = 1000 has_game_rule = { rule = FRA_ai_behavior option = STALINIST } }
+            modifier = { factor = 0 OR = { has_game_rule = { rule = FRA_ai_behavior option = TROTSKYIST } has_game_rule = { rule = FRA_ai_behavior option = BUKHARINIST } has_game_rule = { rule = FRA_ai_behavior option = INDEPENDENT } } }
+        }
+        set_cosmetic_tag = FRA_FSSR
+        create_country_leader = {
+            name = "Maurice Thorez"
+            picture = "gfx/leaders/FRA/portrait_fra_maurice_thorez.dds"
+            desc = ""
+            expire = "1965.1.1"
+            ideology = stalinism
+            traits = { }
+        }
+        set_country_flag = FRA_stalinist_communism
+        # Re-check allow_branch so the new branches appear at once
+        mark_focus_tree_layout_dirty = yes
+    }
+
+    option = {
+        name = FRA_commune.1.b
+        ai_chance = {
+            factor = 25
+            modifier = { factor = 1000 has_game_rule = { rule = FRA_ai_behavior option = TROTSKYIST } }
+            modifier = { factor = 0 OR = { has_game_rule = { rule = FRA_ai_behavior option = STALINIST } has_game_rule = { rule = FRA_ai_behavior option = BUKHARINIST } has_game_rule = { rule = FRA_ai_behavior option = INDEPENDENT } } }
+        }
+        set_cosmetic_tag = FRA_Trotskyism
+        create_country_leader = {
+            name = "Pierre Naville"
+            picture = "gfx/leaders/FRA/portrait_fra_pierre_naville.dds"
+            desc = ""
+            expire = "1965.1.1"
+            ideology = leninism
+            traits = { }
+        }
+        set_country_flag = FRA_trotskyist_communism
+        # Re-check allow_branch so the new branches appear at once
+        mark_focus_tree_layout_dirty = yes
+    }
+
+    option = {
+        name = FRA_commune.1.c
+        ai_chance = {
+            factor = 25
+            modifier = { factor = 1000 has_game_rule = { rule = FRA_ai_behavior option = BUKHARINIST } }
+            modifier = { factor = 0 OR = { has_game_rule = { rule = FRA_ai_behavior option = STALINIST } has_game_rule = { rule = FRA_ai_behavior option = TROTSKYIST } has_game_rule = { rule = FRA_ai_behavior option = INDEPENDENT } } }
+        }
+        set_cosmetic_tag = FRA_RFSSR
+        create_country_leader = {
+            name = "Marcel Cachin"
+            picture = "gfx/leaders/FRA/portrait_fra_marcel_cachin.dds"
+            desc = ""
+            expire = "1965.1.1"
+            ideology = marxism
+            traits = { }
+        }
+        set_country_flag = FRA_rightist_communism
+        # Re-check allow_branch so the new branches appear at once
+        mark_focus_tree_layout_dirty = yes
+    }
+
+    option = {
+        name = FRA_commune.1.d
+        ai_chance = {
+            factor = 25
+            modifier = { factor = 1000 has_game_rule = { rule = FRA_ai_behavior option = INDEPENDENT } }
+            modifier = { factor = 0 OR = { has_game_rule = { rule = FRA_ai_behavior option = STALINIST } has_game_rule = { rule = FRA_ai_behavior option = TROTSKYIST } has_game_rule = { rule = FRA_ai_behavior option = BUKHARINIST } } }
+        }
+        set_cosmetic_tag = FRA_French_Commune
+        create_country_leader = {
+            name = "Boris Souvarine"
+            picture = "gfx/leaders/FRA/portrait_fra_boris_souvarine.dds"
+            desc = ""
+            expire = "1965.1.1"
+            ideology = marxism
+            traits = { }
+        }
+        set_country_flag = FRA_independent_communism
+        # Re-check allow_branch so the new branches appear at once
+        mark_focus_tree_layout_dirty = yes
+    }
+}

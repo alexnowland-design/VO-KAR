@@ -1,0 +1,40 @@
+add_namespace = FRA_se
+
+news_event = {
+    id = FRA_se.1
+    title = FRA_se_cw_start_title
+    desc = FRA_se_cw_start_quote
+    picture = GFX_news_event_soldiers_marching
+    is_triggered_only = yes
+
+    option = {
+        name = FRA_se_cw_start_close
+        hidden_effect = { set_country_flag = FRA_se_cw_start_open }
+    }
+}
+
+news_event = {
+    id = FRA_se.2
+    title = FRA_se_commune_victory_title
+    desc = FRA_se_commune_victory_quote
+    picture = GFX_news_event_french_parade
+    is_triggered_only = yes
+
+    option = {
+        name = FRA_se_commune_victory_close
+        hidden_effect = { set_country_flag = FRA_se_commune_victory_open }
+    }
+}
+
+news_event = {
+    id = FRA_se.3
+    title = FRA_se_national_victory_title
+    desc = FRA_se_national_victory_quote
+    picture = GFX_news_event_french_parade
+    is_triggered_only = yes
+
+    option = {
+        name = FRA_se_national_victory_close
+        hidden_effect = { set_country_flag = FRA_se_national_victory_open }
+    }
+}

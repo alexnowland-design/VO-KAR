@@ -1,0 +1,147 @@
+# VO-KAR: the base radio station plays only VO-KAR songs.
+
+music_station = "base_music"
+
+music = {
+	song = "vokar_albinoni_adagio"
+	chance = {
+		modifier = {
+			factor = 1
+		}
+	}
+}
+
+music = {
+	song = "vokar_marcello_adagio"
+	chance = {
+		modifier = {
+			factor = 1
+		}
+	}
+}
+
+music = {
+	song = "vokar_bach_badinerie"
+	chance = {
+		modifier = {
+			factor = 1
+		}
+	}
+}
+
+music = {
+	song = "vokar_berlioz_rakoczi"
+	chance = {
+		modifier = {
+			factor = 1
+		}
+	}
+}
+
+music = {
+	song = "vokar_gluck_blessed_spirits"
+	chance = {
+		modifier = {
+			factor = 1
+		}
+	}
+}
+
+music = {
+	song = "vokar_rodrigo_aranjuez"
+	chance = {
+		modifier = {
+			factor = 1
+		}
+	}
+}
+
+music = {
+	song = "vokar_grieg_mountain_king"
+	chance = {
+		modifier = {
+			factor = 1
+		}
+	}
+}
+
+music = {
+	song = "vokar_chabrier_espana"
+	chance = {
+		modifier = {
+			factor = 1
+		}
+	}
+}
+
+music = {
+	song = "vokar_georgian_war_march"
+	chance = {
+		modifier = {
+			factor = 1
+		}
+	}
+}
+
+music = {
+	song = "vokar_grieg_morning_mood"
+	chance = {
+		modifier = {
+			factor = 1
+		}
+	}
+}
+
+music = {
+	song = "vokar_grieg_homecoming"
+	chance = {
+		modifier = {
+			factor = 1
+		}
+	}
+}
+
+music = {
+	song = "vokar_berlioz_faust_march"
+	chance = {
+		modifier = {
+			factor = 1
+		}
+	}
+}
+
+music = {
+	song = "vokar_bach_suite_3"
+	chance = {
+		modifier = {
+			factor = 1
+		}
+	}
+}
+
+music = {
+	song = "vokar_mussorgsky_baba_yaga"
+	chance = {
+		modifier = {
+			factor = 1
+		}
+	}
+}
+
+music = {
+	song = "vokar_mussorgsky_great_gate"
+	chance = {
+		modifier = {
+			factor = 1
+		}
+	}
+}
+
+music = {
+	song = "vokar_wagner_valkyries"
+	chance = {
+		modifier = {
+			factor = 1
+		}
+	}
+}

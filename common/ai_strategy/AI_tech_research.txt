@@ -1,0 +1,697 @@
+
+AI_get_anti_air_please = {
+	allowed = {
+		NOT = { original_tag = SOV }
+	}
+	enable = {
+		NOT = { has_tech = antiair1 }
+		date > 1938.1.1
+	}
+
+	abort = {
+		has_tech = antiair1
+	}
+
+	ai_strategy = {
+		type = research_tech
+		id = antiair1
+		value = 25
+	}
+}
+
+AI_get_anti_air2_please = {
+	allowed = {
+		NOT = { original_tag = SOV }
+	}
+	enable = {
+		NOT = { has_tech = antiair2 }
+		date > 1939.1.1
+	}
+
+	abort = {
+		has_tech = antiair2
+	}
+
+	ai_strategy = {
+		type = research_tech
+		id = antiair2
+		value = 25
+	}
+}
+AI_get_antitank_please = {
+	allowed = {
+		NOT = { original_tag = SOV }
+	}
+	enable = {
+		capital_scope = { is_on_continent = europe }
+		amount_research_slots > 2
+	}
+
+	abort = {
+		has_tech = interwar_antitank
+	}
+
+	ai_strategy = {
+		type = research_tech
+		id = interwar_antitank
+		value = 300
+	}
+}
+
+AI_get_antitank2_GERplease = {
+	allowed = {
+		original_tag = GER
+	}
+	enable = {
+		OR = {
+			has_tech = basic_medium_tank_chassis
+			is_researching_technology = basic_medium_tank_chassis
+		}
+	}
+
+	abort = {
+		has_tech = antitank1
+	}
+
+	ai_strategy = {
+		type = research_tech
+		id = antitank1
+		value = 100
+	}
+}
+
+AI_get_antitank2_please = {
+	allowed = {
+		NOT = { original_tag = ITA }
+	}
+	enable = {
+		date > 1938.7.1
+	}
+
+	abort = {
+		has_tech = antitank1
+	}
+
+	ai_strategy = {
+		type = research_tech
+		id = antitank1
+		value = 100
+	}
+}
+
+AI_get_antitank3_please = {
+	allowed = {
+		NOT = { original_tag = ITA }
+	}
+	enable = {
+		date > 1939.1.1
+	}
+
+	abort = {
+		has_tech = antitank2
+	}
+
+	ai_strategy = {
+		type = research_tech
+		id = antitank2
+		value = 100
+	}
+}
+
+AI_get_antitank4_please = {
+	allowed = {
+		NOT = { original_tag = ITA }
+	}
+	enable = {
+		date > 1939.6.1
+	}
+
+	abort = {
+		has_tech = antitank3
+	}
+
+	ai_strategy = {
+		type = research_tech
+		id = antitank3
+		value = 100
+	}
+}
+
+AI_get_antitank5_please = {
+	allowed = {
+		NOT = { original_tag = ITA }
+	}
+	enable = {
+		date > 1940.1.1
+	}
+
+	abort = {
+		has_tech = antitank4
+	}
+
+	ai_strategy = {
+		type = research_tech
+		id = antitank4
+		value = 200
+	}
+}
+
+AI_get_antitank6_please = {
+	allowed = {
+		NOT = { original_tag = ITA }
+	}
+	enable = {
+		date > 1940.6.1
+	}
+
+	abort = {
+		has_tech = antitank5
+	}
+
+	ai_strategy = {
+		type = research_tech
+		id = antitank5
+		value = 200
+	}
+}
+
+everyone_gets_engineer_3_please = {
+	allowed = {
+		amount_research_slots > 3
+	}
+	enable = {
+		amount_research_slots > 3 
+		date > 1941.3.1
+	}
+
+	abort = {
+		has_tech = tech_engineers3
+	}
+
+	ai_strategy = {
+		type = research_tech
+		id = tech_engineers3
+		value = 500
+	}
+}
+
+
+GER_gets_logi_3_please = {
+	allowed = {
+		tag = GER
+	}
+	enable = {
+		amount_research_slots > 3 
+		date > 1941.3.1
+	}
+
+	abort = {
+		has_tech = tech_logistics_company3
+	}
+
+	ai_strategy = {
+		type = research_tech
+		id = tech_logistics_company3
+		value = 500
+	}
+}
+
+
+GER_gets_feh_3_please = {
+	allowed = {
+		tag = GER
+	}
+	enable = {
+		amount_research_slots > 3 
+		date > 1941.3.1
+	}
+
+	abort = {
+		has_tech = tech_field_hospital3
+	}
+
+	ai_strategy = {
+		type = research_tech
+		id = tech_field_hospital3
+		value = 500
+	}
+}
+
+
+everyone_gets_engine_3_please = {
+	allowed = {
+		original_tag = GER
+	}
+	enable = {
+		amount_research_slots > 3 
+		date > 1938.5.1
+	}
+
+	abort = {
+		has_tech = engines_3
+	}
+
+	ai_strategy = {
+		type = research_tech
+		id = engines_3
+		value = 500
+	}
+}
+
+USA_mech_is_real = {
+	allowed = {
+		original_tag = USA
+	}
+	enable = {
+		date > 1939.8.1 #we are the tank nation here
+	}
+
+	abort = {
+		has_tech = mechanised_infantry
+	}
+
+	ai_strategy = {
+		type = research_tech
+		id = mechanised_infantry
+		value = 2000 
+	}
+}
+
+GER_mech_is_real = {
+	allowed = {
+		original_tag = GER
+	}
+	enable = {
+		date > 1939.3.1 #we are the tank nation here
+	}
+
+	abort = {
+		has_tech = mechanised_infantry
+	}
+
+	ai_strategy = {
+		type = research_tech
+		id = mechanised_infantry
+		value = 2000 
+	}
+}
+
+GER_get_field_hospital_please = {
+	allowed = {
+		original_tag = GER
+	}
+	enable = {
+		date > 1938.8.1
+	}
+
+	abort = {
+		has_tech = tech_field_hospital
+	}
+
+	ai_strategy = {
+		type = research_tech
+		id = tech_field_hospital
+		value = 100
+	}
+}
+
+ger_get_tank = {
+	allowed = {
+		original_tag = GER
+	}
+	enable = {
+		date > 1937.4.1
+	}
+
+	abort = {
+		has_tech = basic_medium_tank_chassis
+	}
+
+	ai_strategy = {
+		type = research_tech
+		id = basic_medium_tank_chassis
+		value = 100
+	}
+}
+
+GER_get_field_hospital2_please = {
+	allowed = {
+		original_tag = GER
+	}
+	enable = {
+		date > 1940.1.1
+	}
+
+	abort = {
+		has_tech = tech_field_hospital2
+	}
+
+	ai_strategy = {
+		type = research_tech
+		id = tech_field_hospital2
+		value = 100
+	}
+}
+
+
+basic_medium_tank_research_bonus = {
+	allowed = {
+		NOT = { original_tag = JAP }
+		NOT = { original_tag = GER }
+	}
+	enable = {
+		amount_research_slots > 3
+		date > 1938.1.1		
+	}
+
+	abort = {
+		has_tech = basic_medium_tank_chassis
+	}
+
+	ai_strategy = {
+		type = research_tech
+		id = basic_medium_tank_chassis
+		value = 500
+	}
+}
+
+AI_get_engineer1_please = {
+	allowed = {
+		OR = {
+			original_tag = USA
+			original_tag = ENG
+			original_tag = GER
+			original_tag = ITA
+		}
+	}
+	enable = {
+		amount_research_slots > 3
+		date > 1937.8.1
+	}
+
+	abort = {
+		has_tech = tech_engineers
+	}
+
+	ai_strategy = {
+		type = research_tech
+		id = tech_engineers
+		value = 100
+	}
+}
+
+AI_get_engineer2_please = {
+	allowed = {
+		OR = {
+			original_tag = USA
+			original_tag = ENG
+			original_tag = GER
+			original_tag = ITA
+		}
+	}
+	enable = {
+		amount_research_slots > 3
+		date > 1938.8.1
+	}
+
+	abort = {
+		has_tech = tech_engineers2
+	}
+
+	ai_strategy = {
+		type = research_tech
+		id = tech_engineers2
+		value = 100
+	}
+}
+
+AI_get_engineer3_please = {
+	allowed = {
+		OR = {
+			original_tag = USA
+			original_tag = ENG
+			original_tag = GER
+			original_tag = ITA
+		}
+	}
+	enable = {
+		amount_research_slots > 3
+		date > 1941.4.1
+	}
+
+	abort = {
+		has_tech = tech_engineers3
+	}
+
+	ai_strategy = {
+		type = research_tech
+		id = tech_engineers3
+		value = 100
+	}
+}
+
+AI_get_aa_cannon_3_please = {
+	allowed = {
+		OR = {
+			original_tag = USA
+			original_tag = ENG
+			original_tag = GER
+			original_tag = ITA
+		}
+		NOT = { original_tag = SOV }
+	}
+	enable = {
+		amount_research_slots > 3
+		date > 1946.3.1
+	}
+
+	abort = {
+		has_tech = aa_cannon_3
+	}
+
+	ai_strategy = {
+		type = research_tech
+		id = aa_cannon_3
+		value = 100
+	}
+}
+
+AI_get_engine_3_please = {
+	allowed = {
+		OR = {
+			original_tag = USA
+			original_tag = ENG
+			original_tag = GER
+			original_tag = ITA
+		}
+		NOT = { original_tag = SOV }
+	}
+	enable = {
+		amount_research_slots > 4
+		date > 1939.1.1 #about time
+	}
+
+	abort = {
+		has_tech = engines_3
+	}
+
+	ai_strategy = {
+		type = research_tech
+		id = engines_3
+		value = 100
+	}
+}
+
+AI_get_engine_4_please = {
+	allowed = {
+		OR = {
+			original_tag = USA
+			original_tag = ENG
+			original_tag = GER
+			original_tag = ITA
+		}
+		NOT = { original_tag = SOV }
+	}
+	enable = {
+		amount_research_slots > 4
+		date > 1943.6.1
+	}
+
+	abort = {
+		has_tech = engines_4
+	}
+
+	ai_strategy = {
+		type = research_tech
+		id = engines_4
+		value = 100
+	}
+}
+
+AI_heavy_bomb_please = {
+	allowed = {
+		OR = {
+			original_tag = USA
+			original_tag = ENG
+			original_tag = GER
+			original_tag = ITA
+		}
+		NOT = { original_tag = SOV }
+	}
+	enable = {
+		amount_research_slots > 4
+		date > 1939.8.1
+	}
+
+	abort = {
+		has_tech = heavy_bombs
+	}
+
+	ai_strategy = {
+		type = research_tech
+		id = heavy_bombs
+		value = 100
+	}
+}
+
+AI_survivability_tech_please = {
+	allowed = {
+		OR = {
+			original_tag = USA
+			original_tag = ENG
+			original_tag = GER
+			original_tag = ITA
+		}
+		NOT = { original_tag = SOV }
+	}
+	enable = {
+		amount_research_slots > 4
+		date > 1938.1.1 #pushed up
+	}
+
+	abort = {
+		has_tech = survivability_studies
+	}
+
+	ai_strategy = {
+		type = research_tech
+		id = survivability_studies
+		value = 100
+	}
+}
+
+AI_improved_small_airframe_please = {
+	allowed = {
+		OR = {
+			original_tag = USA
+			original_tag = ENG
+			original_tag = GER
+			original_tag = ITA
+		}
+		NOT = { original_tag = SOV }
+	}
+	enable = {
+		amount_research_slots > 4
+		date > 1939.2.1 #push up
+	}
+
+	abort = {
+		has_tech = improved_small_airframe
+	}
+
+	ai_strategy = {
+		type = research_tech
+		id = improved_small_airframe
+		value = 100
+	}
+}
+
+AI_aa_hmg_please = {
+	allowed = {
+		OR = {
+			original_tag = USA
+			original_tag = ENG
+			original_tag = GER
+			original_tag = ITA
+		}
+		NOT = { original_tag = SOV }
+	}
+	enable = {
+		amount_research_slots > 4
+		date > 1938.3.1 #push up
+	}
+
+	abort = {
+		has_tech = aa_hmg
+	}
+
+	ai_strategy = {
+		type = research_tech
+		id = aa_hmg
+		value = 100
+	}
+}
+
+AI_range_improvements_please = {
+	allowed = {
+		OR = {
+			original_tag = USA
+			original_tag = ENG
+			original_tag = GER
+			original_tag = ITA 
+		}
+		NOT = { original_tag = SOV }
+	}
+	enable = {
+		amount_research_slots > 4
+		date > 1939.10.1 #we realised range is necessary
+	}
+
+	abort = {
+		has_tech = range_improvements
+	}
+
+	ai_strategy = {
+		type = research_tech
+		id = range_improvements
+		value = 100
+	}
+}
+
+AI_marines_UK_research = {
+	allowed = {
+		original_tag = ENG
+	}
+	enable = {
+		always = yes
+	}
+
+	abort = {
+		has_tech = marines
+	}
+
+	ai_strategy = {
+		type = research_tech
+		id = marines
+		value = 100
+	}
+}
+
+AI_marines_UK_research_2 = {
+	allowed = {
+		original_tag = ENG
+	}
+	enable = {
+		date > 1939.1.1
+	}
+
+	abort = {
+		has_tech = marines2
+	}
+
+	ai_strategy = {
+		type = research_tech
+		id = marines2
+		value = 100
+	}
+}

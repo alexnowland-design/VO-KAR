@@ -1,0 +1,73 @@
+select_pregrinds_status = {
+	name = "Select Pregrind Status"
+	group = "AS KAR GAME RULES"
+	icon = "GFX_decision_category_military_operation"
+	option = {
+		name = askar_standard
+		text = "Standard As Kar Mod"
+		desc = "The only pregrinds will be the standard As Kar Legacy generals. Mostly without terrain traits."
+	}
+	option = {
+		name = askar_pregrind
+		text = "Pregrinds + Grinding Allowed"
+		desc = "Fully pregrinded generals will be a thing. Grinding them/new ones further will be allowed."
+	}
+	default = {
+		name = askar_pregrind_no_grind
+		text = "Pregrinds + Grinding Banned"
+		desc = "Fully pregrinded generals will be a thing. Grinding them/new ones further won't work"
+	}
+}	
+
+Unite_China_status = {
+	name = "Select China Status"
+	group = "AS KAR GAME RULES"
+	icon = "GFX_decision_category_jap_intervene_in_china"
+	option = {
+		name = askar_vanilla_china
+		text = "Vanilla China"
+		desc = ""
+	}
+	option = {
+		name = askar_2_chinas
+		text = "Commie & Kuomintang China"
+		desc = ""
+	}
+	default = {
+		name = askar_1_china
+		text = "One United China"
+		desc = ""
+	}
+}	
+
+Tuva_Mongolia_status = {
+	name = "Select Mongolia&Tuva Status"
+	group = "AS KAR GAME RULES"
+	icon = "GFX_decision_category_SOV_civil_puppet_interaction"
+	option = {
+		name = askar_mongolia_1
+		text = "Vanilla Mongolia and Tuva"
+		desc = ""
+	}
+	default = {
+		name = askar_mongolia_2
+		text = "Annexed into Soviets"
+		desc = ""
+	}
+}	
+
+Clownfront_status = {
+	name = "Select Clownfront Status"
+	group = "AS KAR GAME RULES"
+	icon = "GFX_decision_category_generic_mountain_fortification"
+	option = {
+		name = askar_Clownfront
+		text = "No Clownfront Bonus"
+		desc = "Clownfront is a 75% Core Defense 10 Entrenchment & 50% Entrenchment Speed State Modifier located on Soviet side against the Middle East"
+	}
+	default = {
+		name = askar_Clownfront_2
+		text = "Russia gets Clownfront Bonus"
+		desc = "Clownfront is a 75% Core Defense 10 Entrenchment & 50% Entrenchment Speed State Modifier located on Soviet side against the Middle East"
+	}
+}

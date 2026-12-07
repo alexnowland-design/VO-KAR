@@ -1,0 +1,148 @@
+############################################################
+#  THE PERMANENT REVOLUTION (Trotskyist Commune) - effects
+#  File: common/scripted_effects/FRA_trot_effects.txt
+#
+#  Every star focus runs FRA_trot_upgrade = yes: the stage counter
+#  goes up and the "Permanent Revolution" national spirit is
+#  swapped to the next stage (FRA_trot_rev_1 to _7).
+############################################################
+
+FRA_trot_upgrade = {
+    custom_effect_tooltip = FRA_trot_upgrade_tt
+    hidden_effect = {
+        add_to_variable = { FRA_trot_stage = 1 }
+        FRA_trot_set_spirit = yes
+    }
+}
+
+FRA_trot_set_spirit = {
+    if = {
+        limit = { check_variable = { FRA_trot_stage = 1 } NOT = { has_idea = FRA_trot_rev_1 } }
+        if = { limit = { has_idea = FRA_trot_rev_2 } remove_ideas = FRA_trot_rev_2 }
+        if = { limit = { has_idea = FRA_trot_rev_3 } remove_ideas = FRA_trot_rev_3 }
+        if = { limit = { has_idea = FRA_trot_rev_4 } remove_ideas = FRA_trot_rev_4 }
+        if = { limit = { has_idea = FRA_trot_rev_5 } remove_ideas = FRA_trot_rev_5 }
+        if = { limit = { has_idea = FRA_trot_rev_6 } remove_ideas = FRA_trot_rev_6 }
+        if = { limit = { has_idea = FRA_trot_rev_7 } remove_ideas = FRA_trot_rev_7 }
+        add_ideas = FRA_trot_rev_1
+    }
+    if = {
+        limit = { check_variable = { FRA_trot_stage = 2 } NOT = { has_idea = FRA_trot_rev_2 } }
+        if = { limit = { has_idea = FRA_trot_rev_1 } remove_ideas = FRA_trot_rev_1 }
+        if = { limit = { has_idea = FRA_trot_rev_3 } remove_ideas = FRA_trot_rev_3 }
+        if = { limit = { has_idea = FRA_trot_rev_4 } remove_ideas = FRA_trot_rev_4 }
+        if = { limit = { has_idea = FRA_trot_rev_5 } remove_ideas = FRA_trot_rev_5 }
+        if = { limit = { has_idea = FRA_trot_rev_6 } remove_ideas = FRA_trot_rev_6 }
+        if = { limit = { has_idea = FRA_trot_rev_7 } remove_ideas = FRA_trot_rev_7 }
+        add_ideas = FRA_trot_rev_2
+    }
+    if = {
+        limit = { check_variable = { FRA_trot_stage = 3 } NOT = { has_idea = FRA_trot_rev_3 } }
+        if = { limit = { has_idea = FRA_trot_rev_1 } remove_ideas = FRA_trot_rev_1 }
+        if = { limit = { has_idea = FRA_trot_rev_2 } remove_ideas = FRA_trot_rev_2 }
+        if = { limit = { has_idea = FRA_trot_rev_4 } remove_ideas = FRA_trot_rev_4 }
+        if = { limit = { has_idea = FRA_trot_rev_5 } remove_ideas = FRA_trot_rev_5 }
+        if = { limit = { has_idea = FRA_trot_rev_6 } remove_ideas = FRA_trot_rev_6 }
+        if = { limit = { has_idea = FRA_trot_rev_7 } remove_ideas = FRA_trot_rev_7 }
+        add_ideas = FRA_trot_rev_3
+    }
+    if = {
+        limit = { check_variable = { FRA_trot_stage = 4 } NOT = { has_idea = FRA_trot_rev_4 } }
+        if = { limit = { has_idea = FRA_trot_rev_1 } remove_ideas = FRA_trot_rev_1 }
+        if = { limit = { has_idea = FRA_trot_rev_2 } remove_ideas = FRA_trot_rev_2 }
+        if = { limit = { has_idea = FRA_trot_rev_3 } remove_ideas = FRA_trot_rev_3 }
+        if = { limit = { has_idea = FRA_trot_rev_5 } remove_ideas = FRA_trot_rev_5 }
+        if = { limit = { has_idea = FRA_trot_rev_6 } remove_ideas = FRA_trot_rev_6 }
+        if = { limit = { has_idea = FRA_trot_rev_7 } remove_ideas = FRA_trot_rev_7 }
+        add_ideas = FRA_trot_rev_4
+    }
+    if = {
+        limit = { check_variable = { FRA_trot_stage = 5 } NOT = { has_idea = FRA_trot_rev_5 } }
+        if = { limit = { has_idea = FRA_trot_rev_1 } remove_ideas = FRA_trot_rev_1 }
+        if = { limit = { has_idea = FRA_trot_rev_2 } remove_ideas = FRA_trot_rev_2 }
+        if = { limit = { has_idea = FRA_trot_rev_3 } remove_ideas = FRA_trot_rev_3 }
+        if = { limit = { has_idea = FRA_trot_rev_4 } remove_ideas = FRA_trot_rev_4 }
+        if = { limit = { has_idea = FRA_trot_rev_6 } remove_ideas = FRA_trot_rev_6 }
+        if = { limit = { has_idea = FRA_trot_rev_7 } remove_ideas = FRA_trot_rev_7 }
+        add_ideas = FRA_trot_rev_5
+    }
+    if = {
+        limit = { check_variable = { FRA_trot_stage = 6 } NOT = { has_idea = FRA_trot_rev_6 } }
+        if = { limit = { has_idea = FRA_trot_rev_1 } remove_ideas = FRA_trot_rev_1 }
+        if = { limit = { has_idea = FRA_trot_rev_2 } remove_ideas = FRA_trot_rev_2 }
+        if = { limit = { has_idea = FRA_trot_rev_3 } remove_ideas = FRA_trot_rev_3 }
+        if = { limit = { has_idea = FRA_trot_rev_4 } remove_ideas = FRA_trot_rev_4 }
+        if = { limit = { has_idea = FRA_trot_rev_5 } remove_ideas = FRA_trot_rev_5 }
+        if = { limit = { has_idea = FRA_trot_rev_7 } remove_ideas = FRA_trot_rev_7 }
+        add_ideas = FRA_trot_rev_6
+    }
+    if = {
+        limit = { check_variable = { FRA_trot_stage = 7 } NOT = { has_idea = FRA_trot_rev_7 } }
+        if = { limit = { has_idea = FRA_trot_rev_1 } remove_ideas = FRA_trot_rev_1 }
+        if = { limit = { has_idea = FRA_trot_rev_2 } remove_ideas = FRA_trot_rev_2 }
+        if = { limit = { has_idea = FRA_trot_rev_3 } remove_ideas = FRA_trot_rev_3 }
+        if = { limit = { has_idea = FRA_trot_rev_4 } remove_ideas = FRA_trot_rev_4 }
+        if = { limit = { has_idea = FRA_trot_rev_5 } remove_ideas = FRA_trot_rev_5 }
+        if = { limit = { has_idea = FRA_trot_rev_6 } remove_ideas = FRA_trot_rev_6 }
+        add_ideas = FRA_trot_rev_7
+    }
+}
+
+# Stacking spirits: added the first time any of their focuses is done
+FRA_trot_struggle_refresh = {
+    if = {
+        limit = { NOT = { has_dynamic_modifier = { modifier = FRA_trot_struggle } } }
+        add_dynamic_modifier = { modifier = FRA_trot_struggle }
+    }
+}
+FRA_trot_arms_refresh = {
+    if = {
+        limit = { NOT = { has_dynamic_modifier = { modifier = FRA_trot_arms } } }
+        add_dynamic_modifier = { modifier = FRA_trot_arms }
+    }
+}
+
+# ==========================================================
+#  COOPERATION WITH THE SOVIET UNION
+#  Only with a Left Opposition Soviet Union (vanilla focus
+#  SOV_the_left_opposition). Any other Soviet Union is ignored.
+# ==========================================================
+# "The Fourth International": offer revolutionary solidarity
+FRA_trotsov_offer_effect = {
+    custom_effect_tooltip = FRA_trotsov_offer_tt
+    hidden_effect = {
+        if = {
+            limit = { country_exists = SOV SOV = { has_completed_focus = SOV_the_left_opposition NOT = { has_war_with = ROOT } } }
+            SOV = { country_event = { id = FRA_trotsov.1 days = 1 } }
+        }
+    }
+}
+
+# "The Red Air Fleet": shared aircraft designs
+FRA_trotsov_air_effect = {
+    custom_effect_tooltip = FRA_trotsov_air_tt
+    hidden_effect = {
+        if = {
+            limit = { has_country_flag = FRA_trot_soviet_pact country_exists = SOV SOV = { has_completed_focus = SOV_the_left_opposition NOT = { has_war_with = ROOT } } }
+            add_tech_bonus = { name = FRA_trotsov_air bonus = 1.0 uses = 1 category = air_equipment }
+            SOV = { add_tech_bonus = { name = FRA_trotsov_air bonus = 1.0 uses = 2 category = air_equipment } }
+        }
+    }
+}
+
+# "The World Revolution": ask to join Moscow's alliance
+FRA_trotsov_faction_effect = {
+    custom_effect_tooltip = FRA_trotsov_faction_tt
+    hidden_effect = {
+        if = {
+            limit = {
+                has_country_flag = FRA_trot_soviet_pact
+                country_exists = SOV SOV = { has_completed_focus = SOV_the_left_opposition NOT = { has_war_with = ROOT } }
+                SOV = { is_faction_leader = yes }
+                is_in_faction = no
+                NOT = { has_idea = FRA_france_divided }
+            }
+            SOV = { country_event = { id = FRA_trotsov.4 days = 1 } }
+        }
+    }
+}

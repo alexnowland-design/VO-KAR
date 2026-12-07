@@ -1,0 +1,31 @@
+############################################################
+#  IBERIA - triggers for the Western European Hegemony focuses
+#  File: common/scripted_triggers/FRA_iberia_triggers.txt
+############################################################
+
+# Any Spanish faction (Spain, its civil war sides, Carlists, anarchists)
+FRA_is_spanish_faction = {
+    OR = {
+        original_tag = SPR
+        original_tag = SPD
+        original_tag = SPA
+        original_tag = SPC
+    }
+}
+
+# This country is POUM Spain (took the Anti-Fascist Workers' Revolution
+# road, or carries the POUM cosmetic tag)
+FRA_is_poum_spain = {
+    FRA_is_spanish_faction = yes
+    OR = {
+        has_completed_focus = SPR_the_anti_fascist_workers_revolution
+        has_cosmetic_tag = SPC_poum
+    }
+}
+
+# Spain went POUM: a POUM Spain exists
+FRA_spain_went_poum = {
+    any_country = {
+        FRA_is_poum_spain = yes
+    }
+}

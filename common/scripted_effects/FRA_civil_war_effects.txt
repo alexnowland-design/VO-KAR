@@ -1,0 +1,813 @@
+############################################################
+#  FRANCE - CIVIL WAR SCRIPTED EFFECTS
+#  File: common/scripted_effects/FRA_civil_war_effects.txt
+#
+#  A "scripted effect" is a reusable block of effects with a name.
+#  Writing   FRA_civil_war_left = yes   anywhere runs everything
+#  inside the block of that name. All of these are run by FRA
+#  (ROOT = France).
+#
+#  LEFT path  (FRA_civil_war_left):
+#     FRA = French Commune      keeps 16 18 785 29 15
+#     FAC = Anarchist Collective     gets 19 806 31
+#     FNS = French National State    gets 21 851 735 32 20 17 28
+#     FRR = Third French Republic    gets everything else + colonies
+#
+#  RIGHT path (FRA_civil_war_right):
+#     FRA = French National State keeps 21 851 735 32 20 17 28
+#     FAC = Anarchist Collective     gets 19 806 31
+#     FCM = French Commune           gets 16 18 785 29 15
+#     FRR = Third French Republic    gets everything else + colonies
+#
+#  Both paths: Corsica (state 1) becomes COR (vanilla Corsica) and stays neutral,
+#  every faction gets cores on all of mainland France
+#  (colonies excluded), and every faction fights every other.
+############################################################
+
+
+# ==========================================================
+#  LEFT PATH: France becomes the French Commune
+# ==========================================================
+FRA_civil_war_left = {
+    set_cosmetic_tag = FRA_French_Commune
+    set_politics = {
+        ruling_party = communism
+        elections_allowed = no
+    }
+    # Popularities must add up to 100.
+    set_popularities = { communism = 100 democratic = 0 fascism = 0 neutrality = 0 }
+    create_country_leader = {
+        name = "Maurice Thorez"
+        picture = "gfx/leaders/FRA/portrait_fra_maurice_thorez.dds"
+        desc = ""
+        expire = "1965.1.1"
+        ideology = leninism
+        traits = { }
+    }
+
+    # The chosen side's spirit: +10% core attack and defence
+    add_ideas = FRA_defenders_of_the_commune
+    # In 10 days: the Commune may promise decolonization
+    country_event = { id = FRA_cw.2 days = 10 }
+
+    FRA_civil_war_start = yes      # leave faction, Corsica, FAC
+
+    # FNS gets its states
+    every_state = {
+        limit = {
+            is_owned_by = ROOT
+            OR = { state = 21 state = 851 state = 735 state = 32 state = 20 state = 17 state = 28 }
+        }
+        FNS = { transfer_state = PREV }
+    }
+
+    # FRR gets everything France still owns except the Commune's
+    # own states (so: its listed states, all colonies, and any
+    # state not on a list)
+    every_state = {
+        limit = {
+            is_owned_by = ROOT
+            NOT = { state = 16 state = 18 state = 785 state = 29 state = 15 }
+        }
+        FRR = { transfer_state = PREV }
+    }
+
+    if = {
+        limit = { country_exists = FNS }
+        FNS = {
+            FRA_setup_FNS = yes
+            # In 20 days: foreign fascist paramilitaries offer to help
+            country_event = { id = FRA_cw.4 days = 20 }
+        }
+    }
+
+    FRA_civil_war_finish = yes
+
+    # Generals loyal to the other sides leave France
+    FRA_generals_defect_left = yes     # FRR setup, cores, wars
+
+    # France's new army (history/units/FRA_cw_left.txt)
+    FRA_spawn_left_army = yes
+}
+
+FRA_civil_war_right = {
+    set_cosmetic_tag = FRA_French_State_Fascist
+    set_politics = {
+        ruling_party = fascism
+        elections_allowed = no
+    }
+    set_popularities = { fascism = 70 neutrality = 15 democratic = 10 communism = 5 }
+    create_country_leader = {
+        name = "Marcel Bucard"
+        picture = "gfx/leaders/FRA/portrait_FRA_marcel_bucard.dds"
+        desc = ""
+        expire = "1965.1.1"
+        ideology = fascism_ideology
+        traits = { }
+    }
+
+    # The chosen side's spirit: +10% core attack and defence
+    add_ideas = FRA_national_awakening
+    # In 20 days: foreign fascist paramilitaries offer to help
+    country_event = { id = FRA_cw.4 days = 20 }
+
+    FRA_civil_war_start = yes      # leave faction, Corsica, FAC
+
+    # FCM (French Commune) gets its states
+    every_state = {
+        limit = {
+            is_owned_by = ROOT
+            OR = { state = 16 state = 18 state = 785 state = 29 state = 15 }
+        }
+        FCM = { transfer_state = PREV }
+    }
+
+    # FRR gets everything France still owns except the National
+    # State's own states
+    every_state = {
+        limit = {
+            is_owned_by = ROOT
+            NOT = { state = 21 state = 851 state = 735 state = 32 state = 20 state = 17 state = 28 }
+        }
+        FRR = { transfer_state = PREV }
+    }
+
+    # France just lost Paris. The game moves its capital to one of
+    # the states it still owns automatically.
+
+    if = {
+        limit = { country_exists = FCM }
+        FCM = {
+            FRA_setup_FCM = yes
+            # In 10 days: the Commune may promise decolonization
+            country_event = { id = FRA_cw.2 days = 10 }
+        }
+    }
+
+    FRA_civil_war_finish = yes
+
+    # Generals loyal to the other sides leave France
+    FRA_generals_defect_right = yes     # FRR setup, cores, wars
+
+    # France's new army (history/units/FRA_cw_right.txt)
+    FRA_spawn_right_army = yes
+}
+
+
+# ==========================================================
+#  SHARED STEPS (used by both paths)
+# ==========================================================
+
+# Start: leave faction, free Corsica, create FAC
+FRA_civil_war_start = {
+    # Mark that the civil war is on. The on_actions file checks
+    # this flag to annex factions that capitulate.
+    set_global_flag = FRA_civil_war_active
+
+    # Remove France's starting national spirits. The "if" stops
+    # an error if France no longer has one of them.
+    if = { limit = { has_idea = FRA_victors_of_wwi } remove_ideas = FRA_victors_of_wwi }
+    # Division training is allowed again now that the war is on
+    if = { limit = { has_idea = FRA_no_training_before_cw } remove_ideas = FRA_no_training_before_cw }
+    FRA_unlock_starting_templates = yes
+    if = { limit = { has_idea = FRA_disjointed_government } remove_ideas = FRA_disjointed_government }
+    # (Full Employment is NOT removed: every faction keeps it.
+    #  Only the Commune's colonial deal, event FRA_cw.2, removes it.)
+
+    # End every guarantee France GIVES to another country
+    every_country = {
+        limit = { ROOT = { has_guaranteed = PREV } }
+        ROOT = {
+            diplomatic_relation = { country = PREV relation = guarantee active = no }
+        }
+    }
+    # End every guarantee another country GIVES to France
+    every_country = {
+        limit = { has_guaranteed = ROOT }
+        diplomatic_relation = { country = ROOT relation = guarantee active = no }
+    }
+
+    # Leave any faction, so allies are not dragged in
+    if = {
+        limit = { is_in_faction = yes }
+        leave_faction = yes
+    }
+
+    # Corsica (state 1) declares independence.
+    # It gets no war declarations, so it stays out.
+    if = {
+        limit = { 1 = { is_owned_by = ROOT } }
+        COR = { transfer_state = 1 }
+    }
+    if = {
+        limit = { country_exists = COR }
+        COR = { FRA_setup_COR = yes }
+        # Italy may now go after Corsica (event in a week)
+        if = {
+            limit = { country_exists = ITA }
+            ITA = { country_event = { id = FRA_corsica.1 days = 7 } }
+        }
+    }
+
+    # Syria and Lebanon break free at once. They are not part of
+    # the civil war.
+    # At game start they already EXIST as French subjects (the
+    # mandates), so "release" did nothing. set_autonomy with
+    # autonomy_free cuts them loose. If they don't exist (e.g.
+    # annexed earlier), "release" re-creates them from their cores.
+    if = {
+        limit = { SYR = { is_subject_of = ROOT } }
+        set_autonomy = { target = SYR autonomy_state = autonomy_free }
+    }
+    else_if = {
+        limit = { NOT = { country_exists = SYR } }
+        release = SYR
+    }
+    if = {
+        limit = { LEB = { is_subject_of = ROOT } }
+        set_autonomy = { target = LEB autonomy_state = autonomy_free }
+    }
+    else_if = {
+        limit = { NOT = { country_exists = LEB } }
+        release = LEB
+    }
+
+    # French Anarchist Collective (FAC)
+    every_state = {
+        limit = {
+            is_owned_by = ROOT
+            OR = { state = 19 state = 806 state = 31 }
+        }
+        FAC = { transfer_state = PREV }
+    }
+    if = { limit = { country_exists = FAC } FAC = { FRA_setup_FAC = yes } }
+}
+
+# Finish: set up FRR, hand out cores, start the wars
+FRA_civil_war_finish = {
+    # The states have changed hands: lift the demilitarized zones
+    # so every faction can fight in its own territory.
+    FRA_lift_demilitarization = yes
+
+    # Superevent: the civil war breaks out
+    FRA_superevent_cw_start = yes
+
+    # Alsace (state 28) loses its Maginot forts for the civil war,
+    # so the AI can push through. FRA_cw_restore_forts puts the
+    # level-10 forts back when the war ends.
+    28 = {
+        set_building_level = {
+            type = bunker
+            level = 0
+            instant_build = yes
+            province = { id = 678 id = 6529 id = 9503 id = 549 id = 3629 id = 11502 id = 9559 }
+        }
+    }
+
+    if = { limit = { country_exists = FRR } FRR = { FRA_setup_FRR = yes } }
+    # If the Republic still stands after 30 days, de Gaulle takes power
+    # (event FRA_coup.1 checks that the war is still going).
+    if = { limit = { country_exists = FRR } FRR = { country_event = { id = FRA_coup.1 days = 30 } } }
+
+    # The whole French navy goes to the Third Republic.
+    # Seven days later Britain makes FRR an offer (event FRA_navy.1).
+    if = {
+        limit = { country_exists = FRR }
+        transfer_navy = { target = FRR }
+        if = {
+            limit = { country_exists = ENG }
+            FRR = { country_event = { id = FRA_navy.1 days = 7 } }
+        }
+    }
+
+    # Every faction gets the shared "France Divided" spirit:
+    # no joining or creating factions, +100% surrender limit.
+    # (Corsica is not on the list, so it does not get it.)
+    every_country = {
+        limit = { OR = { tag = FRA tag = FAC tag = FNS tag = FCM tag = FRR } }
+        add_ideas = FRA_france_divided
+        add_ideas = FRA_cw_short_supply_lines    # -50% supply consumption
+        add_ideas = FRA_cw_call_for_volunteers
+    }
+
+    # Territorial losses spirit: remember how many states each
+    # faction holds now, then recalculate every day (FRA_cw.10)
+    every_country = {
+        limit = { OR = { tag = FRA tag = FAC tag = FNS tag = FCM tag = FRR } }
+        set_variable = { FRA_cw_start_states = num_owned_controlled_states }
+        set_variable = { FRA_cw_loss_mod = 0 }
+        add_dynamic_modifier = { modifier = FRA_cw_territorial_losses }
+        # Every faction except the anarchists (FAC) has Full
+        # Employment (France already does). Only the Commune's
+        # colonial deal (FRA_cw.2) removes it.
+        if = {
+            limit = {
+                NOT = { tag = FAC }
+                NOT = { has_idea = FRA_full_employment }
+            }
+            add_ideas = FRA_full_employment
+        }
+        country_event = { id = FRA_cw.10 days = 1 }
+    }
+
+    # Foreign powers back their side with volunteers
+    FRA_cw_foreign_support = yes
+
+    FRA_civil_war_add_cores = yes
+    FRA_civil_war_declare_wars = yes
+}
+
+
+# ==========================================================
+#  FOREIGN SUPPORT
+#  Each supporter gets the spirit "Volunteers for France" and two
+#  AI strategies towards its side:
+#    send_volunteers_desire = how much the AI wants to send volunteers
+#    support               = how much it wants to help (e.g. lend-lease)
+#  The communist side is FCM on the right path and France on the
+#  left path; the fascist side is FNS on the left path and France
+#  on the right path.
+# ==========================================================
+FRA_cw_foreign_support = {
+    # ---- Soviet Union -> the Commune ----
+    if = {
+        limit = { country_exists = SOV }
+        SOV = {
+            add_ideas = FRA_cw_volunteers_for_france
+            if = {
+                limit = { country_exists = FCM }
+                add_ai_strategy = { type = send_volunteers_desire id = "FCM" value = 200 }
+                add_ai_strategy = { type = support id = "FCM" value = 100 }
+            }
+            else = {
+                add_ai_strategy = { type = send_volunteers_desire id = "FRA" value = 200 }
+                add_ai_strategy = { type = support id = "FRA" value = 100 }
+            }
+        }
+    }
+    # ---- Germany, Italy, Japan -> the National State ----
+    every_country = {
+        limit = { OR = { tag = GER tag = ITA tag = JAP } }
+        add_ideas = FRA_cw_volunteers_for_france
+        if = {
+            limit = { country_exists = FNS }
+            add_ai_strategy = { type = send_volunteers_desire id = "FNS" value = 200 }
+            add_ai_strategy = { type = support id = "FNS" value = 100 }
+        }
+        else = {
+            add_ai_strategy = { type = send_volunteers_desire id = "FRA" value = 200 }
+            add_ai_strategy = { type = support id = "FRA" value = 100 }
+        }
+    }
+    # ---- USA, United Kingdom -> the Third Republic ----
+    every_country = {
+        limit = { OR = { tag = USA tag = ENG } }
+        add_ideas = FRA_cw_volunteers_for_france
+        add_ai_strategy = { type = send_volunteers_desire id = "FRR" value = 200 }
+        add_ai_strategy = { type = support id = "FRR" value = 100 }
+    }
+}
+
+# ==========================================================
+#  CORES: every French faction gets a core on every mainland
+#  state (all states from the lists). Colonies and Corsica
+#  are NOT included.
+# ==========================================================
+FRA_civil_war_add_cores = {
+    every_state = {
+        limit = {
+            OR = {
+                # Commune states
+                state = 16 state = 18 state = 785 state = 29 state = 15
+                # Anarchist states
+                state = 19 state = 806 state = 31
+                # National State states
+                state = 21 state = 851 state = 735 state = 32 state = 20 state = 17 state = 28
+                # Republic states
+                state = 22 state = 26 state = 25 state = 33 state = 27 state = 24 state = 23 state = 30 state = 14
+            }
+        }
+        # France already has cores here, so only the others need them.
+        # "if country_exists" stops us giving cores to a tag that is
+        # not in this war (FNS on the right path, FCM on the left).
+        if = { limit = { country_exists = FAC } add_core_of = FAC }
+        if = { limit = { country_exists = FNS } add_core_of = FNS }
+        if = { limit = { country_exists = FCM } add_core_of = FCM }
+        if = { limit = { country_exists = FRR } add_core_of = FRR }
+    }
+}
+
+
+# ==========================================================
+#  DEMILITARIZATION HELPERS (used by events/FRA_demilitarization_events.txt)
+# ==========================================================
+
+# One random state of the left path's other factions
+FRA_demilitarize_left_state = {
+    random_owned_state = {
+        limit = {
+            FRA_is_left_breakaway_state = yes
+            NOT = { has_state_flag = FRA_demilitarized }
+        }
+        set_demilitarized_zone = yes
+        set_state_flag = FRA_demilitarized
+    }
+}
+
+# One random state of the right path's other factions
+FRA_demilitarize_right_state = {
+    random_owned_state = {
+        limit = {
+            FRA_is_right_breakaway_state = yes
+            NOT = { has_state_flag = FRA_demilitarized }
+        }
+        set_demilitarized_zone = yes
+        set_state_flag = FRA_demilitarized
+    }
+}
+
+# Lift every demilitarization this mod made
+FRA_lift_demilitarization = {
+    every_state = {
+        limit = { has_state_flag = FRA_demilitarized }
+        set_demilitarized_zone = no
+        clr_state_flag = FRA_demilitarized
+    }
+}
+
+# ==========================================================
+#  DEFECTING GENERALS
+#  Run inside France. "has_character" checks France still has
+#  the general; "retire_character" removes him from France;
+#  the faction then recruits his copy from
+#  common/characters/FRA_civil_war_characters.txt.
+#  NOTE: the FRA_... names are France's vanilla character ids.
+#  Check them in  Hearts of Iron IV/common/characters/FRA.txt
+#  and fix any that differ.
+# ==========================================================
+FRA_generals_defect_left = {
+    # Maxime Weygand: leaves France, joins FNS
+    if = {
+        limit = { has_character = FRA_maxime_weygand }
+        retire_character = FRA_maxime_weygand
+    }
+    if = { limit = { country_exists = FNS } FNS = { recruit_character = FNS_cw_maxime_weygand } }
+    # Charles Huntziger: leaves France, joins FNS
+    if = {
+        limit = { has_character = FRA_charles_huntziger }
+        retire_character = FRA_charles_huntziger
+    }
+    if = { limit = { country_exists = FNS } FNS = { recruit_character = FNS_cw_charles_huntziger } }
+    # Henri Giraud: leaves France, joins FNS
+    if = {
+        limit = { has_character = FRA_henri_giraud }
+        retire_character = FRA_henri_giraud
+    }
+    if = { limit = { country_exists = FNS } FNS = { recruit_character = FNS_cw_henri_giraud } }
+    # Maurice Gamelin: leaves France, joins FRR
+    if = {
+        limit = { has_character = FRA_maurice_gamelin }
+        retire_character = FRA_maurice_gamelin
+    }
+    if = { limit = { country_exists = FRR } FRR = { recruit_character = FRR_cw_maurice_gamelin } }
+    # Charles De Gaulle: leaves France, joins FRR
+    if = {
+        limit = { has_character = FRA_charles_de_gaulle }
+        retire_character = FRA_charles_de_gaulle
+    }
+    if = { limit = { country_exists = FRR } FRR = { recruit_character = FRR_cw_charles_de_gaulle } }
+}
+
+FRA_generals_defect_right = {
+    # Maurice Gamelin: leaves France, joins FRR
+    if = {
+        limit = { has_character = FRA_maurice_gamelin }
+        retire_character = FRA_maurice_gamelin
+    }
+    if = { limit = { country_exists = FRR } FRR = { recruit_character = FRR_cw_maurice_gamelin } }
+    # Charles De Gaulle: leaves France, joins FRR
+    if = {
+        limit = { has_character = FRA_charles_de_gaulle }
+        retire_character = FRA_charles_de_gaulle
+    }
+    if = { limit = { country_exists = FRR } FRR = { recruit_character = FRR_cw_charles_de_gaulle } }
+    # Alphonse Georges: leaves France, joins FRR
+    if = {
+        limit = { has_character = FRA_alphonse_georges }
+        retire_character = FRA_alphonse_georges
+    }
+    if = { limit = { country_exists = FRR } FRR = { recruit_character = FRR_cw_alphonse_georges } }
+    # Jean De Lattre: leaves France, joins FRR
+    if = {
+        limit = { has_character = FRA_jean_de_lattre_de_tassigny }
+        retire_character = FRA_jean_de_lattre_de_tassigny
+    }
+    if = { limit = { country_exists = FRR } FRR = { recruit_character = FRR_cw_jean_de_lattre } }
+    # Communist commanders for FCM (France loses nobody here)
+    if = { limit = { country_exists = FCM } FCM = { recruit_character = FCM_cw_charles_tillon recruit_character = FCM_cw_henri_rol_tanguy } }
+}
+
+# ==========================================================
+#  CORSICA (vanilla tag COR): tech and 2 infantry divisions
+#  in case Italy attacks
+# ==========================================================
+FRA_setup_COR = {
+    # Corsica gets a core on its own island
+    1 = { add_core_of = COR }
+    inherit_technology = FRA
+    add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 1000 producer = FRA }
+    division_template = {
+        name = "Infanterie Corse"
+        regiments = {
+            infantry = { x = 0 y = 0 }
+            infantry = { x = 0 y = 1 }
+            infantry = { x = 0 y = 2 }
+            infantry = { x = 1 y = 0 }
+            infantry = { x = 1 y = 1 }
+            infantry = { x = 1 y = 2 }
+        }
+        support = {
+            artillery = { x = 0 y = 0 }
+        }
+    }
+    capital_scope = {
+        create_unit = {
+            division = "division_template = \"Infanterie Corse\" start_experience_factor = 0.2 start_equipment_factor = 1"
+            owner = COR
+            count = 2
+        }
+    }
+}
+
+# ==========================================================
+#  LEGION OF ST. GEORGE (FRR, if it gives its navy to Britain)
+#  8 elite divisions of 9 infantry + 2 artillery battalions,
+#  spawned in Brittany (state 14), or in the capital if FRR
+#  no longer holds Brittany.
+# ==========================================================
+FRA_spawn_legion_st_george = {
+    division_template = {
+        name = "Legion of St. George"
+        regiments = {
+            infantry = { x = 0 y = 0 }
+            infantry = { x = 0 y = 1 }
+            infantry = { x = 0 y = 2 }
+            infantry = { x = 0 y = 3 }
+            infantry = { x = 0 y = 4 }
+            infantry = { x = 1 y = 0 }
+            infantry = { x = 1 y = 1 }
+            infantry = { x = 1 y = 2 }
+            infantry = { x = 1 y = 3 }
+            artillery_brigade = { x = 2 y = 0 }
+            artillery_brigade = { x = 2 y = 1 }
+        }
+    }
+    if = {
+        limit = { 14 = { is_controlled_by = ROOT } }
+        14 = {
+            create_unit = {
+                # start_experience_factor = 1 -> elite (maximum experience)
+                division = "name = \"Legion of St. George\" division_template = \"Legion of St. George\" start_experience_factor = 1 start_equipment_factor = 1"
+                owner = FRR
+                count = 8
+            }
+        }
+    }
+    else = {
+        capital_scope = {
+            create_unit = {
+                division = "name = \"Legion of St. George\" division_template = \"Legion of St. George\" start_experience_factor = 1 start_equipment_factor = 1"
+                owner = FRR
+                count = 8
+            }
+        }
+    }
+}
+
+# ==========================================================
+#  SETUP OF EACH NEW COUNTRY
+#  (run inside that country, so "THIS" is FAC / FCM / FNS / FRR)
+#  Army sizes (France itself keeps its whole vanilla army):
+#     FAC  3 states x 4 inf + 3 art           = 15 divisions
+#     FCM  5 states x 3 inf + 3 art           = 18 divisions
+#     FNS  7 states x 2 inf + 3 art + 2 cav   = 19 divisions
+#     FRR  9 states x 2 inf + 3 art + 2 cav   = 23 divisions
+#          (plus any other European state FRR receives)
+# ==========================================================
+FRA_setup_FAC = {
+    inherit_technology = FRA
+    # Anarchists can't organize: -25% organization, -10% defence
+    add_ideas = FRA_cw_anarchist_disorder
+    # ...but their militias fight hard: +10% militia attack and defence
+    add_ideas = FRA_cw_anarchist_militias
+    set_politics = { ruling_party = communism elections_allowed = no }
+    set_popularities = { communism = 80 democratic = 10 fascism = 0 neutrality = 10 }
+
+    # Equipment to reinforce and replace losses
+    add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 6000 producer = FRA }
+    add_equipment_to_stockpile = { type = artillery_equipment_1 amount = 600 producer = FRA }
+    add_equipment_to_stockpile = { type = support_equipment_1 amount = 400 producer = FRA }
+
+    # Division templates come from the OOB file history/units/FAC_civil_war.txt
+    load_oob = "FAC_civil_war"
+
+    # 4 infantry divisions in every state it owns in Europe
+    # (so the army is spread along the front, not only in the capital)
+    every_owned_state = {
+        limit = { is_on_continent = europe }
+        create_unit = {
+                division = "division_template = \"Milice Anarchiste\" start_experience_factor = 0.3 start_equipment_factor = 0.9"
+                owner = FAC
+                count = 4
+            }
+    }
+    # Artillery-heavy divisions in the capital
+    capital_scope = {
+        create_unit = {
+                division = "division_template = \"Colonne Anarchiste\" start_experience_factor = 0.3 start_equipment_factor = 0.9"
+                owner = FAC
+                count = 3
+            }
+    }
+}
+
+FRA_setup_FCM = {
+    inherit_technology = FRA
+
+    set_politics = { ruling_party = communism elections_allowed = no }
+    set_popularities = { communism = 75 democratic = 10 fascism = 5 neutrality = 10 }
+
+    # Equipment to reinforce and replace losses
+    add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 7000 producer = FRA }
+    add_equipment_to_stockpile = { type = artillery_equipment_1 amount = 700 producer = FRA }
+    add_equipment_to_stockpile = { type = support_equipment_1 amount = 466 producer = FRA }
+
+    # Division templates come from the OOB file history/units/FCM_civil_war.txt
+    load_oob = "FCM_civil_war"
+
+    # 3 infantry divisions in every state it owns in Europe
+    # (so the army is spread along the front, not only in the capital)
+    every_owned_state = {
+        limit = { is_on_continent = europe }
+        create_unit = {
+                division = "division_template = \"Garde Communarde\" start_experience_factor = 0.3 start_equipment_factor = 0.9"
+                owner = FCM
+                count = 3
+            }
+    }
+    # Artillery-heavy divisions in the capital
+    capital_scope = {
+        create_unit = {
+                division = "division_template = \"Artillerie Rouge\" start_experience_factor = 0.3 start_equipment_factor = 0.9"
+                owner = FCM
+                count = 3
+            }
+    }
+}
+
+FRA_setup_FNS = {
+    inherit_technology = FRA
+    set_politics = { ruling_party = fascism elections_allowed = no }
+    set_popularities = { fascism = 75 neutrality = 15 democratic = 5 communism = 5 }
+
+    # Equipment to reinforce and replace losses
+    add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 8000 producer = FRA }
+    add_equipment_to_stockpile = { type = artillery_equipment_1 amount = 800 producer = FRA }
+    add_equipment_to_stockpile = { type = support_equipment_1 amount = 533 producer = FRA }
+
+    # Division templates come from the OOB file history/units/FNS_civil_war.txt
+    load_oob = "FNS_civil_war"
+
+    # 2 infantry divisions in every state it owns in Europe
+    # (so the army is spread along the front, not only in the capital)
+    every_owned_state = {
+        limit = { is_on_continent = europe }
+        create_unit = {
+                division = "division_template = \"Division Nationale\" start_experience_factor = 0.3 start_equipment_factor = 0.9"
+                owner = FNS
+                count = 2
+            }
+    }
+    # Artillery-heavy divisions in the capital
+    capital_scope = {
+        create_unit = {
+                division = "division_template = \"Division Nationale Lourde\" start_experience_factor = 0.3 start_equipment_factor = 0.9"
+                owner = FNS
+                count = 3
+            }
+    }
+    # Cavalry in the capital
+    capital_scope = {
+        create_unit = {
+            division = "division_template = \"Cavalerie Nationale\" start_experience_factor = 0.3 start_equipment_factor = 0.9"
+            owner = FNS
+            count = 2
+        }
+    }
+}
+
+FRA_setup_FRR = {
+    inherit_technology = FRA
+    set_politics = { ruling_party = democratic elections_allowed = yes }
+    set_popularities = { democratic = 70 neutrality = 15 fascism = 10 communism = 5 }
+
+    # Equipment to reinforce and replace losses
+    add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 10000 producer = FRA }
+    add_equipment_to_stockpile = { type = artillery_equipment_1 amount = 1000 producer = FRA }
+    add_equipment_to_stockpile = { type = support_equipment_1 amount = 666 producer = FRA }
+
+    # Division templates come from the OOB file history/units/FRR_civil_war.txt
+    load_oob = "FRR_civil_war"
+    # De Gaulle's 4th Armoured Division (FRA_army_effects.txt)
+    FRA_spawn_FRR_cdg_armour = yes
+
+    # 2 infantry divisions in every state it owns in Europe
+    # (so the army is spread along the front, not only in the capital)
+    every_owned_state = {
+        limit = { is_on_continent = europe }
+        create_unit = {
+                division = "division_template = \"Division Republicaine\" start_experience_factor = 0.3 start_equipment_factor = 0.9"
+                owner = FRR
+                count = 2
+            }
+    }
+    # Artillery-heavy divisions in the capital
+    capital_scope = {
+        create_unit = {
+                division = "division_template = \"Division Republicaine Lourde\" start_experience_factor = 0.3 start_equipment_factor = 0.9"
+                owner = FRR
+                count = 3
+            }
+    }
+    # Cavalry in the capital
+    capital_scope = {
+        create_unit = {
+            division = "division_template = \"Cavalerie Republicaine\" start_experience_factor = 0.3 start_equipment_factor = 0.9"
+            owner = FRR
+            count = 2
+        }
+    }
+}
+
+
+# ==========================================================
+#  WAR DECLARATIONS
+#  Loop over every French faction that exists (FRA, FAC, FNS,
+#  FCM, FRR). For each one, loop over every OTHER faction it is
+#  not yet at war with, and that other faction declares war.
+#  PREV = the country from the outer loop.
+#  Four sides -> six wars. Corsica (COR) is not on the list.
+# ==========================================================
+FRA_civil_war_declare_wars = {
+    every_country = {
+        limit = {
+            OR = { tag = FRA tag = FAC tag = FNS tag = FCM tag = FRR }
+        }
+        every_country = {
+            limit = {
+                OR = { tag = FRA tag = FAC tag = FNS tag = FCM tag = FRR }
+                NOT = { tag = PREV }
+                NOT = { has_war_with = PREV }
+            }
+            declare_war_on = { target = PREV type = annex_everything }
+        }
+    }
+}
+
+# ==========================================================
+#  CORSICA LOSES ITS CORE when France (or a civil war side) or
+#  Italy annexes it. Called from on_annex and from FRA_corsica.2.
+# ==========================================================
+FRA_corsica_strip_core = {
+    if = {
+        limit = {
+            1 = {
+                is_core_of = COR
+                owner = {
+                    OR = {
+                        original_tag = FRA
+                        tag = ITA
+                        tag = FAC
+                        tag = FNS
+                        tag = FCM
+                        tag = FRR
+                    }
+                }
+            }
+        }
+        1 = { remove_core_of = COR }
+    }
+}
+
+# Puts the Alsace (state 28) Maginot forts back at level 10
+# when the civil war ends (on_actions, civil war end).
+FRA_cw_restore_forts = {
+    28 = {
+        set_building_level = {
+            type = bunker
+            level = 10
+            instant_build = yes
+            province = { id = 678 id = 6529 id = 9503 id = 549 id = 3629 id = 11502 id = 9559 }
+        }
+    }
+}

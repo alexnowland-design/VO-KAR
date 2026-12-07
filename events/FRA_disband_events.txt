@@ -1,0 +1,47 @@
+############################################################
+#  FRANCE - NO DISBANDING BEFORE THE CIVIL WAR
+#  File: events/FRA_disband_events.txt
+#
+#  Fired by the weekly check in
+#  common/on_actions/FRA_civil_war_on_actions.txt when France
+#  has fewer divisions than before while at peace and still
+#  under "Waiting for the Storm" (FRA_no_training_before_cw).
+#  For each disbanded division it takes back what an infantry
+#  division returns: 10,000 manpower, 1,000 infantry equipment,
+#  100 support equipment and 100 artillery. So disbanding gives
+#  nothing to bank for the civil war.
+#  Stops for good when the idea is removed (civil war starts,
+#  or the Centre path averts it), the same trigger as the
+#  training block.
+############################################################
+
+add_namespace = FRA_disband
+
+country_event = {
+    id = FRA_disband.1
+    title = FRA_disband.1.t
+    desc = FRA_disband.1.desc
+    picture = GFX_report_event_generic_rally_1
+
+    is_triggered_only = yes
+
+    immediate = {
+        hidden_effect = {
+            while_loop_effect = {
+                limit = { check_variable = { FRA_div_lost > 0 } }
+                add_manpower = -10000
+                add_equipment_to_stockpile = { type = infantry_equipment amount = -1000 }
+                add_equipment_to_stockpile = { type = support_equipment amount = -100 }
+                add_equipment_to_stockpile = { type = artillery_equipment amount = -100 }
+                subtract_from_variable = { FRA_div_lost = 1 }
+            }
+            # The smaller army is the new base
+            set_variable = { FRA_div_base = FRA_div_now }
+        }
+    }
+
+    option = {
+        name = FRA_disband.1.a
+        custom_effect_tooltip = FRA_disband.1.tt
+    }
+}

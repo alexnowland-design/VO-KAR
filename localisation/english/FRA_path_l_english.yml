@@ -1,0 +1,10 @@
+﻿l_english:
+ FRA_path.1.t:0 "The Road Ahead"
+ FRA_path.1.d:0 "France stands at a crossroads. The path we choose now will define the nation for years to come."
+ FRA_path.1.a:0 "The path of the Left."
+ FRA_path.1.b:0 "The path of the Center."
+ FRA_path.1.c:0 "The path of the Right."
+
+ FRA_path_left:0 "Path of the Left"
+ FRA_path_center:0 "Path of the Center"
+ FRA_path_right:0 "Path of the Right"

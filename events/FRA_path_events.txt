@@ -1,0 +1,27 @@
+############################################################
+#  FRANCE - THE INCIDENT IN THE SOUTH
+#  File: events/FRA_path_events.txt
+#
+#  The ONLY popup of the civil war chain. Fired by select_effect
+#  the moment the focus "Political Violence" is SELECTED.
+#  Everything after it (demilitarization, unlocking the paths,
+#  the civil war) happens without popups.
+############################################################
+
+add_namespace = FRA_path
+
+country_event = {
+    id = FRA_path.1
+    title = FRA_path.1.t
+    desc = FRA_path.1.d
+    picture = GFX_report_event_generic_rally_1
+
+    # Only happens when something calls it (our focus).
+    is_triggered_only = yes
+
+    # One button only: the player just acknowledges it.
+    option = {
+        name = FRA_path.1.a
+        custom_effect_tooltip = FRA_path.1.a_tt
+    }
+}

@@ -1,0 +1,259 @@
+############################################################
+#  FRANCE - CIVIL WAR ON_ACTIONS
+#  File: common/on_actions/FRA_civil_war_on_actions.txt
+#
+#  An "on_action" runs automatically when something happens in
+#  the game. on_capitulation runs every time a country
+#  capitulates. In it:
+#     ROOT = the country that capitulated
+#     FROM = the country it capitulated to (the game's winner)
+#
+#  During the French civil war, a faction that capitulates to
+#  another faction is annexed by it at once. Its wars end with
+#  it, so no peace conference happens.
+############################################################
+
+on_actions = {
+    # Game start: France cannot train divisions until the civil war
+    on_startup = {
+        effect = {
+            # Battlefield Support (air grand doctrine) is removed from the
+            # game: any country that starts with it (e.g. Germany) gets
+            # Operational Integrity instead
+            every_country = {
+                limit = { has_doctrine = new_battlefield_support }
+                set_grand_doctrine = new_operational_integrity
+            }
+            FRA = {
+                add_ideas = FRA_no_training_before_cw
+                FRA_lock_starting_templates = yes
+                # Number of divisions at game start, for the disband check
+                set_variable = { FRA_div_base = num_divisions }
+            }
+        }
+    }
+
+    # Weekly disband check (only France, only while division
+    # training is still blocked, i.e. before the civil war or the
+    # Centre path). If France has fewer divisions than before and
+    # is not at war, it disbanded them: event FRA_disband.1 takes
+    # back what a disbanded division gives to the stockpile.
+    on_weekly = {
+        effect = {
+            # Foreign supporters send volunteers ONCE. As soon as their
+            # first volunteers are in France, they lose the volunteer
+            # spirit and the AI stops wanting to send more.
+            if = {
+                limit = {
+                    has_idea = FRA_cw_volunteers_for_france
+                    NOT = { has_country_flag = FRA_cw_volunteers_sent }
+                    any_country = {
+                        OR = { tag = FRA tag = FNS tag = FCM tag = FRR tag = FAC }
+                        has_volunteers_amount_from = { tag = ROOT count > 0 }
+                    }
+                }
+                set_country_flag = FRA_cw_volunteers_sent
+                remove_ideas = FRA_cw_volunteers_for_france
+                add_ai_strategy = { type = send_volunteers_desire id = "FRA" value = -1000 }
+                add_ai_strategy = { type = send_volunteers_desire id = "FNS" value = -1000 }
+                add_ai_strategy = { type = send_volunteers_desire id = "FCM" value = -1000 }
+                add_ai_strategy = { type = send_volunteers_desire id = "FRR" value = -1000 }
+                add_ai_strategy = { type = send_volunteers_desire id = "FAC" value = -1000 }
+            }
+            if = {
+                limit = {
+                    tag = FRA
+                    has_idea = FRA_no_training_before_cw
+                }
+                set_variable = { FRA_div_now = num_divisions }
+                if = {
+                    limit = {
+                        has_war = no
+                        check_variable = { FRA_div_now > 0 }
+                        check_variable = { FRA_div_now < FRA_div_base }
+                    }
+                    set_variable = { FRA_div_lost = FRA_div_base }
+                    subtract_from_variable = { FRA_div_lost = FRA_div_now }
+                    country_event = { id = FRA_disband.1 }
+                }
+                # New divisions from events or annexations raise the base
+                if = {
+                    limit = { check_variable = { FRA_div_now > FRA_div_base } }
+                    set_variable = { FRA_div_base = FRA_div_now }
+                }
+            }
+        }
+    }
+
+    # Corsica annexed by France or Italy: it loses its core
+    on_annex = {
+        effect = {
+            if = {
+                limit = { FROM = { tag = COR } }
+                FRA_corsica_strip_core = yes
+            }
+        }
+    }
+    on_capitulation = {
+        effect = {
+            if = {
+                limit = {
+                    has_global_flag = FRA_civil_war_active
+                    # the loser is a French faction
+                    OR = { tag = FRA tag = FAC tag = FNS tag = FCM tag = FRR }
+                    # the winner is a French faction too
+                    FROM = {
+                        OR = { tag = FRA tag = FAC tag = FNS tag = FCM tag = FRR }
+                    }
+                }
+                # The loser loses every core it has, so it can never be
+                # released again. Done BEFORE the annexation.
+                every_state = {
+                    limit = { is_core_of = ROOT }
+                    remove_core_of = ROOT
+                }
+
+                # Third Republic falls to the RIGHT (FNS, or France on the
+                # Path of the Right): its colonies secede as the French
+                # Colonial Administration and its generals join it.
+                # Not when it falls to FCM or to left France.
+                if = {
+                    limit = {
+                        tag = FRR
+                        FROM = {
+                            OR = {
+                                tag = FNS
+                                AND = { tag = FRA has_completed_focus = FRA_path_right }
+                            }
+                        }
+                    }
+                    FRA_create_FCA = yes
+                }
+                FROM = {
+                    annex_country = { target = ROOT transfer_troops = yes }
+                }
+
+                # Victory reward for the winner: +5% war support and
+                # +100k manpower (event FRA_cw.1)
+                FROM = { country_event = { id = FRA_cw.1 } }
+
+                # Was that the last enemy? If no other faction is left
+                # (apart from the winner and the one just annexed),
+                # the civil war is over: remove the shared spirit.
+                if = {
+                    limit = {
+                        NOT = {
+                            any_country = {
+                                OR = { tag = FRA tag = FAC tag = FNS tag = FCM tag = FRR }
+                                NOT = { tag = ROOT }
+                                NOT = { tag = FROM }
+                            }
+                        }
+                    }
+                    FROM = {
+                        remove_ideas = FRA_france_divided
+                        remove_ideas = FRA_cw_short_supply_lines
+                        remove_ideas = FRA_cw_call_for_volunteers
+                        remove_dynamic_modifier = { modifier = FRA_cw_territorial_losses }
+                    }
+                    # Supporters lose their volunteer spirit too
+                    every_country = {
+                        limit = { has_idea = FRA_cw_volunteers_for_france }
+                        remove_ideas = FRA_cw_volunteers_for_france
+                    }
+                    # The AI aggression spirit only lasts for the civil war
+                    every_country = {
+                        limit = { has_idea = FRA_ai_aggressive }
+                        remove_ideas = FRA_ai_aggressive
+                    }
+                    # The Alsace forts come back
+                    FRA_cw_restore_forts = yes
+                    clr_global_flag = FRA_civil_war_active
+                    # Remember who won. This unlocks the free decision
+                    # "Demand the Return of Corsica" for the winner.
+                    # The militias go home: delete every militia division
+                    # (disband = no -> no equipment or manpower returned)
+                    FROM = {
+                        delete_unit_template_and_units = {
+                            division_template = "Milice Populaire"
+                            disband = no
+                        }
+                    }
+                    FROM = {
+                        set_country_flag = FRA_civil_war_winner
+                        # the civil war battle spirits end with the war
+                        if = { limit = { has_idea = FRA_left_cw_time_is_now_idea } remove_ideas = FRA_left_cw_time_is_now_idea }
+                        if = { limit = { has_idea = FRA_left_cw_eradicate_anarchists_idea } remove_ideas = FRA_left_cw_eradicate_anarchists_idea }
+                        if = { limit = { has_idea = FRA_left_cw_out_with_the_old_idea } remove_ideas = FRA_left_cw_out_with_the_old_idea }
+                        if = { limit = { has_idea = FRA_left_cw_purge_nationalists_idea } remove_ideas = FRA_left_cw_purge_nationalists_idea }
+                        if = { limit = { has_idea = FRA_rs_cw_time_is_now_idea } remove_ideas = FRA_rs_cw_time_is_now_idea }
+                        if = { limit = { has_idea = FRA_rs_cw_crush_the_collective_idea } remove_ideas = FRA_rs_cw_crush_the_collective_idea }
+                        if = { limit = { has_idea = FRA_rs_cw_cure_mind_virus_idea } remove_ideas = FRA_rs_cw_cure_mind_virus_idea }
+                        if = { limit = { has_idea = FRA_rs_cw_decapitate_republic_idea } remove_ideas = FRA_rs_cw_decapitate_republic_idea }
+                        # hide the civil war arms focus
+                        mark_focus_tree_layout_dirty = yes
+                        save_global_event_target_as = FRA_cw_winner
+                        # Superevent for the side that won
+                        if = {
+                            limit = { OR = { tag = FCM AND = { tag = FRA has_completed_focus = FRA_path_left } } }
+                            FRA_superevent_commune_victory = yes
+                        }
+                        else_if = {
+                            limit = { OR = { tag = FNS AND = { tag = FRA has_completed_focus = FRA_path_right } } }
+                            FRA_superevent_national_victory = yes
+                        }
+                    }
+
+                    # The Commune or the National State won: +30% war
+                    # support (event FRA_cw.7)
+                    FROM = {
+                        if = {
+                            limit = { OR = { tag = FRA tag = FCM tag = FNS } }
+                            country_event = { id = FRA_cw.7 days = 1 }
+                        }
+                    }
+
+                    # A fascist winner that took the paramilitaries
+                    # must now hand Savoy (state 735) to Italy
+                    FROM = {
+                        if = {
+                            limit = {
+                                has_country_flag = FRA_fascist_paramilitaries
+                                country_exists = ITA
+                                735 = { is_owned_by = PREV }
+                            }
+                            country_event = { id = FRA_cw.6 days = 3 }
+                        }
+                    }
+
+                    # A Commune that promised decolonization must now
+                    # decide whether to keep its word (event FRA_cw.3)
+                    FROM = {
+                        if = {
+                            limit = { has_country_flag = FRA_promised_decolonization }
+                            country_event = { id = FRA_cw.3 days = 3 }
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    # Runs whenever a war starts between two countries.
+    # ROOT = the attacker, FROM = the defender.
+    # If France and Italy go to war, refresh France's focus tree so
+    # the hidden "war with Italy" branch appears right away.
+    on_war_relation_added = {
+        effect = {
+            if = {
+                limit = {
+                    OR = {
+                        AND = { tag = FRA FROM = { tag = ITA } }
+                        AND = { tag = ITA FROM = { tag = FRA } }
+                    }
+                }
+                FRA = { mark_focus_tree_layout_dirty = yes }
+            }
+        }
+    }
+}

@@ -1,0 +1,83 @@
+############################################################
+#  ORDER OF BATTLE (OOB) for FRR
+#  File: history/units/FRR_civil_war.txt
+#  Loaded by   load_oob = "FRR_civil_war"   when FRR is created.
+#
+#  Holds the division templates (the "designs").
+#  The divisions themselves are spawned by create_unit in
+#  FRA_civil_war_effects.txt, spread over FRR's states.
+#  Real OOB "units = { }" blocks need map province ids for
+#  every division, which is why they are not used here.
+############################################################
+
+# Line infantry: 7 infantry battalions + support artillery
+division_template = {
+    name = "Division Republicaine"
+    regiments = {
+        infantry = { x = 0 y = 0 }
+        infantry = { x = 0 y = 1 }
+        infantry = { x = 0 y = 2 }
+        infantry = { x = 1 y = 0 }
+        infantry = { x = 1 y = 1 }
+        infantry = { x = 1 y = 2 }
+        infantry = { x = 2 y = 0 }
+    }
+    support = {
+        artillery = { x = 0 y = 0 }
+    }
+}
+
+# Heavy infantry: 6 infantry + 2 artillery battalions
+division_template = {
+    name = "Division Republicaine Lourde"
+    regiments = {
+        infantry = { x = 0 y = 0 }
+        infantry = { x = 0 y = 1 }
+        infantry = { x = 0 y = 2 }
+        infantry = { x = 1 y = 0 }
+        infantry = { x = 1 y = 1 }
+        infantry = { x = 1 y = 2 }
+        artillery_brigade = { x = 2 y = 0 }
+        artillery_brigade = { x = 2 y = 1 }
+    }
+    support = {
+        artillery = { x = 0 y = 0 }
+    }
+}
+
+# Cavalry: 4 cavalry battalions, fast reserve
+division_template = {
+    name = "Cavalerie Republicaine"
+    regiments = {
+        cavalry = { x = 0 y = 0 }
+        cavalry = { x = 0 y = 1 }
+        cavalry = { x = 1 y = 0 }
+        cavalry = { x = 1 y = 1 }
+    }
+}
+
+# 4e Division Cuirassee (de Gaulle): 18-width light tank division,
+# 4 light tank + 5 motorized battalions
+division_template = {
+    name = "4e Division Cuirassee"
+    regiments = {
+        light_armor = { x = 0 y = 0 }
+        light_armor = { x = 0 y = 1 }
+        light_armor = { x = 0 y = 2 }
+        light_armor = { x = 0 y = 3 }
+        motorized = { x = 1 y = 0 }
+        motorized = { x = 1 y = 1 }
+        motorized = { x = 1 y = 2 }
+        motorized = { x = 1 y = 3 }
+        motorized = { x = 1 y = 4 }
+    }
+    support = {
+        light_tank_recon = { x = 0 y = 0 }
+        field_hospital = { x = 0 y = 1 }
+        anti_air = { x = 0 y = 2 }
+        logistics_company = { x = 0 y = 3 }
+        # MOTORIZED HEAVY WEAPONS COMPANY: unit id still unknown.
+        # Put it here once confirmed, e.g.
+        # <unit_id> = { x = 0 y = 4 }
+    }
+}

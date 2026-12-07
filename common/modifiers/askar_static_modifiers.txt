@@ -1,0 +1,11 @@
+SOV_askar_reorganized_departments = {
+	valid_relation_trigger = {
+		ROOT = {
+			is_subject = no
+		}
+	}
+	compliance_gain = 0.02
+	resistance_growth = -0.25
+	resistance_target = -0.1
+	local_factories = 0.1
+}

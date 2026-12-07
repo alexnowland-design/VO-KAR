@@ -1,0 +1,192 @@
+add_namespace = hosttool
+news_event = {
+	id = hosttool.1
+	title = "HostTool"
+	desc = " [From.Getname] gave [Root.cheat_selected] to [From.From.Owner.Getname]"
+	picture = TF2Rus
+	major = yes
+	is_triggered_only = yes
+	option = {
+		name = "OK..."
+		clear_variable=this.selected_cheat
+		clear_variable=this.target_country
+	}
+}
+news_event = {
+	id = hosttool.2
+	title = "HostTool"
+	desc = " [From.Getname] annexed [?EVENT_Hosttool_marked_states] states to [From.From.Owner.Getname]"
+	picture = TF2Rus
+	major = yes
+	is_triggered_only = yes
+	option = {
+		name = "OK..."
+		clear_variable=this.target_country
+		clear_variable = EVENT_Hosttool_marked_states
+	}
+}
+news_event = {
+	id = hosttool.3
+	title = "Host Tool"
+	desc = " [From.Getname] annexed a country to [From.From.From.Owner.Getname]"
+	picture = TF2Rus
+	major = yes
+	is_triggered_only = yes
+	option = {
+		name = "OK..."
+		clear_variable=this.target_country
+	}
+}
+news_event = {
+	id = hosttool.4
+	title = "Host Tool"
+	desc = " [From.Getname] cored [?EVENT_Hosttool_marked_states] states to [From.From.Owner.Getname]"
+	picture = TF2Rus
+	major = yes
+	is_triggered_only = yes
+	option = {
+		name = "OK..."
+		clear_variable=this.target_country
+		clear_variable = EVENT_Hosttool_marked_states
+	}
+}
+news_event = {
+	id = hosttool.5
+	title = "Host Tool"
+	desc = " [From.Getname] moved [From.From.From.Owner.Getname] to Observer mode"
+	picture = TF2Rus
+	major = yes
+	is_triggered_only = yes
+	option = {
+		name = "OK..."
+		clear_variable=this.target_country
+	}
+}
+news_event = {
+	id = hosttool.6
+	title = "Host Tool"
+	desc = " [From.Getname] puppeted a country to [From.From.From.Owner.Getname]"
+	picture = TF2Rus
+	major = yes
+	is_triggered_only = yes
+	option = {
+		name = "OK..."
+		clear_variable=this.target_country
+	}
+}
+news_event = {
+	id = hosttool.7
+	title = "Host Tool"
+	desc = " [From.Getname] set [From.From.From.owner.Getname] free"
+	picture = TF2Rus
+	major = yes
+	is_triggered_only = yes
+	option = {
+		name = "OK..."
+		clear_variable=this.target_country
+	}
+}
+news_event = {
+	id = hosttool.8
+	title = "Host Tool"
+	desc = " [From.Getname] removed [?EVENT_Hosttool_marked_states] cores from [From.From.Owner.Getname]"
+	picture = TF2Rus
+	major = yes
+	is_triggered_only = yes
+	option = {
+		name = "OK..."
+		clear_variable=this.target_country
+		clear_variable = EVENT_Hosttool_marked_states
+	}
+}
+news_event = {
+	id = hosttool.9
+	title = "Host Tool"
+	desc = " [From.Getname] has given the Host Tool to [From.From.Owner.Getname]"
+	picture = TF2Rus
+	major = yes
+	is_triggered_only = yes
+	option = {
+		name = "OK..."
+		clear_variable=this.target_country
+	}
+}
+
+news_event = {
+	id = hosttool.10
+	title = "Host Tool"
+	desc = " [From.Getname] has given Pregrinds to [From.From.Owner.Getname]"
+	picture = TF2Rus
+	major = yes
+	is_triggered_only = yes
+	option = {
+		name = "OK..."
+		clear_variable=this.target_country
+	}
+}
+
+news_event = {
+	id = hosttool.11
+	title = "Host Tool"
+	desc = " [From.Getname] has given Command Power Spirit to [From.From.Owner.Getname]"
+	picture = TF2Rus
+	major = yes
+	is_triggered_only = yes
+	option = {
+		name = "OK..."
+		clear_variable=this.target_country
+	}
+}
+
+news_event = {
+	id = hosttool.12
+	title = "Host Tool"
+	desc = " [From.Getname] has removed Command Power Spirit from [From.From.Owner.Getname]"
+	picture = TF2Rus
+	major = yes
+	is_triggered_only = yes
+	option = {
+		name = "OK..."
+		clear_variable=this.target_country
+	}
+}
+
+news_event = {
+	id = hosttool.13
+	title = "Host Tool"
+	desc = " [From.Getname] increased compliance in [?EVENT_Hosttool_marked_states] states to [From.From.Owner.Getname]"
+	picture = TF2Rus
+	major = yes
+	is_triggered_only = yes
+	option = {
+		name = "OK..."
+		clear_variable=this.target_country
+		clear_variable = EVENT_Hosttool_marked_states
+	}
+}
+
+news_event = {
+	id = hosttool.14
+	title = "Host Tool"
+	desc = " [From.Getname] has given Vols Cap Spirit to [From.From.Owner.Getname]"
+	picture = TF2Rus
+	major = yes
+	is_triggered_only = yes
+	option = {
+		name = "OK..."
+		clear_variable=this.target_country
+	}
+}
+
+news_event = {
+	id = hosttool.15
+	title = "Host Tool"
+	desc = " [From.Getname] has removed Vols Cap Spirit from [From.From.Owner.Getname]"
+	picture = TF2Rus
+	major = yes
+	is_triggered_only = yes
+	option = {
+		name = "OK..."
+		clear_variable=this.target_country
+	}
+}

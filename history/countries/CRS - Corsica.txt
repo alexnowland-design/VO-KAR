@@ -1,0 +1,28 @@
+# History file: the starting setup of the country.
+# Corsica does not exist at game start; it appears when France splits.
+capital = 1
+
+set_research_slots = 2
+set_stability = 0.6
+set_war_support = 0.2
+
+set_politics = {
+    ruling_party = neutrality
+    last_election = "1932.5.1"
+    election_frequency = 48
+    elections_allowed = no
+}
+set_popularities = {
+    democratic = 20
+    fascism = 5
+    communism = 5
+    neutrality = 70
+}
+
+create_country_leader = {
+    name = "Petru Rocca"
+    desc = ""
+    expire = "1965.1.1"
+    ideology = despotism
+    traits = { }
+}

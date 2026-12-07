@@ -1,0 +1,76 @@
+############################################################
+#  FRANCE - THE ROAD OF THE NATIONAL STATE
+#  File: events/FRA_rightsel_events.txt
+#  Fired by the focus "The National State Endures" after the
+#  civil war was won on the Path of the Right. The choice sets
+#  the leader, the look of the country and a flag that makes
+#  that road's focus branches visible:
+#     FRA_monarchist_path  (Maurras, Kingdom of France)
+#     FRA_fascist_path     (Bucard, French National State)
+############################################################
+
+add_namespace = FRA_rightsel
+
+country_event = {
+    id = FRA_rightsel.1
+    title = FRA_rightsel.1.t
+    desc = FRA_rightsel.1.desc
+    picture = GFX_report_event_generic_rally_1
+    is_triggered_only = yes
+
+    # The Monarchy: Charles Maurras
+    option = {
+        name = FRA_rightsel.1.a
+        ai_chance = {
+            factor = 25
+            modifier = { factor = 1000 has_game_rule = { rule = FRA_ai_behavior option = MONARCHIST } }
+            modifier = { factor = 0 OR = { has_game_rule = { rule = FRA_ai_behavior option = FASCIST } } }
+        }
+        set_cosmetic_tag = FRA_Kingdom_of_France
+        set_party_name = {
+            ideology = neutrality
+            long_name = FRA_action_francaise_party_long
+            name = FRA_action_francaise_party
+        }
+        set_politics = {
+            ruling_party = neutrality
+            elections_allowed = no
+        }
+        set_popularities = { neutrality = 70 fascism = 20 democratic = 5 communism = 5 }
+        create_country_leader = {
+            name = "Charles Maurras"
+            picture = "gfx/leaders/FRA/portrait_FRA_charles_maurras.dds"
+            desc = ""
+            expire = "1965.1.1"
+            ideology = autocratic_monarchy
+            traits = { }
+        }
+        set_country_flag = FRA_monarchist_path
+        mark_focus_tree_layout_dirty = yes
+    }
+
+    # Fascism: Marcel Bucard
+    option = {
+        name = FRA_rightsel.1.b
+        ai_chance = {
+            factor = 25
+            modifier = { factor = 1000 has_game_rule = { rule = FRA_ai_behavior option = FASCIST } }
+            modifier = { factor = 0 OR = { has_game_rule = { rule = FRA_ai_behavior option = MONARCHIST } } }
+        }
+        set_cosmetic_tag = FRA_French_State_Fascist
+        set_politics = {
+            ruling_party = fascism
+            elections_allowed = no
+        }
+        create_country_leader = {
+            name = "Marcel Bucard"
+            picture = "gfx/leaders/FRA/portrait_FRA_marcel_bucard.dds"
+            desc = ""
+            expire = "1965.1.1"
+            ideology = fascism_ideology
+            traits = { }
+        }
+        set_country_flag = FRA_fascist_path
+        mark_focus_tree_layout_dirty = yes
+    }
+}

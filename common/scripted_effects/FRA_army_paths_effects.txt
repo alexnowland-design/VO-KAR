@@ -1,0 +1,46 @@
+############################################################
+#  ARMY BRANCHES OF THE OTHER PATHS - stacking spirit refresh
+#  File: common/scripted_effects/FRA_army_paths_effects.txt
+############################################################
+
+FRA_st_army_refresh = {
+    if = {
+        limit = { NOT = { has_dynamic_modifier = { modifier = FRA_st_army } } }
+        add_dynamic_modifier = { modifier = FRA_st_army }
+    }
+}
+
+FRA_tr_army_refresh = {
+    if = {
+        limit = { NOT = { has_dynamic_modifier = { modifier = FRA_tr_army } } }
+        add_dynamic_modifier = { modifier = FRA_tr_army }
+    }
+}
+
+FRA_in_army_refresh = {
+    if = {
+        limit = { NOT = { has_dynamic_modifier = { modifier = FRA_in_army } } }
+        add_dynamic_modifier = { modifier = FRA_in_army }
+    }
+}
+
+FRA_fa_army_refresh = {
+    if = {
+        limit = { NOT = { has_dynamic_modifier = { modifier = FRA_fa_army } } }
+        add_dynamic_modifier = { modifier = FRA_fa_army }
+    }
+}
+
+FRA_mo_army_refresh = {
+    if = {
+        limit = { NOT = { has_dynamic_modifier = { modifier = FRA_mo_army } } }
+        add_dynamic_modifier = { modifier = FRA_mo_army }
+    }
+}
+
+FRA_ce_army_refresh = {
+    if = {
+        limit = { NOT = { has_dynamic_modifier = { modifier = FRA_ce_army } } }
+        add_dynamic_modifier = { modifier = FRA_ce_army }
+    }
+}

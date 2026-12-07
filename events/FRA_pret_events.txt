@@ -1,0 +1,23 @@
+############################################################
+#  PRET AU MARIAGE - quarterly step
+#  File: events/FRA_pret_events.txt
+#  Hidden. Every 90 days the Full Employment penalty of
+#  "Pret au mariage" shrinks by 5%, until it becomes a buff.
+############################################################
+
+add_namespace = FRA_pret
+
+country_event = {
+    id = FRA_pret.1
+    hidden = yes
+    is_triggered_only = yes
+
+    immediate = {
+        FRA_pret_step = yes
+        # Keep going until the final version is reached
+        if = {
+            limit = { NOT = { has_idea = FRA_pret_au_mariage_final } }
+            country_event = { id = FRA_pret.1 days = 90 }
+        }
+    }
+}

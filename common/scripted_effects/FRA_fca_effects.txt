@@ -1,0 +1,69 @@
+############################################################
+#  FRENCH COLONIAL ADMINISTRATION (FCA)
+#  File: common/scripted_effects/FRA_fca_effects.txt
+#
+#  Run in the on_capitulation of the civil war, scope = FRR
+#  (the Third Republic that just capitulated), only when it
+#  capitulated to the right: FNS, or France on the Path of
+#  the Right. Not when it capitulates to FCM or left France.
+#  The colonies (every FRR state outside Europe) secede and
+#  form FCA. FCA gets no cores. All FRR generals join FCA.
+############################################################
+
+FRA_create_FCA = {
+    # Colonies secede. transfer_state creates FCA if needed.
+    every_owned_state = {
+        limit = { NOT = { is_on_continent = europe } }
+        FCA = { transfer_state = PREV }
+    }
+    if = {
+        limit = { country_exists = FCA }
+        # All FRR generals and admirals go over to FCA
+        every_unit_leader = { set_nationality = FCA }
+        FCA = {
+            inherit_technology = FRR
+            set_politics = { ruling_party = neutrality elections_allowed = no }
+            set_popularities = { neutrality = 70 democratic = 20 fascism = 5 communism = 5 }
+            create_country_leader = {
+                name = "Charles de Gaulle"
+                picture = "gfx/leaders/FRA/Portrait_France_Charles_De_Gaulle.dds"
+                desc = ""
+                expire = "1970.1.1"
+                ideology = despotism
+                traits = { }
+            }
+            add_ideas = FCA_colonial_administration
+            # A small, poor colonial army: 3 under-equipped 6-battalion
+            # infantry divisions in the capital and 1 in 4 other states
+            division_template = {
+                name = "Troupes Coloniales"
+                priority = 0
+                regiments = {
+                    infantry = { x = 0 y = 0 }
+                    infantry = { x = 0 y = 1 }
+                    infantry = { x = 0 y = 2 }
+                    infantry = { x = 1 y = 0 }
+                    infantry = { x = 1 y = 1 }
+                    infantry = { x = 1 y = 2 }
+                }
+            }
+            add_equipment_to_stockpile = { type = infantry_equipment_0 amount = 1500 producer = FRA }
+            capital_scope = { create_unit = { division = "division_template = \"Troupes Coloniales\" start_experience_factor = 0.05 start_equipment_factor = 0.4" owner = FCA count = 3 } }
+            every_owned_state = {
+                limit = { NOT = { is_capital = yes } }
+                random_select_amount = 4
+                create_unit = { division = "division_template = \"Troupes Coloniales\" start_experience_factor = 0.05 start_equipment_factor = 0.4" owner = FCA count = 1 }
+            }
+            # Capital in Algiers if FCA holds it
+            if = {
+                limit = { 459 = { is_owned_by = FCA } }
+                set_capital = { state = 459 }
+            }
+        }
+        # Tell the world
+        every_country = {
+            limit = { is_ai = no }
+            country_event = { id = FRA_fca.1 }
+        }
+    }
+}

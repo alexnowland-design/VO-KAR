@@ -1,0 +1,61 @@
+leader_traits = {
+	STR_Chad_1 = {
+		political_power_factor = 0.25
+		economy_cost_factor = -0.25
+	
+	}
+	
+	STR_Chad_2 = {
+		conscription_factor = 0.1
+		fascism_drift = 0.1
+		justify_war_goal_time = -0.75
+	
+	}
+	
+	JAP_askar_meiji_successor = {
+		production_speed_infrastructure_factor = 0.15
+		production_speed_rail_way_factor = 0.25
+		production_speed_buildings_factor = 0.05
+		research_speed_factor = 0.02
+	}
+	
+	JAP_askar_rikken_seiyukai_leader = {
+		random = no
+		sprite = 13
+
+		democratic_drift = 0.05
+		war_support_factor = 0.05
+		political_power_factor = 0.05
+		production_speed_arms_factory_factor = 0.05
+		max_command_power = 25
+		command_power_gain = 0.1
+		
+	}
+
+	JAP_askar_ldp_leader = {
+		random = no
+		sprite = 13
+
+		democratic_drift = 0.1
+		war_support_factor = 0.1
+		political_power_factor = 0.1
+		production_speed_arms_factory_factor = 0.05
+		max_command_power = 50
+		command_power_gain = 0.2
+		
+	}
+	
+	FIN_askar_sotamarsalkka_improved = {
+		random = no
+		conscription = 0.02
+		war_support_factor = 0.1
+		stability_factor = -0.05
+		defensive_war_stability_factor = 0.2
+		command_power_gain = 0.25
+		mobilization_speed = 1
+	}
+
+
+
+
+}

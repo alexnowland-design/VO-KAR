@@ -1,0 +1,112 @@
+############################################################
+#  IBERIA - effects for the Western European Hegemony focuses
+#  File: common/scripted_effects/FRA_iberia_effects.txt
+############################################################
+
+# Removes the Spanish "Unplanned Offensive" province modifier
+# from every Spanish state
+FRA_remove_unplanned_offensive = {
+    every_state = {
+        limit = {
+            OR = {
+                has_state_flag = SPR_unplanned_offensive_flag
+                has_dynamic_modifier = { modifier = unplanned_offensive }
+            }
+        }
+        clr_state_flag = SPR_unplanned_offensive_flag
+        remove_dynamic_modifier = { modifier = unplanned_offensive }
+    }
+}
+
+# Scope: the Iberian country (UOI, or POUM Spain).
+# Cores on every mainland Spanish and Portuguese state and Gibraltar.
+FRA_iberia_add_cores = {
+    every_state = {
+        limit = {
+            is_on_continent = europe
+            OR = { is_core_of = SPR is_core_of = POR }
+        }
+        add_core_of = PREV
+    }
+    118 = { add_core_of = PREV }   # Gibraltar
+}
+
+# Scope: France, after the decision "Proclaim the Iberian Union".
+FRA_create_iberian_union = {
+    # UOI gets its cores first, then France hands over every
+    # state it owns that is now an Iberian core
+    every_state = {
+        limit = {
+            is_on_continent = europe
+            OR = { is_core_of = SPR is_core_of = POR }
+        }
+        add_core_of = UOI
+    }
+    118 = { add_core_of = UOI }
+    every_owned_state = {
+        limit = { is_core_of = UOI }
+        UOI = { transfer_state = PREV }
+    }
+    if = {
+        limit = { country_exists = UOI }
+        UOI = {
+            FRA_puppet_inherit_from_france = yes
+            set_politics = { ruling_party = communism elections_allowed = no }
+            set_popularities = { communism = 80 democratic = 10 neutrality = 5 fascism = 5 }
+            create_country_leader = {
+                name = "Julián Gorkin"
+                desc = "POLITICS_JULIAN_GORKIN_DESC"
+                picture = "GFX_portrait_SPR_julian_gorkin"
+                expire = "1965.1.1"
+                ideology = marxism
+                traits = { }
+            }
+            add_ideas = UOI_iberian_communism
+            if = { limit = { 41 = { is_owned_by = UOI } } set_capital = { state = 41 } }
+            save_global_event_target_as = FRA_iberian_state
+        }
+        set_global_flag = FRA_iberian_state_exists
+        # The POUM leaders go to the Iberian Union
+    if = {
+        limit = { any_country = { has_character = SPR_andres_nin NOT = { tag = UOI } } }
+        every_country = { limit = { has_character = SPR_andres_nin NOT = { tag = UOI } } SPR_andres_nin = { set_nationality = UOI } }
+    }
+    else_if = {
+        limit = { NOT = { UOI = { has_character = SPR_andres_nin } } }
+        UOI = { recruit_character = SPR_andres_nin }
+    }
+    if = {
+        limit = { any_country = { has_character = SPR_alberto_bayo NOT = { tag = UOI } } }
+        every_country = { limit = { has_character = SPR_alberto_bayo NOT = { tag = UOI } } SPR_alberto_bayo = { set_nationality = UOI } }
+    }
+    else_if = {
+        limit = { NOT = { UOI = { has_character = SPR_alberto_bayo } } }
+        UOI = { recruit_character = SPR_alberto_bayo }
+    }
+    if = {
+        limit = { any_country = { has_character = SPR_joakin_egia_unzueta NOT = { tag = UOI } } }
+        every_country = { limit = { has_character = SPR_joakin_egia_unzueta NOT = { tag = UOI } } SPR_joakin_egia_unzueta = { set_nationality = UOI } }
+    }
+    else_if = {
+        limit = { NOT = { UOI = { has_character = SPR_joakin_egia_unzueta } } }
+        UOI = { recruit_character = SPR_joakin_egia_unzueta }
+    }
+    if = {
+        limit = { any_country = { has_character = SPR_jose_rovira NOT = { tag = UOI } } }
+        every_country = { limit = { has_character = SPR_jose_rovira NOT = { tag = UOI } } SPR_jose_rovira = { set_nationality = UOI } }
+    }
+    else_if = {
+        limit = { NOT = { UOI = { has_character = SPR_jose_rovira } } }
+        UOI = { recruit_character = SPR_jose_rovira }
+    }
+    if = {
+        limit = { any_country = { has_character = SPR_carmel_rosa_baserba NOT = { tag = UOI } } }
+        every_country = { limit = { has_character = SPR_carmel_rosa_baserba NOT = { tag = UOI } } SPR_carmel_rosa_baserba = { set_nationality = UOI } }
+    }
+    else_if = {
+        limit = { NOT = { UOI = { has_character = SPR_carmel_rosa_baserba } } }
+        UOI = { recruit_character = SPR_carmel_rosa_baserba }
+    }
+        set_autonomy = { target = UOI autonomy_state = autonomy_integrated_puppet }
+    }
+}

@@ -1,0 +1,171 @@
+############################################################
+#  FRANCE - ARMY WIPE AND NEW CIVIL WAR ARMIES
+#  File: common/scripted_effects/FRA_army_effects.txt
+#
+#  FRA_cw_wipe_army   : run by the path focus. Deletes every French
+#                       division and empties the land equipment
+#                       stockpile. One day later the civil war
+#                       starts (event FRA_split.1).
+#  FRA_spawn_left_army : France on the Path of the Left (the Commune)
+#     38 line infantry (trained), 6 shock divisions (experienced),
+#     4 light tank divisions             = 48 divisions
+#  FRA_spawn_right_army: France on the Path of the Right
+#     31 line infantry (trained), 4 shock divisions (experienced),
+#     2 light tank divisions             = 37 divisions
+#
+#  start_experience_factor: 0 = green, 1 = maximum experience.
+#     0.3 = "trained, level 2"   0.6 = "experienced"
+#  start_equipment_factor = 1 -> divisions spawn fully equipped.
+############################################################
+
+FRA_cw_wipe_army = {
+    # Deletes every land division France has.
+    delete_unit = { }
+
+    # Empty the land equipment stockpile. A negative amount
+    # removes equipment; the game cannot go below zero.
+    add_equipment_to_stockpile = { type = infantry_equipment amount = -999999 }
+    add_equipment_to_stockpile = { type = support_equipment amount = -999999 }
+    add_equipment_to_stockpile = { type = artillery_equipment amount = -999999 }
+    add_equipment_to_stockpile = { type = anti_tank_equipment amount = -999999 }
+    add_equipment_to_stockpile = { type = anti_air_equipment amount = -999999 }
+    add_equipment_to_stockpile = { type = motorized_equipment amount = -999999 }
+    add_equipment_to_stockpile = { type = mechanized_equipment amount = -999999 }
+    add_equipment_to_stockpile = { type = armored_car_equipment amount = -999999 }
+    add_equipment_to_stockpile = { type = light_tank_chassis amount = -999999 }
+    add_equipment_to_stockpile = { type = medium_tank_chassis amount = -999999 }
+    add_equipment_to_stockpile = { type = heavy_tank_chassis amount = -999999 }
+    add_equipment_to_stockpile = { type = rocket_artillery_equipment amount = -999999 }
+    add_equipment_to_stockpile = { type = infantry_equipment_0 amount = -999999 }
+    add_equipment_to_stockpile = { type = infantry_equipment_1 amount = -999999 }
+    add_equipment_to_stockpile = { type = infantry_equipment_2 amount = -999999 }
+    add_equipment_to_stockpile = { type = infantry_equipment_3 amount = -999999 }
+    add_equipment_to_stockpile = { type = support_equipment_1 amount = -999999 }
+    add_equipment_to_stockpile = { type = artillery_equipment_1 amount = -999999 }
+    add_equipment_to_stockpile = { type = artillery_equipment_2 amount = -999999 }
+    add_equipment_to_stockpile = { type = artillery_equipment_3 amount = -999999 }
+    add_equipment_to_stockpile = { type = anti_tank_equipment_1 amount = -999999 }
+    add_equipment_to_stockpile = { type = anti_tank_equipment_2 amount = -999999 }
+    add_equipment_to_stockpile = { type = anti_tank_equipment_3 amount = -999999 }
+    add_equipment_to_stockpile = { type = anti_air_equipment_1 amount = -999999 }
+    add_equipment_to_stockpile = { type = anti_air_equipment_2 amount = -999999 }
+    add_equipment_to_stockpile = { type = anti_air_equipment_3 amount = -999999 }
+    add_equipment_to_stockpile = { type = motorized_equipment_1 amount = -999999 }
+    add_equipment_to_stockpile = { type = mechanized_equipment_1 amount = -999999 }
+    add_equipment_to_stockpile = { type = light_tank_chassis_0 amount = -999999 }
+    add_equipment_to_stockpile = { type = light_tank_chassis_1 amount = -999999 }
+    add_equipment_to_stockpile = { type = light_tank_chassis_2 amount = -999999 }
+    add_equipment_to_stockpile = { type = medium_tank_chassis_0 amount = -999999 }
+    add_equipment_to_stockpile = { type = medium_tank_chassis_1 amount = -999999 }
+}
+
+FRA_spawn_left_army = {
+    load_oob = "FRA_cw_left"
+    # 38 line infantry divisions, spread over the Commune's states
+    if = {
+        limit = { 16 = { is_owned_by = ROOT } }
+        16 = { create_unit = { division = "division_template = \"Division d'Infanterie Rouge\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = FRA count = 8 } }
+    }
+    else = {
+        capital_scope = { create_unit = { division = "division_template = \"Division d'Infanterie Rouge\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = FRA count = 8 } }
+    }
+    if = {
+        limit = { 18 = { is_owned_by = ROOT } }
+        18 = { create_unit = { division = "division_template = \"Division d'Infanterie Rouge\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = FRA count = 8 } }
+    }
+    else = {
+        capital_scope = { create_unit = { division = "division_template = \"Division d'Infanterie Rouge\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = FRA count = 8 } }
+    }
+    if = {
+        limit = { 785 = { is_owned_by = ROOT } }
+        785 = { create_unit = { division = "division_template = \"Division d'Infanterie Rouge\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = FRA count = 8 } }
+    }
+    else = {
+        capital_scope = { create_unit = { division = "division_template = \"Division d'Infanterie Rouge\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = FRA count = 8 } }
+    }
+    if = {
+        limit = { 29 = { is_owned_by = ROOT } }
+        29 = { create_unit = { division = "division_template = \"Division d'Infanterie Rouge\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = FRA count = 7 } }
+    }
+    else = {
+        capital_scope = { create_unit = { division = "division_template = \"Division d'Infanterie Rouge\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = FRA count = 7 } }
+    }
+    if = {
+        limit = { 15 = { is_owned_by = ROOT } }
+        15 = { create_unit = { division = "division_template = \"Division d'Infanterie Rouge\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = FRA count = 7 } }
+    }
+    else = {
+        capital_scope = { create_unit = { division = "division_template = \"Division d'Infanterie Rouge\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = FRA count = 7 } }
+    }
+    # 6 shock divisions and 4 light tank divisions in the capital
+    capital_scope = { create_unit = { division = "division_template = \"Division de Choc Rouge\" start_experience_factor = 0.6 start_equipment_factor = 1" owner = FRA count = 6 } }
+    capital_scope = { create_unit = { division = "division_template = \"Division Blindee Rouge\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = FRA count = 4 } }
+}
+
+FRA_spawn_right_army = {
+    load_oob = "FRA_cw_right"
+    # 31 line infantry divisions, spread over the National State's states
+    if = {
+        limit = { 21 = { is_owned_by = ROOT } }
+        21 = { create_unit = { division = "division_template = \"Division d'Infanterie de l'Etat\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = FRA count = 5 } }
+    }
+    else = {
+        capital_scope = { create_unit = { division = "division_template = \"Division d'Infanterie de l'Etat\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = FRA count = 5 } }
+    }
+    if = {
+        limit = { 851 = { is_owned_by = ROOT } }
+        851 = { create_unit = { division = "division_template = \"Division d'Infanterie de l'Etat\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = FRA count = 5 } }
+    }
+    else = {
+        capital_scope = { create_unit = { division = "division_template = \"Division d'Infanterie de l'Etat\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = FRA count = 5 } }
+    }
+    if = {
+        limit = { 735 = { is_owned_by = ROOT } }
+        735 = { create_unit = { division = "division_template = \"Division d'Infanterie de l'Etat\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = FRA count = 5 } }
+    }
+    else = {
+        capital_scope = { create_unit = { division = "division_template = \"Division d'Infanterie de l'Etat\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = FRA count = 5 } }
+    }
+    if = {
+        limit = { 32 = { is_owned_by = ROOT } }
+        32 = { create_unit = { division = "division_template = \"Division d'Infanterie de l'Etat\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = FRA count = 4 } }
+    }
+    else = {
+        capital_scope = { create_unit = { division = "division_template = \"Division d'Infanterie de l'Etat\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = FRA count = 4 } }
+    }
+    if = {
+        limit = { 20 = { is_owned_by = ROOT } }
+        20 = { create_unit = { division = "division_template = \"Division d'Infanterie de l'Etat\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = FRA count = 4 } }
+    }
+    else = {
+        capital_scope = { create_unit = { division = "division_template = \"Division d'Infanterie de l'Etat\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = FRA count = 4 } }
+    }
+    if = {
+        limit = { 17 = { is_owned_by = ROOT } }
+        17 = { create_unit = { division = "division_template = \"Division d'Infanterie de l'Etat\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = FRA count = 4 } }
+    }
+    else = {
+        capital_scope = { create_unit = { division = "division_template = \"Division d'Infanterie de l'Etat\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = FRA count = 4 } }
+    }
+    if = {
+        limit = { 28 = { is_owned_by = ROOT } }
+        28 = { create_unit = { division = "division_template = \"Division d'Infanterie de l'Etat\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = FRA count = 4 } }
+    }
+    else = {
+        capital_scope = { create_unit = { division = "division_template = \"Division d'Infanterie de l'Etat\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = FRA count = 4 } }
+    }
+    # 4 shock divisions and 2 light tank divisions in the capital
+    capital_scope = { create_unit = { division = "division_template = \"Division de Choc de l'Etat\" start_experience_factor = 0.6 start_equipment_factor = 1" owner = FRA count = 4 } }
+    capital_scope = { create_unit = { division = "division_template = \"Division Legere Blindee\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = FRA count = 2 } }
+}
+
+# FRR: de Gaulle's 4th Armoured Division, fully equipped, in the capital
+FRA_spawn_FRR_cdg_armour = {
+    capital_scope = {
+        create_unit = {
+            division = "name = \"4e Division Cuirassee (de Gaulle)\" division_template = \"4e Division Cuirassee\" start_experience_factor = 0.3 start_equipment_factor = 1"
+            owner = FRR
+            count = 1
+        }
+    }
+}

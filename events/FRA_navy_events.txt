@@ -1,0 +1,102 @@
+############################################################
+#  FRANCE - THE FATE OF THE FLEET
+#  File: events/FRA_navy_events.txt
+#
+#  FRA_navy.1  FRR: Britain wants the French navy
+#  FRA_navy.2  ENG: FRR accepted, the fleet arrives
+#  FRA_navy.3  NEWS (everyone): the British sink the French fleet
+############################################################
+
+add_namespace = FRA_navy
+
+# ----------------------------------------------------------
+#  Britain's offer to the Third Republic
+# ----------------------------------------------------------
+country_event = {
+    id = FRA_navy.1
+    title = FRA_navy.1.t
+    desc = FRA_navy.1.d
+    picture = GFX_report_event_generic_rally_1
+    is_triggered_only = yes
+
+    trigger = {
+        has_global_flag = FRA_civil_war_active
+        country_exists = ENG
+    }
+
+    # Accept: navy to Britain, the Legion of St. George for us
+    option = {
+        name = FRA_navy.1.a
+        transfer_navy = { target = ENG }
+        FRA_spawn_legion_st_george = yes
+        ENG = { country_event = { id = FRA_navy.2 } }
+        ai_chance = { factor = 60 }
+    }
+
+    # Refuse: the Royal Navy sinks the fleet
+    option = {
+        name = FRA_navy.1.b
+        custom_effect_tooltip = FRA_navy.1.b_tt
+        hidden_effect = {
+            # Deletes the ships outright: no battle is fought.
+            # (The news event calls it a British attack.)
+            # Every ship type, all of them
+            # Ship hulls (Man the Guns and later use hull types)
+            destroy_ships = { type = ship_hull_carrier count = all }
+            destroy_ships = { type = ship_hull_heavy count = all }
+            destroy_ships = { type = ship_hull_cruiser count = all }
+            destroy_ships = { type = ship_hull_light count = all }
+            destroy_ships = { type = ship_hull_submarine count = all }
+            # Older ship types that still exist in the game
+            destroy_ships = { type = light_cruiser count = all }
+            destroy_ships = { type = destroyer count = all }
+            # The whole world hears about it
+            news_event = { id = FRA_navy.3 hours = 6 }
+        }
+        ai_chance = { factor = 40 }
+    }
+}
+
+# ----------------------------------------------------------
+#  Britain: the French fleet arrives
+# ----------------------------------------------------------
+country_event = {
+    id = FRA_navy.2
+    title = FRA_navy.2.t
+    desc = FRA_navy.2.d
+    picture = GFX_report_event_generic_rally_1
+    is_triggered_only = yes
+
+    option = {
+        name = FRA_navy.2.a
+    }
+}
+
+# ----------------------------------------------------------
+#  International news: the French fleet is sunk
+#  major = yes -> every country sees it
+# ----------------------------------------------------------
+news_event = {
+    id = FRA_navy.3
+    title = FRA_navy.3.t
+    desc = FRA_navy.3.d
+    picture = GFX_report_event_generic_rally_1
+    major = yes
+    is_triggered_only = yes
+
+    option = {
+        name = FRA_navy.3.a
+        trigger = { tag = ENG }
+    }
+    option = {
+        name = FRA_navy.3.b
+        trigger = { tag = FRR }
+    }
+    option = {
+        name = FRA_navy.3.c
+        trigger = {
+            NOT = { tag = ENG }
+            NOT = { tag = FRR }
+        }
+    }
+}

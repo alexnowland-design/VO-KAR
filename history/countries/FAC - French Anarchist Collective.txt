@@ -1,0 +1,28 @@
+# History file: the starting setup of the country.
+# FAC does not exist at game start; this is used once it is created.
+capital = 19
+
+set_research_slots = 3
+set_stability = 0.5
+set_war_support = 0.7
+
+set_politics = {
+    ruling_party = communism
+    last_election = "1932.5.1"
+    election_frequency = 48
+    elections_allowed = no
+}
+set_popularities = {
+    democratic = 10
+    fascism = 0
+    communism = 80
+    neutrality = 10
+}
+
+create_country_leader = {
+    name = "Sebastien Faure"
+    desc = ""
+    expire = "1965.1.1"
+    ideology = anarchist_communism
+    traits = { }
+}

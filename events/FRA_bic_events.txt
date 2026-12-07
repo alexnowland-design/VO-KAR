@@ -1,0 +1,27 @@
+############################################################
+#  BUREAU INTERNATIONAL COMMUNISTE (BIC)
+#  File: events/FRA_bic_events.txt
+#  FRA_bic.1: sent by "Convene the Commune" to a Soviet Union
+#  that took the Right Opposition road. FROM = France.
+############################################################
+
+add_namespace = FRA_bic
+
+country_event = {
+    id = FRA_bic.1
+    title = FRA_bic.1.t
+    desc = FRA_bic.1.desc
+    picture = GFX_report_event_generic_sign_treaty2
+
+    is_triggered_only = yes
+
+    option = {
+        name = FRA_bic.1.a
+        ai_chance = { base = 90 }
+        FROM = { add_to_faction = ROOT }
+    }
+    option = {
+        name = FRA_bic.1.b
+        ai_chance = { base = 10 }
+    }
+}

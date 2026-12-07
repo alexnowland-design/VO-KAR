@@ -1,0 +1,42 @@
+
+infantry_SFP_minor = {
+
+	available_for = {
+		ARG BRA CHL PRU ECU BOL PAR URG COL VEN
+	}
+
+	role = infantry
+	
+	upgrade_prio = {
+		factor = 2
+
+		modifier = {
+			factor = 5
+		}
+	}
+	
+	infantry_SFP_1 = {
+	
+		upgrade_prio = {
+			factor = 2
+
+			modifier = {
+				factor = 1
+			}
+		}
+		
+		target_template = {
+			
+			support = {
+				engineer = 1
+				artillery = 1
+				anti_air = 1
+			}
+			
+			regiments = {
+				infantry = 10
+				artillery_brigade = 3
+			}
+		}
+	}
+}

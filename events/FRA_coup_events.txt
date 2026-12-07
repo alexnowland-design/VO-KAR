@@ -1,0 +1,62 @@
+############################################################
+#  FRANCE - DE GAULLE'S COUP IN THE REPUBLIC
+#  File: events/FRA_coup_events.txt
+#
+#  FRA_coup.1 is sent to FRR 30 days after the civil war starts
+#  (FRA_civil_war_finish). If the war is still going and FRR
+#  still exists, the army takes over: de Gaulle becomes leader
+#  (Non-Aligned, Despotism), elections end, and FRR gets
+#  +20% core attack and defence. Then the whole world gets the
+#  news event FRA_coup.2.
+############################################################
+
+add_namespace = FRA_coup
+
+country_event = {
+    id = FRA_coup.1
+    title = FRA_coup.1.t
+    desc = FRA_coup.1.d
+    picture = GFX_report_event_generic_rally_1
+    is_triggered_only = yes
+
+    # Only if the Republic is still fighting the civil war
+    trigger = {
+        tag = FRR
+        has_global_flag = FRA_civil_war_active
+    }
+
+    option = {
+        name = FRA_coup.1.a
+        set_politics = { ruling_party = neutrality elections_allowed = no }
+        set_popularities = { neutrality = 60 democratic = 25 fascism = 10 communism = 5 }
+        create_country_leader = {
+            name = "Charles de Gaulle"
+            desc = ""
+            picture = "gfx/leaders/FRA/Portrait_France_Charles_De_Gaulle.dds"
+            expire = "1970.1.1"
+            ideology = despotism
+            traits = { }
+        }
+        add_ideas = FRA_cw_gaullist_junta
+        # Tell the world
+        news_event = { id = FRA_coup.2 hours = 6 }
+    }
+}
+
+news_event = {
+    id = FRA_coup.2
+    title = FRA_coup.2.t
+    desc = FRA_coup.2.d
+    picture = GFX_report_event_generic_rally_1
+    major = yes
+    is_triggered_only = yes
+
+    option = {
+        name = FRA_coup.2.a
+        trigger = { tag = FRR }
+    }
+    option = {
+        name = FRA_coup.2.b
+        trigger = { NOT = { tag = FRR } }
+    }
+}

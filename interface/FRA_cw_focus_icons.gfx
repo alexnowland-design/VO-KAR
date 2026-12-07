@@ -1,0 +1,1338 @@
+spriteTypes = {
+	spriteType = {
+		name = "GFX_FRA_Political_Violence"
+		texturefile = "gfx/interface/goals/FRA_cw/FRA_Political_Violence.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_path_left"
+		texturefile = "gfx/interface/goals/FRA_cw/the_anti_fascist_workers_revolution.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_path_center"
+		texturefile = "gfx/interface/goals/FRA_cw/guarantee_the_constitution.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_path_right"
+		texturefile = "gfx/interface/goals/FRA_cw/national_regeneration.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_nep_nouvelle_politique"
+		texturefile = "gfx/interface/goals/FRA_cw/syndicalize_production.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_nep_alliance_ouvriere_paysanne"
+		texturefile = "gfx/interface/goals/FRA_cw/reconciliation.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_nep_franc_or_rouge"
+		texturefile = "gfx/interface/goals/FRA_cw/metropolitan_france.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_nep_banque_etat"
+		texturefile = "gfx/interface/goals/FRA_cw/invest_in_syria.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_nep_concessions_etrangeres"
+		texturefile = "gfx/interface/goals/FRA_cw/british_industrial_investments.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_nep_affermer_ateliers"
+		texturefile = "gfx/interface/goals/FRA_cw/communal_autarky.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_nep_nepmen"
+		texturefile = "gfx/interface/goals/FRA_cw/spanish_austerity.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_nep_trusts_etat"
+		texturefile = "gfx/interface/goals/FRA_cw/the_five_year_plan.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_nep_biens_consommation"
+		texturefile = "gfx/interface/goals/FRA_cw/wealth_redistribution.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_nep_fermer_ciseaux"
+		texturefile = "gfx/interface/goals/FRA_cw/autarky.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_nep_fin_requisitions"
+		texturefile = "gfx/interface/goals/FRA_cw/plant_the_seeds_of_revolution.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_nep_impot_nature"
+		texturefile = "gfx/interface/goals/FRA_cw/invest_in_west_africa.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_nep_marches_paysans"
+		texturefile = "gfx/interface/goals/FRA_cw/prosperity_of_the_empire.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_nep_cooperatives_rurales"
+		texturefile = "gfx/interface/goals/FRA_cw/torchbearers_of_tomorrow.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_nep_enrichissez_vous"
+		texturefile = "gfx/interface/goals/FRA_cw/invest_in_indochina.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_nep_electrifier_france"
+		texturefile = "gfx/interface/goals/FRA_cw/maintaining_the_fire.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_nep_chemins_de_fer"
+		texturefile = "gfx/interface/goals/FRA_cw/facilitate_pyrenees_freight_transports.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_nep_canaux_ports"
+		texturefile = "gfx/interface/goals/FRA_cw/reorganize_the_dutch.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_nep_trusts_armement"
+		texturefile = "gfx/interface/goals/FRA_cw/the_spanish_red_army.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_nep_bureau_militaro_technique"
+		texturefile = "gfx/interface/goals/FRA_cw/a_new_way_of_warfare.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_nep_rearmement_accelere"
+		texturefile = "gfx/interface/goals/FRA_cw/reprofessionalize_the_military.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_nep_bureaux_etudes"
+		texturefile = "gfx/interface/goals/FRA_cw/recover_the_east_indies.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_nep_construction_de_choc"
+		texturefile = "gfx/interface/goals/FRA_cw/militarize_the_masses.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_nep_plan_mobilisation"
+		texturefile = "gfx/interface/goals/FRA_cw/nation_in_arms.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_nep_croitre_vers_socialisme"
+		texturefile = "gfx/interface/goals/FRA_cw/the_red_tide.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_left_commune_endures"
+		texturefile = "gfx/interface/goals/FRA_cw/the_threats_abound.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_ita_war_left_war_on_rome"
+		texturefile = "gfx/interface/goals/FRA_cw/end_fascism_at_all_costs.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_ita_war_left_garibaldi_brigades"
+		texturefile = "gfx/interface/goals/FRA_cw/militarize_the_people.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_ita_war_left_red_mediterranean"
+		texturefile = "gfx/interface/goals/FRA_cw/join_the_global_fight_against_fascism.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_ita_war_left_liberate_corsica"
+		texturefile = "gfx/interface/goals/FRA_cw/form_the_popular_front.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_ita_war_left_rise_italian_workers"
+		texturefile = "gfx/interface/goals/FRA_cw/invite_anti_fascist_emigrants.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_ita_war_left_italian_soviet"
+		texturefile = "gfx/interface/goals/FRA_cw/loyalty_to_moscow.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_eco_center_matignon_accords"
+		texturefile = "gfx/interface/goals/FRA_cw/reconciliation.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_eco_center_devalue_franc"
+		texturefile = "gfx/interface/goals/FRA_cw/algerie_france.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_eco_center_modernise_arsenals"
+		texturefile = "gfx/interface/goals/FRA_cw/reprofessionalize_the_military.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_eco_center_public_works"
+		texturefile = "gfx/interface/goals/FRA_cw/seize_public_transport.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_eco_center_nationalise_railways"
+		texturefile = "gfx/interface/goals/FRA_cw/facilitate_pyrenees_freight_transports.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_eco_center_nationalise_aviation"
+		texturefile = "gfx/interface/goals/FRA_cw/a_new_way_of_warfare.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_eco_center_national_research_fund"
+		texturefile = "gfx/interface/goals/FRA_cw/british_industrial_investments.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_eco_center_paid_holidays"
+		texturefile = "gfx/interface/goals/FRA_cw/wealth_redistribution.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_eco_center_rearmament_plan"
+		texturefile = "gfx/interface/goals/FRA_cw/metropolitan_army.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_eco_center_liberal_reform"
+		texturefile = "gfx/interface/goals/FRA_cw/invest_in_syria.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_eco_center_social_reform"
+		texturefile = "gfx/interface/goals/FRA_cw/secure_democratic_principles.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_eco_center_economic_recovery"
+		texturefile = "gfx/interface/goals/FRA_cw/prosperity_of_the_empire.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_center_republic_survives"
+		texturefile = "gfx/interface/goals/FRA_cw/france_undividable.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_center_national_unity"
+		texturefile = "gfx/interface/goals/FRA_cw/appeal_to_the_french_nation.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_center_disarm_leagues"
+		texturefile = "gfx/interface/goals/FRA_cw/ban_the_leagues.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_center_constitutional_reform"
+		texturefile = "gfx/interface/goals/FRA_cw/constitutional_convention.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_center_strengthen_senate"
+		texturefile = "gfx/interface/goals/FRA_cw/the_congress_of_paris.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_center_police_reform"
+		texturefile = "gfx/interface/goals/FRA_cw/secure_the_guardia_civil.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_center_amnesty"
+		texturefile = "gfx/interface/goals/FRA_cw/allow_free_elections.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_center_stronger_executive"
+		texturefile = "gfx/interface/goals/FRA_cw/the_first_citizen_of_the_state.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_center_social_peace"
+		texturefile = "gfx/interface/goals/FRA_cw/revive_the_national_bloc.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_center_left_compromise"
+		texturefile = "gfx/interface/goals/FRA_cw/form_the_popular_front.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_center_right_compromise"
+		texturefile = "gfx/interface/goals/FRA_cw/oppose_the_communists.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_center_republic_reborn"
+		texturefile = "gfx/interface/goals/FRA_cw/france_leads.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_ita_war_right_betrayal_in_rome"
+		texturefile = "gfx/interface/goals/FRA_cw/latin_entente.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_ita_war_right_alpine_wall"
+		texturefile = "gfx/interface/goals/FRA_cw/buy_time.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_ita_war_right_mediterranean_fleet"
+		texturefile = "gfx/interface/goals/FRA_cw/dominate_the_middle_east.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_ita_war_right_reclaim_corsica"
+		texturefile = "gfx/interface/goals/FRA_cw/demand_french_north_africa.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_ita_war_right_nice_and_savoy"
+		texturefile = "gfx/interface/goals/FRA_cw/claim_the_aragonese_possessions.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_ita_war_right_latin_supremacy"
+		texturefile = "gfx/interface/goals/FRA_cw/strengthen_the_empire.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_fyp_first_plan"
+		texturefile = "gfx/interface/goals/FRA_cw/the_five_year_plan.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_fyp_collectivisation"
+		texturefile = "gfx/interface/goals/FRA_cw/communal_autarky.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_fyp_gosplan"
+		texturefile = "gfx/interface/goals/FRA_cw/reorganization_of_the_communist_party.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_fyp_single_budget"
+		texturefile = "gfx/interface/goals/FRA_cw/wealth_redistribution.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_fyp_foreign_specialists"
+		texturefile = "gfx/interface/goals/FRA_cw/invite_anti_fascist_emigrants.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_fyp_heavy_industry_first"
+		texturefile = "gfx/interface/goals/FRA_cw/syndicalize_production.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_fyp_liquidate_private_trade"
+		texturefile = "gfx/interface/goals/FRA_cw/reeducate_the_bourgeoisie.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_fyp_great_combinats"
+		texturefile = "gfx/interface/goals/FRA_cw/metropolitan_france.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_fyp_steel_and_coal"
+		texturefile = "gfx/interface/goals/FRA_cw/autarky.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_fyp_plan_in_four_years"
+		texturefile = "gfx/interface/goals/FRA_cw/torchbearers_of_tomorrow.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_fyp_dekulakisation"
+		texturefile = "gfx/interface/goals/FRA_cw/the_red_tide.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_fyp_grain_quotas"
+		texturefile = "gfx/interface/goals/FRA_cw/spanish_austerity.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_fyp_machine_tractor_stations"
+		texturefile = "gfx/interface/goals/FRA_cw/mandatory_work_service.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_fyp_kolkhoz_labour_reserve"
+		texturefile = "gfx/interface/goals/FRA_cw/maintaining_the_fire.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_fyp_stakhanovite_movement"
+		texturefile = "gfx/interface/goals/FRA_cw/the_anti_fascist_workers_revolution.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_fyp_plan_fulfilled"
+		texturefile = "gfx/interface/goals/FRA_cw/loyalty_to_moscow.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_fyp_electrification"
+		texturefile = "gfx/interface/goals/FRA_cw/british_industrial_investments.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_fyp_great_dams"
+		texturefile = "gfx/interface/goals/FRA_cw/facilitate_pyrenees_freight_transports.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_fyp_mining_drive"
+		texturefile = "gfx/interface/goals/FRA_cw/invest_in_west_africa.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_fyp_defence_commissariat"
+		texturefile = "gfx/interface/goals/FRA_cw/the_spanish_red_army.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_fyp_tank_programme"
+		texturefile = "gfx/interface/goals/FRA_cw/a_new_way_of_warfare.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_fyp_red_air_fleet"
+		texturefile = "gfx/interface/goals/FRA_cw/global_defense_council.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_fyp_sharashkas"
+		texturefile = "gfx/interface/goals/FRA_cw/a_new_military_academy.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_fyp_industry_behind_the_lines"
+		texturefile = "gfx/interface/goals/FRA_cw/nation_in_arms.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_fyp_mobilisation_reserves"
+		texturefile = "gfx/interface/goals/FRA_cw/militarize_the_people.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_trot_permanent_revolution"
+		texturefile = "gfx/interface/goals/FRA_cw/the_red_tide.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_trot_arm_the_proletariat"
+		texturefile = "gfx/interface/goals/FRA_cw/militarize_the_people.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_trot_fourth_international"
+		texturefile = "gfx/interface/goals/FRA_cw/plant_the_seeds_of_revolution.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_trot_red_cheka"
+		texturefile = "gfx/interface/goals/FRA_cw/hinder_nkvd_interference.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_trot_foreign_sections"
+		texturefile = "gfx/interface/goals/FRA_cw/join_the_global_fight_against_fascism.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_trot_war_industry_councils"
+		texturefile = "gfx/interface/goals/FRA_cw/syndicalize_production.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_trot_workers_control_of_arsenals"
+		texturefile = "gfx/interface/goals/FRA_cw/the_spanish_red_army.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_trot_arms_for_the_revolution"
+		texturefile = "gfx/interface/goals/FRA_cw/the_anti_fascist_workers_revolution.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_trot_guns_and_butter"
+		texturefile = "gfx/interface/goals/FRA_cw/wealth_redistribution.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_trot_revolutionary_economy"
+		texturefile = "gfx/interface/goals/FRA_cw/communal_autarky.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_trot_soldiers_councils"
+		texturefile = "gfx/interface/goals/FRA_cw/reorganization_of_the_communist_party.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_trot_revolutionary_tribunals"
+		texturefile = "gfx/interface/goals/FRA_cw/reeducate_the_bourgeoisie.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_trot_the_red_press"
+		texturefile = "gfx/interface/goals/FRA_cw/torchbearers_of_tomorrow.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_trot_defence_committees"
+		texturefile = "gfx/interface/goals/FRA_cw/metropolitan_army.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_trot_export_the_revolution"
+		texturefile = "gfx/interface/goals/FRA_cw/the_congress_of_paris.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_trot_world_revolution"
+		texturefile = "gfx/interface/goals/FRA_cw/end_fascism_at_all_costs.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_trot_red_air_fleet"
+		texturefile = "gfx/interface/goals/FRA_cw/global_defense_council.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_trot_worker_pilots"
+		texturefile = "gfx/interface/goals/FRA_cw/train_the_union_youth.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_trot_ace_programme"
+		texturefile = "gfx/interface/goals/FRA_cw/a_new_way_of_warfare.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_trot_red_guard"
+		texturefile = "gfx/interface/goals/FRA_cw/nation_in_arms.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_trot_political_commissars"
+		texturefile = "gfx/interface/goals/FRA_cw/ensure_loyalty.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_trot_air_land_battle"
+		texturefile = "gfx/interface/goals/FRA_cw/a_new_military_academy.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_trot_aircraft_works"
+		texturefile = "gfx/interface/goals/FRA_cw/british_industrial_investments.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_trot_rifles_for_every_worker"
+		texturefile = "gfx/interface/goals/FRA_cw/mandatory_pre_military_training.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_trot_levee_en_masse"
+		texturefile = "gfx/interface/goals/FRA_cw/militarize_the_masses.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_ind_french_road"
+		texturefile = "gfx/interface/goals/FRA_cw/reconciliation.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_ind_self_management"
+		texturefile = "gfx/interface/goals/FRA_cw/syndicalize_production.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_ind_reopen_the_channel"
+		texturefile = "gfx/interface/goals/FRA_cw/go_with_britain.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_ind_anglo_french_trade"
+		texturefile = "gfx/interface/goals/FRA_cw/british_industrial_investments.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_ind_african_concessions"
+		texturefile = "gfx/interface/goals/FRA_cw/invest_in_west_africa.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_ind_mixed_economy"
+		texturefile = "gfx/interface/goals/FRA_cw/wealth_redistribution.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_ind_workers_cooperatives"
+		texturefile = "gfx/interface/goals/FRA_cw/communal_autarky.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_ind_foreign_capital"
+		texturefile = "gfx/interface/goals/FRA_cw/prosperity_of_the_empire.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_ind_western_machine_tools"
+		texturefile = "gfx/interface/goals/FRA_cw/a_new_way_of_warfare.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_ind_modernise_the_factories"
+		texturefile = "gfx/interface/goals/FRA_cw/metropolitan_france.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_ind_free_trade_unions"
+		texturefile = "gfx/interface/goals/FRA_cw/secure_democratic_principles.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_ind_social_contract"
+		texturefile = "gfx/interface/goals/FRA_cw/guarantee_the_constitution.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_ind_planning_by_consent"
+		texturefile = "gfx/interface/goals/FRA_cw/constitutional_convention.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_ind_popular_prosperity"
+		texturefile = "gfx/interface/goals/FRA_cw/popular_front.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_ind_socialist_democracy"
+		texturefile = "gfx/interface/goals/FRA_cw/allow_free_elections.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_ind_atlantic_commune"
+		texturefile = "gfx/interface/goals/FRA_cw/join_the_global_fight_against_fascism.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_ind_approach_washington"
+		texturefile = "gfx/interface/goals/FRA_cw/encourage_immigration.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_ind_american_credits"
+		texturefile = "gfx/interface/goals/FRA_cw/invest_in_syria.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_ind_indochina_question"
+		texturefile = "gfx/interface/goals/FRA_cw/invest_in_indochina.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_ind_allied_military_missions"
+		texturefile = "gfx/interface/goals/FRA_cw/buy_time.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_ind_british_licences"
+		texturefile = "gfx/interface/goals/FRA_cw/reprofessionalize_the_military.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_ind_american_aircraft"
+		texturefile = "gfx/interface/goals/FRA_cw/global_defense_council.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_ind_allied_arms_shipments"
+		texturefile = "gfx/interface/goals/FRA_cw/france_leads.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_ind_rebuild_the_arsenals"
+		texturefile = "gfx/interface/goals/FRA_cw/metropolitan_army.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_ind_defence_of_labour"
+		texturefile = "gfx/interface/goals/FRA_cw/secure_the_guardia_civil.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_mon_pret_au_mariage"
+		texturefile = "gfx/interface/goals/FRA_cw/fatherland.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_rs_national_state_endures"
+		texturefile = "gfx/interface/goals/FRA_cw/national_regeneration.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_fas_rapid_rearmament"
+		texturefile = "gfx/interface/goals/FRA_cw/national_regeneration.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_fas_clearing_agreements"
+		texturefile = "gfx/interface/goals/FRA_cw/reconciliation.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_fas_the_rome_accord"
+		texturefile = "gfx/interface/goals/FRA_cw/latin_entente.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_fas_trade_with_the_far_east"
+		texturefile = "gfx/interface/goals/FRA_cw/invest_in_indochina.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_fas_the_rearmament_programme"
+		texturefile = "gfx/interface/goals/FRA_cw/metropolitan_army.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_fas_convert_civilian_industry"
+		texturefile = "gfx/interface/goals/FRA_cw/mandatory_work_service.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_fas_the_war_industries"
+		texturefile = "gfx/interface/goals/FRA_cw/france_leads.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_fas_dispersed_factories"
+		texturefile = "gfx/interface/goals/FRA_cw/tackle_the_vulnerable_fronts.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_fas_mobilise_labour"
+		texturefile = "gfx/interface/goals/FRA_cw/encourage_immigration.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_fas_grands_travaux"
+		texturefile = "gfx/interface/goals/FRA_cw/facilitate_pyrenees_freight_transports.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_fas_autoroutes_de_france"
+		texturefile = "gfx/interface/goals/FRA_cw/seize_public_transport.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_fas_consumer_promises"
+		texturefile = "gfx/interface/goals/FRA_cw/appeal_to_the_french_nation.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_fas_guns_before_butter"
+		texturefile = "gfx/interface/goals/FRA_cw/utilize_the_leagues.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_fas_the_naval_arsenals"
+		texturefile = "gfx/interface/goals/FRA_cw/algerie_france.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_fas_war_economy_council"
+		texturefile = "gfx/interface/goals/FRA_cw/emergency_powers_to_petain.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_fas_a_nation_ready_for_war"
+		texturefile = "gfx/interface/goals/FRA_cw/the_army_of_africa.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_fas_rebuild_the_fleet"
+		texturefile = "gfx/interface/goals/FRA_cw/demand_french_north_africa.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_fas_brest_and_toulon"
+		texturefile = "gfx/interface/goals/FRA_cw/metropolitan_france.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_fas_submarine_arm"
+		texturefile = "gfx/interface/goals/FRA_cw/buy_time.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_fas_the_autarky_plan"
+		texturefile = "gfx/interface/goals/FRA_cw/the_blum_viollette_proposal.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_fas_synthetic_fuel_research"
+		texturefile = "gfx/interface/goals/FRA_cw/invest_in_syria.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_fas_synthetic_refineries"
+		texturefile = "gfx/interface/goals/FRA_cw/invest_in_west_africa.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_fas_lorraine_iron"
+		texturefile = "gfx/interface/goals/FRA_cw/dominate_the_middle_east.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_fas_colonial_raw_materials"
+		texturefile = "gfx/interface/goals/FRA_cw/colonial_army.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_fas_self_sufficient_france"
+		texturefile = "gfx/interface/goals/FRA_cw/france_undividable.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_corp_recall_fled_capital"
+		texturefile = "gfx/interface/goals/FRA_cw/invest_in_syria.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_corp_against_the_reign_of_gold"
+		texturefile = "gfx/interface/goals/FRA_cw/appeal_to_the_french_nation.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_corp_the_royal_treasury"
+		texturefile = "gfx/interface/goals/FRA_cw/invest_in_west_africa.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_corp_monarchical_syndicalism"
+		texturefile = "gfx/interface/goals/FRA_cw/mandatory_work_service.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_corp_the_corporations_of_france"
+		texturefile = "gfx/interface/goals/FRA_cw/encourage_immigration.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_corp_chief_of_production"
+		texturefile = "gfx/interface/goals/FRA_cw/revive_the_national_bloc.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_corp_arbiter_of_the_classes"
+		texturefile = "gfx/interface/goals/FRA_cw/reconciliation.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_corp_the_corporative_chamber"
+		texturefile = "gfx/interface/goals/FRA_cw/constitutional_convention.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_corp_the_family_hearth"
+		texturefile = "gfx/interface/goals/FRA_cw/expand_the_citizenship.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_corp_return_to_the_land"
+		texturefile = "gfx/interface/goals/FRA_cw/metropolitan_france.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_corp_peasants_with_machines"
+		texturefile = "gfx/interface/goals/FRA_cw/facilitate_pyrenees_freight_transports.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_corp_commune_and_parish"
+		texturefile = "gfx/interface/goals/FRA_cw/appropriate_church_riches.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_corp_the_real_country"
+		texturefile = "gfx/interface/goals/FRA_cw/the_first_citizen_of_the_state.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_corp_restore_the_provinces"
+		texturefile = "gfx/interface/goals/FRA_cw/france_undividable.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_corp_authority_above_freedom_below"
+		texturefile = "gfx/interface/goals/FRA_cw/two_countries_two_crowns.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_corp_the_provincial_estates"
+		texturefile = "gfx/interface/goals/FRA_cw/guarantee_the_constitution.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_corp_regional_railways"
+		texturefile = "gfx/interface/goals/FRA_cw/seize_public_transport.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_corp_ports_of_the_provinces"
+		texturefile = "gfx/interface/goals/FRA_cw/demand_french_north_africa.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_corp_politique_d_abord"
+		texturefile = "gfx/interface/goals/FRA_cw/the_legitimate_heir.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_corp_kiel_et_tanger"
+		texturefile = "gfx/interface/goals/FRA_cw/disunite_germany.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_corp_the_royal_arsenals"
+		texturefile = "gfx/interface/goals/FRA_cw/the_army_of_africa.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_corp_watch_on_the_rhine"
+		texturefile = "gfx/interface/goals/FRA_cw/dominate_the_middle_east.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_corp_fortify_the_frontier"
+		texturefile = "gfx/interface/goals/FRA_cw/tackle_the_vulnerable_fronts.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_corp_the_kings_army"
+		texturefile = "gfx/interface/goals/FRA_cw/metropolitan_army.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_left_cw_open_the_arsenals"
+		texturefile = "gfx/interface/goals/FRA_cw/militarize_the_people.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_rs_cw_arsenals_of_the_nation"
+		texturefile = "gfx/interface/goals/FRA_cw/metropolitan_army.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_bk_comrade_cachin_remains"
+		texturefile = "gfx/interface/goals/FRA_cw/communists_in_the_government.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_bk_convene_the_commune"
+		texturefile = "gfx/interface/goals/FRA_cw/reorganization_of_the_communist_party.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_left_cw_time_is_now"
+		texturefile = "gfx/interface/goals/FRA_cw/maintaining_the_fire.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_left_cw_eradicate_anarchists"
+		texturefile = "gfx/interface/goals/FRA_cw/destroy_the_counter_revolution.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_left_cw_out_with_the_old"
+		texturefile = "gfx/interface/goals/FRA_cw/banish_the_party_leaders.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_left_cw_purge_nationalists"
+		texturefile = "gfx/interface/goals/FRA_cw/end_fascism_at_all_costs.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_rs_cw_time_is_now"
+		texturefile = "gfx/interface/goals/FRA_cw/france_leads.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_rs_cw_crush_the_collective"
+		texturefile = "gfx/interface/goals/FRA_cw/stamp_out_the_maquis.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_rs_cw_cure_mind_virus"
+		texturefile = "gfx/interface/goals/FRA_cw/oppose_the_communists.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_rs_cw_decapitate_republic"
+		texturefile = "gfx/interface/goals/FRA_cw/counter_action.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_bk_army_national_peoples_army"
+		texturefile = "gfx/interface/goals/FRA_cw/militarize_the_people.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_bk_army_expand_npa_programme"
+		texturefile = "gfx/interface/goals/FRA_cw/metropolitan_army.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_bk_army_introduce_deep_battle"
+		texturefile = "gfx/interface/goals/FRA_cw/nation_in_arms.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_bk_army_enhance_grand_battleplan"
+		texturefile = "gfx/interface/goals/FRA_cw/tackle_the_vulnerable_fronts.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_bk_army_naval_rearmament_program"
+		texturefile = "gfx/interface/goals/FRA_cw/invest_in_indochina.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_bk_army_reform_officer_corps"
+		texturefile = "gfx/interface/goals/FRA_cw/reprofessionalize_the_military.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_bk_army_centralize_military_structures"
+		texturefile = "gfx/interface/goals/FRA_cw/global_defense_council.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_bk_army_revolutionary_zeal"
+		texturefile = "gfx/interface/goals/FRA_cw/maintaining_the_fire.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_bk_army_science_of_the_service"
+		texturefile = "gfx/interface/goals/FRA_cw/a_new_military_academy.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_bk_army_build_up_air_and_sea_fleets"
+		texturefile = "gfx/interface/goals/FRA_cw/dominate_the_middle_east.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_bk_army_give_way_to_youth"
+		texturefile = "gfx/interface/goals/FRA_cw/torchbearers_of_tomorrow.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_bk_army_military_commissars"
+		texturefile = "gfx/interface/goals/FRA_cw/the_red_tide.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_bk_army_promote_reliable_cadres"
+		texturefile = "gfx/interface/goals/FRA_cw/the_threats_abound.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_bk_army_expand_char_production"
+		texturefile = "gfx/interface/goals/FRA_cw/recover_the_east_indies.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_bk_army_the_arl_project"
+		texturefile = "gfx/interface/goals/FRA_cw/a_new_way_of_warfare.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_bk_army_navy_program_finalization"
+		texturefile = "gfx/interface/goals/FRA_cw/france_leads.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_bk_army_new_french_revolutionary_army"
+		texturefile = "gfx/interface/goals/FRA_cw/the_anti_fascist_workers_revolution.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_st_army_root"
+		texturefile = "gfx/interface/goals/FRA_cw/hinder_nkvd_interference.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_st_army_programme"
+		texturefile = "gfx/interface/goals/FRA_cw/metropolitan_army.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_st_army_deep_battle"
+		texturefile = "gfx/interface/goals/FRA_cw/nation_in_arms.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_st_army_grand_battleplan"
+		texturefile = "gfx/interface/goals/FRA_cw/tackle_the_vulnerable_fronts.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_st_army_naval"
+		texturefile = "gfx/interface/goals/FRA_cw/invest_in_indochina.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_st_army_reform"
+		texturefile = "gfx/interface/goals/FRA_cw/destroy_the_counter_revolution.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_st_army_centralize"
+		texturefile = "gfx/interface/goals/FRA_cw/global_defense_council.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_st_army_zeal"
+		texturefile = "gfx/interface/goals/FRA_cw/maintaining_the_fire.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_st_army_science"
+		texturefile = "gfx/interface/goals/FRA_cw/a_new_military_academy.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_st_army_air_sea"
+		texturefile = "gfx/interface/goals/FRA_cw/dominate_the_middle_east.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_st_army_youth"
+		texturefile = "gfx/interface/goals/FRA_cw/torchbearers_of_tomorrow.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_st_army_commissars"
+		texturefile = "gfx/interface/goals/FRA_cw/reeducate_the_bourgeoisie.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_st_army_cadres"
+		texturefile = "gfx/interface/goals/FRA_cw/loyalty_to_moscow.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_st_army_char"
+		texturefile = "gfx/interface/goals/FRA_cw/recover_the_east_indies.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_st_army_arl"
+		texturefile = "gfx/interface/goals/FRA_cw/a_new_way_of_warfare.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_st_army_navy_final"
+		texturefile = "gfx/interface/goals/FRA_cw/france_leads.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_st_army_final"
+		texturefile = "gfx/interface/goals/FRA_cw/the_red_tide.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_tr_army_root"
+		texturefile = "gfx/interface/goals/FRA_cw/the_anti_fascist_workers_revolution.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_tr_army_programme"
+		texturefile = "gfx/interface/goals/FRA_cw/militarize_the_people.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_tr_army_deep_battle"
+		texturefile = "gfx/interface/goals/FRA_cw/nation_in_arms.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_tr_army_grand_battleplan"
+		texturefile = "gfx/interface/goals/FRA_cw/tackle_the_vulnerable_fronts.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_tr_army_naval"
+		texturefile = "gfx/interface/goals/FRA_cw/invest_in_indochina.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_tr_army_reform"
+		texturefile = "gfx/interface/goals/FRA_cw/subvert_the_stalinists.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_tr_army_centralize"
+		texturefile = "gfx/interface/goals/FRA_cw/global_defense_council.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_tr_army_zeal"
+		texturefile = "gfx/interface/goals/FRA_cw/plant_the_seeds_of_revolution.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_tr_army_science"
+		texturefile = "gfx/interface/goals/FRA_cw/a_new_military_academy.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_tr_army_air_sea"
+		texturefile = "gfx/interface/goals/FRA_cw/dominate_the_middle_east.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_tr_army_youth"
+		texturefile = "gfx/interface/goals/FRA_cw/torchbearers_of_tomorrow.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_tr_army_commissars"
+		texturefile = "gfx/interface/goals/FRA_cw/the_threats_abound.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_tr_army_cadres"
+		texturefile = "gfx/interface/goals/FRA_cw/maintaining_the_fire.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_tr_army_char"
+		texturefile = "gfx/interface/goals/FRA_cw/recover_the_east_indies.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_tr_army_arl"
+		texturefile = "gfx/interface/goals/FRA_cw/a_new_way_of_warfare.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_tr_army_navy_final"
+		texturefile = "gfx/interface/goals/FRA_cw/france_leads.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_tr_army_final"
+		texturefile = "gfx/interface/goals/FRA_cw/join_the_global_fight_against_fascism.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_in_army_root"
+		texturefile = "gfx/interface/goals/FRA_cw/appeal_to_the_french_nation.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_in_army_programme"
+		texturefile = "gfx/interface/goals/FRA_cw/metropolitan_army.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_in_army_deep_battle"
+		texturefile = "gfx/interface/goals/FRA_cw/nation_in_arms.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_in_army_grand_battleplan"
+		texturefile = "gfx/interface/goals/FRA_cw/tackle_the_vulnerable_fronts.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_in_army_naval"
+		texturefile = "gfx/interface/goals/FRA_cw/invest_in_indochina.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_in_army_reform"
+		texturefile = "gfx/interface/goals/FRA_cw/reprofessionalize_the_military.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_in_army_centralize"
+		texturefile = "gfx/interface/goals/FRA_cw/global_defense_council.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_in_army_zeal"
+		texturefile = "gfx/interface/goals/FRA_cw/fatherland.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_in_army_science"
+		texturefile = "gfx/interface/goals/FRA_cw/a_new_military_academy.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_in_army_air_sea"
+		texturefile = "gfx/interface/goals/FRA_cw/dominate_the_middle_east.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_in_army_youth"
+		texturefile = "gfx/interface/goals/FRA_cw/torchbearers_of_tomorrow.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_in_army_commissars"
+		texturefile = "gfx/interface/goals/FRA_cw/end_fascism_at_all_costs.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_in_army_cadres"
+		texturefile = "gfx/interface/goals/FRA_cw/expand_the_citizenship.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_in_army_char"
+		texturefile = "gfx/interface/goals/FRA_cw/recover_the_east_indies.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_in_army_arl"
+		texturefile = "gfx/interface/goals/FRA_cw/a_new_way_of_warfare.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_in_army_navy_final"
+		texturefile = "gfx/interface/goals/FRA_cw/france_leads.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_in_army_final"
+		texturefile = "gfx/interface/goals/FRA_cw/france_undividable.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_fa_army_root"
+		texturefile = "gfx/interface/goals/FRA_cw/utilize_the_leagues.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_fa_army_programme"
+		texturefile = "gfx/interface/goals/FRA_cw/mandatory_work_service.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_fa_army_deep_battle"
+		texturefile = "gfx/interface/goals/FRA_cw/metropolitan_army.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_fa_army_grand_battleplan"
+		texturefile = "gfx/interface/goals/FRA_cw/tackle_the_vulnerable_fronts.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_fa_army_naval"
+		texturefile = "gfx/interface/goals/FRA_cw/invest_in_indochina.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_fa_army_reform"
+		texturefile = "gfx/interface/goals/FRA_cw/reprofessionalize_the_military.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_fa_army_centralize"
+		texturefile = "gfx/interface/goals/FRA_cw/establish_the_directory.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_fa_army_zeal"
+		texturefile = "gfx/interface/goals/FRA_cw/extol_the_martyrs_of_the_war.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_fa_army_science"
+		texturefile = "gfx/interface/goals/FRA_cw/a_new_military_academy.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_fa_army_air_sea"
+		texturefile = "gfx/interface/goals/FRA_cw/dominate_the_middle_east.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_fa_army_youth"
+		texturefile = "gfx/interface/goals/FRA_cw/fatherland.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_fa_army_commissars"
+		texturefile = "gfx/interface/goals/FRA_cw/stamp_out_the_maquis.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_fa_army_cadres"
+		texturefile = "gfx/interface/goals/FRA_cw/oppose_the_communists.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_fa_army_char"
+		texturefile = "gfx/interface/goals/FRA_cw/recover_the_east_indies.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_fa_army_arl"
+		texturefile = "gfx/interface/goals/FRA_cw/counter_action.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_fa_army_navy_final"
+		texturefile = "gfx/interface/goals/FRA_cw/france_leads.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_fa_army_final"
+		texturefile = "gfx/interface/goals/FRA_cw/national_regeneration.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_mo_army_root"
+		texturefile = "gfx/interface/goals/FRA_cw/the_legitimate_heir.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_mo_army_programme"
+		texturefile = "gfx/interface/goals/FRA_cw/colonial_army.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_mo_army_deep_battle"
+		texturefile = "gfx/interface/goals/FRA_cw/metropolitan_army.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_mo_army_grand_battleplan"
+		texturefile = "gfx/interface/goals/FRA_cw/tackle_the_vulnerable_fronts.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_mo_army_naval"
+		texturefile = "gfx/interface/goals/FRA_cw/invest_in_indochina.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_mo_army_reform"
+		texturefile = "gfx/interface/goals/FRA_cw/reprofessionalize_the_military.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_mo_army_centralize"
+		texturefile = "gfx/interface/goals/FRA_cw/the_first_citizen_of_the_state.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_mo_army_zeal"
+		texturefile = "gfx/interface/goals/FRA_cw/battle_rites.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_mo_army_science"
+		texturefile = "gfx/interface/goals/FRA_cw/a_new_military_academy.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_mo_army_air_sea"
+		texturefile = "gfx/interface/goals/FRA_cw/dominate_the_middle_east.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_mo_army_youth"
+		texturefile = "gfx/interface/goals/FRA_cw/visit_the_front.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_mo_army_commissars"
+		texturefile = "gfx/interface/goals/FRA_cw/counter_action.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_mo_army_cadres"
+		texturefile = "gfx/interface/goals/FRA_cw/restoration_of_the_monarchy.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_mo_army_char"
+		texturefile = "gfx/interface/goals/FRA_cw/recover_the_east_indies.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_mo_army_arl"
+		texturefile = "gfx/interface/goals/FRA_cw/buy_time.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_mo_army_navy_final"
+		texturefile = "gfx/interface/goals/FRA_cw/france_leads.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_mo_army_final"
+		texturefile = "gfx/interface/goals/FRA_cw/france_undividable.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_ce_army_root"
+		texturefile = "gfx/interface/goals/FRA_cw/guarantee_the_constitution.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_ce_army_programme"
+		texturefile = "gfx/interface/goals/FRA_cw/the_army_of_africa.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_ce_army_deep_battle"
+		texturefile = "gfx/interface/goals/FRA_cw/metropolitan_army.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_ce_army_grand_battleplan"
+		texturefile = "gfx/interface/goals/FRA_cw/tackle_the_vulnerable_fronts.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_ce_army_naval"
+		texturefile = "gfx/interface/goals/FRA_cw/invest_in_indochina.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_ce_army_reform"
+		texturefile = "gfx/interface/goals/FRA_cw/reprofessionalize_the_military.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_ce_army_centralize"
+		texturefile = "gfx/interface/goals/FRA_cw/constitutional_convention.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_ce_army_zeal"
+		texturefile = "gfx/interface/goals/FRA_cw/appeal_to_the_french_nation.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_ce_army_science"
+		texturefile = "gfx/interface/goals/FRA_cw/a_new_military_academy.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_ce_army_air_sea"
+		texturefile = "gfx/interface/goals/FRA_cw/dominate_the_middle_east.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_ce_army_youth"
+		texturefile = "gfx/interface/goals/FRA_cw/expand_the_citizenship.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_ce_army_commissars"
+		texturefile = "gfx/interface/goals/FRA_cw/ban_the_leagues.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_ce_army_cadres"
+		texturefile = "gfx/interface/goals/FRA_cw/establish_the_directory.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_ce_army_char"
+		texturefile = "gfx/interface/goals/FRA_cw/recover_the_east_indies.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_ce_army_arl"
+		texturefile = "gfx/interface/goals/FRA_cw/buy_time.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_ce_army_navy_final"
+		texturefile = "gfx/interface/goals/FRA_cw/france_leads.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_ce_army_final"
+		texturefile = "gfx/interface/goals/FRA_cw/metropolitan_france.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_bk_western_hegemony"
+		texturefile = "gfx/interface/goals/FRA_cw/join_the_global_fight_against_fascism.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_bk_stabilize_spanish_situation"
+		texturefile = "gfx/interface/goals/FRA_cw/the_spanish_red_army.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_bk_establish_iberian_communism"
+		texturefile = "gfx/interface/goals/FRA_cw/regional_defense_council_of_iberia.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_bk_liberation_of_lowlander_workers"
+		texturefile = "gfx/interface/goals/FRA_cw/reorganize_the_dutch.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_bk_benelux_revolutionary_committee"
+		texturefile = "gfx/interface/goals/FRA_cw/plant_the_seeds_of_revolution.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_bk_red_helvetia"
+		texturefile = "gfx/interface/goals/FRA_cw/establish_spheres_of_influence.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_bk_operations_in_central_europe"
+		texturefile = "gfx/interface/goals/FRA_cw/the_red_tide.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_bk_workers_of_germany"
+		texturefile = "gfx/interface/goals/FRA_cw/disunite_germany.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_bk_end_of_roman_fascism"
+		texturefile = "gfx/interface/goals/FRA_cw/end_fascism_at_all_costs.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_bk_british_soviet_socialist_state"
+		texturefile = "gfx/interface/goals/FRA_cw/avenge_waterloo.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_bk_union_of_european_sss"
+		texturefile = "gfx/interface/goals/FRA_cw/torchbearers_of_tomorrow.dds"
+	}
+}

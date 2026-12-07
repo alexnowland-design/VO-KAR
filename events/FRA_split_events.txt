@@ -1,0 +1,30 @@
+############################################################
+#  FRANCE - THE DAY THE CIVIL WAR BREAKS OUT
+#  File: events/FRA_split_events.txt
+#
+#  The path focus deletes the French army and empties the
+#  stockpile (FRA_cw_wipe_army), then fires this hidden event
+#  one day later. It splits France and starts the civil war;
+#  FRA_civil_war_left / _right also spawn France's new army.
+############################################################
+
+add_namespace = FRA_split
+
+country_event = {
+    id = FRA_split.1
+    hidden = yes
+    is_triggered_only = yes
+
+    immediate = {
+        if = {
+            limit = { has_country_flag = FRA_cw_pending_left }
+            clr_country_flag = FRA_cw_pending_left
+            FRA_civil_war_left = yes
+        }
+        else_if = {
+            limit = { has_country_flag = FRA_cw_pending_right }
+            clr_country_flag = FRA_cw_pending_right
+            FRA_civil_war_right = yes
+        }
+    }
+}

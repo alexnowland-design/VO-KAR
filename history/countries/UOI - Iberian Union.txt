@@ -1,0 +1,29 @@
+# History file: the starting setup of the country.
+# UOI does not exist at game start. France creates it with the
+# decision "Proclaim the Iberian Union"
+# (FRA_create_iberian_union in common/scripted_effects/FRA_iberia_effects.txt).
+capital = 41
+
+set_research_slots = 3
+set_stability = 0.6
+set_war_support = 0.5
+
+set_politics = {
+    ruling_party = communism
+    elections_allowed = no
+}
+set_popularities = {
+    communism = 80
+    democratic = 10
+    neutrality = 5
+    fascism = 5
+}
+
+create_country_leader = {
+    name = "Julián Gorkin"
+    desc = "POLITICS_JULIAN_GORKIN_DESC"
+    picture = "GFX_portrait_SPR_julian_gorkin"
+    expire = "1965.1.1"
+    ideology = marxism
+    traits = { }
+}

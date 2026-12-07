@@ -1,0 +1,31 @@
+############################################################
+#  OPINION MODIFIERS
+#  File: common/opinion_modifiers/FRA_civil_war_opinion_modifiers.txt
+############################################################
+opinion_modifiers = {
+    # Stalinist France and the Soviet Union coordinate their plans
+    FRA_fypsov_brother_plan = {
+        value = 50
+    }
+    # Trotskyist France and a Left Opposition Soviet Union
+    FRA_trotsov_comrades = {
+        value = 50
+    }
+    # Independent Commune opens talks with Britain / the USA
+    FRA_ind_allied_partner = {
+        value = 25
+    }
+    # Fascist France signs a trade deal with an Axis power
+    FRA_fas_axis_trade = {
+        trade = yes
+        value = 50
+    }
+    # France recognises and supports a Spanish side
+    FRA_spain_support = {
+        value = 40
+    }
+    # Bukharinist France shares its industrial concerns with the Soviets
+    FRA_bk_shared_concerns = {
+        value = 40
+    }
+}

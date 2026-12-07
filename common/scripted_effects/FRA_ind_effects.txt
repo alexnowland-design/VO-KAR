@@ -1,0 +1,119 @@
+############################################################
+#  INDEPENDENT FRENCH COMMUNISM (Souvarine) - effects
+#  File: common/scripted_effects/FRA_ind_effects.txt
+############################################################
+
+# Every star focus: the "French Road to Socialism" spirit moves
+# up one stage (FRA_ind_road_1 to _7)
+FRA_ind_upgrade = {
+    custom_effect_tooltip = FRA_ind_upgrade_tt
+    hidden_effect = {
+        add_to_variable = { FRA_ind_stage = 1 }
+        FRA_ind_set_spirit = yes
+    }
+}
+
+FRA_ind_set_spirit = {
+    if = {
+        limit = { check_variable = { FRA_ind_stage = 1 } NOT = { has_idea = FRA_ind_road_1 } }
+        if = { limit = { has_idea = FRA_ind_road_2 } remove_ideas = FRA_ind_road_2 }
+        if = { limit = { has_idea = FRA_ind_road_3 } remove_ideas = FRA_ind_road_3 }
+        if = { limit = { has_idea = FRA_ind_road_4 } remove_ideas = FRA_ind_road_4 }
+        if = { limit = { has_idea = FRA_ind_road_5 } remove_ideas = FRA_ind_road_5 }
+        if = { limit = { has_idea = FRA_ind_road_6 } remove_ideas = FRA_ind_road_6 }
+        if = { limit = { has_idea = FRA_ind_road_7 } remove_ideas = FRA_ind_road_7 }
+        add_ideas = FRA_ind_road_1
+    }
+    if = {
+        limit = { check_variable = { FRA_ind_stage = 2 } NOT = { has_idea = FRA_ind_road_2 } }
+        if = { limit = { has_idea = FRA_ind_road_1 } remove_ideas = FRA_ind_road_1 }
+        if = { limit = { has_idea = FRA_ind_road_3 } remove_ideas = FRA_ind_road_3 }
+        if = { limit = { has_idea = FRA_ind_road_4 } remove_ideas = FRA_ind_road_4 }
+        if = { limit = { has_idea = FRA_ind_road_5 } remove_ideas = FRA_ind_road_5 }
+        if = { limit = { has_idea = FRA_ind_road_6 } remove_ideas = FRA_ind_road_6 }
+        if = { limit = { has_idea = FRA_ind_road_7 } remove_ideas = FRA_ind_road_7 }
+        add_ideas = FRA_ind_road_2
+    }
+    if = {
+        limit = { check_variable = { FRA_ind_stage = 3 } NOT = { has_idea = FRA_ind_road_3 } }
+        if = { limit = { has_idea = FRA_ind_road_1 } remove_ideas = FRA_ind_road_1 }
+        if = { limit = { has_idea = FRA_ind_road_2 } remove_ideas = FRA_ind_road_2 }
+        if = { limit = { has_idea = FRA_ind_road_4 } remove_ideas = FRA_ind_road_4 }
+        if = { limit = { has_idea = FRA_ind_road_5 } remove_ideas = FRA_ind_road_5 }
+        if = { limit = { has_idea = FRA_ind_road_6 } remove_ideas = FRA_ind_road_6 }
+        if = { limit = { has_idea = FRA_ind_road_7 } remove_ideas = FRA_ind_road_7 }
+        add_ideas = FRA_ind_road_3
+    }
+    if = {
+        limit = { check_variable = { FRA_ind_stage = 4 } NOT = { has_idea = FRA_ind_road_4 } }
+        if = { limit = { has_idea = FRA_ind_road_1 } remove_ideas = FRA_ind_road_1 }
+        if = { limit = { has_idea = FRA_ind_road_2 } remove_ideas = FRA_ind_road_2 }
+        if = { limit = { has_idea = FRA_ind_road_3 } remove_ideas = FRA_ind_road_3 }
+        if = { limit = { has_idea = FRA_ind_road_5 } remove_ideas = FRA_ind_road_5 }
+        if = { limit = { has_idea = FRA_ind_road_6 } remove_ideas = FRA_ind_road_6 }
+        if = { limit = { has_idea = FRA_ind_road_7 } remove_ideas = FRA_ind_road_7 }
+        add_ideas = FRA_ind_road_4
+    }
+    if = {
+        limit = { check_variable = { FRA_ind_stage = 5 } NOT = { has_idea = FRA_ind_road_5 } }
+        if = { limit = { has_idea = FRA_ind_road_1 } remove_ideas = FRA_ind_road_1 }
+        if = { limit = { has_idea = FRA_ind_road_2 } remove_ideas = FRA_ind_road_2 }
+        if = { limit = { has_idea = FRA_ind_road_3 } remove_ideas = FRA_ind_road_3 }
+        if = { limit = { has_idea = FRA_ind_road_4 } remove_ideas = FRA_ind_road_4 }
+        if = { limit = { has_idea = FRA_ind_road_6 } remove_ideas = FRA_ind_road_6 }
+        if = { limit = { has_idea = FRA_ind_road_7 } remove_ideas = FRA_ind_road_7 }
+        add_ideas = FRA_ind_road_5
+    }
+    if = {
+        limit = { check_variable = { FRA_ind_stage = 6 } NOT = { has_idea = FRA_ind_road_6 } }
+        if = { limit = { has_idea = FRA_ind_road_1 } remove_ideas = FRA_ind_road_1 }
+        if = { limit = { has_idea = FRA_ind_road_2 } remove_ideas = FRA_ind_road_2 }
+        if = { limit = { has_idea = FRA_ind_road_3 } remove_ideas = FRA_ind_road_3 }
+        if = { limit = { has_idea = FRA_ind_road_4 } remove_ideas = FRA_ind_road_4 }
+        if = { limit = { has_idea = FRA_ind_road_5 } remove_ideas = FRA_ind_road_5 }
+        if = { limit = { has_idea = FRA_ind_road_7 } remove_ideas = FRA_ind_road_7 }
+        add_ideas = FRA_ind_road_6
+    }
+    if = {
+        limit = { check_variable = { FRA_ind_stage = 7 } NOT = { has_idea = FRA_ind_road_7 } }
+        if = { limit = { has_idea = FRA_ind_road_1 } remove_ideas = FRA_ind_road_1 }
+        if = { limit = { has_idea = FRA_ind_road_2 } remove_ideas = FRA_ind_road_2 }
+        if = { limit = { has_idea = FRA_ind_road_3 } remove_ideas = FRA_ind_road_3 }
+        if = { limit = { has_idea = FRA_ind_road_4 } remove_ideas = FRA_ind_road_4 }
+        if = { limit = { has_idea = FRA_ind_road_5 } remove_ideas = FRA_ind_road_5 }
+        if = { limit = { has_idea = FRA_ind_road_6 } remove_ideas = FRA_ind_road_6 }
+        add_ideas = FRA_ind_road_7
+    }
+}
+
+FRA_ind_partnership_refresh = {
+    if = {
+        limit = { NOT = { has_dynamic_modifier = { modifier = FRA_ind_partnership } } }
+        add_dynamic_modifier = { modifier = FRA_ind_partnership }
+    }
+}
+
+# ==========================================================
+#  SHARE OF A PARTNER'S FACTORIES
+#  Run inside France, after the partner (Britain or the USA)
+#  set FRA_ind_civ_gain and FRA_ind_mil_gain (a share of its own
+#  factories). Builds that many civilian and military factories
+#  in France's core states in mainland Europe, each with its own
+#  new building slot.
+# ==========================================================
+FRA_ind_build_shared_factories = {
+    round_variable = FRA_ind_civ_gain
+    round_variable = FRA_ind_mil_gain
+    if = { limit = { check_variable = { FRA_ind_civ_gain < 1 } } set_variable = { FRA_ind_civ_gain = 1 } }
+    if = { limit = { check_variable = { FRA_ind_mil_gain < 1 } } set_variable = { FRA_ind_mil_gain = 1 } }
+    for_loop_effect = {
+        end = FRA_ind_civ_gain
+        random_owned_controlled_state = { limit = { is_core_of = ROOT is_on_continent = europe free_building_slots = { building = industrial_complex size > 0 include_locked = yes } } add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
+    }
+    for_loop_effect = {
+        end = FRA_ind_mil_gain
+        random_owned_controlled_state = { limit = { is_core_of = ROOT is_on_continent = europe free_building_slots = { building = arms_factory size > 0 include_locked = yes } } add_extra_state_shared_building_slots = 1 add_building_construction = { type = arms_factory level = 1 instant_build = yes } }
+    }
+    set_variable = { FRA_ind_civ_gain = 0 }
+    set_variable = { FRA_ind_mil_gain = 0 }
+}

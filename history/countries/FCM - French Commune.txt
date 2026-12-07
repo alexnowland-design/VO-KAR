@@ -1,0 +1,29 @@
+# History file: the starting setup of the country.
+# FCM only appears on the Path of the Right, when France turns fascist.
+capital = 16
+
+set_research_slots = 3
+set_stability = 0.5
+set_war_support = 0.7
+
+set_politics = {
+    ruling_party = communism
+    last_election = "1932.5.1"
+    election_frequency = 48
+    elections_allowed = no
+}
+set_popularities = {
+    democratic = 10
+    fascism = 5
+    communism = 75
+    neutrality = 10
+}
+
+create_country_leader = {
+    name = "Maurice Thorez"
+    picture = "gfx/leaders/FRA/portrait_fra_maurice_thorez.dds"
+    desc = ""
+    expire = "1965.1.1"
+    ideology = leninism
+    traits = { }
+}

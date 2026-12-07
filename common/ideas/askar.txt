@@ -1,0 +1,1491 @@
+ideas = {
+	country = {
+		askar_Congo = {
+			picture = ETH_joint_african_development_program
+		
+			modifier = {
+				acclimatization_hot_climate_gain_factor = 0.1
+			}
+		}
+		askar_Yugo_reunite = {
+			picture = POL_disjointed_industry
+			
+			modifier = {
+				industrial_capacity_factory = -0.25
+				industrial_capacity_dockyard = -0.25
+				production_factory_efficiency_gain_factor = -0.50
+			}
+		}
+		askar_Shogun_vols = {
+			picture = MEX_politicised_army_2
+			
+			modifier = {
+				join_faction_tension = -1
+				lend_lease_tension = -1
+				send_volunteers_tension = -1
+			    generate_wargoal_tension = -0.5
+			}
+		}
+		askar_USA_fascist_cw = {
+			picture = chi_war_of_resistance3
+
+			modifier = {
+				surrender_limit = 1
+				army_core_attack_factor = 0.25
+			}
+		}
+		askar_sov_ger_treaty = {
+			picture = generic_research_bonus
+			
+			research_bonus = {
+				armor = 0.5
+			}
+		}
+		askar_ITA_airbuff = {
+			picture = generic_air_bonus
+			
+			allowed_civil_war = {
+				always = yes
+			}
+		
+			modifier = {
+				air_superiority_efficiency = 0.05
+			}
+		}
+		askar_french_union = {
+			picture = generic_org_of_african_unity
+			
+			allowed_civil_war = {
+				always = yes
+			}
+		
+			modifier = {
+				surrender_limit = -0.15 
+			}
+		}
+		askar_commie_left_fra = {
+			picture = por_iberian_workers_united
+			
+			allowed_civil_war = {
+				always = yes
+			}
+			
+			modifier = {
+				mobilization_speed = 0.5
+				conscription = 0.005
+				production_factory_efficiency_gain_factor = 0.1
+			}
+		}
+		askar_orleanist_stats = {
+			picture = chi_war_of_resistance3
+
+			modifier = {
+				army_core_attack_factor = 0.05
+			}
+		}
+		askar_orleanist_welfare = {
+			picture = chi_war_of_resistance3
+
+			modifier = {
+				mobilization_speed = 0.4
+				weekly_manpower = 1000
+				political_power_gain = 0.15
+			}
+		}
+		askar_Russia_sobor = { 
+			picture = chi_war_of_resistance3
+			
+			modifier = {
+				war_support_factor = 0.25
+			}
+		}
+		askar_fast_game_Federation = {
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			picture = generic_fascism_banned
+
+			targeted_modifier = {
+				tag = GER
+				attack_bonus_against = 0.10
+			}
+		}
+		askar_open_the_economy_Federation = {
+			picture = ARG_civilian_economy_boost
+			
+			modifier = {
+				production_speed_buildings_factor = 0.05
+			}
+		}
+		
+		Consolidation = {
+
+			picture = SOV_the_true_tsars
+
+			removal_cost = -1
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				original_tag = SOV
+			}
+
+			modifier = {
+				stability_weekly = 0.007
+			}
+		}
+		
+		askar_white_exiles_Finland = {
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			picture = SWE_committee_against_the_finnish_white_terror
+
+			targeted_modifier = {
+				tag = FIN
+				attack_bonus_against = 0.10
+			}
+		}
+		Recovering_askar_sov = {
+            name = recovering_askar_sov
+			
+			picture = usa_great_depression
+			
+			modifier = {
+			    consumer_goods_factor = 0.35
+				industrial_capacity_factory = -0.25
+				stability_factor = -0.1
+			}
+	    }
+	    Exiles_CW_Buff_AsKar = {
+		
+		    name = Exiles_CW_Buff_AsKarTT
+			
+			picture = generic_attack_soviet_union
+			
+			modifier = {
+			    army_core_attack_factor = 0.25
+				weekly_manpower = 25000
+				army_speed_factor = 0.25
+				training_time_factor = -0.95
+			}
+        }
+        Repair_right_op = {
+		
+		    name = Repair_right_op
+			
+			picture = SOV_soviet_hegemony
+			
+			modifier = {
+			    industry_repair_factor = 0.75
+			}
+        }		
+
+        Federation_Ukraine = {
+		
+		    name = Federation_Ukraine
+			picture = raj_risk_of_famine
+			
+			modifier = {
+			    political_power_gain = -0.33
+			}
+		}
+		
+		askar_phalanx_Spain_stats = {
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			picture = BRA_us_of_south_america
+
+			targeted_modifier = {
+				tag = USA 
+				attack_bonus_against = 0.05
+				defense_bonus_against = 0.05
+			}
+			targeted_modifier = {
+				tag = BRA 
+				attack_bonus_against = 0.05
+				defense_bonus_against = 0.05
+			}
+			targeted_modifier = {
+				tag = ARG 
+				attack_bonus_against = 0.05
+				defense_bonus_against = 0.05
+			}
+			targeted_modifier = {
+				tag = CHL 
+				attack_bonus_against = 0.05
+				defense_bonus_against = 0.05
+			}
+			targeted_modifier = {
+				tag = MEX 
+				attack_bonus_against = 0.05
+				defense_bonus_against = 0.05
+			}
+			targeted_modifier = {
+				tag = PRU 
+				attack_bonus_against = 0.05
+				defense_bonus_against = 0.05
+			}
+			targeted_modifier = {
+				tag = COL 
+				attack_bonus_against = 0.05
+				defense_bonus_against = 0.05
+			}
+			targeted_modifier = {
+				tag = VEN
+				attack_bonus_against = 0.05
+				defense_bonus_against = 0.05
+			}
+			targeted_modifier = {
+				tag = PAR
+				attack_bonus_against = 0.05
+				defense_bonus_against = 0.05
+			}
+			targeted_modifier = {
+				tag = BOL
+				attack_bonus_against = 0.05
+				defense_bonus_against = 0.05
+			}
+			targeted_modifier = {
+				tag = EQU
+				attack_bonus_against = 0.05
+				defense_bonus_against = 0.05
+			}
+			targeted_modifier = {
+				tag = CUB
+				attack_bonus_against = 0.05
+				defense_bonus_against = 0.05
+			}
+			targeted_modifier = {
+				tag = URG
+				attack_bonus_against = 0.05
+				defense_bonus_against = 0.05
+			}
+			targeted_modifier = {
+				tag = CAN
+				attack_bonus_against = 0.05
+				defense_bonus_against = 0.05
+			}
+		}
+		askar_Soviet_fighters = {
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			picture = FIN_german_threat
+
+			targeted_modifier = {
+				tag = GER
+				attack_bonus_against = 0.10
+				defense_bonus_against = 0.10
+			}
+			targeted_modifier = {
+				tag = ITA
+				attack_bonus_against = 0.10
+				defense_bonus_against = 0.10
+			}
+		}
+		askar_cnt_vols = {
+			picture = MEX_politicised_army_2
+			
+			modifier = {
+				lend_lease_tension = -1
+				send_volunteers_tension = -1
+				send_volunteer_size = 4
+			}
+		}
+		askar_estonia_buff_fascist_idea = {
+			picture = ARG_women_in_industry
+			
+			modifier = {
+				production_factory_max_efficiency_factor = 0.2
+				surrender_limit = 10
+			}
+		}
+		askar_Kaiser_buff = {
+			picture = generic_morale_bonus
+			
+			modifier = {
+				production_speed_buildings_factor = 0.05
+			}
+		}
+		askar_Kaiserists_debuff = {
+			picture = chi_war_of_resistance3
+			
+			modifier = {
+				stability_factor = -0.05
+				political_power_gain = -0.2
+			}
+		}
+		askar_popularfrontsprbalance = {
+			picture = por_iberian_workers_united
+			
+			modifier = {
+				war_support_factor = 0.1
+			}
+		}
+		askar_Panslavic_fervor = {
+			picture = YUG_local_militias
+			
+			modifier = {
+				surrender_limit = 0.05
+			}
+		}
+		askar_King_UK_slots = {
+			picture = generic_build_infrastructure
+			
+			modifier = {
+				global_building_slots_factor = 0.2
+			}
+		}
+		askar_King_UK_army = {
+			picture = generic_monarchist_uprising
+			
+			modifier = {
+				conscription = 0.015
+				mobilization_speed = 0.33
+				experience_gain_army_factor = 0.33
+				modifier_army_sub_unit_militia_attack_factor = 0.10
+				modifier_army_sub_unit_militia_defence_factor = 0.10
+			}
+		}
+		askar_GER_autarky = {
+			picture = can_wartime_prices_and_trade_board
+			
+			modifier = {
+				min_export = 0.20
+				industrial_capacity_factory = 0.03
+				industrial_capacity_dockyard = 0.03
+				production_speed_buildings_factor = 0.03
+				research_speed_factor = 0.05
+			}
+		}
+		askar_USA_wartime = {
+			picture = generic_production_bonus
+			
+			modifier = {
+				conversion_cost_civ_to_mil_factor = -0.5
+				global_building_slots_factor = 0.4
+			}
+		}
+		askar_gamba = { 
+			picture = SPR_seize_the_gold_reserves
+			
+			modifier = {
+				production_speed_buildings_factor = 0.75
+				industrial_capacity_factory = 0.35
+			}
+		}
+		askar_gamba_2 = {
+			picture = SPR_seize_the_gold_reserves
+			
+			modifier = {
+				production_speed_buildings_factor = 0.25
+				industrial_capacity_factory = 0.1
+			}
+		}
+		askar_gamba_3 = {
+			picture = SPR_seize_the_gold_reserves
+			
+			modifier = {
+				research_speed_factor = 0.2
+			}
+		}
+		askar_Roman_Empire_Crimea = {
+			picture = ITA_new_roman_empire_ns
+			
+			modifier = {
+				stability_weekly = 0.01
+				war_support_weekly = 0.01
+				political_power_gain = 0.5
+				compliance_gain = 0.05
+				army_core_attack_factor = 0.1
+				army_core_defence_factor = 0.1
+				conscription = 0.05
+			}
+		}
+		askar_Byzantium_airforce_chad = {
+			picture = ITA_new_roman_empire_ns
+			
+			modifier = {
+				air_superiority_efficiency = 0.1
+				air_range_factor = 0.2
+			}
+		}
+		askar_democratic_wargoals_and_vols = {
+			picture = MEX_politicised_army_2
+			
+			modifier = {
+				join_faction_tension = -1
+				lend_lease_tension = -1
+				send_volunteers_tension = -1
+			    generate_wargoal_tension = -1
+			}
+		}
+		askar_infinite_vols = {
+			picture = MEX_politicised_army_2
+			
+			modifier = {
+				send_volunteer_size = 200
+				send_volunteer_divisions_required = -1
+				send_volunteers_tension = -1
+			}
+			
+			on_add = {
+				set_rule = { 
+					can_send_volunteers = yes
+				}
+			}
+		}
+		askar_lithuania_buff_baltic_idea = {
+			picture = ARG_women_in_industry
+			
+			modifier = {
+				production_factory_max_efficiency_factor = 0.1
+				surrender_limit = 0.5
+			}
+		}
+		askar_communist_india_army_buff = {
+			picture = MEX_revolutionary_army
+			
+			modifier = {
+				conscription = 0.03
+				mobilization_speed = 1
+			}
+		}
+		askar_STR_Eco_1 = {
+			picture = STR_eco_icon1
+			
+			modifier = {
+				stability_factor = -0.05
+				production_factory_max_efficiency_factor = 0.07
+				production_factory_start_efficiency_factor = -0.03
+				production_factory_efficiency_gain_factor = -0.1
+				production_speed_buildings_factor = 0.07
+				industrial_capacity_factory = -0.05
+				conscription_factor = -0.25
+			}
+		}
+		askar_STR_Eco_2 = {
+			picture = STR_eco_icon2
+			
+			modifier = {
+				stability_factor = -0.1
+				production_factory_max_efficiency_factor = 0.14
+				production_factory_start_efficiency_factor = -0.06
+				production_factory_efficiency_gain_factor = -0.2
+				production_speed_buildings_factor = 0.14
+				industrial_capacity_factory = -0.1
+				conscription_factor = -0.5
+			}
+		}
+		askar_STR_Eco_3 = {
+			picture = STR_eco_icon3
+			
+			modifier = {
+				stability_factor = -0.15
+				production_factory_max_efficiency_factor = 0.21
+				production_factory_start_efficiency_factor = -0.09
+				production_factory_efficiency_gain_factor = -0.3
+				production_speed_buildings_factor = 0.21
+				industrial_capacity_factory = -0.15
+				conscription_factor = -0.75
+			}
+		}
+		
+		askar_STR_Eco_Federalization = {
+			picture = SOV_the_local_soviets_idea_nsb_ccp_sov_compatibility
+			
+			modifier = {
+				production_speed_infrastructure_factor = 0.25
+				global_building_slots_factor = 0.2
+			}
+		}
+		
+		askar_STR_Eco_Nationalization = {
+			picture = STR_nationalization_icon
+			
+			modifier = {
+				production_speed_arms_factory_factor = 0.1
+				conscription = -0.01
+			}
+		}
+		askar_STR_Eco_Agriculture = {
+			picture = LIT_invested_in_farms
+			
+			modifier = {
+				conscription_factor = 0.15
+			}
+		}
+		askar_STR_SA_1 = {
+			picture = STR_idea_icon
+			
+			modifier = {
+				stability_factor = 0.05
+				conscription_factor = 0.1
+				operative_slot = 2
+				fascism_drift = 0.1
+			}
+		}
+		askar_STR_SA_2 = {
+			picture = STR_idea_icon
+			
+			modifier = {
+				stability_factor = 0.05
+				conscription_factor = 0.35
+				operative_slot = 2
+				fascism_drift = 0.2
+			}
+		}
+		askar_STR_SA_3 = {
+			picture = STR_idea_icon
+			
+			modifier = {
+				stability_factor = 0.05
+				conscription_factor = 0.1
+				operative_slot = 2
+				fascism_drift = 0.2
+				offensive_war_stability_factor = 0.15
+			}
+		}
+		askar_STR_Civ_Admin_1 = {
+			picture = generic_secret_police
+			
+			modifier = {
+				compliance_gain = 0.01
+				conscription_factor = 0.05
+			}
+		}
+		askar_STR_barb_buff = {
+			picture = generic_attack_soviet_union
+			
+			targeted_modifier = {
+				tag = SOV
+				attack_bonus_against = 0.1
+			}
+		}
+		askar_GER_duchies_puppets = {
+			picture = GER_fan_prussian_militarism
+			
+			modifier = {
+				surrender_limit = 100
+				stability_weekly = 0.01
+				war_support_weekly = 0.01
+				political_power_gain = 0.5
+				army_core_attack_factor = 0.1
+				army_core_defence_factor = 0.1
+				conscription = 0.05
+				cic_to_overlord_factor = 0.5
+				mic_to_overlord_factor = 0.5
+				master_ideology_drift = 0.2
+			}
+		}
+		askar_france_air_training = {
+			picture = generic_air_interception
+			
+			modifier = {
+				experience_gain_air = 0.5
+				experience_gain_army = 0.2
+				air_training_xp_gain_factor = 0.5
+			}
+		}
+		askar_israel_reclaimed_the_holy_land_buff = {
+			picture = ETH_chitet_law
+			
+			modifier = {
+				weekly_manpower = 5000
+				conscription = 0.03
+				army_attack_factor = 0.1
+				army_defence_factor = 0.1
+				breakthrough_factor = 0.10
+				attrition = -0.05
+				supply_factor = 0.15
+				supply_combat_penalties_on_core_factor = -0.15
+				out_of_supply_factor = -0.15
+				supply_node_range = 0.1
+				supply_consumption_factor = -0.1
+				army_org_factor = 0.05
+				army_org_regain = 0.1
+				stability_factor = 0.15
+				war_support_factor = 0.15
+				terrain_trait_xp_gain_factor = 0.25
+				training_time_factor = -0.2
+				army_core_attack_factor = 0.05
+				army_core_defence_factor = 0.05
+			}
+		}
+		askar_israel_reclaimed_the_holy_land_buff_nuke = {
+			picture = SOV_atomic_bomb_project
+			
+			modifier = {
+				specialization_nuclear_speed_factor = 0.35
+			}
+		}
+		
+		askar_israel_fent_idea = {
+			picture = CHL_vtr
+			
+			modifier = {
+				production_factory_max_efficiency_factor = 0.05
+				air_superiority_efficiency = 0.1
+				air_range_factor = 0.2
+			}
+		}
+		
+		askar_israel_hyperborea_idea = {
+			picture = ARG_argentine_metropole
+			
+			modifier = {
+				research_speed_factor = 0.33
+				production_speed_buildings_factor = 0.25
+			}
+		}
+		
+		askar_trotsky_perma_revolution = {
+			picture = fourth_international
+			
+			modifier = {
+				surrender_limit = -0.4
+				starting_compliance = 0.2
+				army_core_attack_factor = -0.15
+				army_core_defence_factor = -0.15
+				army_attack_factor = 0.1
+				army_defence_factor = 0.1
+				planning_speed = 0.33
+				max_planning_factor = -0.15
+			}
+		}
+		
+		askar_portugal_join_axis_buff = {
+			picture = hol_caved_to_the_germans
+			
+			modifier = {
+				local_resources_factor = 0.2
+				stability_factor = 0.1
+				stability_weekly = 0.003
+				army_core_attack_factor = 0.2
+				army_core_defence_factor = 0.2
+			}
+		}
+		
+		askar_Imperial_Federation_PP_buff = {
+			picture = ARG_envoy_to_london
+			
+			modifier = {
+				war_support_factor = 0.1
+				political_power_gain = 1
+				operative_slot = 3
+				max_command_power = 350
+				command_power_gain = 1
+			}
+		}
+		
+		askar_Hungary_Otto_Habsburg_army_buff = {
+			picture = HABSBURG_army
+			
+			modifier = {
+				conscription = 0.01
+				conscription_factor = 0.1
+			}
+		}
+		
+		askar_Hungary_tank_army_buff = {
+			picture = generic_acquire_tanks
+			
+			modifier = {
+				army_armor_attack_factor = 0.15
+				army_armor_defence_factor = 0.15
+			}
+		}
+		
+		askar_national_christian_party_army_buff = {
+			picture = generic_infantry_bonus
+			
+			modifier = {
+				out_of_supply_factor = -0.25
+				acclimatization_cold_climate_gain_factor = 0.5
+				breakthrough_factor = 0.15
+				special_forces_attack_factor = 0.1
+				special_forces_defence_factor = -0.15
+			}
+		}
+		
+		askar_hungary_selling_alu_idea = {
+			picture = FIN_finnish_federation_of_trade_unions_heavy
+			
+			modifier = {	
+				stability_factor = -0.1
+				local_resources_factor = -0.1
+				production_factory_efficiency_gain_factor = -0.1
+			}
+		
+		}
+		
+		askar_host_tool_command_power_idea = {
+			picture = ARG_military_government
+			
+			modifier = {	
+				max_command_power = 200
+				command_power_gain = 0.9
+			}
+		
+		}
+		
+		askar_carlist_civil_war_commitments = {
+
+			picture = generic_manpower_bonus
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			modifier = {
+				send_volunteer_size = 6
+				send_volunteer_divisions_required = -1
+				lend_lease_tension = -1.0
+			}
+		}
+		
+		askar_communist_portugal_civil_war_buff = {
+			
+			picture = home_of_revolution
+			
+			modifier = {
+				army_core_attack_factor = 0.25
+				army_core_defence_factor = 0.25
+				army_morale_factor = 0.3
+				conscription = 0.05
+				mobilization_speed = 1
+				max_planning = 0.25
+				training_time_factor = -0.5
+				command_power_gain = 0.5
+				surrender_limit = 1
+			}
+		}
+		
+		askar_democratic_portugal_ideology_buff = {
+			
+			picture = generic_democratic_drift_bonus
+			
+			modifier = {
+				democratic_drift = 0.2
+			}
+		}
+		
+		askar_str_agrarian_buff = {
+			
+			picture = LIT_invested_in_farms
+			
+			modifier = {
+				stability_factor = -0.15
+				stability_weekly = 0.002
+				supply_node_range = 0.1
+				supply_factor = 0.2
+				industrial_capacity_factory = -0.2
+			}
+		}
+		
+		askar_str_industrial_buff = {
+			
+			picture = SOV_third_five_year_plan_military
+			
+			modifier = {
+				production_factory_max_efficiency_factor = 0.1
+				command_power_gain = 0.5
+				planning_speed = 0.33
+			}
+		}
+		
+		askar_str_end_is_near_debuff = {
+			
+			picture = SOV_third_five_year_plan_military
+			
+			modifier = {
+				production_factory_efficiency_gain_factor = -0.15
+				political_power_factor = -0.33
+				stability_weekly = -0.007
+				war_support_weekly = -0.007
+			}
+		}
+		
+		askar_GER_SS_buff = {
+			
+			picture = GER_Askar_SS_Manpower
+			
+			modifier = {
+				mobilization_speed = 0.33
+				conscription_factor = 0.25
+				conscription = 0.01
+				starting_compliance = 0.15
+			}
+		}
+		
+		askar_brazil_autarky_buff = {
+			
+			picture = GER_autarky
+			
+			modifier = {
+				local_resources_factor = 0.1
+			}
+		}
+		
+		askar_germany_luftwaffe_ac_buff = {
+			
+			picture = generic_air_interception
+			
+			modifier = {
+				air_superiority_efficiency = 0.05
+			}
+		}
+		
+		askar_anarchist_spain_liberation_buff = {
+			
+			picture = ARG_no_gods_no_masters
+			
+			modifier = {
+				political_power_gain = 0.75
+				mobilization_speed = 0.5
+				conscription_factor = 0.25
+				war_support_factor = 0.1
+			}
+		}
+		
+		askar_peron_argentina_buff = {
+			
+			picture = ARG_state_unions
+			
+			modifier = {
+				neutrality_drift = 0.1
+				conscription = 0.01
+				training_time_factor = -0.25
+			}
+		}
+		
+		askar_china_debuff = {
+			
+			picture = jap_intervene_in_china
+			
+			modifier = {
+				surrender_limit = -0.25
+				army_core_attack_factor = -0.15
+				army_core_defence_factor = -0.15
+				conscription = -0.01
+				conscription_factor = -0.15
+				mobilization_speed = -0.5
+			}
+		}
+		
+		askar_manchu_army_buff_from_japan = {
+			
+			picture = generic_war_preparation
+			
+			modifier = {
+				conscription = 0.01
+				war_support_factor = 0.1
+			}
+		}
+		
+		askar_germany_left_side_eco_coal_buff = {
+			
+			picture = generic_railroads
+			
+			modifier = {
+				local_resources_coal_factor = 0.2
+			}
+		}
+		
+		askar_faction_deterrence_replace_buff = {
+			
+			picture = generic_fortify_the_borders
+			
+			modifier = {
+				production_speed_bunker_factor = 0.2
+				production_speed_coastal_bunker_factor = 0.2
+				production_speed_anti_air_building_factor = 0.2
+				production_speed_radar_station_factor = 0.2
+			}
+		}
+		
+		askar_manchu_army_puppet_path_right_buff = {
+			
+			picture = man_militarism
+			
+			modifier = {
+				army_armor_attack_factor = 0.2
+				army_armor_defence_factor = 0.2
+				supply_consumption_factor = -0.25
+			}
+		}
+		
+		askar_manchu_army_puppet_path_left_buff = {
+			
+			picture = man_militarism
+			
+			modifier = {
+				army_defence_factor = 0.05
+				dig_in_speed_factor = 0.33
+				max_dig_in = 5
+				army_org_factor = 0.15
+			}
+		}
+		
+		askar_china_debuff_AI_no_doctrine = {
+			
+			picture = SPR_disbanded_army
+			
+			cancel = { 
+				is_ai = no
+			}
+			
+			modifier = {
+				land_mastery_gain_factor = -2.0
+			}
+		}
+		
+		askar_SOV_soviet_socialist_republic = {
+			picture = fourth_international
+			
+			modifier = {
+				autonomy_gain = 1000
+				surrender_limit = 100
+				stability_weekly = 0.01
+				war_support_weekly = 0.01
+				political_power_gain = 0.5
+				army_core_attack_factor = 0.1
+				army_core_defence_factor = 0.1
+				conscription = 0.05
+				cic_to_overlord_factor = 1.0
+				mic_to_overlord_factor = 1.0
+				master_ideology_drift = 0.2
+			}
+		}
+		
+		askar_SOV_trotsky_foreign_funding_new = {
+			picture = por_iberian_workers_united
+			
+			modifier = {
+				army_core_attack_factor = 0.1
+				army_core_defence_factor = 0.1
+				war_stability_factor = 0.1
+				consumer_goods_factor = -0.1
+			}
+		}
+		
+		askar_GER_kaiser_war_justify = {
+			picture = generic_morale_bonus
+			
+			modifier = {
+				generate_wargoal_tension = -1
+				justify_war_goal_time = -0.5
+			}
+		}
+		
+		askar_GRE_byzantium_navy = {
+			picture = generic_coastal_defense_ships2
+			
+			modifier = {
+				industrial_capacity_dockyard = 0.2
+			}
+		}
+		
+		askar_GRE_byzantium_eco = {
+			picture = SPR_seize_the_gold_reserves
+			
+			modifier = {
+				global_building_slots_factor = 0.2
+				production_factory_max_efficiency_factor = 0.05
+				production_factory_efficiency_gain_factor = 0.15
+			}
+		}
+		
+		askar_peace_time_training = {
+			allowed = {
+				always = no
+			}
+			cancel = {
+				has_war = yes
+			}
+			removal_cost = -1
+			picture = ARG_war_division
+			modifier = {
+				experience_gain_army = 0.2
+				air_training_xp_gain_factor = 10
+				experience_gain_navy_unit_factor = 10
+				air_accidents_factor = -2
+				naval_accidents_chance = -2
+				air_fuel_consumption_factor = -0.9
+				navy_fuel_consumption_factor = -0.9
+			}
+		}
+		
+		askar_POL_peasant_militia = {
+			picture = MEX_revolutionary_army
+			allowed_civil_war = {
+				always = yes
+			}
+			
+			modifier = {
+				mobilization_speed = 0.33
+				conscription_factor = 0.2
+				stability_factor = -0.05
+			}
+		}
+		
+		askar_POL_appease_sanacja = {
+			picture = MEX_revolutionary_army
+			allowed_civil_war = {
+				always = yes
+			}
+			
+			modifier = {
+				neutrality_drift = 0.05
+				party_popularity_stability_factor = 0.15
+			}
+		}
+		
+		askar_POL_armia_ludowa = {
+			picture = generic_communist_army
+			
+			modifier = {
+				max_command_power = 50
+				command_power_gain = 0.25
+				max_planning = -0.05
+				max_dig_in = 5
+				conscription = 0.03
+				land_reinforce_rate = 0.05
+			}
+		}
+		
+		askar_POL_pancerna_armia_ludowa = {
+			picture = generic_acquire_tanks
+			
+			modifier = {
+				army_armor_attack_factor = 0.2
+				army_armor_defence_factor = 0.2
+			}
+		}
+		
+		askar_PRC_land_revolution_stab = {
+			picture = LIT_invested_in_farms
+			
+			modifier = {
+				stability_weekly = 0.002
+			}
+		}
+		
+		askar_SPR_anarchist_ac_buff = {
+			
+			picture = generic_air_interception
+			
+			modifier = {
+				air_superiority_efficiency = 0.1
+				air_intercept_efficiency = 0.05
+				air_range_factor = 0.15
+			}
+		}
+		
+		askar_SPR_anarchist_planning_buff = {
+			
+			picture = generic_army_war_college
+			
+			modifier = {
+				max_planning = 0.15
+				max_planning_factor = -0.25
+				planning_speed = 0.5
+			}
+		}
+		
+		askar_SPR_anarchist_world_liberation_buff = {
+			
+			picture = generic_army_war_college
+			
+			modifier = {
+				stability_factor = 0.30
+				stability_weekly = 0.03
+			}
+		}
+		
+		askar_SOV_Stalin_War_Economy_Buff = {
+			
+			picture = por_iberian_workers_united
+			
+			modifier = {
+				war_stability_factor = 0.15
+				war_support_factor = 0.05
+			}
+		}
+		
+		askar_SOV_Federation_mobilization_Buff = {
+			
+			picture = generic_fortify_the_borders
+			
+			modifier = {
+				army_core_defence_factor = 0.05
+				mobilization_speed = 0.5
+				land_mastery_gain_factor = 0.5
+				conscription_factor = 0.15
+			}
+		}
+		
+		askar_cautious_spectator_hol_buff = {
+		
+			picture = RAJ_private_military_complex
+			
+			modifier = {
+				army_org_factor = 0.15
+				max_dig_in = 5
+				dig_in_speed_factor = 0.33
+				max_planning = 0.05
+				land_mastery_gain_factor = 2
+				conscription_factor = 0.33
+			}
+		}
+		
+		askar_POL_air_buff_heavy_fighter = {
+		
+			picture = NORDIC_airforce_communist
+			
+			equipment_bonus = {
+				medium_plane_fighter_airframe = {
+					build_cost_ic = -0.15 instant = yes
+				}
+			}
+		}
+		
+		askar_POL_air_buff_defense = {
+		
+			picture = generic_air_interception
+			
+			modifier = {
+				air_intercept_efficiency = 0.1
+				air_home_defence_factor = 0.1
+			}
+		}
+		
+		askar_POL_air_buff_offense = {
+		
+			picture = SWE_marauder_bombers
+			
+			modifier = {
+				air_cas_efficiency = 0.1
+				air_cas_present_factor = 0.1
+			}
+		}
+		
+		askar_UK_Annex_USA_Heavy_Fighter_IC_Cost_spirit = {
+		
+			picture = man_five_year_plan_air
+			
+			equipment_bonus = {
+				small_plane_airframe = {
+					build_cost_ic = -0.1 instant = yes
+				}
+				medium_plane_fighter_airframe = {
+					build_cost_ic = -0.1 instant = yes
+				}
+			}
+		}
+		
+		askar_MEX_new_spain_buff = {
+		
+			picture = CHL_pan_hispanic_rhetoric
+			
+			modifier = {
+				stability_factor = 0.25
+				war_support_factor = 0.25
+				compliance_gain = 0.1
+				conscription_factor = 0.25
+				army_claim_attack_factor = 0.1
+				army_claim_defence_factor = 0.1
+				air_superiority_efficiency = 0.1
+				air_range_factor = 0.25
+				army_armor_attack_factor = 0.15
+				army_armor_defence_factor = 0.15
+			}
+		}
+		
+		askar_MEX_aztlan_buff = {
+		
+			picture = SPA_crusade_against_democracy
+			
+			modifier = {
+				party_popularity_stability_factor = 0.15
+				war_support_factor = 0.25
+				political_power_gain = 0.75
+				subversive_activites_upkeep = -0.75
+			}
+		}
+		
+		askar_MEX_fight_usa_buff = {
+		
+			picture = GER_attack_usa
+			
+			modifier = {
+				army_claim_attack_factor = 0.25
+				army_claim_defence_factor = 0.25
+				mobilization_speed = 2
+				conscription = 0.02
+				conscription_factor = 0.33
+				production_factory_efficiency_gain_factor = 0.25
+				supply_node_range = 0.15
+				supply_factor = 0.25
+				army_core_defence_factor = 0.15
+				max_planning = 0.25
+				max_dig_in = 5
+				max_command_power = 100
+				command_power_gain = 1
+				army_org_factor = 0.2
+				army_morale_factor = 0.1
+			}
+		}
+		
+		askar_MEX_fight_usa_debuff = {
+		
+			picture = NOR_broken_gun_ns
+			
+			modifier = {
+				surrender_limit = -0.25
+				war_support_factor = -0.1
+			}
+		}
+		
+		askar_GER_loyalty_to_the_fuhrer_buff = {
+			
+			picture = CZE_planning_bonus
+			
+			modifier = {
+				planning_speed = 0.25
+				command_power_gain = 0.25
+				production_factory_efficiency_gain_factor = 0.1
+			}
+		}
+		
+		askar_New_Dynasty_HUN_Mech_bonus_IC = {
+		
+			picture = generic_supply_line
+			
+			equipment_bonus = {
+				motorized_equipment = {
+					instant = yes
+					build_cost_ic = -0.25
+				}
+				mechanized_equipment = {
+					instant = yes
+					build_cost_ic = -0.15
+				}
+			}
+		}
+		
+		askar_HUN_legacy_of_isonzo_doctrine_buff = {
+			
+			picture = generic_artillery_regiments
+			
+			modifier = {
+				grand_battleplan_mastery_gain_factor = 1.0
+			}
+		}
+		
+		askar_ROM_army_tree_generic_doctrine_buff = {
+			
+			picture = CZE_planning_bonus
+			
+			modifier = {
+				land_mastery_gain_factor = 1.0
+				training_time_factor = -0.33
+				terrain_trait_xp_gain_factor = 1
+			}
+		}
+		
+		askar_ROM_army_tree_mech_buff = {
+			
+			picture = RAJ_private_military_complex
+			
+			modifier = {
+				mechanized_attack_factor = 0.1
+				mechanized_defence_factor = 0.1
+				dig_in_speed_factor = 0.33
+			}
+		}
+		
+		askar_GER_volksunion_debuff = {
+			
+			picture = generic_commission
+			
+			modifier = {
+				army_core_attack_factor = -0.05
+				army_core_defence_factor = -0.05
+				conscription_factor = 0.1
+			}
+		}
+		
+		askar_SAF_post_segregation_buff = {
+			
+			picture = generic_manpower_bonus
+			
+			modifier = {
+				conscription_factor = 0.25
+			}
+		}
+		
+		askar_SA_unifier_ascended_buff = {
+			
+			picture = BRA_us_of_south_america
+			
+			modifier = {
+				global_building_slots = 3
+				global_building_slots_factor = 0.2
+			}
+		}
+		
+		askar_ITA_To_Live_as_a_Lion = {
+			
+			picture = SWE_the_lion_of_the_north
+			
+			modifier = {
+				command_abilities_cost_factor = -0.33
+			}
+		}
+		
+		askar_ITA_hist_empowered_council_of_fascism = {
+			
+			picture = AFG_fascist_graduates
+			
+			modifier = {
+				political_power_factor = 0.1
+				power_balance_weekly = 0.01
+				party_popularity_stability_factor = 0.15
+			}
+		}
+		
+		askar_UK_kings_party_vs_ITA_stats = {
+		
+			picture = ITA_italian_irredentism
+			
+			targeted_modifier = {
+				tag = ITA
+				attack_bonus_against = 0.13
+				breakthrough_bonus_against = 0.13
+			}
+		}
+		
+		askar_GER_proletarian_army_spirit = {
+			
+			picture = PRC_hundred_regiments_offensive 
+			
+			modifier = {
+				conscription = 0.01
+				air_range_factor = 0.1
+				air_superiority_efficiency = 0.05
+				army_infantry_attack_factor = 0.15
+				army_infantry_defence_factor = 0.15
+				special_forces_attack_factor = -0.15
+				special_forces_defence_factor = -0.15
+				army_armor_attack_factor = 0.15
+				army_armor_defence_factor = 0.15
+				command_abilities_cost_factor = 0.75
+				command_power_gain = 1
+				max_planning_factor = -0.25
+				planning_speed = 0.5
+				supply_consumption_factor = 0.25
+				supply_node_range = 0.15
+				dig_in_speed_factor = -0.5
+				max_dig_in = -4
+				pocket_penalty = 0.5
+				experience_loss_factor = 0.25
+				recon_factor = 1
+				army_org_factor = 0.2
+				army_org = -8
+				land_night_attack = 0.1
+				army_morale_factor = 0.1
+			}
+		}
+		
+		askar_SWE_Riket_PP_buff = {
+		
+			picture = scandinavian_defense_union
+			
+			modifier = {
+				political_power_gain = 0.5
+			}
+		}
+		
+		askar_SWE_reclaim_rus_stats = {
+		
+			picture = SWE_with_finland_for_sweden_fin
+			
+			modifier = {
+				army_claim_attack_factor = 0.05
+				army_claim_defence_factor = 0.05
+			}
+		}
+		
+		askar_SPR_no_pasaran_stats = {
+		
+			picture = CHI_protracted_warfare
+			
+			modifier = {
+				army_core_attack_factor = 0.25
+				army_core_defence_factor = 0.25
+				weekly_manpower = 2500
+				supply_factor = 0.5
+				supply_node_range = 0.25
+				surrender_limit = 0.5
+			}
+		}
+
+		
+	}
+	
+	
+	
+	
+	
+	
+	#HIDDEN IDEAS
+	hidden_ideas = {
+		askar_AI_miej_MIO_plis = {
+	
+			cancel = { 
+				is_ai = no
+			}
+			
+			modifier = {
+				military_industrial_organization_funds_gain = 999
+			}
+		}		
+	}
+}

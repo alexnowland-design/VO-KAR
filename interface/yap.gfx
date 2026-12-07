@@ -1,0 +1,7 @@
+spriteTypes = {
+	
+	spriteType = {
+		name = GFX_yap
+		texturefile = gfx/yap.dds
+	}
+}

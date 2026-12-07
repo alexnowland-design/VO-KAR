@@ -1,0 +1,547 @@
+add_namespace = askar
+add_namespace = shogun	
+add_namespace = romaniatroll
+add_namespace = GER_alt_hist
+add_namespace = Askar_Spain_Event
+add_namespace = askar_mexico_Event
+add_namespace = askar_SA
+
+news_event = {
+	id = askar_SA.1 #SOUTH AMERICA UNITED
+	hidden = yes # news cut
+	title = askar_SA.1.t
+	desc = askar_SA.1.desc
+	picture = GFX_news_event_056
+	
+	major = yes
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = askar_SA.1.a
+		trigger = {
+			tag = FROM
+		}
+	}
+	option = {
+		name = askar_SA.1.a
+		trigger = {
+			NOT = { tag = FROM }
+		}
+	}
+}
+
+news_event = {
+	id = askar.1 #HEGEMONIA SOVIETA RIGHT OP
+	title = askar.1.t
+	desc = askar.1.desc
+	picture = NEP
+	
+	major = yes
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = askar.1.a
+		trigger = {
+			tag = FROM
+		}
+	}
+	option = {
+		name = askar.1.a
+		trigger = {
+			NOT = { tag = FROM }
+		}
+	}
+}
+news_event = {
+	id = askar.2 #Startup
+	title = askar.2.t
+	desc = askar.2.desc
+	picture = startup
+	
+	is_triggered_only = yes
+	major = yes
+	
+	option = {
+		name = askar.2.a
+	}
+}
+country_event = {
+	id = shogun.1
+	title = shogun.1.t
+	desc = shogun.1.d
+	picture = GFX_report_event_japan_army_mountainside
+
+	is_triggered_only = yes
+
+	option = { # Accept
+		name = shogun.1.a
+		JAP = {
+		    408 = {
+				add_core_of = JAP
+		    }
+		    409 = {
+				add_core_of = JAP
+		    }
+		    655 = {
+				add_core_of = JAP
+		    }
+			transfer_state = 408
+			transfer_state = 409
+			transfer_state = 655
+		}
+		SOV = {
+			add_political_power = 50
+		}
+		560 = {
+		    add_extra_state_shared_building_slots = 2
+			add_building_construction = {
+				type = arms_factory
+				level = 2
+				instant_build = yes
+			}
+		}
+		657 = {
+		    add_extra_state_shared_building_slots = 2
+			add_building_construction = {
+				type = arms_factory
+				level = 2
+				instant_build = yes
+			}
+		}
+	}
+	option = { # Refuse
+		name = shogun.1.b
+		SOV = {
+			add_stability = -0.1
+		}
+		JAP = {
+		    add_stability = 0.25
+			add_war_support = 0.25
+		    create_wargoal = {
+				type = take_state_focus
+				target = SOV
+				expire = 0
+				generator = { 408 }
+			}
+		}
+	}	
+}
+
+country_event = {
+	id = romaniatroll.1
+	title = romaniatroll.1.t
+	desc = romaniatroll.1.d
+	picture = GFX_report_event_tur_ataturk_determined
+
+	is_triggered_only = yes
+
+	option = { # Lol
+		name = romaniatroll.1.a
+	}
+}
+
+#ASKAR MOD GERMAN ALT HIST PATHS
+
+# Start work on Focus
+country_event = {
+	id = GER_alt_hist.01
+
+	hidden = yes
+
+	is_triggered_only = yes
+
+	trigger = {
+		OR = {
+			has_completed_focus = GER_return_of_the_kaiser_ww
+			has_completed_focus = GER_military_dictatorship
+		}	
+	}
+
+	immediate = {
+		if = {
+			limit = {
+				NOT = { has_completed_focus = GER_fan_prussian_militarism }
+			}
+			activate_shine_on_focus = GER_fan_prussian_militarism
+			set_country_flag = { flag = GER_fan_prussian_militarism_in_progress days = 140 value = 1 }
+			country_event = { id = GER_alt_hist.02 days = 140 }
+		}
+		else_if = {
+			limit = {
+				NOT = { has_completed_focus = GER_re_establish_the_landwehr }
+			}
+			activate_shine_on_focus = GER_re_establish_the_landwehr
+			set_country_flag = { flag = GER_re_establish_the_landwehr_in_progress days = 140 value = 1 }
+			country_event = { id = GER_alt_hist.02 days = 140 }
+		}
+		else_if = {
+			limit = {
+				NOT = { has_completed_focus = GER_re_form_the_freikorps }
+			}
+			activate_shine_on_focus = GER_re_form_the_freikorps
+			set_country_flag = { flag = GER_re_form_the_freikorps_in_progress days = 140 value = 1 }
+			country_event = { id = GER_alt_hist.02 days = 140 }
+		}
+		else_if = {
+			limit = {
+				NOT = { has_completed_focus = GER_glory_to_the_imperial_army }
+			}
+			activate_shine_on_focus = GER_glory_to_the_imperial_army
+			set_country_flag = { flag = GER_glory_to_the_imperial_army_in_progress days = 140 value = 1 }
+			country_event = { id = GER_alt_hist.02 days = 140 }
+		}
+	}
+}
+
+#  Complete Focus
+country_event = {
+	id = GER_alt_hist.02
+
+	hidden = yes
+
+	is_triggered_only = yes
+
+	trigger = {
+		OR = {
+			has_completed_focus = GER_return_of_the_kaiser_ww
+			has_completed_focus = GER_military_dictatorship
+		}	
+	}
+
+	immediate = {
+		if = {
+			limit = {
+				has_shine_effect_on_focus = GER_fan_prussian_militarism
+			}
+			complete_national_focus = {
+				focus = GER_fan_prussian_militarism
+				use_side_message = yes
+				originator_name = GER_Kaiser_Originator
+			}
+			clr_country_flag = GER_fan_prussian_militarism_in_progress
+			country_event = { id = GER_alt_hist.01 days = 1 }
+		}
+		else_if = {
+			limit = {
+				has_shine_effect_on_focus = GER_re_establish_the_landwehr
+			}
+			complete_national_focus = {
+				focus = GER_re_establish_the_landwehr
+				use_side_message = yes
+				originator_name = GER_Kaiser_Originator
+			}
+			clr_country_flag = GER_re_establish_the_landwehr_in_progress
+			country_event = { id = GER_alt_hist.01 days = 1 }
+		}
+		else_if = {
+			limit = {
+				has_shine_effect_on_focus = GER_re_form_the_freikorps
+			}
+			complete_national_focus = {
+				focus = GER_re_form_the_freikorps
+				use_side_message = yes
+				originator_name = GER_Kaiser_Originator
+			}
+			clr_country_flag = GER_re_form_the_freikorps_in_progress
+			country_event = { id = GER_alt_hist.01 days = 1 }
+		}
+		else_if = {
+			limit = {
+				has_shine_effect_on_focus = GER_glory_to_the_imperial_army
+			}
+			complete_national_focus = {
+				focus = GER_glory_to_the_imperial_army
+				use_side_message = yes
+				originator_name = GER_Kaiser_Originator
+			}
+			clr_country_flag = GER_glory_to_the_imperial_army_in_progress
+		}
+
+	}
+}
+
+#ASKAR MOD GERMAN ALT HIST PATHS
+
+# Start work on Focus
+country_event = {
+	id = GER_alt_hist.03
+
+	hidden = yes
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_completed_focus = GER_start_the_proletarian_revolution
+	}
+
+	immediate = {
+		if = {
+			limit = {
+				NOT = { has_completed_focus = GER_formalize_the_intelligence_wing }
+			}
+			activate_shine_on_focus = GER_formalize_the_intelligence_wing
+			set_country_flag = { flag = GER_formalize_the_intelligence_wing_in_progress days = 20 value = 1 }
+			country_event = { id = GER_alt_hist.04 days = 20 }
+		}
+		else_if = {
+			limit = {
+				NOT = { has_completed_focus = GER_form_the_stasi }
+			}
+			activate_shine_on_focus = GER_form_the_stasi
+			set_country_flag = { flag = GER_form_the_stasi_in_progress days = 20 value = 1 }
+			country_event = { id = GER_alt_hist.04 days = 20 }
+		}
+		else_if = {
+			limit = {
+				NOT = { has_completed_focus = GER_effective_operations }
+			}
+			activate_shine_on_focus = GER_effective_operations
+			set_country_flag = { flag = GER_effective_operations_in_progress days = 20 value = 1 }
+			country_event = { id = GER_alt_hist.04 days = 20 }
+		}
+		else_if = {
+			limit = {
+				NOT = { has_completed_focus = GER_assemble_red_orchestra }
+			}
+			activate_shine_on_focus = GER_assemble_red_orchestra
+			set_country_flag = { flag = GER_assemble_red_orchestra_in_progress days = 20 value = 1 }
+			country_event = { id = GER_alt_hist.04 days = 20 }
+		}
+		else_if = {
+			limit = {
+				NOT = { has_completed_focus = GER_ressurect_the_red_front_fighters_league }
+			}
+			activate_shine_on_focus = GER_ressurect_the_red_front_fighters_league
+			set_country_flag = { flag = GER_ressurect_the_red_front_fighters_league_in_progress days = 20 value = 1 }
+			country_event = { id = GER_alt_hist.04 days = 20 }
+		}
+		else_if = {
+			limit = {
+				NOT = { has_completed_focus = GER_reorganize_nationale_volksarmee }
+			}
+			activate_shine_on_focus = GER_reorganize_nationale_volksarmee
+			set_country_flag = { flag = GER_reorganize_nationale_volksarmee_in_progress days = 20 value = 1 }
+			country_event = { id = GER_alt_hist.04 days = 20 }
+		}
+		else_if = {
+			limit = {
+				NOT = { has_completed_focus = GER_political_commissars }
+			}
+			activate_shine_on_focus = GER_political_commissars
+			set_country_flag = { flag = GER_political_commissars_in_progress days = 20 value = 1 }
+			country_event = { id = GER_alt_hist.04 days = 20 }
+		}
+		else_if = {
+			limit = {
+				NOT = { has_completed_focus = GER_rapid_army_expansion }
+			}
+			activate_shine_on_focus = GER_rapid_army_expansion
+			set_country_flag = { flag = GER_rapid_army_expansion_in_progress days = 20 value = 1 }
+			country_event = { id = GER_alt_hist.04 days = 20 }
+		}
+	}
+}
+
+#  Complete Focus
+country_event = {
+	id = GER_alt_hist.04
+
+	hidden = yes
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_completed_focus = GER_start_the_proletarian_revolution
+	}
+
+	immediate = {
+		if = {
+			limit = {
+				has_shine_effect_on_focus = GER_formalize_the_intelligence_wing
+			}
+			complete_national_focus = {
+				focus = GER_formalize_the_intelligence_wing
+				use_side_message = yes
+				originator_name = GER_Commie_Originator
+			}
+			clr_country_flag = GER_formalize_the_intelligence_wing_in_progress
+			country_event = { id = GER_alt_hist.03 days = 1 }
+		}
+		else_if = {
+			limit = {
+				has_shine_effect_on_focus = GER_form_the_stasi
+			}
+			complete_national_focus = {
+				focus = GER_form_the_stasi
+				use_side_message = yes
+				originator_name = GER_Commie_Originator
+			}
+			clr_country_flag = GER_form_the_stasi_in_progress
+			country_event = { id = GER_alt_hist.03 days = 1 }
+		}
+		else_if = {
+			limit = {
+				has_shine_effect_on_focus = GER_effective_operations
+			}
+			complete_national_focus = {
+				focus = GER_effective_operations
+				use_side_message = yes
+				originator_name = GER_Commie_Originator
+			}
+			clr_country_flag = GER_effective_operations_in_progress
+			country_event = { id = GER_alt_hist.03 days = 1 }
+		}
+		else_if = {
+			limit = {
+				has_shine_effect_on_focus = GER_assemble_red_orchestra
+			}
+			complete_national_focus = {
+				focus = GER_assemble_red_orchestra
+				use_side_message = yes
+				originator_name = GER_Commie_Originator
+			}
+			clr_country_flag = GER_assemble_red_orchestra_in_progress
+			country_event = { id = GER_alt_hist.03 days = 1 }
+		}
+		else_if = {
+			limit = {
+				has_shine_effect_on_focus = GER_ressurect_the_red_front_fighters_league
+			}
+			complete_national_focus = {
+				focus = GER_ressurect_the_red_front_fighters_league
+				use_side_message = yes
+				originator_name = GER_Commie_Originator
+			}
+			clr_country_flag = GER_ressurect_the_red_front_fighters_league_in_progress
+			country_event = { id = GER_alt_hist.03 days = 1 }
+		}
+		else_if = {
+			limit = {
+				has_shine_effect_on_focus = GER_reorganize_nationale_volksarmee
+			}
+			complete_national_focus = {
+				focus = GER_reorganize_nationale_volksarmee
+				use_side_message = yes
+				originator_name = GER_Commie_Originator
+			}
+			clr_country_flag = GER_reorganize_nationale_volksarmee_in_progress
+			country_event = { id = GER_alt_hist.03 days = 1 }
+		}
+		else_if = {
+			limit = {
+				has_shine_effect_on_focus = GER_political_commissars
+			}
+			complete_national_focus = {
+				focus = GER_political_commissars
+				use_side_message = yes
+				originator_name = GER_Commie_Originator
+			}
+			clr_country_flag = GER_political_commissars_in_progress
+			country_event = { id = GER_alt_hist.03 days = 1 }
+		}
+		else_if = {
+			limit = {
+				has_shine_effect_on_focus = GER_rapid_army_expansion
+			}
+			complete_national_focus = {
+				focus = GER_rapid_army_expansion
+				use_side_message = yes
+				originator_name = GER_Commie_Originator
+			}
+			clr_country_flag = GER_rapid_army_expansion_in_progress
+		}
+
+	}
+}
+#POPULAR FRONT 10% WAR SUPPORT BONUS
+country_event = {
+	id = Askar_Spain_Event.1
+	title = Askar_Spain_Event.1.t
+	desc = Askar_Spain_Event.1.d
+	picture = GFX_report_event_generic_communist_congress
+
+	is_triggered_only = yes
+
+	option = { # Accept
+		name = Askar_Spain_Event.1.a
+		ROOT = { add_timed_idea = { idea = askar_popularfrontsprbalance days = 70 } }
+	}	
+}
+#NOTIFICATION FOR AN INCOMING ANARCHIST REVOLUTION
+country_event = {
+	id = Askar_Spain_Event.2
+	title = Askar_Spain_Event.2.t
+	desc = Askar_Spain_Event.2.d
+	picture = GFX_report_event_ITA_partisans
+
+	is_triggered_only = yes
+
+	option = { # Accept
+		name = Askar_Spain_Event.2.a
+	}	
+}
+
+#WIELKIE UWAGA DLA CWELA VS ANARCHIST SPAIN
+country_event = {
+	id = Askar_Spain_Event.3
+	title = Askar_Spain_Event.3.t
+	desc = Askar_Spain_Event.3.d
+	picture = GFX_report_event_ITA_italian_civil_war
+
+	is_triggered_only = yes
+
+	option = { # Accept
+		name = Askar_Spain_Event.3.a
+	}	
+}
+
+#MEXICO VS USA
+country_event = {
+	id = askar_mexico_Event.1
+	title = askar_mexico_Event.1.t
+	desc = askar_mexico_Event.1.d
+	picture = GFX_report_event_soldiers_marching
+
+	is_triggered_only = yes
+
+	option = { # Accept
+		name = askar_mexico_Event.1.a
+		MEX = { 
+			transfer_state = 375
+			transfer_state = 376 
+			transfer_state = 377
+			transfer_state = 378 
+			transfer_state = 379
+			transfer_state = 380
+			transfer_state = 382
+		}
+		375 = { remove_core_of = ROOT }
+		376 = { remove_core_of = ROOT }
+		378 = { remove_core_of = ROOT }
+		379 = { remove_core_of = ROOT }
+		380 = { remove_core_of = ROOT }
+		382 = { remove_core_of = ROOT }
+	}
+
+	option = { # Spierdalaj
+		name = askar_mexico_Event.1.b
+		remove_from_faction = MEX
+		add_timed_idea = { idea = askar_MEX_fight_usa_debuff days = 365 }
+		MEX = {
+			declare_war_on = {
+			    target = ROOT
+			    type = puppet_wargoal_focus
+			}
+			create_wargoal = {
+				type = take_state_focus
+				target = ROOT
+				expire = 0
+				generator = { 375 376 377 378 379 380 382 }
+			}
+			add_timed_idea = { idea = askar_MEX_fight_usa_buff days = 365 }
+		}
+		
+	}
+}

@@ -1,0 +1,89 @@
+############################################################
+#  FRANCE - DEMILITARIZATION EVENT CHAINS
+#  File: events/FRA_demilitarization_events.txt
+#
+#  All events here are HIDDEN: the player never sees a popup.
+#  Each one does its work and then schedules the next one
+#  with "days = X", which makes a chain.
+#
+#  "Demilitarized" uses the game's own demilitarized-zone
+#  status (the one the Rhineland starts with). Every state we
+#  demilitarize gets the state flag FRA_demilitarized so we can
+#  find it again to lift it.
+#
+#  Chain A (FRA_demil.1): starts when Political Violence is
+#     SELECTED. 1 random FAC/FRR state every 10 days, 3 times
+#     (30 days). Stops if Path of the Center is completed.
+#  Chain B (FRA_demil.2): starts when Path of the Left or Path
+#     of the Right is SELECTED. 4 random states of the other
+#     factions every 4 days, 5 times (20 days).
+############################################################
+
+add_namespace = FRA_demil
+
+# ----------------------------------------------------------
+#  Chain A: slow unrest during Political Violence
+# ----------------------------------------------------------
+country_event = {
+    id = FRA_demil.1
+    hidden = yes
+    is_triggered_only = yes
+
+    # Stop if the crisis was already defused
+    trigger = {
+        NOT = { has_completed_focus = FRA_path_center }
+    }
+
+    immediate = {
+        # Demilitarize one random state that will break away
+        random_owned_state = {
+            limit = {
+                FRA_is_unrest_state = yes
+                NOT = { has_state_flag = FRA_demilitarized }
+            }
+            set_demilitarized_zone = yes
+            set_state_flag = FRA_demilitarized
+        }
+
+        # Count the steps and schedule the next one
+        add_to_variable = { FRA_demil_slow_steps = 1 }
+        if = {
+            limit = { check_variable = { FRA_demil_slow_steps < 3 } }
+            country_event = { id = FRA_demil.1 days = 10 }
+        }
+    }
+}
+
+# ----------------------------------------------------------
+#  Chain B: fast collapse during Path of the Left / Right
+# ----------------------------------------------------------
+country_event = {
+    id = FRA_demil.2
+    hidden = yes
+    is_triggered_only = yes
+
+    immediate = {
+        # 4 states per step. The same block 4 times picks 4
+        # different states, because each one gets the flag.
+        if = {
+            limit = { has_country_flag = FRA_demil_left }
+            FRA_demilitarize_left_state = yes
+            FRA_demilitarize_left_state = yes
+            FRA_demilitarize_left_state = yes
+            FRA_demilitarize_left_state = yes
+        }
+        if = {
+            limit = { has_country_flag = FRA_demil_right }
+            FRA_demilitarize_right_state = yes
+            FRA_demilitarize_right_state = yes
+            FRA_demilitarize_right_state = yes
+            FRA_demilitarize_right_state = yes
+        }
+
+        add_to_variable = { FRA_demil_fast_steps = 1 }
+        if = {
+            limit = { check_variable = { FRA_demil_fast_steps < 5 } }
+            country_event = { id = FRA_demil.2 days = 4 }
+        }
+    }
+}

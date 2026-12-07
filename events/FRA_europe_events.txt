@@ -1,0 +1,80 @@
+############################################################
+#  BUKHARINIST EUROPE - events
+#  File: events/FRA_europe_events.txt
+#  FRA_europe.1  France: annex the Iberian puppet or not
+#  FRA_levant.1  Syria / Lebanon: France demands it back
+#  FRA_levant.2  France: the demand was accepted
+#  FRA_levant.3  France: the demand was refused -> war goal
+############################################################
+
+add_namespace = FRA_europe
+add_namespace = FRA_levant
+
+country_event = {
+    id = FRA_europe.1
+    title = FRA_europe.1.t
+    desc = FRA_europe.1.d
+    picture = GFX_report_event_generic_rally_1
+    is_triggered_only = yes
+
+    # Annex: army, navy and stockpile all come to France
+    option = {
+        name = FRA_europe.1.a
+        custom_effect_tooltip = FRA_europe.1.a_tt
+        hidden_effect = {
+            event_target:FRA_iberian_state = { FRA_annex_puppet_with_everything = yes }
+            clr_global_flag = FRA_iberian_state_exists
+        }
+        ai_chance = { factor = 50 }
+    }
+    # Leave it as a puppet
+    option = {
+        name = FRA_europe.1.b
+        ai_chance = { factor = 50 }
+    }
+}
+
+# FROM = France (the civil war winner). ROOT = Syria or Lebanon.
+country_event = {
+    id = FRA_levant.1
+    title = FRA_levant.1.t
+    desc = FRA_levant.1.d
+    picture = GFX_report_event_generic_rally_1
+    is_triggered_only = yes
+
+    option = {
+        name = FRA_levant.1.a
+        FROM = { annex_country = { target = ROOT transfer_troops = yes } }
+        FROM = { country_event = { id = FRA_levant.2 } }
+        ai_chance = {
+            factor = 50
+            modifier = { factor = 2 FROM = { num_divisions > 40 } }
+        }
+    }
+    option = {
+        name = FRA_levant.1.b
+        FROM = { country_event = { id = FRA_levant.3 } }
+        ai_chance = { factor = 50 }
+    }
+}
+
+country_event = {
+    id = FRA_levant.2
+    title = FRA_levant.2.t
+    desc = FRA_levant.2.d
+    picture = GFX_report_event_generic_rally_1
+    is_triggered_only = yes
+    option = { name = FRA_levant.2.a }
+}
+
+country_event = {
+    id = FRA_levant.3
+    title = FRA_levant.3.t
+    desc = FRA_levant.3.d
+    picture = GFX_report_event_generic_rally_1
+    is_triggered_only = yes
+    option = {
+        name = FRA_levant.3.a
+        create_wargoal = { type = annex_everything target = FROM }
+    }
+}

@@ -1,0 +1,190 @@
+Askar_dday_planning = {  
+	Askar_dday_israel = {
+
+		icon = GFX_decision_generic_train
+
+		cost = 1
+
+		allowed = {
+			original_tag = ENG
+		}
+
+		available = {
+			#IRELAND
+			ISR = {
+				is_ai = yes
+			}
+			controls_state = 135 
+			controls_state = 134
+			controls_state = 113 
+		}
+
+		visible = { 
+			original_tag = ENG
+		}
+
+		complete_effect = { 
+			#IRELAND STATES FOR DDAY PLANNING
+			134 = { add_core_of = ISR } 
+			135 = { add_core_of = ISR }
+			113 = { add_core_of = ISR }
+				
+			ISR = {
+				transfer_state = 113
+				transfer_state = 134
+				transfer_state = 135
+				
+			}
+            puppet = ISR
+			set_autonomy = { target = ISR autonomy_state = autonomy_collaboration_government }
+		}
+	}
+	Askar_dday_nigeria = {
+
+		icon = GFX_decision_revolt
+
+		cost = 1
+
+		allowed = {
+			original_tag = ENG
+		}
+
+		available = {
+			#IRELAND
+			controls_state = 135 
+			controls_state = 134
+			controls_state = 113 
+		}
+
+		visible = { 
+			original_tag = ENG
+		}
+
+		complete_effect = { 
+			#IRELAND STATES FOR DDAY PLANNING
+			134 = { add_core_of = NGA }
+			135 = { add_core_of = NGA }
+			113 = { add_core_of = NGA }
+				
+			NGA = {
+				transfer_state = 113
+				transfer_state = 134
+				transfer_state = 135
+				
+			}
+            puppet = NGA
+			set_autonomy = { target = NGA autonomy_state = autonomy_collaboration_government }
+		}
+	}
+	Askar_dday_niger = {
+
+		icon = GFX_decision_revolt
+
+		cost = 1
+
+		allowed = {
+			original_tag = ENG
+		}
+
+		available = {
+			#IRELAND
+			controls_state = 135 
+			controls_state = 134
+			controls_state = 113 
+		}
+
+		visible = { 
+			original_tag = ENG
+		}
+
+		complete_effect = { 
+			#IRELAND STATES FOR DDAY PLANNING
+			134 = { add_core_of = NGR }
+			135 = { add_core_of = NGR }
+			113 = { add_core_of = NGR }
+				
+			NGR = {
+				transfer_state = 113
+				transfer_state = 134
+				transfer_state = 135
+				
+			}
+            puppet = NGR
+			set_autonomy = { target = NGR autonomy_state = autonomy_collaboration_government }
+		}
+	}
+	Askar_dday_chad = {
+
+		icon = GFX_decision_POL_sanation_right_opposition_4
+
+		cost = 1
+
+		allowed = {
+			original_tag = ENG
+		}
+
+		available = {
+			#IRELAND
+			controls_state = 135 
+			controls_state = 134
+			controls_state = 113 
+		}
+
+		visible = { 
+			original_tag = ENG
+		}
+
+		complete_effect = { 
+			#IRELAND STATES FOR DDAY PLANNING
+			134 = { add_core_of = CHA }
+			135 = { add_core_of = CHA }
+			113 = { add_core_of = CHA }
+				
+			CHA = {
+				transfer_state = 113
+				transfer_state = 134
+				transfer_state = 135
+				
+			}
+            puppet = CHA
+			set_autonomy = { target = CHA autonomy_state = autonomy_collaboration_government }
+		}
+	}
+}
+
+askar_germany_is_romania_trolling_cat = {
+	askar_germany_is_romania_trolling = {
+		fire_only_once = yes
+		activation = {
+			tag = GER
+		}
+		available = {
+			ROM = {
+				has_tech = fuel_refining2
+			}
+		}
+		cancel_trigger = {
+			is_ai = yes 
+		}
+		icon = GFX_decision_oil     
+		is_good = no
+		days_mission_timeout = 1150
+		selectable_mission = no
+		timeout_effect = {
+			country_event = romaniatroll.1
+			add_tech_bonus = {
+				name = askar_romaniatrollingGER
+				bonus = 3.0
+				uses = 1
+				technology = oil_processing
+			}
+			add_tech_bonus = {
+				name = askar_romaniatrollingGER
+				bonus = 3.0
+				uses = 1
+				technology = improved_oil_processing
+			}
+		}
+	}
+}	
+

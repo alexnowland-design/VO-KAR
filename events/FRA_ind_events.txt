@@ -1,0 +1,199 @@
+############################################################
+#  THE ALLIED PARTNERSHIP - events
+#  File: events/FRA_ind_events.txt
+#  FRA_ind.1  Britain: resource rights in Algeria
+#  FRA_ind.2  Britain: French West Africa is ceded
+#  FRA_ind.3  USA: resource rights in Indochina
+#  FRA_ind.4  USA: Indochina is ceded
+#  FRA_ind.10 France: the deal is accepted
+#  FRA_ind.11 France: the deal is refused
+#  In the partner's events, ROOT = partner, FROM = France.
+############################################################
+
+add_namespace = FRA_ind
+
+country_event = {
+    id = FRA_ind.1
+    title = FRA_ind.1.t
+    desc = FRA_ind.1.desc
+    picture = GFX_report_event_generic_sign_treaty1
+    is_triggered_only = yes
+
+    option = {
+        name = FRA_ind.1.a
+        FROM = {
+            if = { limit = { owns_state = 459 } give_resource_rights = { receiver = ENG state = 459 } }
+            if = { limit = { owns_state = 460 } give_resource_rights = { receiver = ENG state = 460 } }
+            if = { limit = { owns_state = 513 } give_resource_rights = { receiver = ENG state = 513 } }
+        }
+        # France gets 3% of our civilian and 3% of our military factories
+        FROM = {
+            clr_country_flag = FRA_ind_rights_britain_pending
+            set_country_flag = FRA_ind_rights_britain_done
+            set_variable = { FRA_ind_civ_gain = ROOT.num_of_civilian_factories }
+            multiply_variable = { FRA_ind_civ_gain = 0.03 }
+            set_variable = { FRA_ind_mil_gain = ROOT.num_of_military_factories }
+            multiply_variable = { FRA_ind_mil_gain = 0.03 }
+            custom_effect_tooltip = FRA_ind_rights_britain_tt
+            hidden_effect = { FRA_ind_build_shared_factories = yes }
+            country_event = { id = FRA_ind.10 hours = 6 }
+        }
+        ai_chance = {
+            base = 80
+            modifier = { factor = 0.5 has_government = communism }
+        }
+    }
+    option = {
+        name = FRA_ind.1.b
+        FROM = {
+            clr_country_flag = FRA_ind_rights_britain_pending
+            country_event = { id = FRA_ind.11 hours = 6 }
+        }
+        ai_chance = { base = 20 }
+    }
+}
+
+country_event = {
+    id = FRA_ind.2
+    title = FRA_ind.2.t
+    desc = FRA_ind.2.desc
+    picture = GFX_report_event_generic_sign_treaty1
+    is_triggered_only = yes
+
+    option = {
+        name = FRA_ind.2.a
+        every_state = {
+            limit = { is_owned_by = FROM OR = { state = 272 state = 780 state = 556 state = 779 state = 778 state = 781 state = 776 state = 777 } }
+            ROOT = { transfer_state = PREV }
+        }
+        # France gets 5% of our civilian and 5% of our military factories
+        FROM = {
+            clr_country_flag = FRA_ind_cede_africa_britain_pending
+            set_country_flag = FRA_ind_cede_africa_britain_done
+            set_variable = { FRA_ind_civ_gain = ROOT.num_of_civilian_factories }
+            multiply_variable = { FRA_ind_civ_gain = 0.05 }
+            set_variable = { FRA_ind_mil_gain = ROOT.num_of_military_factories }
+            multiply_variable = { FRA_ind_mil_gain = 0.05 }
+            custom_effect_tooltip = FRA_ind_cede_africa_britain_tt
+            hidden_effect = { FRA_ind_build_shared_factories = yes }
+            country_event = { id = FRA_ind.10 hours = 6 }
+        }
+        ai_chance = {
+            base = 80
+            modifier = { factor = 0.5 has_government = communism }
+        }
+    }
+    option = {
+        name = FRA_ind.2.b
+        FROM = {
+            clr_country_flag = FRA_ind_cede_africa_britain_pending
+            country_event = { id = FRA_ind.11 hours = 6 }
+        }
+        ai_chance = { base = 20 }
+    }
+}
+
+country_event = {
+    id = FRA_ind.3
+    title = FRA_ind.3.t
+    desc = FRA_ind.3.desc
+    picture = GFX_report_event_generic_sign_treaty1
+    is_triggered_only = yes
+
+    option = {
+        name = FRA_ind.3.a
+        FROM = {
+            if = { limit = { owns_state = 741 } give_resource_rights = { receiver = USA state = 741 } }
+            if = { limit = { owns_state = 286 } give_resource_rights = { receiver = USA state = 286 } }
+            if = { limit = { owns_state = 671 } give_resource_rights = { receiver = USA state = 671 } }
+            if = { limit = { owns_state = 670 } give_resource_rights = { receiver = USA state = 670 } }
+            if = { limit = { owns_state = 1017 } give_resource_rights = { receiver = USA state = 1017 } }
+            if = { limit = { owns_state = 1066 } give_resource_rights = { receiver = USA state = 1066 } }
+            if = { limit = { owns_state = 1067 } give_resource_rights = { receiver = USA state = 1067 } }
+            if = { limit = { owns_state = 1068 } give_resource_rights = { receiver = USA state = 1068 } }
+            if = { limit = { owns_state = 1069 } give_resource_rights = { receiver = USA state = 1069 } }
+        }
+        # France gets 3% of our civilian and 3% of our military factories
+        FROM = {
+            clr_country_flag = FRA_ind_rights_usa_pending
+            set_country_flag = FRA_ind_rights_usa_done
+            set_variable = { FRA_ind_civ_gain = ROOT.num_of_civilian_factories }
+            multiply_variable = { FRA_ind_civ_gain = 0.03 }
+            set_variable = { FRA_ind_mil_gain = ROOT.num_of_military_factories }
+            multiply_variable = { FRA_ind_mil_gain = 0.03 }
+            custom_effect_tooltip = FRA_ind_rights_usa_tt
+            hidden_effect = { FRA_ind_build_shared_factories = yes }
+            country_event = { id = FRA_ind.10 hours = 6 }
+        }
+        ai_chance = {
+            base = 80
+            modifier = { factor = 0.5 has_government = communism }
+        }
+    }
+    option = {
+        name = FRA_ind.3.b
+        FROM = {
+            clr_country_flag = FRA_ind_rights_usa_pending
+            country_event = { id = FRA_ind.11 hours = 6 }
+        }
+        ai_chance = { base = 20 }
+    }
+}
+
+country_event = {
+    id = FRA_ind.4
+    title = FRA_ind.4.t
+    desc = FRA_ind.4.desc
+    picture = GFX_report_event_generic_sign_treaty1
+    is_triggered_only = yes
+
+    option = {
+        name = FRA_ind.4.a
+        every_state = {
+            limit = { is_owned_by = FROM OR = { state = 741 state = 286 state = 671 state = 670 state = 1017 state = 1066 state = 1067 state = 1068 state = 1069 } }
+            ROOT = { transfer_state = PREV }
+        }
+        # France gets 5% of our civilian and 5% of our military factories
+        FROM = {
+            clr_country_flag = FRA_ind_cede_indochina_usa_pending
+            set_country_flag = FRA_ind_cede_indochina_usa_done
+            set_variable = { FRA_ind_civ_gain = ROOT.num_of_civilian_factories }
+            multiply_variable = { FRA_ind_civ_gain = 0.05 }
+            set_variable = { FRA_ind_mil_gain = ROOT.num_of_military_factories }
+            multiply_variable = { FRA_ind_mil_gain = 0.05 }
+            custom_effect_tooltip = FRA_ind_cede_indochina_usa_tt
+            hidden_effect = { FRA_ind_build_shared_factories = yes }
+            country_event = { id = FRA_ind.10 hours = 6 }
+        }
+        ai_chance = {
+            base = 80
+            modifier = { factor = 0.5 has_government = communism }
+        }
+    }
+    option = {
+        name = FRA_ind.4.b
+        FROM = {
+            clr_country_flag = FRA_ind_cede_indochina_usa_pending
+            country_event = { id = FRA_ind.11 hours = 6 }
+        }
+        ai_chance = { base = 20 }
+    }
+}
+
+country_event = {
+    id = FRA_ind.10
+    title = FRA_ind.10.t
+    desc = FRA_ind.10.desc
+    picture = GFX_report_event_generic_factory
+    is_triggered_only = yes
+    option = { name = FRA_ind.10.a }
+}
+
+country_event = {
+    id = FRA_ind.11
+    title = FRA_ind.11.t
+    desc = FRA_ind.11.desc
+    picture = GFX_report_event_generic_sign_treaty1
+    is_triggered_only = yes
+    option = { name = FRA_ind.11.a }
+}

@@ -1,0 +1,2123 @@
+askar_excav_decision_cat = {
+	askar_POL_LRL_decision_1 = {
+		icon = GFX_decision_NOR_prepare_state_dem_0
+
+		allowed = {
+		
+		}
+
+		available = {
+			owns_state = 10
+			controls_state = 10
+			num_of_civilian_factories_available_for_projects > 2
+			OR = {
+				has_tech = dispersed_industry
+				has_tech = concentrated_industry
+			}
+		}
+		highlight_states = {
+			highlight_state_targets = {
+				state = 10
+			}
+		}
+
+		visible = {
+			tag = POL
+			owns_state = 10
+			controls_state = 10
+		}
+		
+		state_target = yes
+		on_map_mode = map_and_decisions_view
+		target_array = 10
+		fire_only_once = yes
+
+		cost = 50
+		days_remove = 30
+
+		modifier = {
+		
+		}
+
+		ai_will_do = {
+			base = 0
+		}
+		remove_effect = {
+			10 = {
+				set_state_flag = {
+					flag = expand_askar_POL_LRL_flag
+					value = 1
+				}
+			}
+			10 = {
+				add_resource = {
+					type = steel
+					amount = 14
+				}
+			}
+		}
+	}
+	
+	askar_POL_LRL_decision_2 = {
+		icon = GFX_decision_NOR_prepare_state_dem_1
+
+		allowed = {
+		
+		}
+
+		available = {
+			owns_state = 10
+			controls_state = 10
+			num_of_civilian_factories_available_for_projects > 2
+			OR = {
+				has_tech = dispersed_industry2
+				has_tech = concentrated_industry2
+			}
+		}
+		highlight_states = {
+			highlight_state_targets = {
+				state = 10
+			}
+		}
+
+		visible = {
+			tag = POL
+			owns_state = 10
+			controls_state = 10
+			10 = {
+				has_state_flag = {
+					flag = expand_askar_POL_LRL_flag
+					value > 0
+				}
+			}
+		}
+		
+		state_target = yes
+		on_map_mode = map_and_decisions_view
+		target_array = 10
+		fire_only_once = yes
+
+		cost = 50
+		days_remove = 30
+
+		modifier = {
+		
+		}
+
+		ai_will_do = {
+			base = 0
+		}
+		remove_effect = {
+			10 = {
+				if = {
+					limit = {
+						NOT = {
+							has_state_flag = expand_askar_POL_LRL_flag
+						}
+					}
+					set_state_flag = {
+						flag = expand_askar_POL_LRL_flag
+						value = 1
+					}
+				}
+				else = {
+					modify_state_flag = {
+						flag = expand_askar_POL_LRL_flag
+						value = 1
+					}
+				}
+			}
+			10 = {
+				add_resource = {
+					type = steel
+					amount = 14
+				}
+			}
+		}
+	}
+	
+	askar_POL_LRL_decision_3 = {
+		icon = GFX_decision_NOR_prepare_state_dem_2
+
+		allowed = {
+		
+		}
+
+		available = {
+			owns_state = 10
+			controls_state = 10
+			num_of_civilian_factories_available_for_projects > 2
+			OR = {
+				has_tech = dispersed_industry3
+				has_tech = concentrated_industry3
+			}
+		}
+		highlight_states = {
+			highlight_state_targets = {
+				state = 10
+			}
+		}
+
+		visible = {
+			tag = POL
+			owns_state = 10
+			controls_state = 10
+			10 = {
+				has_state_flag = {
+					flag = expand_askar_POL_LRL_flag
+					value > 1
+				}
+			}
+		}
+		
+		state_target = yes
+		on_map_mode = map_and_decisions_view
+		target_array = 10
+		fire_only_once = yes
+
+		cost = 50
+		days_remove = 30
+
+		modifier = {
+		
+		}
+
+		ai_will_do = {
+			base = 0
+		}
+		remove_effect = {
+			10 = {
+				if = {
+					limit = {
+						NOT = {
+							has_state_flag = expand_askar_POL_LRL_flag
+						}
+					}
+					set_state_flag = {
+						flag = expand_askar_POL_LRL_flag
+						value = 1
+					}
+				}
+				else = {
+					modify_state_flag = {
+						flag = expand_askar_POL_LRL_flag
+						value = 1
+					}
+				}
+			}
+			10 = {
+				add_resource = {
+					type = steel
+					amount = 14
+				}
+			}
+		}
+	}
+	
+	askar_POL_LRL_decision_4 = {
+		icon = GFX_decision_NOR_prepare_state_dem_3
+
+		allowed = {
+		
+		}
+
+		available = {
+			owns_state = 10
+			controls_state = 10
+			num_of_civilian_factories_available_for_projects > 2
+			OR = {
+				has_tech = dispersed_industry4
+				has_tech = concentrated_industry4
+			}
+		}
+		highlight_states = {
+			highlight_state_targets = {
+				state = 10
+			}
+		}
+
+		visible = {
+			tag = POL
+			owns_state = 10
+			controls_state = 10
+			10 = {
+				has_state_flag = {
+					flag = expand_askar_POL_LRL_flag
+					value > 2
+				}
+			}
+		}
+		
+		state_target = yes
+		on_map_mode = map_and_decisions_view
+		target_array = 10
+		fire_only_once = yes
+
+		cost = 50
+		days_remove = 30
+
+		modifier = {
+		
+		}
+
+		ai_will_do = {
+			base = 0
+		}
+		remove_effect = {
+			10 = {
+				if = {
+					limit = {
+						NOT = {
+							has_state_flag = expand_askar_POL_LRL_flag
+						}
+					}
+					set_state_flag = {
+						flag = expand_askar_POL_LRL_flag
+						value = 1
+					}
+				}
+				else = {
+					modify_state_flag = {
+						flag = expand_askar_POL_LRL_flag
+						value = 1
+					}
+				}
+			}
+			10 = {
+				add_resource = {
+					type = steel
+					amount = 14
+				}
+			}
+		}
+	}
+	
+	askar_Italy_coal_decision = {
+		icon = GFX_RAJ_decision_investment_civs_icon
+
+		allowed = {
+			
+		}
+
+		available = {
+			owns_state = 158
+			controls_state = 158
+			num_of_civilian_factories_available_for_projects > 2
+			has_tech = excavation2
+		}
+		highlight_states = {
+			highlight_state_targets = {
+				state = 158
+			}
+		}
+
+		visible = {
+			owns_state = 158
+			controls_state = 158
+			158 = {
+				NOT = {
+					has_state_flag = {
+						flag = expand_Italian_coal_askar
+						value = 3
+					}
+				}
+			}
+		}
+		
+		state_target = yes
+		on_map_mode = map_and_decisions_view
+		target_array = 158
+		fire_only_once = no
+
+		cost = 25
+		days_remove = 60
+
+		modifier = {
+			civilian_factory_use = 3
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+		remove_effect = {
+			158 = {
+				if = {
+					limit = {
+						NOT = {
+							has_state_flag = expand_Italian_coal_askar
+						}
+					}
+					set_state_flag = {
+						flag = expand_Italian_coal_askar
+						value = 1
+					}
+				}
+				else = {
+					modify_state_flag = {
+						flag = expand_Italian_coal_askar
+						value = 1
+					}
+				}
+			}
+			158 = {
+				add_resource = {
+					type = coal
+					amount = 14
+				}
+				add_resource = {
+					type = steel
+					amount = 12
+				}
+			}
+		}
+	}
+	
+	askar_Russia_coal_decision_1 = {
+		icon = GFX_decision_NOR_prepare_state_dem_0
+
+		allowed = {
+			
+		}
+
+		available = {
+			owns_state = 653
+			controls_state = 653
+			num_of_civilian_factories_available_for_projects > 2
+			has_tech = excavation1
+		}
+		highlight_states = {
+			highlight_state_targets = {
+				state = 653
+			}
+		}
+
+		visible = {
+			owns_state = 653
+			controls_state = 653
+		}
+		
+		state_target = yes
+		on_map_mode = map_and_decisions_view
+		target_array = 653
+		fire_only_once = yes
+
+		cost = 25
+		days_remove = 60
+
+		modifier = {
+			civilian_factory_use = 3
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+		remove_effect = {
+			653 = {
+				add_resource = {
+					type = coal
+					amount = 28
+				}
+				add_resource = {
+					type = steel
+					amount = 16
+				}
+			}
+		}
+	}
+	
+	askar_Russia_coal_decision_2 = {
+		icon = GFX_decision_NOR_prepare_state_dem_1
+
+		allowed = {
+			
+		}
+
+		available = {
+			owns_state = 572
+			controls_state = 572
+			num_of_civilian_factories_available_for_projects > 2
+			has_tech = excavation2
+		}
+		highlight_states = {
+			highlight_state_targets = {
+				state = 572
+			}
+		}
+
+		visible = {
+			owns_state = 572
+			controls_state = 572
+		}
+		
+		state_target = yes
+		on_map_mode = map_and_decisions_view
+		target_array = 572
+		fire_only_once = yes
+
+		cost = 25
+		days_remove = 60
+
+		modifier = {
+			civilian_factory_use = 3
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+		remove_effect = {
+			572 = {
+				add_resource = {
+					type = coal
+					amount = 28
+				}
+				add_resource = {
+					type = steel
+					amount = 16
+				}
+			}
+		}
+	}
+	
+	askar_Russia_coal_decision_3 = {
+		icon = GFX_decision_NOR_prepare_state_dem_2
+
+		allowed = {
+			
+		}
+
+		available = {
+			owns_state = 398
+			controls_state = 398
+			num_of_civilian_factories_available_for_projects > 2
+			has_tech = excavation3
+		}
+		highlight_states = {
+			highlight_state_targets = {
+				state = 398
+			}
+		}
+
+		visible = {
+			owns_state = 398
+			controls_state = 398
+		}
+		
+		state_target = yes
+		on_map_mode = map_and_decisions_view
+		target_array = 398
+		fire_only_once = yes
+
+		cost = 25
+		days_remove = 60
+
+		modifier = {
+			civilian_factory_use = 3
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+		remove_effect = {
+			398 = {
+				add_resource = {
+					type = coal
+					amount = 28
+				}
+				add_resource = {
+					type = steel
+					amount = 20
+				}
+				add_resource = {
+					type = aluminium
+					amount = 24
+				}
+			}
+		}
+	}
+	
+	askar_Russia_coal_decision_4 = {
+		icon = GFX_decision_NOR_prepare_state_dem_3
+
+		allowed = {
+			
+		}
+
+		available = {
+			owns_state = 582
+			controls_state = 582
+			num_of_civilian_factories_available_for_projects > 2
+			has_tech = excavation4
+		}
+		highlight_states = {
+			highlight_state_targets = {
+				state = 582
+			}
+		}
+
+		visible = {
+			owns_state = 582
+			controls_state = 582
+		}
+		
+		state_target = yes
+		on_map_mode = map_and_decisions_view
+		target_array = 582
+		fire_only_once = yes
+
+		cost = 25
+		days_remove = 60
+
+		modifier = {
+			civilian_factory_use = 3
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+		remove_effect = {
+			582 = {
+				add_resource = {
+					type = coal
+					amount = 28
+				}
+				add_resource = {
+					type = steel
+					amount = 32
+				}
+				add_resource = {
+					type = tungsten
+					amount = 20
+				}
+			}
+		}
+	}
+	
+	askar_Romania_coal_decision_1 = {
+		icon = coal
+
+		allowed = {
+			
+		}
+
+		available = {
+			owns_state = 46
+			controls_state = 46
+			num_of_civilian_factories_available_for_projects > 2
+			has_tech = excavation2
+		}
+		highlight_states = {
+			highlight_state_targets = {
+				state = 46
+			}
+		}
+
+		visible = {
+			owns_state = 46
+			controls_state = 46
+		}
+		
+		state_target = yes
+		on_map_mode = map_and_decisions_view
+		target_array = 46
+		fire_only_once = yes
+
+		cost = 25
+		days_remove = 60
+
+		modifier = {
+			civilian_factory_use = 3
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+		remove_effect = {
+			46 = {
+				add_resource = {
+					type = coal
+					amount = 14
+				}
+			}
+		}
+	}
+	
+	askar_Germany_coal_decision_1 = {
+		icon = coal
+
+		allowed = {
+			
+		}
+
+		available = {
+			owns_state = 66
+			controls_state = 66
+			num_of_civilian_factories_available_for_projects > 2
+			has_tech = excavation1
+		}
+		highlight_states = {
+			highlight_state_targets = {
+				state = 66
+			}
+		}
+
+		visible = {
+			owns_state = 66
+			controls_state = 66
+		}
+		
+		state_target = yes
+		on_map_mode = map_and_decisions_view
+		target_array = 66
+		fire_only_once = yes
+
+		cost = 25
+		days_remove = 60
+
+		modifier = {
+			civilian_factory_use = 3
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+		remove_effect = {
+			66 = {
+				add_resource = {
+					type = coal
+					amount = 24
+				}
+			}
+		}
+	}
+	
+	askar_Germany_coal_decision_2 = {
+		icon = coal
+
+		allowed = {
+			
+		}
+
+		available = {
+			owns_state = 67
+			controls_state = 67
+			num_of_civilian_factories_available_for_projects > 2
+			has_tech = excavation2
+		}
+		highlight_states = {
+			highlight_state_targets = {
+				state = 67
+			}
+		}
+
+		visible = {
+			owns_state = 67
+			controls_state = 67
+		}
+		
+		state_target = yes
+		on_map_mode = map_and_decisions_view
+		target_array = 67
+		fire_only_once = yes
+
+		cost = 25
+		days_remove = 60
+
+		modifier = {
+			civilian_factory_use = 3
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+		remove_effect = {
+			67 = {
+				add_resource = {
+					type = coal
+					amount = 24
+				}
+			}
+		}
+	}
+	
+	askar_Poland_coal_decision_1 = {
+		icon = coal
+
+		allowed = {
+			
+		}
+
+		available = {
+			owns_state = 762
+			controls_state = 762
+			num_of_civilian_factories_available_for_projects > 2
+			has_tech = excavation1
+		}
+		highlight_states = {
+			highlight_state_targets = {
+				state = 762
+			}
+		}
+
+		visible = {
+			owns_state = 762
+			controls_state = 762
+		}
+		
+		state_target = yes
+		on_map_mode = map_and_decisions_view
+		target_array = 762
+		fire_only_once = yes
+
+		cost = 25
+		days_remove = 60
+
+		modifier = {
+			civilian_factory_use = 3
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+		remove_effect = {
+			762 = {
+				add_resource = {
+					type = coal
+					amount = 18
+				}
+			}
+		}
+	}
+	
+	askar_Poland_coal_decision_2 = {
+		icon = coal
+
+		allowed = {
+			
+		}
+
+		available = {
+			owns_state = 88
+			controls_state = 88
+			num_of_civilian_factories_available_for_projects > 2
+			has_tech = excavation2
+		}
+		highlight_states = {
+			highlight_state_targets = {
+				state = 88
+			}
+		}
+
+		visible = {
+			owns_state = 88
+			controls_state = 88
+		}
+		
+		state_target = yes
+		on_map_mode = map_and_decisions_view
+		target_array = 88
+		fire_only_once = yes
+
+		cost = 25
+		days_remove = 60
+
+		modifier = {
+			civilian_factory_use = 3
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+		remove_effect = {
+			88 = {
+				add_resource = {
+					type = coal
+					amount = 26
+				}
+			}
+		}
+	}
+	
+	askar_Yugoslavia_coal_decision_1 = {
+		icon = coal
+
+		allowed = {
+			
+		}
+
+		available = {
+			owns_state = 103
+			controls_state = 103
+			num_of_civilian_factories_available_for_projects > 2
+			has_tech = excavation3
+		}
+		highlight_states = {
+			highlight_state_targets = {
+				state = 103
+			}
+		}
+
+		visible = {
+			owns_state = 103
+			controls_state = 103
+		}
+		
+		state_target = yes
+		on_map_mode = map_and_decisions_view
+		target_array = 103
+		fire_only_once = yes
+
+		cost = 25
+		days_remove = 60
+
+		modifier = {
+			civilian_factory_use = 3
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+		remove_effect = {
+			103 = {
+				add_resource = {
+					type = coal
+					amount = 16
+				}
+			}
+		}
+	}
+	
+	askar_Yugoslavia_coal_decision_2 = {
+		icon = coal
+
+		allowed = {
+			
+		}
+
+		available = {
+			owns_state = 102
+			controls_state = 102
+			num_of_civilian_factories_available_for_projects > 2
+			has_tech = excavation1
+		}
+		highlight_states = {
+			highlight_state_targets = {
+				state = 102
+			}
+		}
+
+		visible = {
+			owns_state = 102
+			controls_state = 102
+		}
+		
+		state_target = yes
+		on_map_mode = map_and_decisions_view
+		target_array = 102
+		fire_only_once = yes
+
+		cost = 25
+		days_remove = 60
+
+		modifier = {
+			civilian_factory_use = 3
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+		remove_effect = {
+			102 = {
+				add_resource = {
+					type = coal
+					amount = 8
+				}
+			}
+		}
+	}
+	
+	develop_south_american_resources_askar_argentina = { #ASKAR MOD
+
+		icon = steel
+
+		allowed = {
+
+		}
+
+		available = {
+			has_tech = excavation3
+			num_of_civilian_factories_available_for_projects > 2
+			controls_state = 278
+			num_of_controlled_factories > 150
+		}
+
+		highlight_states = {
+			highlight_state_targets = {
+				state = 278
+			}
+		}
+
+		visible = {
+			controls_state = 278
+			278 = {
+				NOT = {
+					has_state_flag = resources_askar_argentina_developed
+				}
+			}
+		}
+
+		fire_only_once = yes
+
+		cost = 25
+		days_remove = 60
+
+		modifier = {
+			civilian_factory_use = 3
+		}
+
+		ai_will_do = {
+			base = 0.3
+		}
+
+		remove_effect = {
+			278 = { set_state_flag = resources_askar_argentina_developed }
+			278 = {
+				add_resource = {
+					type = steel
+					amount = 30
+				}
+				add_resource = {
+					type = coal
+					amount = 27
+				}
+			}
+		}
+	}
+	
+	develop_south_american_resources_askar_argentina_2 = { #ASKAR MOD
+
+		icon = aluminium
+
+		allowed = {
+
+		}
+
+		available = {
+			has_tech = excavation3
+			num_of_civilian_factories_available_for_projects > 2
+			controls_state = 956
+			num_of_controlled_factories > 150
+		}
+
+		highlight_states = {
+			highlight_state_targets = {
+				state = 956
+			}
+		}
+
+		visible = {
+			controls_state = 956
+			956 = {
+				NOT = {
+					has_state_flag = resources_askar_argentina_2_developed
+				}
+			}
+		}
+
+		fire_only_once = yes
+
+		cost = 25
+		days_remove = 60
+
+		modifier = {
+			civilian_factory_use = 3
+		}
+
+		ai_will_do = {
+			base = 0.3
+		}
+
+		remove_effect = {
+			956 = { set_state_flag = resources_askar_argentina_2_developed }
+			956 = {
+				add_resource = {
+					type = steel
+					amount = 8
+				}
+				add_resource = {
+					type = aluminium
+					amount = 20
+				}
+				add_resource = {
+					type = coal
+					amount = 22
+				}
+			}
+		}
+	}
+	
+	develop_south_american_resources_askar_chile = { #ASKAR MOD
+
+		icon = steel
+
+		allowed = {
+
+		}
+
+		available = {
+			has_tech = excavation3
+			num_of_civilian_factories_available_for_projects > 2
+			controls_state = 279
+			num_of_controlled_factories > 150
+		}
+
+		highlight_states = {
+			highlight_state_targets = {
+				state = 279
+			}
+		}
+
+		visible = {
+			controls_state = 279
+			279 = {
+				NOT = {
+					has_state_flag = resources_askar_chile_developed
+				}
+			}
+		}
+
+		fire_only_once = yes
+
+		cost = 25
+		days_remove = 60
+
+		modifier = {
+			civilian_factory_use = 3
+		}
+
+		ai_will_do = {
+			base = 0.3
+		}
+
+		remove_effect = {
+			279 = { set_state_flag = resources_askar_chile_developed }
+			279 = {
+				add_resource = {
+					type = steel
+					amount = 32
+				}
+				add_resource = {
+					type = aluminium
+					amount = 6
+				}
+				add_resource = {
+					type = coal
+					amount = 32
+				}
+			}
+		}
+	}
+	
+	develop_south_american_resources_askar_chile_2 = { #ASKAR MOD
+
+		icon = aluminium
+
+		allowed = {
+
+		}
+
+		available = {
+			has_tech = excavation3
+			num_of_civilian_factories_available_for_projects > 2
+			controls_state = 506
+			num_of_controlled_factories > 150
+		}
+
+		highlight_states = {
+			highlight_state_targets = {
+				state = 506
+			}
+		}
+
+		visible = {
+			controls_state = 506
+			506 = {
+				NOT = {
+					has_state_flag = resources_askar_chile_2_developed
+				}
+			}
+		}
+
+		fire_only_once = yes
+
+		cost = 25
+		days_remove = 60
+
+		modifier = {
+			civilian_factory_use = 3
+		}
+
+		ai_will_do = {
+			base = 0.3
+		}
+
+		remove_effect = {
+			506 = { set_state_flag = resources_askar_chile_2_developed }
+			506 = {
+				add_resource = {
+					type = steel
+					amount = 10
+				}
+				add_resource = {
+					type = aluminium
+					amount = 23
+				}
+				add_resource = {
+					type = coal
+					amount = 44
+				}
+			}
+		}
+	}
+	
+	develop_south_american_resources_askar_uruguay = { #ASKAR MOD
+
+		icon = steel
+
+		allowed = {
+
+		}
+
+		available = {
+			has_tech = excavation2
+			num_of_civilian_factories_available_for_projects > 2
+			controls_state = 300
+			num_of_controlled_factories > 150
+		}
+
+		highlight_states = {
+			highlight_state_targets = {
+				state = 300
+			}
+		}
+
+		visible = {
+			controls_state = 300
+			300 = {
+				NOT = {
+					has_state_flag = resources_askar_uruguay_developed
+				}
+			}
+		}
+
+		fire_only_once = yes
+
+		cost = 10
+		days_remove = 30
+
+		modifier = {
+			civilian_factory_use = 3
+		}
+
+		ai_will_do = {
+			base = 0.3
+		}
+
+		remove_effect = {
+			300 = { set_state_flag = resources_askar_uruguay_developed }
+			300 = {
+				add_resource = {
+					type = steel
+					amount = 14
+				}
+				add_resource = {
+					type = aluminium
+					amount = 8
+				}
+				add_resource = {
+					type = coal
+					amount = 12
+				}
+			}
+		}
+	}
+	
+	develop_south_american_resources_askar_colombia = { #ASKAR MOD
+
+		icon = steel
+
+		allowed = {
+
+		}
+
+		available = {
+			has_tech = excavation3
+			num_of_civilian_factories_available_for_projects > 2
+			controls_state = 306
+			num_of_controlled_factories > 150
+		}
+
+		highlight_states = {
+			highlight_state_targets = {
+				state = 306
+			}
+		}
+
+		visible = {
+			controls_state = 306
+			306 = {
+				NOT = {
+					has_state_flag = resources_askar_colombia_developed
+				}
+			}
+		}
+
+		fire_only_once = yes
+
+		cost = 25
+		days_remove = 60
+
+		modifier = {
+			civilian_factory_use = 3
+		}
+
+		ai_will_do = {
+			base = 0.3
+		}
+
+		remove_effect = {
+			306 = { set_state_flag = resources_askar_colombia_developed }
+			306 = {
+				add_resource = {
+					type = steel
+					amount = 16
+				}
+				add_resource = {
+					type = aluminium
+					amount = 12
+				}
+				add_resource = {
+					type = coal
+					amount = 16
+				}
+			}
+		}
+	}
+	
+	develop_south_american_resources_askar_brazil = { #ASKAR MOD
+
+		icon = chromium
+
+		allowed = {
+
+		}
+
+		available = {
+			has_tech = excavation3
+			num_of_civilian_factories_available_for_projects > 2
+			controls_state = 496
+			num_of_controlled_factories > 150
+		}
+
+		highlight_states = {
+			highlight_state_targets = {
+				state = 496
+			}
+		}
+
+		visible = {
+			controls_state = 496
+			496 = {
+				NOT = {
+					has_state_flag = resources_askar_brazil_developed
+				}
+			}
+		}
+
+		fire_only_once = yes
+
+		cost = 25
+		days_remove = 60
+
+		modifier = {
+			civilian_factory_use = 3
+		}
+
+		ai_will_do = {
+			base = 0.3
+		}
+
+		remove_effect = {
+			496 = { set_state_flag = resources_askar_brazil_developed }
+			496 = {
+				add_resource = {
+					type = steel
+					amount = 10
+				}
+				add_resource = {
+					type = aluminium
+					amount = 6
+				}
+				add_resource = {
+					type = chromium
+					amount = 12
+				}
+				add_resource = {
+					type = coal
+					amount = 39
+				}
+			}
+		}
+	}
+	
+	develop_south_american_resources_askar_brazil_rubber_amazon = { 
+
+		icon = rubber
+
+		allowed = {
+			NOT = {
+				tag = BRA
+			}
+		}
+
+		available = {
+			BRA = {
+				NOT = { has_completed_focus = BRA_batalha_do_borracha }
+			}
+			has_tech = excavation3
+			num_of_civilian_factories_available_for_projects > 2
+			controls_state = 495
+			num_of_controlled_factories > 150
+		}
+
+		highlight_states = {
+			highlight_state_targets = {
+				state = 495
+			}
+		}
+
+		visible = {
+			controls_state = 495
+			495 = {
+				NOT = {
+					has_state_flag = resources_askar_brazil_developed_rubber_amazon
+				}
+			}
+		}
+
+		fire_only_once = yes
+
+		cost = 25
+		days_remove = 60
+
+		modifier = {
+			civilian_factory_use = 3
+		}
+
+		ai_will_do = {
+			base = 0.3
+		}
+
+		remove_effect = {
+			495 = { set_state_flag = resources_askar_brazil_developed_rubber_amazon }
+			495 = {
+				add_resource = {
+					type = rubber
+					amount = 20
+				}
+			}	
+		}
+	}
+	
+	develop_south_american_resources_askar_brazil_rubber_maranhao = { 
+
+		icon = rubber
+
+		allowed = {
+			NOT = {
+				tag = BRA
+			}
+		}
+
+		available = {
+			BRA = {
+				NOT = { has_completed_focus = BRA_batalha_do_borracha }
+			}
+			has_tech = excavation3
+			num_of_civilian_factories_available_for_projects > 2
+			controls_state = 497
+			num_of_controlled_factories > 150
+		}
+
+		highlight_states = {
+			highlight_state_targets = {
+				state = 497
+			}
+		}
+
+		visible = {
+			controls_state = 497
+			497 = {
+				NOT = {
+					has_state_flag = resources_askar_brazil_developed_rubber_maranhao
+				}
+			}
+		}
+
+		fire_only_once = yes
+
+		cost = 25
+		days_remove = 60
+
+		modifier = {
+			civilian_factory_use = 3
+		}
+
+		ai_will_do = {
+			base = 0.3
+		}
+
+		remove_effect = {
+			497 = { set_state_flag = resources_askar_brazil_developed_rubber_maranhao }
+			497 = {
+				add_resource = {
+					type = rubber
+					amount = 20
+				}
+			}	
+		}
+	}
+	
+	develop_south_american_resources_askar_brazil_rubber_para = { 
+
+		icon = rubber
+
+		allowed = {
+			NOT = {
+				tag = BRA
+			}
+		}
+
+		available = {
+			BRA = {
+				NOT = { has_completed_focus = BRA_expand_fordlandia }
+			}
+			has_tech = excavation3
+			num_of_civilian_factories_available_for_projects > 2
+			controls_state = 938
+			num_of_controlled_factories > 150
+		}
+
+		highlight_states = {
+			highlight_state_targets = {
+				state = 938
+			}
+		}
+
+		visible = {
+			controls_state = 938
+			938 = {
+				NOT = {
+					has_state_flag = resources_askar_brazil_developed_rubber_para
+				}
+			}
+		}
+
+		fire_only_once = yes
+
+		cost = 25
+		days_remove = 60
+
+		modifier = {
+			civilian_factory_use = 3
+		}
+
+		ai_will_do = {
+			base = 0.3
+		}
+
+		remove_effect = {
+			938 = { set_state_flag = resources_askar_brazil_developed_rubber_para }
+			938 = {
+				add_resource = {
+					type = rubber
+					amount = 10
+				}
+			}	
+		}
+	}
+	
+	askar_EIC_RAJ_excav_1 = {
+		icon = GFX_decision_NOR_deploy_prep_comm_1
+
+		allowed = {
+		
+		}
+
+		available = {
+			426 = {
+				is_controlled_by_ROOT_or_subject = yes
+			}
+			num_of_civilian_factories_available_for_projects > 2
+		}
+		highlight_states = {
+			highlight_state_targets = {
+				state = 426
+			}
+		}
+
+		visible = {
+			ROOT = {
+				has_completed_focus = RAJ_acquire_new_resources
+			}
+			426 = {
+				is_controlled_by_ROOT_or_subject = yes
+			}
+		}
+		
+		state_target = yes
+		on_map_mode = map_and_decisions_view
+		target_array = 426
+		fire_only_once = yes
+
+		cost = 25
+		days_remove = 30
+
+		modifier = {
+			civilian_factory_use = 3
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+		remove_effect = {
+			426 = {
+				add_resource = {
+					type = steel
+					amount = 12
+				}
+				add_resource = {
+					type = aluminium
+					amount = 12
+				}
+			}
+		}
+	}
+	
+	askar_EIC_RAJ_excav_2 = {
+		icon = GFX_decision_NOR_deploy_prep_comm_1
+
+		allowed = {
+		
+		}
+
+		available = {
+			428 = {
+				is_controlled_by_ROOT_or_subject = yes
+			}
+			num_of_civilian_factories_available_for_projects > 2
+		}
+		highlight_states = {
+			highlight_state_targets = {
+				state = 428
+			}
+		}
+
+		visible = {
+			ROOT = {
+				has_completed_focus = RAJ_acquire_new_resources
+			}
+			428 = {
+				is_controlled_by_ROOT_or_subject = yes
+			}
+		}
+		
+		state_target = yes
+		on_map_mode = map_and_decisions_view
+		target_array = 428
+		fire_only_once = yes
+
+		cost = 25
+		days_remove = 30
+
+		modifier = {
+			civilian_factory_use = 3
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+		remove_effect = {
+			428 = {
+				add_resource = {
+					type = steel
+					amount = 10
+				}
+				add_resource = {
+					type = coal
+					amount = 8
+				}
+				add_resource = {
+					type = oil
+					amount = 6
+				}
+			}
+		}
+	}
+	
+	askar_EIC_RAJ_excav_3 = {
+		icon = GFX_decision_NOR_deploy_prep_comm_1
+
+		allowed = {
+		
+		}
+
+		available = {
+			438 = {
+				is_controlled_by_ROOT_or_subject = yes
+			}
+			num_of_civilian_factories_available_for_projects > 2
+		}
+		highlight_states = {
+			highlight_state_targets = {
+				state = 438
+			}
+		}
+
+		visible = {
+			ROOT = {
+				has_completed_focus = RAJ_acquire_new_resources
+			}
+			438 = {
+				is_controlled_by_ROOT_or_subject = yes
+			}
+		}
+		
+		state_target = yes
+		on_map_mode = map_and_decisions_view
+		target_array = 438
+		fire_only_once = yes
+
+		cost = 25
+		days_remove = 30
+
+		modifier = {
+			civilian_factory_use = 3
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+		remove_effect = {
+			438 = {
+				add_resource = {
+					type = steel
+					amount = 14
+				}
+				add_resource = {
+					type = aluminium
+					amount = 6
+				}
+				add_resource = {
+					type = chromium
+					amount = 4
+				}
+			}
+		}
+	}
+	
+	askar_EIC_RAJ_excav_4 = {
+		icon = GFX_decision_NOR_deploy_prep_comm_1
+
+		allowed = {
+		
+		}
+
+		available = {
+			436 = {
+				is_controlled_by_ROOT_or_subject = yes
+			}
+			num_of_civilian_factories_available_for_projects > 2
+		}
+		highlight_states = {
+			highlight_state_targets = {
+				state = 436
+			}
+		}
+
+		visible = {
+			ROOT = {
+				has_completed_focus = RAJ_acquire_new_resources
+			}
+			436 = {
+				is_controlled_by_ROOT_or_subject = yes
+			}
+		}
+		
+		state_target = yes
+		on_map_mode = map_and_decisions_view
+		target_array = 436
+		fire_only_once = yes
+
+		cost = 25
+		days_remove = 30
+
+		modifier = {
+			civilian_factory_use = 3
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+		remove_effect = {
+			436 = {
+				add_resource = {
+					type = aluminium
+					amount = 6
+				}
+				add_resource = {
+					type = chromium
+					amount = 10
+				}
+				add_resource = {
+					type = coal
+					amount = 8
+				}
+			}
+		}
+	}
+	
+	askar_EIC_RAJ_excav_5 = {
+		icon = GFX_decision_NOR_deploy_prep_comm_1
+
+		allowed = {
+		
+		}
+
+		available = {
+			435 = {
+				is_controlled_by_ROOT_or_subject = yes
+			}
+			num_of_civilian_factories_available_for_projects > 2
+		}
+		highlight_states = {
+			highlight_state_targets = {
+				state = 435
+			}
+		}
+
+		visible = {
+			ROOT = {
+				has_completed_focus = RAJ_acquire_new_resources
+			}
+			435 = {
+				is_controlled_by_ROOT_or_subject = yes
+			}
+		}
+		
+		state_target = yes
+		on_map_mode = map_and_decisions_view
+		target_array = 435
+		fire_only_once = yes
+
+		cost = 25
+		days_remove = 30
+
+		modifier = {
+			civilian_factory_use = 3
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+		remove_effect = {
+			435 = {
+				add_resource = {
+					type = coal
+					amount = 16
+				}
+				add_resource = {
+					type = steel
+					amount = 2
+				}
+				add_resource = {
+					type = aluminium
+					amount = 6
+				}
+			}
+		}
+	}
+	
+	askar_HUN_sold_alu_excav_1 = {
+		icon = GFX_decision_NOR_prepare_state_dem_1
+
+		allowed = {
+		
+		}
+
+		available = {
+			owns_state = 43
+			controls_state = 43
+			num_of_civilian_factories_available_for_projects > 2
+			OR = {
+				has_tech = dispersed_industry2
+				has_tech = concentrated_industry2
+			}
+			NOT = {
+				has_idea = askar_hungary_selling_alu_idea
+			}
+		}
+		highlight_states = {
+			highlight_state_targets = {
+				state = 43
+			}
+		}
+
+		visible = {
+			ROOT = {
+				tag = HUN
+			}
+			43 = {
+				is_controlled_by_ROOT_or_subject = yes
+			}
+			OR = {
+				has_completed_focus = askar_hun_export_the_aluminum_industry_to_ita
+				has_completed_focus = askar_hun_export_the_aluminum_industry
+			}
+		}
+		
+		state_target = yes
+		on_map_mode = map_and_decisions_view
+		target_array = 43
+		fire_only_once = yes
+
+		cost = 25
+		days_remove = 30
+
+		modifier = {
+			civilian_factory_use = 3
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+		remove_effect = {
+			43 = {
+				if = {
+					limit = {
+						NOT = {
+							has_state_flag = askar_HUN_sold_alu_excav_flag
+						}
+					}
+					set_state_flag = {
+						flag = askar_HUN_sold_alu_excav_flag
+						value = 1
+					}
+				}
+				else = {
+					modify_state_flag = {
+						flag = askar_HUN_sold_alu_excav_flag
+						value = 1
+					}
+				}
+			}
+			43 = {
+				add_resource = {
+					type = coal
+					amount = 2
+				}
+				add_resource = {
+					type = steel
+					amount = 16
+				}
+			}
+		}
+	}
+	
+	askar_HUN_sold_alu_excav_2 = {
+		icon = GFX_decision_NOR_prepare_state_dem_2
+
+		allowed = {
+		
+		}
+
+		available = {
+			owns_state = 43
+			controls_state = 43
+			num_of_civilian_factories_available_for_projects > 2
+			OR = {
+				has_tech = dispersed_industry3
+				has_tech = concentrated_industry3
+			}
+			NOT = {
+				has_idea = askar_hungary_selling_alu_idea
+			}
+		}
+		highlight_states = {
+			highlight_state_targets = {
+				state = 43
+			}
+		}
+
+		visible = {
+			ROOT = {
+				tag = HUN
+			}
+			43 = {
+				is_controlled_by_ROOT_or_subject = yes
+			}
+			OR = {
+				has_completed_focus = askar_hun_export_the_aluminum_industry_to_ita
+				has_completed_focus = askar_hun_export_the_aluminum_industry
+			}
+			43 = {
+				has_state_flag = {
+					flag = askar_HUN_sold_alu_excav_flag
+					value > 0
+				}
+			}
+		}
+		
+		state_target = yes
+		on_map_mode = map_and_decisions_view
+		target_array = 43
+		fire_only_once = yes
+
+		cost = 25
+		days_remove = 30
+
+		modifier = {
+			civilian_factory_use = 3
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+		remove_effect = {
+			43 = {
+				if = {
+					limit = {
+						NOT = {
+							has_state_flag = askar_HUN_sold_alu_excav_flag
+						}
+					}
+					set_state_flag = {
+						flag = askar_HUN_sold_alu_excav_flag
+						value = 1
+					}
+				}
+				else = {
+					modify_state_flag = {
+						flag = askar_HUN_sold_alu_excav_flag
+						value = 1
+					}
+				}
+			}
+			43 = {
+				add_resource = {
+					type = coal
+					amount = 2
+				}
+				add_resource = {
+					type = steel
+					amount = 16
+				}
+			}
+		}
+	}
+	
+	askar_HUN_sold_alu_excav_3 = {
+		icon = GFX_decision_NOR_prepare_state_dem_3
+
+		allowed = {
+		
+		}
+
+		available = {
+			owns_state = 43
+			controls_state = 43
+			num_of_civilian_factories_available_for_projects > 2
+			OR = {
+				has_tech = dispersed_industry4
+				has_tech = concentrated_industry4
+			}
+			NOT = {
+				has_idea = askar_hungary_selling_alu_idea
+			}
+		}
+		highlight_states = {
+			highlight_state_targets = {
+				state = 43
+			}
+		}
+
+		visible = {
+			ROOT = {
+				tag = HUN
+			}
+			43 = {
+				is_controlled_by_ROOT_or_subject = yes
+			}
+			OR = {
+				has_completed_focus = askar_hun_export_the_aluminum_industry_to_ita
+				has_completed_focus = askar_hun_export_the_aluminum_industry
+			}
+			43 = {
+				has_state_flag = {
+					flag = askar_HUN_sold_alu_excav_flag
+					value > 1
+				}
+			}
+		}
+		
+		state_target = yes
+		on_map_mode = map_and_decisions_view
+		target_array = 43
+		fire_only_once = yes
+
+		cost = 25
+		days_remove = 30
+
+		modifier = {
+			civilian_factory_use = 3
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+		remove_effect = {
+			43 = {
+				if = {
+					limit = {
+						NOT = {
+							has_state_flag = askar_HUN_sold_alu_excav_flag
+						}
+					}
+					set_state_flag = {
+						flag = askar_HUN_sold_alu_excav_flag
+						value = 1
+					}
+				}
+				else = {
+					modify_state_flag = {
+						flag = askar_HUN_sold_alu_excav_flag
+						value = 1
+					}
+				}
+			}
+			43 = {
+				add_resource = {
+					type = coal
+					amount = 2
+				}
+				add_resource = {
+					type = steel
+					amount = 16
+				}
+			}
+		}
+	}
+	
+
+
+
+}

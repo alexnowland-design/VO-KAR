@@ -1,0 +1,190 @@
+CAN_unit_production = {
+
+	allowed = {	original_tag = CAN }
+	enable = {
+		always = yes
+	}
+	abort = {
+		always = no
+	}
+
+	ai_strategy = {
+		type = role_ratio
+		id = garrison
+		value = -500
+	}
+
+
+	ai_strategy = {
+		type = role_ratio
+		id = paratroopers
+		value = -500
+	}
+
+	ai_strategy = {
+		type = role_ratio
+		id = mechanized
+		value = 1000
+	}
+	
+	ai_strategy = {
+		type = role_ratio
+		id = motorized
+		value = -500
+	}
+
+	ai_strategy = {
+		type = role_ratio
+		id = marines
+		value = -500
+	}
+
+	ai_strategy = {
+		type = role_ratio
+		id = cavalry
+		value = -500
+	}
+
+	ai_strategy = {
+		type = role_ratio
+		id = armor
+		value = -500
+	}
+
+	ai_strategy = {
+		type = role_ratio
+		id = infantry
+		value = -500
+	}
+
+	ai_strategy = {
+		type = unit_ratio
+		id = carrier
+		value = -500
+	}
+
+	ai_strategy = {
+		type = unit_ratio
+		id = submarine
+		value = -500
+	}
+
+	ai_strategy = {
+		type = unit_ratio
+		id = screen_ship
+		value = -500
+	}
+
+	ai_strategy = {
+		type = unit_ratio
+		id = convoy
+		value = 1000
+	}
+}
+
+CAN_get_guns3AT3_asap = {
+	allowed = {
+		original_tag = CAN
+
+	}
+	enable = {
+		date > 1937.10.1
+	}
+	abort_when_not_enabled = yes 
+
+	ai_strategy = {
+		type = research_weight_factor
+		id = advanced_infantry_weapons
+		value = 400
+	}
+	ai_strategy = {
+		type = research_weight_factor
+		id = antitank5  
+		value = 400
+	}
+}
+
+CAN_go_to_europe = {
+	allowed = {
+		original_tag = CAN
+
+	}
+	enable = {
+		always = yes
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = area_priority
+		id = europe
+		value = 500
+	}
+	
+	ai_strategy = {
+		type = area_priority
+		id = africa
+		value = 100
+	}
+
+}
+
+CAN_get_flametank = {
+	allowed = {
+		original_tag = CAN
+
+	}
+	enable = {
+		date < 1937.10.1
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = build_building
+		id = land_facility
+		target = 4270
+		value = 1
+	}
+}
+
+CAN_industry_1 = {
+	allowed = { original_tag = CAN }
+	enable = {
+		date < 1937.10.1
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = building_target
+		id = industrial_complex
+		value = 2000
+	}
+	ai_strategy = {
+		type = air_factory_balance
+		value = -2000
+	}
+	ai_strategy = {
+		type = building_target
+		id = dockyard
+		value = -2000
+	}
+}
+
+CAN_industry_2 = {
+	allowed = { original_tag = CAN }
+	enable = {
+		date > 1937.10.1
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = building_target
+		id = arms_factory
+		value = 2000
+	}
+
+	ai_strategy = {
+		type = building_target
+		id = dockyard
+		value = -2000
+	}
+}

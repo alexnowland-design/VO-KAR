@@ -1,0 +1,16 @@
+version="1.20.1.0"
+tags={
+	"Alternative History"
+	"National Focuses"
+	"Gameplay"
+	"Events"
+	"Ideologies"
+	"Graphics"
+	"Fixes"
+	"Balance"
+	"Map"
+}
+name="VO-KAR Non-Hist"
+supported_version="1.20.1.0"
+remote_file_id="3849607180"
+replace_path="gfx/loadingscreens"

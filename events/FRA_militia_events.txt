@@ -1,0 +1,74 @@
+############################################################
+#  FRANCE - CIVIL WAR MILITIAS
+#  File: events/FRA_militia_events.txt
+#
+#  Fired 14 days after the decision "Raise militia in <state>".
+#  Spawns the militia in the stored state, if the faction still
+#  holds it. The divisions come with their own new equipment;
+#  when the civil war ends they are deleted without refunding
+#  anything (see FRA_civil_war_on_actions.txt).
+############################################################
+
+add_namespace = FRA_militia
+
+country_event = {
+    id = FRA_militia.1
+    hidden = yes
+    is_triggered_only = yes
+
+    immediate = {
+        # The 8-width militia template (4 militia battalions),
+        # created once per country
+        if = {
+            limit = { NOT = { has_country_flag = FRA_cw_militia_template } }
+            set_country_flag = FRA_cw_militia_template
+            division_template = {
+                name = "Milice Populaire"
+                regiments = {
+                    militia = { x = 0 y = 0 }
+                    militia = { x = 0 y = 1 }
+                    militia = { x = 0 y = 2 }
+                    militia = { x = 0 y = 3 }
+                }
+            }
+        }
+        var:FRA_cw_militia_state = {
+            if = {
+                limit = { is_controlled_by = ROOT has_global_flag = FRA_civil_war_active }
+                # 1 division per 250,000 people, at least 1, at most 8
+                if = {
+                    limit = { state_population > 1999999 }
+                    create_unit = { division = "division_template = \"Milice Populaire\" start_experience_factor = 0 start_equipment_factor = 1" owner = ROOT count = 8 }
+                }
+                else_if = {
+                    limit = { state_population > 1749999 }
+                    create_unit = { division = "division_template = \"Milice Populaire\" start_experience_factor = 0 start_equipment_factor = 1" owner = ROOT count = 7 }
+                }
+                else_if = {
+                    limit = { state_population > 1499999 }
+                    create_unit = { division = "division_template = \"Milice Populaire\" start_experience_factor = 0 start_equipment_factor = 1" owner = ROOT count = 6 }
+                }
+                else_if = {
+                    limit = { state_population > 1249999 }
+                    create_unit = { division = "division_template = \"Milice Populaire\" start_experience_factor = 0 start_equipment_factor = 1" owner = ROOT count = 5 }
+                }
+                else_if = {
+                    limit = { state_population > 999999 }
+                    create_unit = { division = "division_template = \"Milice Populaire\" start_experience_factor = 0 start_equipment_factor = 1" owner = ROOT count = 4 }
+                }
+                else_if = {
+                    limit = { state_population > 749999 }
+                    create_unit = { division = "division_template = \"Milice Populaire\" start_experience_factor = 0 start_equipment_factor = 1" owner = ROOT count = 3 }
+                }
+                else_if = {
+                    limit = { state_population > 499999 }
+                    create_unit = { division = "division_template = \"Milice Populaire\" start_experience_factor = 0 start_equipment_factor = 1" owner = ROOT count = 2 }
+                }
+                else = {
+                    create_unit = { division = "division_template = \"Milice Populaire\" start_experience_factor = 0 start_equipment_factor = 1" owner = ROOT count = 1 }
+                }
+            }
+        }
+        clr_country_flag = FRA_cw_militia_recruiting
+    }
+}

@@ -1,0 +1,13 @@
+bitmapfonts = {
+	# Smaller copies of the map font (Disket Mono, gfx/fonts/hoi_mapfont4)
+	bitmapfont = {
+		name = "FRA_se_font_24"
+		path = "gfx/fonts/FRA_se_font_24"
+		color = 0xffffffff
+	}
+	bitmapfont = {
+		name = "FRA_se_font_16"
+		path = "gfx/fonts/FRA_se_font_16"
+		color = 0xffffffff
+	}
+}

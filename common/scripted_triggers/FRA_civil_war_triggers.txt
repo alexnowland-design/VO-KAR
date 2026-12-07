@@ -1,0 +1,48 @@
+############################################################
+#  FRANCE - SCRIPTED TRIGGERS
+#  File: common/scripted_triggers/FRA_civil_war_triggers.txt
+#
+#  A scripted trigger is a reusable named condition.
+#  Writing   FRA_gets_rhineland_event = yes   checks everything
+#  inside it.
+############################################################
+
+# True only if France should get the vanilla Rhineland event
+# (germany.60): France is democratic AND not in the civil war.
+FRA_gets_rhineland_event = {
+    has_government = democratic
+    NOT = { has_global_flag = FRA_civil_war_active }
+}
+
+
+# ----------------------------------------------------------
+#  State lists for the demilitarization chains
+#  (used inside a STATE scope, e.g. in random_owned_state)
+# ----------------------------------------------------------
+
+# Left path: every state that will go to FAC, FNS or FRR
+FRA_is_left_breakaway_state = {
+    OR = {
+        state = 19 state = 806 state = 31
+        state = 21 state = 851 state = 735 state = 32 state = 20 state = 17 state = 28
+        state = 22 state = 26 state = 25 state = 33 state = 27 state = 24 state = 23 state = 30 state = 14
+    }
+}
+
+# Right path: every state that will go to FAC, FCM or FRR
+FRA_is_right_breakaway_state = {
+    OR = {
+        state = 19 state = 806 state = 31
+        state = 16 state = 18 state = 785 state = 29 state = 15
+        state = 22 state = 26 state = 25 state = 33 state = 27 state = 24 state = 23 state = 30 state = 14
+    }
+}
+
+# Before a path is chosen: states that break away on BOTH
+# paths (the FAC and FRR states)
+FRA_is_unrest_state = {
+    OR = {
+        state = 19 state = 806 state = 31
+        state = 22 state = 26 state = 25 state = 33 state = 27 state = 24 state = 23 state = 30 state = 14
+    }
+}

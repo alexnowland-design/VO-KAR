@@ -1,0 +1,17 @@
+############################################################
+#  NEW COUNTRY TAGS
+#  File: common/country_tags/FRA_civil_war_tags.txt
+#  Each line: TAG = "the country file in common/countries/"
+#  Tags must be exactly 3 capital letters and not used by
+#  any other country.
+############################################################
+
+FAC = "countries/French Anarchist Collective.txt"
+FNS = "countries/French National State.txt"
+FRR = "countries/Third French Republic.txt"
+FCM = "countries/French Commune.txt"
+FCA = "countries/French Colonial Administration.txt"
+UOI = "countries/Iberian Union.txt"
+GCU = "countries/Germanic Cultural Union.txt"
+ISS = "countries/Italian Soviet Socialist State.txt"
+BSS = "countries/British Soviet Socialist State.txt"

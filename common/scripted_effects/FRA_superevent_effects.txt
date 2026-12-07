@@ -1,0 +1,36 @@
+############################################################
+#  SUPEREVENTS
+#  File: common/scripted_effects/FRA_superevent_effects.txt
+#  FRA_superevent_<name> = yes shows the superevent window to
+#  every player (common/scripted_guis/FRA_superevents.txt).
+#  The music is a sound effect (sound/FRA_superevents.asset),
+#  so it plays even with the music volume at 0.
+############################################################
+
+# News event first; closing it opens the superevent window
+FRA_superevent_cw_start = {
+    if = {
+        limit = { NOT = { has_global_flag = FRA_se_cw_start } }
+        set_global_flag = FRA_se_cw_start
+        every_country = { news_event = { id = FRA_se.1 } }
+    }
+}
+
+# News event first; closing it opens the superevent window
+FRA_superevent_commune_victory = {
+    if = {
+        limit = { NOT = { has_global_flag = FRA_se_commune_victory } }
+        set_global_flag = FRA_se_commune_victory
+        every_country = { news_event = { id = FRA_se.2 } }
+    }
+}
+
+# News event first; closing it opens the superevent window
+FRA_superevent_national_victory = {
+    if = {
+        limit = { NOT = { has_global_flag = FRA_se_national_victory } }
+        set_global_flag = FRA_se_national_victory
+        every_country = { news_event = { id = FRA_se.3 } }
+    }
+}
+

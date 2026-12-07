@@ -1,0 +1,100 @@
+############################################################
+#  THE FIVE-YEAR PLAN - COOPERATION WITH THE SOVIET UNION
+#  File: events/FRA_fypsov_events.txt
+#  FRA_fypsov.1  Soviet Union: France asks to coordinate the plans
+#  FRA_fypsov.2  France: Moscow agrees     FRA_fypsov.3  refuses
+#  FRA_fypsov.4  Soviet Union: France asks to join the alliance
+#  FRA_fypsov.5  France: welcome           FRA_fypsov.6  refused
+#  In events sent by France, FROM = France.
+############################################################
+
+add_namespace = FRA_fypsov
+
+country_event = {
+    id = FRA_fypsov.1
+    title = FRA_fypsov.1.t
+    desc = FRA_fypsov.1.desc
+    picture = GFX_report_event_generic_sign_treaty1
+    is_triggered_only = yes
+
+    option = {
+        name = FRA_fypsov.1.a
+        # Both: "Coordinated Five-Year Plans"
+        add_ideas = FRA_fypsov_coordination_1
+        FROM = {
+            add_ideas = FRA_fypsov_coordination_1
+            set_country_flag = FRA_fyp_soviet_pact
+            country_event = { id = FRA_fypsov.2 hours = 6 }
+        }
+        add_opinion_modifier = { target = FROM modifier = FRA_fypsov_brother_plan }
+        FROM = { add_opinion_modifier = { target = ROOT modifier = FRA_fypsov_brother_plan } }
+        ai_chance = {
+            base = 90
+            modifier = { factor = 0 has_completed_focus = SOV_the_right_opposition }
+        }
+    }
+    option = {
+        name = FRA_fypsov.1.b
+        FROM = { country_event = { id = FRA_fypsov.3 hours = 6 } }
+        ai_chance = {
+            base = 10
+            modifier = { factor = 100 has_completed_focus = SOV_the_right_opposition }
+        }
+    }
+}
+
+country_event = {
+    id = FRA_fypsov.2
+    title = FRA_fypsov.2.t
+    desc = FRA_fypsov.2.desc
+    picture = GFX_report_event_generic_sign_treaty1
+    is_triggered_only = yes
+    option = { name = FRA_fypsov.2.a }
+}
+
+country_event = {
+    id = FRA_fypsov.3
+    title = FRA_fypsov.3.t
+    desc = FRA_fypsov.3.desc
+    picture = GFX_report_event_generic_sign_treaty1
+    is_triggered_only = yes
+    option = { name = FRA_fypsov.3.a }
+}
+
+country_event = {
+    id = FRA_fypsov.4
+    title = FRA_fypsov.4.t
+    desc = FRA_fypsov.4.desc
+    picture = GFX_report_event_generic_sign_treaty1
+    is_triggered_only = yes
+
+    option = {
+        name = FRA_fypsov.4.a
+        add_to_faction = FROM
+        FROM = { country_event = { id = FRA_fypsov.5 hours = 6 } }
+        ai_chance = { base = 95 }
+    }
+    option = {
+        name = FRA_fypsov.4.b
+        FROM = { country_event = { id = FRA_fypsov.6 hours = 6 } }
+        ai_chance = { base = 5 }
+    }
+}
+
+country_event = {
+    id = FRA_fypsov.5
+    title = FRA_fypsov.5.t
+    desc = FRA_fypsov.5.desc
+    picture = GFX_report_event_generic_sign_treaty1
+    is_triggered_only = yes
+    option = { name = FRA_fypsov.5.a }
+}
+
+country_event = {
+    id = FRA_fypsov.6
+    title = FRA_fypsov.6.t
+    desc = FRA_fypsov.6.desc
+    picture = GFX_report_event_generic_sign_treaty1
+    is_triggered_only = yes
+    option = { name = FRA_fypsov.6.a }
+}

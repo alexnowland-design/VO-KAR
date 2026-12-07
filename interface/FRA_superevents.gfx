@@ -1,0 +1,27 @@
+spriteTypes = {
+	spriteType = {
+		name = "GFX_FRA_se_frame"
+		texturefile = "gfx/interface/superevents/FRA_se_frame.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_FRA_se_button"
+		texturefile = "gfx/interface/superevents/FRA_se_button.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_FRA_se_pic_cw_start"
+		texturefile = "gfx/interface/superevents/FRA_se_cw_start.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_FRA_se_pic_commune_victory"
+		texturefile = "gfx/interface/superevents/FRA_se_commune_victory.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_FRA_se_pic_national_victory"
+		texturefile = "gfx/interface/superevents/FRA_se_national_victory.dds"
+		legacy_lazy_load = no
+	}
+}

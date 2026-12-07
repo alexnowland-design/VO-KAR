@@ -1,0 +1,802 @@
+############################################################
+#  DEFECTING GENERALS
+#  File: common/characters/FRA_civil_war_characters.txt
+#
+#  These are NEW copies of French generals for the factions
+#  they defect to. The effects file retires the original from
+#  France (retire_character) and recruits the copy into the
+#  faction (recruit_character).
+#  Portraits use the vanilla French leader pictures where the
+#  game has one (Tillon and Rol-Tanguy have none, so they show
+#  a generic picture).
+############################################################
+
+characters = {
+
+    # ---------- to the French National State (left path) ----------
+    FNS_cw_maxime_weygand = {
+        name = "Maxime Weygand"
+        portraits = { army = { large = "gfx/leaders/FRA/Portrait_France_Maxime_Weygand.dds" } }
+        field_marshal = {
+            traits = { }
+            skill = 3
+            attack_skill = 2
+            defense_skill = 3
+            planning_skill = 3
+            logistics_skill = 3
+        }
+    }
+    FNS_cw_charles_huntziger = {
+        name = "Charles Huntziger"
+        portraits = { army = { large = "gfx/leaders/FRA/portrait_france_charles_huntziger.dds" } }
+        corps_commander = {
+            traits = { }
+            skill = 3
+            attack_skill = 2
+            defense_skill = 3
+            planning_skill = 3
+            logistics_skill = 2
+        }
+    }
+    FNS_cw_henri_giraud = {
+        name = "Henri Giraud"
+        portraits = { army = { large = "gfx/leaders/FRA/portrait_france_henri_giraud.dds" } }
+        corps_commander = {
+            traits = { }
+            skill = 3
+            attack_skill = 3
+            defense_skill = 2
+            planning_skill = 2
+            logistics_skill = 3
+        }
+    }
+
+    # ---------- to the Third French Republic (both paths) ----------
+    FRR_cw_maurice_gamelin = {
+        name = "Maurice Gamelin"
+        portraits = { army = { large = "gfx/leaders/FRA/Portrait_France_Maurice_Gamelin.dds" } }
+        field_marshal = {
+            traits = { }
+            skill = 3
+            attack_skill = 2
+            defense_skill = 3
+            planning_skill = 4
+            logistics_skill = 3
+        }
+    }
+    FRR_cw_charles_de_gaulle = {
+        name = "Charles de Gaulle"
+        portraits = { army = { large = "gfx/leaders/FRA/Portrait_France_Charles_De_Gaulle.dds" } }
+        corps_commander = {
+            traits = { }
+            skill = 3
+            attack_skill = 4
+            defense_skill = 2
+            planning_skill = 3
+            logistics_skill = 2
+        }
+    }
+    FRR_cw_alphonse_georges = {
+        name = "Alphonse Georges"
+        portraits = { army = { large = "gfx/leaders/FRA/Portrait_France_Alphonse_Joseph_Georges.dds" } }
+        corps_commander = {
+            traits = { }
+            skill = 3
+            attack_skill = 2
+            defense_skill = 3
+            planning_skill = 3
+            logistics_skill = 3
+        }
+    }
+    FRR_cw_jean_de_lattre = {
+        name = "Jean de Lattre de Tassigny"
+        portraits = { army = { large = "gfx/leaders/FRA/Portrait_France_Jean_de_Lattre_de_Tassigny.dds" } }
+        corps_commander = {
+            traits = { }
+            skill = 3
+            attack_skill = 3
+            defense_skill = 3
+            planning_skill = 2
+            logistics_skill = 2
+        }
+    }
+
+    # ---------- to the French Commune (right path) ----------
+    # No regular French generals were communists, so these are
+    # communist militants who become commanders. France loses
+    # nobody for them.
+    FCM_cw_charles_tillon = {
+        name = "Charles Tillon"
+        corps_commander = {
+            traits = { }
+            skill = 2
+            attack_skill = 3
+            defense_skill = 2
+            planning_skill = 2
+            logistics_skill = 1
+        }
+    }
+    FCM_cw_henri_rol_tanguy = {
+        name = "Henri Rol-Tanguy"
+        corps_commander = {
+            traits = { }
+            skill = 2
+            attack_skill = 2
+            defense_skill = 3
+            planning_skill = 2
+            logistics_skill = 2
+        }
+    }
+
+    # ---------- Bukharinist Commune ----------
+    # The Supreme Soviet: leader role is added by the focus
+    # "The Supreme Soviet" (same portrait as the Soviet tree)
+    # Advisors from "Convene the Commune"
+    FRA_bk_jacques_duclos = {
+        name = "Jacques Duclos"
+        portraits = {
+            civilian = {
+                large = "gfx/leaders/FRA/portrait_fra_jacques_duclos.dds"
+                small = "gfx/leaders/FRA/small_portrait_fra_jacques_duclos.dds"
+            }
+        }
+        advisor = {
+            slot = political_advisor
+            idea_token = FRA_bk_jacques_duclos
+            allowed = { original_tag = FRA }
+            available = { has_government = communism }
+            traits = { communist_revolutionary }
+            cost = 150
+            ai_will_do = { factor = 1 }
+        }
+    }
+    FRA_bk_benoit_frachon = {
+        name = "Benoît Frachon"
+        advisor = {
+            slot = political_advisor
+            idea_token = FRA_bk_benoit_frachon
+            allowed = { original_tag = FRA }
+            available = { has_government = communism }
+            traits = { captain_of_industry }
+            cost = 150
+            ai_will_do = { factor = 1 }
+        }
+    }
+    FRA_bk_ambroise_croizat = {
+        name = "Ambroise Croizat"
+        advisor = {
+            slot = political_advisor
+            idea_token = FRA_bk_ambroise_croizat
+            allowed = { original_tag = FRA }
+            available = { has_government = communism }
+            traits = { silent_workhorse }
+            cost = 150
+            ai_will_do = { factor = 1 }
+        }
+    }
+    FRA_bk_marcel_paul = {
+        name = "Marcel Paul"
+        advisor = {
+            slot = political_advisor
+            idea_token = FRA_bk_marcel_paul
+            allowed = { original_tag = FRA }
+            available = { has_government = communism }
+            traits = { war_industrialist }
+            cost = 150
+            ai_will_do = { factor = 1 }
+        }
+    }
+    # Army advisors from "The National People's Army"
+    FRA_bk_alfred_malleret = {
+        name = "Alfred Malleret-Joinville"
+        advisor = {
+            slot = theorist
+            idea_token = FRA_bk_alfred_malleret
+            allowed = { original_tag = FRA }
+            available = { has_government = communism }
+            traits = { military_theorist }
+            cost = 150
+            ai_will_do = { factor = 1 }
+        }
+    }
+    FRA_bk_pierre_georges = {
+        name = "Pierre Georges"
+        advisor = {
+            slot = army_chief
+            idea_token = FRA_bk_pierre_georges
+            allowed = { original_tag = FRA }
+            available = { has_government = communism }
+            traits = { army_chief_offensive_3 }
+            cost = 150
+            ai_will_do = { factor = 1 }
+        }
+    }
+    FRA_bk_henri_rol_tanguy = {
+        name = "Henri Rol-Tanguy"
+        advisor = {
+            slot = army_chief
+            idea_token = FRA_bk_henri_rol_tanguy
+            allowed = { original_tag = FRA }
+            available = { has_government = communism }
+            traits = { army_chief_planning_3 }
+            cost = 150
+            ai_will_do = { factor = 1 }
+        }
+    }
+    FRA_bk_andre_marty = {
+        name = "André Marty"
+        advisor = {
+            slot = high_command
+            idea_token = FRA_bk_andre_marty
+            allowed = { original_tag = FRA }
+            available = { has_government = communism }
+            traits = { army_commando_2 }
+            cost = 100
+            ai_will_do = { factor = 1 }
+        }
+    }
+    FRA_bk_jules_dumont = {
+        name = "Jules Dumont"
+        advisor = {
+            slot = high_command
+            idea_token = FRA_bk_jules_dumont
+            allowed = { original_tag = FRA }
+            available = { has_government = communism }
+            traits = { army_infantry_2 }
+            cost = 100
+            ai_will_do = { factor = 1 }
+        }
+    }
+    FRA_bk_pierre_villon = {
+        name = "Pierre Villon"
+        advisor = {
+            slot = high_command
+            idea_token = FRA_bk_pierre_villon
+            allowed = { original_tag = FRA }
+            available = { has_government = communism }
+            traits = { army_CombinedArms_2 }
+            cost = 100
+            ai_will_do = { factor = 1 }
+        }
+    }
+    FRA_bk_joseph_putz = {
+        name = "Joseph Putz"
+        advisor = {
+            slot = high_command
+            idea_token = FRA_bk_joseph_putz
+            allowed = { original_tag = FRA }
+            available = { has_government = communism }
+            traits = { army_armored_2 }
+            cost = 100
+            ai_will_do = { factor = 1 }
+        }
+    }
+    # Army advisors: Stalinist path
+    FRA_st_adv_0 = {
+        name = "Albert Ouzoulias"
+        advisor = {
+            slot = army_chief
+            idea_token = FRA_st_adv_0
+            allowed = { original_tag = FRA }
+            traits = { army_chief_offensive_3 }
+            cost = 150
+            ai_will_do = { factor = 1 }
+        }
+    }
+    FRA_st_adv_1 = {
+        name = "Marcel Prenant"
+        advisor = {
+            slot = army_chief
+            idea_token = FRA_st_adv_1
+            allowed = { original_tag = FRA }
+            traits = { army_chief_planning_3 }
+            cost = 150
+            ai_will_do = { factor = 1 }
+        }
+    }
+    FRA_st_adv_2 = {
+        name = "Pierre Rebière"
+        advisor = {
+            slot = high_command
+            idea_token = FRA_st_adv_2
+            allowed = { original_tag = FRA }
+            traits = { army_commando_2 }
+            cost = 150
+            ai_will_do = { factor = 1 }
+        }
+    }
+    FRA_st_adv_3 = {
+        name = "Georges Guingouin"
+        advisor = {
+            slot = high_command
+            idea_token = FRA_st_adv_3
+            allowed = { original_tag = FRA }
+            traits = { army_infantry_2 }
+            cost = 150
+            ai_will_do = { factor = 1 }
+        }
+    }
+    FRA_st_adv_4 = {
+        name = "Charles Tillon"
+        advisor = {
+            slot = high_command
+            idea_token = FRA_st_adv_4
+            allowed = { original_tag = FRA }
+            traits = { army_CombinedArms_2 }
+            cost = 150
+            ai_will_do = { factor = 1 }
+        }
+    }
+    FRA_st_adv_5 = {
+        name = "Eugène Hénaff"
+        advisor = {
+            slot = high_command
+            idea_token = FRA_st_adv_5
+            allowed = { original_tag = FRA }
+            traits = { army_armored_2 }
+            cost = 150
+            ai_will_do = { factor = 1 }
+        }
+    }
+    FRA_st_adv_6 = {
+        name = "Raymond Guyot"
+        advisor = {
+            slot = theorist
+            idea_token = FRA_st_adv_6
+            allowed = { original_tag = FRA }
+            traits = { military_theorist }
+            cost = 150
+            ai_will_do = { factor = 1 }
+        }
+    }
+    # Army advisors: Trotskyist path
+    FRA_tr_adv_0 = {
+        name = "Jean Rous"
+        advisor = {
+            slot = army_chief
+            idea_token = FRA_tr_adv_0
+            allowed = { original_tag = FRA }
+            traits = { army_chief_offensive_3 }
+            cost = 150
+            ai_will_do = { factor = 1 }
+        }
+    }
+    FRA_tr_adv_1 = {
+        name = "Raymond Molinier"
+        advisor = {
+            slot = army_chief
+            idea_token = FRA_tr_adv_1
+            allowed = { original_tag = FRA }
+            traits = { army_chief_planning_3 }
+            cost = 150
+            ai_will_do = { factor = 1 }
+        }
+    }
+    FRA_tr_adv_2 = {
+        name = "Yvan Craipeau"
+        advisor = {
+            slot = high_command
+            idea_token = FRA_tr_adv_2
+            allowed = { original_tag = FRA }
+            traits = { army_commando_2 }
+            cost = 150
+            ai_will_do = { factor = 1 }
+        }
+    }
+    FRA_tr_adv_3 = {
+        name = "Pierre Frank"
+        advisor = {
+            slot = high_command
+            idea_token = FRA_tr_adv_3
+            allowed = { original_tag = FRA }
+            traits = { army_infantry_2 }
+            cost = 150
+            ai_will_do = { factor = 1 }
+        }
+    }
+    FRA_tr_adv_4 = {
+        name = "David Rousset"
+        advisor = {
+            slot = high_command
+            idea_token = FRA_tr_adv_4
+            allowed = { original_tag = FRA }
+            traits = { army_CombinedArms_2 }
+            cost = 150
+            ai_will_do = { factor = 1 }
+        }
+    }
+    FRA_tr_adv_5 = {
+        name = "Marcel Hic"
+        advisor = {
+            slot = high_command
+            idea_token = FRA_tr_adv_5
+            allowed = { original_tag = FRA }
+            traits = { army_armored_2 }
+            cost = 150
+            ai_will_do = { factor = 1 }
+        }
+    }
+    FRA_tr_adv_6 = {
+        name = "Pierre Naville"
+        portraits = {
+            civilian = {
+                large = "gfx/leaders/FRA/portrait_fra_pierre_naville.dds"
+                small = "gfx/leaders/FRA/portrait_fra_pierre_naville_small.dds"
+            }
+        }
+        advisor = {
+            slot = theorist
+            idea_token = FRA_tr_adv_6
+            allowed = { original_tag = FRA }
+            traits = { military_theorist }
+            cost = 150
+            ai_will_do = { factor = 1 }
+        }
+    }
+    # Army advisors: Independent Communist path
+    FRA_in_adv_0 = {
+        name = "Edgard de Larminat"
+        advisor = {
+            slot = army_chief
+            idea_token = FRA_in_adv_0
+            allowed = { original_tag = FRA }
+            traits = { army_chief_offensive_3 }
+            cost = 150
+            ai_will_do = { factor = 1 }
+        }
+    }
+    FRA_in_adv_1 = {
+        name = "Georges Catroux"
+        portraits = {
+            civilian = {
+                large = "gfx/leaders/FRA/portrait_fra_georges_catroux.dds"
+                small = "gfx/leaders/FRA/small_portrait_fra_georges_catroux.dds"
+            }
+        }
+        advisor = {
+            slot = army_chief
+            idea_token = FRA_in_adv_1
+            allowed = { original_tag = FRA }
+            traits = { army_chief_planning_3 }
+            cost = 150
+            ai_will_do = { factor = 1 }
+        }
+    }
+    FRA_in_adv_2 = {
+        name = "Claude Hettier de Boislambert"
+        advisor = {
+            slot = high_command
+            idea_token = FRA_in_adv_2
+            allowed = { original_tag = FRA }
+            traits = { army_commando_2 }
+            cost = 150
+            ai_will_do = { factor = 1 }
+        }
+    }
+    FRA_in_adv_3 = {
+        name = "Pierre Koenig"
+        portraits = {
+            civilian = {
+                large = "gfx/leaders/FRA/portrait_fra_marie_pierre_koenig.dds"
+                small = "gfx/leaders/FRA/small_portrait_fra_marie_pierre_koenig.dds"
+            }
+        }
+        advisor = {
+            slot = high_command
+            idea_token = FRA_in_adv_3
+            allowed = { original_tag = FRA }
+            traits = { army_infantry_2 }
+            cost = 150
+            ai_will_do = { factor = 1 }
+        }
+    }
+    FRA_in_adv_4 = {
+        name = "Paul Legentilhomme"
+        advisor = {
+            slot = high_command
+            idea_token = FRA_in_adv_4
+            allowed = { original_tag = FRA }
+            traits = { army_CombinedArms_2 }
+            cost = 150
+            ai_will_do = { factor = 1 }
+        }
+    }
+    FRA_in_adv_5 = {
+        name = "Pierre Billotte"
+        advisor = {
+            slot = high_command
+            idea_token = FRA_in_adv_5
+            allowed = { original_tag = FRA }
+            traits = { army_armored_2 }
+            cost = 150
+            ai_will_do = { factor = 1 }
+        }
+    }
+    FRA_in_adv_6 = {
+        name = "Émile Mayer"
+        advisor = {
+            slot = theorist
+            idea_token = FRA_in_adv_6
+            allowed = { original_tag = FRA }
+            traits = { military_theorist }
+            cost = 150
+            ai_will_do = { factor = 1 }
+        }
+    }
+    # Army advisors: Fascist path
+    FRA_fa_adv_0 = {
+        name = "Édouard Duseigneur"
+        advisor = {
+            slot = army_chief
+            idea_token = FRA_fa_adv_0
+            allowed = { original_tag = FRA }
+            traits = { army_chief_offensive_3 }
+            cost = 150
+            ai_will_do = { factor = 1 }
+        }
+    }
+    FRA_fa_adv_1 = {
+        name = "Charles Huntziger"
+        portraits = {
+            civilian = {
+                large = "gfx/leaders/FRA/portrait_france_charles_huntziger.dds"
+                small = "gfx/leaders/FRA/small_portrait_france_charles_huntziger.dds"
+            }
+        }
+        advisor = {
+            slot = army_chief
+            idea_token = FRA_fa_adv_1
+            allowed = { original_tag = FRA }
+            traits = { army_chief_planning_3 }
+            cost = 150
+            ai_will_do = { factor = 1 }
+        }
+    }
+    FRA_fa_adv_2 = {
+        name = "Joseph Darnand"
+        advisor = {
+            slot = high_command
+            idea_token = FRA_fa_adv_2
+            allowed = { original_tag = FRA }
+            traits = { army_commando_2 }
+            cost = 150
+            ai_will_do = { factor = 1 }
+        }
+    }
+    FRA_fa_adv_3 = {
+        name = "Henri Giraud"
+        advisor = {
+            slot = high_command
+            idea_token = FRA_fa_adv_3
+            allowed = { original_tag = FRA }
+            traits = { army_infantry_2 }
+            cost = 150
+            ai_will_do = { factor = 1 }
+        }
+    }
+    FRA_fa_adv_4 = {
+        name = "Gaston Billotte"
+        advisor = {
+            slot = high_command
+            idea_token = FRA_fa_adv_4
+            allowed = { original_tag = FRA }
+            traits = { army_CombinedArms_2 }
+            cost = 150
+            ai_will_do = { factor = 1 }
+        }
+    }
+    FRA_fa_adv_5 = {
+        name = "Jean Flavigny"
+        advisor = {
+            slot = high_command
+            idea_token = FRA_fa_adv_5
+            allowed = { original_tag = FRA }
+            traits = { army_armored_2 }
+            cost = 150
+            ai_will_do = { factor = 1 }
+        }
+    }
+    FRA_fa_adv_6 = {
+        name = "Georges Loustaunau-Lacau"
+        advisor = {
+            slot = theorist
+            idea_token = FRA_fa_adv_6
+            allowed = { original_tag = FRA }
+            traits = { military_theorist }
+            cost = 150
+            ai_will_do = { factor = 1 }
+        }
+    }
+    # Army advisors: Monarchist path
+    FRA_mo_adv_0 = {
+        name = "Jean de Lattre de Tassigny"
+        portraits = {
+            civilian = {
+                large = "gfx/leaders/FRA/Portrait_France_Jean_de_Lattre_de_Tassigny.dds"
+                small = "gfx/leaders/FRA/small_portrait_france_jean_de_lattre_de_tassigny.dds"
+            }
+        }
+        advisor = {
+            slot = army_chief
+            idea_token = FRA_mo_adv_0
+            allowed = { original_tag = FRA }
+            traits = { army_chief_offensive_3 }
+            cost = 150
+            ai_will_do = { factor = 1 }
+        }
+    }
+    FRA_mo_adv_1 = {
+        name = "Maxime Weygand"
+        portraits = {
+            civilian = {
+                large = "gfx/leaders/FRA/Portrait_France_Maxime_Weygand.dds"
+                small = "gfx/leaders/FRA/small_portrait_france_maxime_weygand.dds"
+            }
+        }
+        advisor = {
+            slot = army_chief
+            idea_token = FRA_mo_adv_1
+            allowed = { original_tag = FRA }
+            traits = { army_chief_planning_3 }
+            cost = 150
+            ai_will_do = { factor = 1 }
+        }
+    }
+    FRA_mo_adv_2 = {
+        name = "Henri d'Astier de la Vigerie"
+        advisor = {
+            slot = high_command
+            idea_token = FRA_mo_adv_2
+            allowed = { original_tag = FRA }
+            traits = { army_commando_2 }
+            cost = 150
+            ai_will_do = { factor = 1 }
+        }
+    }
+    FRA_mo_adv_3 = {
+        name = "Alphonse Juin"
+        portraits = {
+            civilian = {
+                large = "gfx/leaders/FRA/Portrait_France_Alphonse_Juin.dds"
+                small = "gfx/leaders/FRA/small_portrait_france_alphonse_juin.dds"
+            }
+        }
+        advisor = {
+            slot = high_command
+            idea_token = FRA_mo_adv_3
+            allowed = { original_tag = FRA }
+            traits = { army_infantry_2 }
+            cost = 150
+            ai_will_do = { factor = 1 }
+        }
+    }
+    FRA_mo_adv_4 = {
+        name = "Philippe de Hauteclocque"
+        advisor = {
+            slot = high_command
+            idea_token = FRA_mo_adv_4
+            allowed = { original_tag = FRA }
+            traits = { army_CombinedArms_2 }
+            cost = 150
+            ai_will_do = { factor = 1 }
+        }
+    }
+    FRA_mo_adv_5 = {
+        name = "Aimé Doumenc"
+        advisor = {
+            slot = high_command
+            idea_token = FRA_mo_adv_5
+            allowed = { original_tag = FRA }
+            traits = { army_armored_2 }
+            cost = 150
+            ai_will_do = { factor = 1 }
+        }
+    }
+    FRA_mo_adv_6 = {
+        name = "Charles de Gaulle"
+        portraits = {
+            civilian = {
+                large = "gfx/leaders/FRA/Portrait_France_Charles_De_Gaulle.dds"
+                small = "gfx/leaders/FRA/small_portrait_france_charles_de_gaulle.dds"
+            }
+        }
+        advisor = {
+            slot = theorist
+            idea_token = FRA_mo_adv_6
+            allowed = { original_tag = FRA }
+            traits = { military_theorist }
+            cost = 150
+            ai_will_do = { factor = 1 }
+        }
+    }
+    # Army advisors: Centre path
+    FRA_ce_adv_0 = {
+        name = "Alphonse Georges"
+        portraits = {
+            civilian = {
+                large = "gfx/leaders/FRA/Portrait_France_Alphonse_Joseph_Georges.dds"
+                small = "gfx/leaders/FRA/small_portrait_france_alphonse_joseph_georges.dds"
+            }
+        }
+        advisor = {
+            slot = army_chief
+            idea_token = FRA_ce_adv_0
+            allowed = { original_tag = FRA }
+            traits = { army_chief_offensive_3 }
+            cost = 150
+            ai_will_do = { factor = 1 }
+        }
+    }
+    FRA_ce_adv_1 = {
+        name = "Maurice Gamelin"
+        portraits = {
+            civilian = {
+                large = "gfx/leaders/FRA/Portrait_France_Maurice_Gamelin.dds"
+                small = "gfx/leaders/FRA/small_portrait_france_maurice_gamelin.dds"
+            }
+        }
+        advisor = {
+            slot = army_chief
+            idea_token = FRA_ce_adv_1
+            allowed = { original_tag = FRA }
+            traits = { army_chief_planning_3 }
+            cost = 150
+            ai_will_do = { factor = 1 }
+        }
+    }
+    FRA_ce_adv_2 = {
+        name = "Antoine Béthouart"
+        advisor = {
+            slot = high_command
+            idea_token = FRA_ce_adv_2
+            allowed = { original_tag = FRA }
+            traits = { army_commando_2 }
+            cost = 150
+            ai_will_do = { factor = 1 }
+        }
+    }
+    FRA_ce_adv_3 = {
+        name = "André Corap"
+        advisor = {
+            slot = high_command
+            idea_token = FRA_ce_adv_3
+            allowed = { original_tag = FRA }
+            traits = { army_infantry_2 }
+            cost = 150
+            ai_will_do = { factor = 1 }
+        }
+    }
+    FRA_ce_adv_4 = {
+        name = "René Prioux"
+        advisor = {
+            slot = high_command
+            idea_token = FRA_ce_adv_4
+            allowed = { original_tag = FRA }
+            traits = { army_CombinedArms_2 }
+            cost = 150
+            ai_will_do = { factor = 1 }
+        }
+    }
+    FRA_ce_adv_5 = {
+        name = "Charles Delestraint"
+        advisor = {
+            slot = high_command
+            idea_token = FRA_ce_adv_5
+            allowed = { original_tag = FRA }
+            traits = { army_armored_2 }
+            cost = 150
+            ai_will_do = { factor = 1 }
+        }
+    }
+    FRA_ce_adv_6 = {
+        name = "Narcisse Chauvineau"
+        advisor = {
+            slot = theorist
+            idea_token = FRA_ce_adv_6
+            allowed = { original_tag = FRA }
+            traits = { military_theorist }
+            cost = 150
+            ai_will_do = { factor = 1 }
+        }
+    }
+}

@@ -1,0 +1,28 @@
+# History file: the starting setup of the country.
+# FRR does not exist at game start; this is used once it is created.
+capital = 22
+
+set_research_slots = 3
+set_stability = 0.6
+set_war_support = 0.6
+
+set_politics = {
+    ruling_party = democratic
+    last_election = "1932.5.1"
+    election_frequency = 48
+    elections_allowed = yes
+}
+set_popularities = {
+    democratic = 70
+    fascism = 10
+    communism = 5
+    neutrality = 15
+}
+
+create_country_leader = {
+    name = "Albert Lebrun"
+    desc = ""
+    expire = "1965.1.1"
+    ideology = conservatism
+    traits = { }
+}

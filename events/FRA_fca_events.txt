@@ -1,0 +1,20 @@
+############################################################
+#  FRENCH COLONIAL ADMINISTRATION - news event
+#  File: events/FRA_fca_events.txt
+#  Fired by FRA_create_FCA to every human player.
+############################################################
+
+add_namespace = FRA_fca
+
+country_event = {
+    id = FRA_fca.1
+    title = FRA_fca.1.t
+    desc = FRA_fca.1.desc
+    picture = GFX_report_event_generic_rally_1
+
+    is_triggered_only = yes
+
+    option = {
+        name = FRA_fca.1.a
+    }
+}

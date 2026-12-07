@@ -1,0 +1,76 @@
+############################################################
+#  ORDER OF BATTLE (OOB): France on the Path of the Right (the National State)
+#  File: history/units/FRA_cw_right.txt
+#  Loaded by   load_oob = "FRA_cw_right"   the day the civil war starts.
+#  Holds only the division templates; the divisions are spawned
+#  by create_unit in common/scripted_effects/FRA_army_effects.txt
+############################################################
+
+# 18-width line infantry: 6 infantry + 2 artillery battalions
+division_template = {
+    name = "Division d'Infanterie de l'Etat"
+    regiments = {
+        infantry = { x = 0 y = 0 }
+        infantry = { x = 0 y = 1 }
+        infantry = { x = 0 y = 2 }
+        infantry = { x = 0 y = 3 }
+        infantry = { x = 0 y = 4 }
+        infantry = { x = 1 y = 0 }
+        artillery_brigade = { x = 2 y = 0 }
+        artillery_brigade = { x = 2 y = 1 }
+    }
+    support = {
+        engineer = { x = 0 y = 0 }
+    }
+}
+
+# Experienced heavy infantry: 9 infantry + 4 artillery battalions
+division_template = {
+    name = "Division de Choc de l'Etat"
+    regiments = {
+        infantry = { x = 0 y = 0 }
+        infantry = { x = 0 y = 1 }
+        infantry = { x = 0 y = 2 }
+        infantry = { x = 0 y = 3 }
+        infantry = { x = 0 y = 4 }
+        infantry = { x = 1 y = 0 }
+        infantry = { x = 1 y = 1 }
+        infantry = { x = 1 y = 2 }
+        infantry = { x = 1 y = 3 }
+        artillery_brigade = { x = 2 y = 0 }
+        artillery_brigade = { x = 2 y = 1 }
+        artillery_brigade = { x = 2 y = 2 }
+        artillery_brigade = { x = 2 y = 3 }
+    }
+    support = {
+        artillery = { x = 0 y = 0 }
+        # INFANTRY GUN BATTALION: unit id still unknown.
+        # Put it here once confirmed, e.g.
+        # <unit_id> = { x = 0 y = 1 }
+    }
+}
+
+# 18-width light tank division: 4 light tank + 5 motorized battalions
+division_template = {
+    name = "Division Legere Blindee"
+    regiments = {
+        light_armor = { x = 0 y = 0 }
+        light_armor = { x = 0 y = 1 }
+        light_armor = { x = 0 y = 2 }
+        light_armor = { x = 0 y = 3 }
+        motorized = { x = 1 y = 0 }
+        motorized = { x = 1 y = 1 }
+        motorized = { x = 1 y = 2 }
+        motorized = { x = 1 y = 3 }
+        motorized = { x = 1 y = 4 }
+    }
+    support = {
+        light_tank_recon = { x = 0 y = 0 }
+        field_hospital = { x = 0 y = 1 }
+        anti_air = { x = 0 y = 2 }
+        logistics_company = { x = 0 y = 3 }
+        # MOTORIZED HEAVY WEAPONS COMPANY: unit id still unknown.
+        # Put it here once confirmed, e.g.
+        # <unit_id> = { x = 0 y = 4 }
+    }
+}

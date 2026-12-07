@@ -1,0 +1,98 @@
+############################################################
+#  THE PERMANENT REVOLUTION - COOPERATION WITH TROTSKY'S USSR
+#  File: events/FRA_trotsov_events.txt
+#  Only sent to a Soviet Union that took the Left Opposition.
+#  FRA_trotsov.1  Soviet Union: France offers solidarity
+#  FRA_trotsov.2  France: accepted     FRA_trotsov.3  refused
+#  FRA_trotsov.4  Soviet Union: France asks to join the alliance
+#  FRA_trotsov.5  France: welcome      FRA_trotsov.6  refused
+############################################################
+
+add_namespace = FRA_trotsov
+
+country_event = {
+    id = FRA_trotsov.1
+    title = FRA_trotsov.1.t
+    desc = FRA_trotsov.1.desc
+    picture = GFX_report_event_generic_sign_treaty1
+    is_triggered_only = yes
+
+    option = {
+        name = FRA_trotsov.1.a
+        # Both: "Revolutionary Solidarity"
+        add_ideas = FRA_trotsov_solidarity
+        FROM = {
+            add_ideas = FRA_trotsov_solidarity
+            set_country_flag = FRA_trot_soviet_pact
+            country_event = { id = FRA_trotsov.2 hours = 6 }
+        }
+        add_opinion_modifier = { target = FROM modifier = FRA_trotsov_comrades }
+        FROM = { add_opinion_modifier = { target = ROOT modifier = FRA_trotsov_comrades } }
+        ai_chance = {
+            base = 95
+        }
+    }
+    option = {
+        name = FRA_trotsov.1.b
+        FROM = { country_event = { id = FRA_trotsov.3 hours = 6 } }
+        ai_chance = {
+            base = 5
+        }
+    }
+}
+
+country_event = {
+    id = FRA_trotsov.2
+    title = FRA_trotsov.2.t
+    desc = FRA_trotsov.2.desc
+    picture = GFX_report_event_generic_sign_treaty1
+    is_triggered_only = yes
+    option = { name = FRA_trotsov.2.a }
+}
+
+country_event = {
+    id = FRA_trotsov.3
+    title = FRA_trotsov.3.t
+    desc = FRA_trotsov.3.desc
+    picture = GFX_report_event_generic_sign_treaty1
+    is_triggered_only = yes
+    option = { name = FRA_trotsov.3.a }
+}
+
+country_event = {
+    id = FRA_trotsov.4
+    title = FRA_trotsov.4.t
+    desc = FRA_trotsov.4.desc
+    picture = GFX_report_event_generic_sign_treaty1
+    is_triggered_only = yes
+
+    option = {
+        name = FRA_trotsov.4.a
+        add_to_faction = FROM
+        FROM = { country_event = { id = FRA_trotsov.5 hours = 6 } }
+        ai_chance = { base = 95 }
+    }
+    option = {
+        name = FRA_trotsov.4.b
+        FROM = { country_event = { id = FRA_trotsov.6 hours = 6 } }
+        ai_chance = { base = 5 }
+    }
+}
+
+country_event = {
+    id = FRA_trotsov.5
+    title = FRA_trotsov.5.t
+    desc = FRA_trotsov.5.desc
+    picture = GFX_report_event_generic_sign_treaty1
+    is_triggered_only = yes
+    option = { name = FRA_trotsov.5.a }
+}
+
+country_event = {
+    id = FRA_trotsov.6
+    title = FRA_trotsov.6.t
+    desc = FRA_trotsov.6.desc
+    picture = GFX_report_event_generic_sign_treaty1
+    is_triggered_only = yes
+    option = { name = FRA_trotsov.6.a }
+}

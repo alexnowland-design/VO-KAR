@@ -1,0 +1,1380 @@
+on_actions = {
+    #IF CHINA ALLIES WITH JAPAN IT WILL GENERATE 20 WT ASKAR MOD
+    on_faction_formed = {
+	    effect = {
+		    if = {
+				limit = {
+					CHI = {
+					is_in_faction_with = JAP
+					original_tag = CHI
+					}
+					NOT = {
+						tag = MAN
+					}
+				}
+			add_threat = 20
+			}
+		}
+	}
+	#MADE THIS TO REMOVE THE ALT HIST SUICIDE BUILD INTO STALIN PATH ON SOVIET
+	on_civil_war_end = {
+	    effect = {
+		    if = {
+			    limit = {
+			        ROOT = {
+				        is_ai = yes 
+				        tag = SOV
+                    }				
+			    }
+			    ROOT = {
+				    add_political_power = -500
+			    }
+			}
+			if = {
+			    limit = {
+			        ROOT = {
+				        tag = SOV
+                    }				
+			    }
+			    ROOT = {
+					add_threat = -5
+			        add_timed_idea = { 
+					    idea = Recovering_askar_sov
+					    days = 365
+					}
+			    }
+			}
+		}
+	}
+	on_startup = {
+		effect = {
+			if = {
+				every_country = {
+					add_ideas = {
+						askar_peace_time_training
+					}
+				}
+			}
+			#XP
+			if = {
+				every_country = {
+					army_experience = 10
+					air_experience = 10
+					navy_experience = 10
+				}
+			}
+			#OIL IN JAPAN
+			if = {
+				282 = {
+					add_resource = {
+						type = oil
+						amount = 60
+					}
+				}
+			}
+			#SAF GIVES RIGHTS TO UK SO UK HAS CHROMIUM
+			if = {
+				SAF = {
+					give_resource_rights = { receiver = ENG state = 542 }
+				}
+				SAF = {
+					give_resource_rights = { receiver = ENG state = 719 }
+				}
+			} #CLOWNFRONT
+			if = {
+				limit = {
+					has_game_rule = { rule = Clownfront_status option = askar_Clownfront_2 }
+				}
+				229 = {
+					add_dynamic_modifier = { modifier = askar_clownfront }
+				}
+				230 = {
+					add_dynamic_modifier = { modifier = askar_clownfront }
+				}
+				231 = {
+					add_dynamic_modifier = { modifier = askar_clownfront }
+				}
+				584 = {
+					add_dynamic_modifier = { modifier = askar_clownfront }
+				}
+				830 = {
+					add_dynamic_modifier = { modifier = askar_clownfront }
+				}
+				742 = {
+					add_dynamic_modifier = { modifier = askar_clownfront }
+				}
+			}
+			#RAJ ANNEXES NEPAL ETC
+			if = {
+				990 = { #RAJ GOT A CORE HERE FOR FREE SINCE JAPAN IS GREATLY BUFFED
+					add_core_of = RAJ
+				}
+				982 = {
+					add_core_of = KOL
+				}
+				425 = {
+					add_core_of = KOL
+				}
+				989 = {
+					add_core_of = WIS
+				}
+				433 = {
+					add_core_of = WIS
+				}
+				323 = {
+					add_core_of = RAJ
+				}
+				985 = {
+					add_core_of = RAJ
+				}
+				324 = {
+					add_core_of = RAJ
+				}
+				RAJ = {
+					annex_country = {	
+						target = NEP
+						transfer_troops = yes
+					}
+					annex_country = {	
+						target = BHU
+						transfer_troops = yes
+					}
+					annex_country = {	
+						target = SKK
+						transfer_troops = yes
+					}
+				}
+			}
+			#UK ANNEXES MALAYA AND BURMA
+			if = {
+				ENG = {
+					annex_country = {	
+						target = MAL
+						transfer_troops = no
+					}
+					annex_country = {	
+						target = BRM
+						transfer_troops = no
+					}
+					every_state = {
+						limit = {
+							is_core_of = MAL
+						}
+						add_compliance = 100
+					}
+					every_state = {
+						limit = {
+							is_core_of = BRM
+						}
+						add_compliance = 100
+					}
+				}
+			}
+			#CONGO BUILD FOR FUN SPIRIT
+			if = {
+				limit = {
+				}
+				BEL = {
+					add_ideas = askar_Congo
+				}	
+			}
+			if = {
+				limit = {
+					date < 1936.1.22
+				}
+				random_country = { news_event = { id = askar.2 } }
+			}
+			#AS KAR CHINA
+			if = {
+				limit = {
+					has_game_rule = { rule = Unite_China_status option = askar_vanilla_china }
+				}
+			}
+			#AS KAR CHINA2
+			if = {
+				limit = {
+					has_game_rule = { rule = Unite_China_status option = askar_2_chinas }
+				}
+				every_state = {
+					limit = {
+						is_core_of = TIB
+					}
+					add_core_of = CHI
+				}
+				every_state = {
+					limit = {
+						is_core_of = CHI
+					}
+					add_core_of = PRC
+				}
+				PRC = {
+					add_timed_idea = { 
+						idea = askar_china_debuff_AI_no_doctrine 
+						days = 1300 
+					}
+					add_timed_idea = { 
+						idea = askar_china_debuff 
+						days = 1300 
+					}
+					annex_country = {	
+						target = SHX
+						transfer_troops = yes
+					}
+					annex_country = {	
+						target = NXM
+						transfer_troops = yes
+					}
+					annex_country = {	
+						target = GSM
+						transfer_troops = yes
+					}
+					annex_country = {	
+						target = XIC
+						transfer_troops = yes
+					}
+					annex_country = {	
+						target = XSM
+						transfer_troops = yes
+					}
+					annex_country = {	
+						target = SIK
+						transfer_troops = yes
+					}
+					annex_country = {	
+						target = KHM
+						transfer_troops = yes
+					}
+				}
+				CHI = {
+					add_timed_idea = { 
+						idea = askar_china_debuff 
+						days = 1300 
+					}
+					add_timed_idea = { 
+						idea = askar_china_debuff_AI_no_doctrine 
+						days = 1300 
+					}
+					annex_country = {	
+						target = GDC
+						transfer_troops = yes
+					}
+					annex_country = {	
+						target = GXC
+						transfer_troops = yes
+					}
+					annex_country = {	
+						target = YUN
+						transfer_troops = yes
+					}
+					annex_country = {	
+						target = SIC
+						transfer_troops = yes
+					}
+					annex_country = {	
+						target = SND
+						transfer_troops = yes
+					}
+					annex_country = {	
+						target = HBC
+						transfer_troops = yes
+					}
+				}
+				607 = {
+					add_extra_state_shared_building_slots = 7
+					add_building_construction = {
+						type = industrial_complex
+						level = 7
+						instant_build = yes
+					}
+				}
+				606 = {
+					add_extra_state_shared_building_slots = 7
+					add_building_construction = {
+						type = industrial_complex
+						level = 7
+						instant_build = yes
+					}
+				}
+				620 = {
+					add_extra_state_shared_building_slots = 7
+					add_building_construction = {
+						type = arms_factory
+						level = 7
+						instant_build = yes
+					}
+				}
+				1044 = {
+					add_extra_state_shared_building_slots = 7
+					add_building_construction = {
+						type = industrial_complex
+						level = 7
+						instant_build = yes
+					}
+				}
+				616 = {
+					add_extra_state_shared_building_slots = 7
+					add_building_construction = {
+						type = industrial_complex
+						level = 7
+						instant_build = yes
+					}
+				}
+				1040 = {
+					add_extra_state_shared_building_slots = 7
+					add_building_construction = {
+						type = arms_factory
+						level = 7
+						instant_build = yes
+					}
+				}
+			}
+			#AS KAR CHINA3
+			if = {
+				limit = {
+					has_game_rule = { rule = Unite_China_status option = askar_1_china }
+				}
+				every_state = {
+					limit = {
+						is_core_of = TIB
+					}
+					add_core_of = CHI
+				}
+				CHI = {
+					add_timed_idea = { 
+						idea = askar_china_debuff 
+						days = 1300 
+					}
+					add_timed_idea = { 
+						idea = askar_china_debuff_AI_no_doctrine 
+						days = 1300 
+					}
+					
+					annex_country = {	
+						target = PRC
+						transfer_troops = yes
+					}
+					annex_country = {	
+						target = GDC
+						transfer_troops = yes
+					}
+					annex_country = {	
+						target = GXC
+						transfer_troops = yes
+					}
+					annex_country = {	
+						target = YUN
+						transfer_troops = yes
+					}
+					annex_country = {	
+						target = SIC
+						transfer_troops = yes
+					}
+					annex_country = {	
+						target = SND
+						transfer_troops = yes
+					}
+					annex_country = {	
+						target = HBC
+						transfer_troops = yes
+					}
+					annex_country = {	
+						target = SHX
+						transfer_troops = yes
+					}
+					annex_country = {	
+						target = NXM
+						transfer_troops = yes
+					}
+					annex_country = {	
+						target = GSM
+						transfer_troops = yes
+					}
+					annex_country = {	
+						target = XIC
+						transfer_troops = yes
+					}
+					annex_country = {	
+						target = XSM
+						transfer_troops = yes
+					}
+					annex_country = {	
+						target = SIK
+						transfer_troops = yes
+					}
+					annex_country = {	
+						target = KHM
+						transfer_troops = yes
+					}
+					annex_country = {	
+						target = TIB
+						transfer_troops = yes
+					}
+				}
+				607 = {
+					add_extra_state_shared_building_slots = 15
+					add_building_construction = {
+						type = industrial_complex
+						level = 15
+						instant_build = yes
+					}
+				}
+				744 = {
+					add_extra_state_shared_building_slots = 15
+					add_building_construction = {
+						type = industrial_complex
+						level = 15
+						instant_build = yes
+					}
+				}
+				283 = {
+					add_extra_state_shared_building_slots = 15
+					add_building_construction = {
+						type = arms_factory
+						level = 15
+						instant_build = yes
+					}
+				}
+			}
+			#AS KAR MONGOLIA TUVA
+			if = {
+				limit = {
+					has_game_rule = { rule = Tuva_Mongolia_status option = askar_mongolia_1 }
+				}
+			}
+			#AS KAR MONGOLIA TUVA2
+			if = {
+				limit = {
+					has_game_rule = { rule = Tuva_Mongolia_status option = askar_mongolia_2 }
+				}
+				every_state = {
+					limit = {
+						is_core_of = MON
+					}
+					add_core_of = SOV
+				}
+				SOV = {
+					annex_country = {	
+						target = TAN
+						transfer_troops = yes
+					}
+					annex_country = {	
+						target = MON
+						transfer_troops = yes
+					}
+				}	
+
+			}
+			#AS KAR NO GRINDING
+			if = {
+				limit = {
+					has_game_rule = { rule = select_pregrinds_status option = askar_pregrind_no_grind }
+				}
+				every_country = {
+					every_army_leader = {
+						add_unit_leader_trait = No_grinding_askar
+					}
+				}
+			}
+			#AS KAR PREGRINDS
+			if = {
+				limit = {
+					OR = {
+						has_game_rule = { rule = select_pregrinds_status option = askar_pregrind }
+						has_game_rule = { rule = select_pregrinds_status option = askar_pregrind_no_grind }
+					}	
+				}
+				ENG = {
+					ENG_william_slim = {
+						add_unit_leader_trait = organizer
+						add_unit_leader_trait = panzer_leader
+						add_unit_leader_trait = cavalry_leader
+					}
+					ENG_neil_ritchie = {
+						add_unit_leader_trait = organizer
+						add_unit_leader_trait = panzer_leader
+						add_unit_leader_trait = cavalry_leader
+					}
+				}
+				SOV = {
+					SOV_georgy_zhukov = {
+						add_unit_leader_trait = trait_engineer
+						add_unit_leader_trait = urban_assault_specialist
+						add_unit_leader_trait = ranger
+						add_unit_leader_trait = winter_specialist
+						add_unit_leader_trait = trickster
+					}
+					SOV_vasily_chuykov = {
+						add_unit_leader_trait = trait_engineer
+						add_unit_leader_trait = urban_assault_specialist
+						add_unit_leader_trait = ranger
+						add_unit_leader_trait = winter_specialist
+						add_unit_leader_trait = trickster
+					}
+					SOV_vasily_kuznetsov = {
+						add_unit_leader_trait = trait_engineer
+						add_unit_leader_trait = urban_assault_specialist
+						add_unit_leader_trait = ranger
+						add_unit_leader_trait = trickster
+					}
+					SOV_aleksandr_rodzyanko = {
+						add_unit_leader_trait = trait_engineer
+						add_unit_leader_trait = urban_assault_specialist
+						add_unit_leader_trait = ranger
+						add_unit_leader_trait = winter_specialist
+						add_unit_leader_trait = trickster
+					}
+					SOV_pyotr_krasnov = {
+						add_unit_leader_trait = trait_engineer
+						add_unit_leader_trait = urban_assault_specialist
+						add_unit_leader_trait = ranger
+						add_unit_leader_trait = winter_specialist
+						add_unit_leader_trait = trickster
+					}
+					SOV_vitaly_primakov = {
+						add_unit_leader_trait = trait_engineer
+						add_unit_leader_trait = urban_assault_specialist
+						add_unit_leader_trait = ranger
+						add_unit_leader_trait = trickster
+					}
+					SOV_nikolay_vatutin = {
+						add_unit_leader_trait = trait_engineer
+						add_unit_leader_trait = urban_assault_specialist
+						add_unit_leader_trait = ranger
+						add_unit_leader_trait = trickster
+						add_unit_leader_trait = infantry_leader
+						add_unit_leader_trait = commando
+					}
+					SOV_leonid_govorov = {
+						add_unit_leader_trait = trickster
+						add_unit_leader_trait = infantry_leader
+						add_unit_leader_trait = skilled_staffer
+						add_unit_leader_trait = ranger
+					}
+					SOV_kirill_meretskov = {
+						add_unit_leader_trait = trickster
+						add_unit_leader_trait = infantry_leader
+						add_unit_leader_trait = skilled_staffer
+						add_unit_leader_trait = urban_assault_specialist
+					}
+					SOV_filipp_golikov = {
+						add_unit_leader_trait = trickster
+						add_unit_leader_trait = infantry_leader
+						add_unit_leader_trait = skilled_staffer
+						add_unit_leader_trait = swamp_fox
+					}
+					SOV_anton_turkul = {
+						add_unit_leader_trait = trickster
+						add_unit_leader_trait = infantry_leader
+						add_unit_leader_trait = skilled_staffer
+						add_unit_leader_trait = swamp_fox
+						add_unit_leader_trait = trait_engineer
+						add_unit_leader_trait = commando
+					}
+					SOV_boris_steyfon = {
+						add_unit_leader_trait = trickster
+						add_unit_leader_trait = infantry_leader
+						add_unit_leader_trait = skilled_staffer
+						add_unit_leader_trait = hill_fighter
+						add_unit_leader_trait = trait_mountaineer
+					}
+					SOV_mikhail_levitov = {
+						add_unit_leader_trait = trickster
+						add_unit_leader_trait = infantry_leader
+						add_unit_leader_trait = skilled_staffer
+						add_unit_leader_trait = ranger
+						add_unit_leader_trait = commando
+					}
+					SOV_ivan_konev = {
+						add_unit_leader_trait = trait_engineer
+						add_unit_leader_trait = swamp_fox
+						add_unit_leader_trait = ranger
+						add_unit_leader_trait = brilliant_strategist
+						add_unit_leader_trait = trickster
+						add_unit_leader_trait = cavalry_leader
+						add_unit_leader_trait = panzer_leader
+					}
+					SOV_semyon_timoshenko = {
+						add_unit_leader_trait = commando
+						add_unit_leader_trait = swamp_fox
+						add_unit_leader_trait = urban_assault_specialist
+						add_unit_leader_trait = inflexible_strategist
+						add_unit_leader_trait = trickster
+						add_unit_leader_trait = cavalry_leader
+						add_unit_leader_trait = panzer_leader
+					}
+					SOV_kliment_voroshilov = {
+						add_unit_leader_trait = trickster
+						add_unit_leader_trait = infantry_leader
+						add_unit_leader_trait = skilled_staffer
+						add_unit_leader_trait = swamp_fox
+						add_unit_leader_trait = trait_engineer
+						add_unit_leader_trait = commando
+					}
+					SOV_mikhail_tukhachevsky = {
+						add_unit_leader_trait = trait_engineer
+						add_unit_leader_trait = swamp_fox
+						add_unit_leader_trait = ranger
+						add_unit_leader_trait = brilliant_strategist
+						add_unit_leader_trait = trickster
+						add_unit_leader_trait = cavalry_leader
+						add_unit_leader_trait = panzer_leader
+					}
+					SOV_semyon_budyonny = {
+						add_unit_leader_trait = trickster
+						add_unit_leader_trait = infantry_leader
+						add_unit_leader_trait = skilled_staffer
+						add_unit_leader_trait = ranger
+						add_unit_leader_trait = winter_specialist
+						add_unit_leader_trait = commando
+					}
+				}
+				GER = {
+					GER_fedor_von_bock = {
+						add_unit_leader_trait = trait_engineer
+						add_unit_leader_trait = urban_assault_specialist
+						add_unit_leader_trait = commando
+						add_unit_leader_trait = trickster
+					}
+					GER_gunther_von_kluge = {
+						add_unit_leader_trait = trait_engineer
+						add_unit_leader_trait = swamp_fox
+						add_unit_leader_trait = winter_specialist
+						add_unit_leader_trait = trickster
+					}
+					GER_erich_von_manstein = {
+						add_unit_leader_trait = panzer_leader
+						add_unit_leader_trait = urban_assault_specialist
+						add_unit_leader_trait = ranger
+						add_unit_leader_trait = organizer
+						add_unit_leader_trait = cavalry_leader
+					}
+					GER_georg_von_kuchler = {
+						add_unit_leader_trait = infantry_leader
+						add_unit_leader_trait = swamp_fox
+						add_unit_leader_trait = ranger
+						add_unit_leader_trait = skilled_staffer
+					}
+					GER_maximilian_von_weichs = {
+						add_unit_leader_trait = infantry_leader
+						add_unit_leader_trait = urban_assault_specialist
+						add_unit_leader_trait = skilled_staffer
+						add_unit_leader_trait = ranger
+					}
+					GER_erwin_von_witzleben = {
+						add_unit_leader_trait = infantry_leader
+						add_unit_leader_trait = desert_fox
+						add_unit_leader_trait = skilled_staffer
+						add_unit_leader_trait = hill_fighter
+						add_unit_leader_trait = trait_mountaineer
+						
+					}
+					GER_erwin_rommel = {
+						add_unit_leader_trait = panzer_leader
+						add_unit_leader_trait = urban_assault_specialist
+						add_unit_leader_trait = desert_fox
+						add_unit_leader_trait = infantry_leader
+						add_unit_leader_trait = cavalry_leader
+						add_unit_leader_trait = trait_engineer
+					}
+					GER_friedrich_paulus = {
+						add_unit_leader_trait = infantry_leader
+						add_unit_leader_trait = organizer
+						add_unit_leader_trait = logistics_wizard
+						add_unit_leader_trait = inflexible_strategist
+						add_unit_leader_trait = unyielding_defender
+						add_unit_leader_trait = trickster
+						add_unit_leader_trait = panzer_leader
+						add_unit_leader_trait = cavalry_leader
+					}
+				}
+				ITA = {
+					ITA_pompeo_colajanni = {
+						add_unit_leader_trait = panzer_leader
+						add_unit_leader_trait = cavalry_leader
+						add_unit_leader_trait = organizer
+						add_unit_leader_trait = skilled_staffer
+						add_unit_leader_trait = urban_assault_specialist
+						add_unit_leader_trait = desert_fox
+						add_unit_leader_trait = trickster
+					}
+					ITA_norma_barbolini = {
+						add_unit_leader_trait = organizer
+						add_unit_leader_trait = infantry_leader
+						add_unit_leader_trait = ranger
+						add_unit_leader_trait = trait_engineer
+						add_unit_leader_trait = skilled_staffer
+					}
+					ITA_mario_ricci = {
+						add_unit_leader_trait = organizer
+						add_unit_leader_trait = infantry_leader
+						add_unit_leader_trait = militias_officer
+						add_unit_leader_trait = hill_fighter
+						add_unit_leader_trait = urban_assault_specialist
+						add_unit_leader_trait = skilled_staffer
+					}
+					ITA_pietro_badoglio = {
+						add_unit_leader_trait = cavalry_leader
+						add_unit_leader_trait = skilled_staffer
+						add_unit_leader_trait = infantry_leader
+						add_unit_leader_trait = ranger
+						add_unit_leader_trait = desert_fox
+						add_unit_leader_trait = trickster
+					}
+					ITA_ettore_bastico = {
+						add_unit_leader_trait = organizer
+						add_unit_leader_trait = trickster
+						add_unit_leader_trait = infantry_leader
+						add_unit_leader_trait = skilled_staffer
+						add_unit_leader_trait = desert_fox
+						add_unit_leader_trait = trait_mountaineer
+						add_unit_leader_trait = hill_fighter
+					}
+					ITA_carlo_geloso = {
+						add_unit_leader_trait = trickster
+						add_unit_leader_trait = infantry_leader
+						add_unit_leader_trait = skilled_staffer
+						add_unit_leader_trait = desert_fox
+						add_unit_leader_trait = urban_assault_specialist
+					}
+					ITA_ezio_rosi = {
+						add_unit_leader_trait = trickster
+						add_unit_leader_trait = infantry_leader
+						add_unit_leader_trait = skilled_staffer
+						add_unit_leader_trait = swamp_fox
+						add_unit_leader_trait = trait_engineer
+						add_unit_leader_trait = commando
+					}
+					ITA_giuseppe_tellera = {
+						add_unit_leader_trait = organizer
+						add_unit_leader_trait = swamp_fox
+						add_unit_leader_trait = ranger
+						add_unit_leader_trait = trait_engineer
+						add_unit_leader_trait = trickster
+						add_unit_leader_trait = cavalry_leader
+						add_unit_leader_trait = panzer_leader
+					}
+					ITA_giovanni_messe = {
+						add_unit_leader_trait = panzer_leader
+						add_unit_leader_trait = hill_fighter
+						add_unit_leader_trait = trait_mountaineer
+						add_unit_leader_trait = desert_fox
+						add_unit_leader_trait = infantry_leader
+						add_unit_leader_trait = cavalry_leader
+						add_unit_leader_trait = trait_engineer
+						add_unit_leader_trait = trickster
+					}
+					ITA_sebastiano_visconti_prasca = {
+						add_unit_leader_trait = panzer_leader
+						add_unit_leader_trait = hill_fighter
+						add_unit_leader_trait = trait_mountaineer
+						add_unit_leader_trait = desert_fox
+						add_unit_leader_trait = infantry_leader
+						add_unit_leader_trait = cavalry_leader
+						add_unit_leader_trait = trait_engineer
+						add_unit_leader_trait = trickster
+						add_unit_leader_trait = skilled_staffer
+						add_unit_leader_trait = ambusher
+						add_unit_leader_trait = organizer
+						add_unit_leader_trait = commando
+					}
+					ITA_carlo_vecchiarelli = {
+						add_unit_leader_trait = infantry_leader
+						add_unit_leader_trait = desert_fox
+						add_unit_leader_trait = hill_fighter
+						add_unit_leader_trait = trait_mountaineer
+						add_unit_leader_trait = skilled_staffer
+					}
+					ITA_ubaldo_soddu = {
+						add_unit_leader_trait = infantry_leader
+						add_unit_leader_trait = ranger
+						add_unit_leader_trait = hill_fighter
+						add_unit_leader_trait = urban_assault_specialist
+						add_unit_leader_trait = skilled_staffer
+					}
+					ITA_luigi_longo = {
+						add_unit_leader_trait = infantry_leader
+						add_unit_leader_trait = ranger
+						add_unit_leader_trait = hill_fighter
+						add_unit_leader_trait = urban_assault_specialist
+						add_unit_leader_trait = skilled_staffer
+					}
+					ITA_ugo_cavallero = {
+						add_unit_leader_trait = infantry_leader
+						add_unit_leader_trait = ranger
+						add_unit_leader_trait = hill_fighter
+						add_unit_leader_trait = urban_assault_specialist
+						add_unit_leader_trait = skilled_staffer
+					}
+				}
+				BUL = {
+					BUL_ivan_markov = {
+						add_unit_leader_trait = commando
+						add_unit_leader_trait = desert_fox
+						add_unit_leader_trait = trait_engineer
+						add_unit_leader_trait = trickster
+					}
+					BUL_georgi_popov = {
+						add_unit_leader_trait = urban_assault_specialist
+						add_unit_leader_trait = trait_engineer
+						add_unit_leader_trait = trickster
+						add_unit_leader_trait = commando
+					}
+					BUL_georgi_markov = {
+						add_unit_leader_trait = ranger
+						add_unit_leader_trait = trait_engineer
+						add_unit_leader_trait = trickster
+						add_unit_leader_trait = commando
+						add_unit_leader_trait = skilled_staffer
+					}
+					BUL_asen_nikolov = {
+						add_unit_leader_trait = urban_assault_specialist
+						add_unit_leader_trait = infantry_leader
+						add_unit_leader_trait = cavalry_leader
+						add_unit_leader_trait = trickster
+						add_unit_leader_trait = skilled_staffer
+						add_unit_leader_trait = ambusher
+						add_unit_leader_trait = organizer
+						add_unit_leader_trait = commando
+					}
+					BUL_nikola_hadzipetkov = {
+						add_unit_leader_trait = infantry_leader
+						add_unit_leader_trait = swamp_fox
+						add_unit_leader_trait = trait_engineer
+						add_unit_leader_trait = trickster
+						add_unit_leader_trait = commando
+						add_unit_leader_trait = skilled_staffer
+					}
+				}
+				HUN = {
+					HUN_bela_miklos = {
+						add_unit_leader_trait = trickster
+						add_unit_leader_trait = trait_engineer
+						add_unit_leader_trait = urban_assault_specialist
+					}
+					HUN_gusztav_jany = {
+						add_unit_leader_trait = trickster
+						add_unit_leader_trait = trait_engineer
+						add_unit_leader_trait = swamp_fox
+						add_unit_leader_trait = desert_fox
+						add_unit_leader_trait = hill_fighter
+						add_unit_leader_trait = trait_mountaineer
+					}
+					HUN_geza_lakatos = {
+						add_unit_leader_trait = infantry_leader
+						add_unit_leader_trait = swamp_fox
+						add_unit_leader_trait = trait_engineer
+						add_unit_leader_trait = trickster
+						add_unit_leader_trait = skilled_staffer
+					}
+					HUN_ivan_hindy = {
+						add_unit_leader_trait = infantry_leader
+						add_unit_leader_trait = ranger
+						add_unit_leader_trait = winter_specialist
+						add_unit_leader_trait = skilled_staffer
+					}
+					HUN_karoly_beregfy = {
+						add_unit_leader_trait = urban_assault_specialist
+						add_unit_leader_trait = infantry_leader
+						add_unit_leader_trait = cavalry_leader
+						add_unit_leader_trait = trickster
+						add_unit_leader_trait = skilled_staffer
+						add_unit_leader_trait = ambusher
+						add_unit_leader_trait = organizer
+						add_unit_leader_trait = commando
+					}
+				}
+				ROM = {
+					ROM_ioan_mihail_racovita = {
+						add_unit_leader_trait = urban_assault_specialist
+						add_unit_leader_trait = desert_fox
+						add_unit_leader_trait = trait_engineer
+						add_unit_leader_trait = trickster
+						add_unit_leader_trait = commando
+					}
+					ROM_gheorghe_avramescu = {
+						add_unit_leader_trait = urban_assault_specialist
+						add_unit_leader_trait = ranger
+						add_unit_leader_trait = trickster
+						add_unit_leader_trait = winter_specialist
+						add_unit_leader_trait = infantry_leader
+						add_unit_leader_trait = cavalry_leader
+					}
+					ROM_constantin_sanatescu = {
+						add_unit_leader_trait = ranger
+						add_unit_leader_trait = skilled_staffer
+					}
+					ROM_ion_antonescu = {
+						add_unit_leader_trait = infantry_leader
+						add_unit_leader_trait = swamp_fox
+						add_unit_leader_trait = skilled_staffer
+					}
+					ROM_petre_dumitrescu = {
+						add_unit_leader_trait = hill_fighter
+						add_unit_leader_trait = trait_mountaineer
+						add_unit_leader_trait = infantry_leader
+						add_unit_leader_trait = cavalry_leader
+						add_unit_leader_trait = trickster
+						add_unit_leader_trait = skilled_staffer
+						add_unit_leader_trait = ambusher
+						add_unit_leader_trait = organizer
+						add_unit_leader_trait = commando
+					}
+				}
+				SPR = {
+					SPR_mohamed_meziane = {
+						add_unit_leader_trait = panzer_leader
+						add_unit_leader_trait = hill_fighter
+						add_unit_leader_trait = swamp_fox
+						add_unit_leader_trait = ranger
+						add_unit_leader_trait = cavalry_leader
+						add_unit_leader_trait = trait_engineer
+						add_unit_leader_trait = trickster
+						add_unit_leader_trait = organizer
+					}
+					SPR_gonzalo_queipo_de_llano = {
+						add_unit_leader_trait = panzer_leader
+						add_unit_leader_trait = hill_fighter
+						add_unit_leader_trait = urban_assault_specialist
+						add_unit_leader_trait = ranger
+						add_unit_leader_trait = winter_specialist
+						add_unit_leader_trait = cavalry_leader
+						add_unit_leader_trait = organizer
+					}
+					SPA_emilio_mola = {
+						add_unit_leader_trait = panzer_leader
+						add_unit_leader_trait = cavalry_leader
+						add_unit_leader_trait = organizer
+						add_unit_leader_trait = infantry_leader
+						add_unit_leader_trait = urban_assault_specialist
+						add_unit_leader_trait = trait_engineer
+						add_unit_leader_trait = skilled_staffer
+					}
+					SPR_jose_millan_astray = {
+						add_unit_leader_trait = panzer_leader
+						add_unit_leader_trait = cavalry_leader
+						add_unit_leader_trait = organizer
+						add_unit_leader_trait = infantry_leader
+						add_unit_leader_trait = hill_fighter
+						add_unit_leader_trait = desert_fox
+						add_unit_leader_trait = trait_engineer
+						add_unit_leader_trait = skilled_staffer
+					}
+					SPA_agustin_munoz_grandes = {
+						add_unit_leader_trait = hill_fighter
+						add_unit_leader_trait = trait_mountaineer
+						add_unit_leader_trait = infantry_leader
+						add_unit_leader_trait = cavalry_leader
+						add_unit_leader_trait = trickster
+						add_unit_leader_trait = skilled_staffer
+						add_unit_leader_trait = ambusher
+						add_unit_leader_trait = organizer
+						add_unit_leader_trait = commando
+						add_unit_leader_trait = ranger
+					}
+					SPR_vicente_rojo_lluch = {
+						add_unit_leader_trait = panzer_leader
+						add_unit_leader_trait = cavalry_leader
+						add_unit_leader_trait = infantry_leader
+						add_unit_leader_trait = organizer
+						add_unit_leader_trait = ranger
+						add_unit_leader_trait = trickster
+						add_unit_leader_trait = winter_specialist
+					}
+					SPR_valentin_gonzalez = {
+						add_unit_leader_trait = panzer_leader
+						add_unit_leader_trait = cavalry_leader
+						add_unit_leader_trait = infantry_leader
+						add_unit_leader_trait = organizer
+						add_unit_leader_trait = urban_assault_specialist
+						add_unit_leader_trait = trickster
+						add_unit_leader_trait = trait_engineer
+					}
+					SPR_enrique_lister = {
+						add_unit_leader_trait = panzer_leader
+						add_unit_leader_trait = cavalry_leader
+						add_unit_leader_trait = organizer
+						add_unit_leader_trait = hill_fighter
+						add_unit_leader_trait = trait_mountaineer
+					}
+					SPA_miguel_cabanellas = { 
+						add_unit_leader_trait = panzer_leader
+						add_unit_leader_trait = cavalry_leader
+						add_unit_leader_trait = infantry_leader
+						add_unit_leader_trait = organizer
+						add_unit_leader_trait = swamp_fox
+						add_unit_leader_trait = trickster
+						add_unit_leader_trait = desert_fox
+					}
+					SPR_mate_zalka = {
+						add_unit_leader_trait = panzer_leader
+						add_unit_leader_trait = cavalry_leader
+						add_unit_leader_trait = infantry_leader
+						add_unit_leader_trait = organizer
+						add_unit_leader_trait = trait_mountaineer
+						add_unit_leader_trait = trait_engineer
+					}
+				}
+				FIN = {
+					FIN_aarne_juutilainen = { 
+						add_unit_leader_trait = organizer
+						add_unit_leader_trait = infantry_leader 
+						add_unit_leader_trait = cavalry_leader
+						add_unit_leader_trait = panzer_leader
+						add_unit_leader_trait = urban_assault_specialist
+						add_unit_leader_trait = trait_engineer
+						add_unit_leader_trait = skilled_staffer
+					}
+					FIN_woldemar_hagglund = { 
+						add_unit_leader_trait = infantry_leader
+						add_unit_leader_trait = panzer_leader
+						add_unit_leader_trait = hill_fighter
+						add_unit_leader_trait = swamp_fox
+						add_unit_leader_trait = cavalry_leader
+						add_unit_leader_trait = trait_engineer
+						add_unit_leader_trait = trickster
+						add_unit_leader_trait = organizer
+					}
+					FIN_carl_mannerheim = {
+						add_unit_leader_trait = infantry_leader
+						add_unit_leader_trait = organizer
+						add_unit_leader_trait = skilled_staffer
+					}
+					FIN_erik_heinrichs = {
+						add_unit_leader_trait = infantry_leader
+						add_unit_leader_trait = skilled_staffer
+						add_unit_leader_trait = trickster
+					}
+				}
+				JAP = {
+					JAP_toshizo_nishio = {
+						add_unit_leader_trait = hill_fighter
+						add_unit_leader_trait = trait_mountaineer
+						add_unit_leader_trait = infantry_leader
+						add_unit_leader_trait = cavalry_leader
+						add_unit_leader_trait = trickster
+						add_unit_leader_trait = skilled_staffer
+						add_unit_leader_trait = organizer
+						add_unit_leader_trait = commando
+						add_unit_leader_trait = ranger
+					}
+					JAP_rikichi_ando = {
+						add_unit_leader_trait = hill_fighter
+						add_unit_leader_trait = trait_mountaineer
+						add_unit_leader_trait = infantry_leader
+						add_unit_leader_trait = trickster
+						add_unit_leader_trait = skilled_staffer
+						add_unit_leader_trait = organizer
+						add_unit_leader_trait = swamp_fox
+						add_unit_leader_trait = trait_engineer
+					}
+					JAP_naruhiko_higashikuni = {
+						add_unit_leader_trait = hill_fighter
+						add_unit_leader_trait = trait_mountaineer
+						add_unit_leader_trait = infantry_leader
+						add_unit_leader_trait = trickster
+						add_unit_leader_trait = skilled_staffer
+						add_unit_leader_trait = organizer
+						add_unit_leader_trait = jungle_rat
+						add_unit_leader_trait = trait_engineer
+					}
+					JAP_shizuichi_tanaka = {
+						add_unit_leader_trait = hill_fighter
+						add_unit_leader_trait = trait_mountaineer
+						add_unit_leader_trait = infantry_leader
+						add_unit_leader_trait = skilled_staffer
+						add_unit_leader_trait = organizer
+						add_unit_leader_trait = jungle_rat
+					}
+					JAP_tomoyuki_yamashita = {
+						add_unit_leader_trait = hill_fighter
+						add_unit_leader_trait = infantry_leader
+						add_unit_leader_trait = skilled_staffer
+						add_unit_leader_trait = organizer
+						add_unit_leader_trait = urban_assault_specialist
+					}
+					JAP_kenkichi_ueda = {
+						add_unit_leader_trait = infantry_leader
+						add_unit_leader_trait = skilled_staffer
+						add_unit_leader_trait = organizer
+						add_unit_leader_trait = jungle_rat
+						add_unit_leader_trait = ranger
+						add_unit_leader_trait = swamp_fox
+					}
+					JAP_takashi_sakai = {
+						add_unit_leader_trait = infantry_leader
+						add_unit_leader_trait = cavalry_leader
+						add_unit_leader_trait = trickster
+						add_unit_leader_trait = skilled_staffer
+						add_unit_leader_trait = ambusher
+						add_unit_leader_trait = organizer
+						add_unit_leader_trait = commando
+					}
+					JAP_kiyosada_koda = {
+						add_unit_leader_trait = hill_fighter
+						add_unit_leader_trait = trait_mountaineer
+						add_unit_leader_trait = infantry_leader
+						add_unit_leader_trait = trickster
+						add_unit_leader_trait = skilled_staffer
+						add_unit_leader_trait = organizer
+						add_unit_leader_trait = jungle_rat
+						add_unit_leader_trait = trait_engineer
+					}
+					JAP_asaichi_isobe = {
+						add_unit_leader_trait = infantry_leader
+						add_unit_leader_trait = cavalry_leader
+						add_unit_leader_trait = trickster
+						add_unit_leader_trait = skilled_staffer
+						add_unit_leader_trait = ambusher
+						add_unit_leader_trait = organizer
+						add_unit_leader_trait = commando
+					}
+					JAP_teruzo_ando = {
+						add_unit_leader_trait = hill_fighter
+						add_unit_leader_trait = trait_mountaineer
+						add_unit_leader_trait = infantry_leader
+						add_unit_leader_trait = cavalry_leader
+						add_unit_leader_trait = trickster
+						add_unit_leader_trait = skilled_staffer
+						add_unit_leader_trait = organizer
+						add_unit_leader_trait = commando
+						add_unit_leader_trait = ranger
+					}
+					JAP_shiro_nonaka = {
+						add_unit_leader_trait = panzer_leader
+						add_unit_leader_trait = hill_fighter
+						add_unit_leader_trait = trait_mountaineer
+						add_unit_leader_trait = desert_fox
+						add_unit_leader_trait = infantry_leader
+						add_unit_leader_trait = cavalry_leader
+						add_unit_leader_trait = trait_engineer
+						add_unit_leader_trait = trickster
+					}
+				}
+				MAN = {
+					MAN_yu_zishan = {
+						add_unit_leader_trait = trait_engineer
+						add_unit_leader_trait = trickster
+						add_unit_leader_trait = urban_assault_specialist
+						add_unit_leader_trait = hill_fighter
+						add_unit_leader_trait = trait_mountaineer
+						add_unit_leader_trait = ranger
+						add_unit_leader_trait = commando
+						add_unit_leader_trait = infantry_leader
+					}
+					MAN_yoshiko_kawashima = {
+						add_unit_leader_trait = trait_engineer
+						add_unit_leader_trait = trickster
+						add_unit_leader_trait = swamp_fox
+						add_unit_leader_trait = hill_fighter
+						add_unit_leader_trait = trait_mountaineer
+						add_unit_leader_trait = jungle_rat
+						add_unit_leader_trait = commando
+						add_unit_leader_trait = infantry_leader
+					}
+				}
+				LIT = {
+					create_corps_commander = {
+						name = GIGACHADV1
+						skill = 6
+						attack_skill = 6
+						defense_skill = 10
+						planning_skill = 10
+						logistics_skill = 10
+						traits = {
+							organizer trickster infantry_leader ranger skilled_staffer commando panzer_leader cavalry_leader trait_engineer urban_assault_specialist swamp_fox winter_specialist
+						}
+					}
+				}
+				LIT = {
+					create_corps_commander = {
+						name = GIGACHADV2
+						skill = 6
+						attack_skill = 6
+						defense_skill = 10
+						planning_skill = 10
+						logistics_skill = 10
+						traits = {
+							organizer trickster infantry_leader ranger skilled_staffer commando panzer_leader cavalry_leader trait_engineer urban_assault_specialist swamp_fox winter_specialist
+						}
+					}
+				}
+				LAT = {
+					create_corps_commander = {
+						name = GIGACHADV1
+						skill = 6
+						attack_skill = 6
+						defense_skill = 10
+						planning_skill = 10
+						logistics_skill = 10
+						traits = {
+							organizer trickster infantry_leader ranger skilled_staffer commando panzer_leader cavalry_leader trait_engineer urban_assault_specialist swamp_fox winter_specialist
+						}
+					}
+				}
+				LAT = {
+					create_corps_commander = {
+						name = GIGACHADV2
+						skill = 6
+						attack_skill = 6
+						defense_skill = 10
+						planning_skill = 10
+						logistics_skill = 10
+						traits = {
+							organizer trickster infantry_leader ranger skilled_staffer commando panzer_leader cavalry_leader trait_engineer urban_assault_specialist swamp_fox winter_specialist
+						}
+					}
+				}
+				EST = {
+					create_corps_commander = {
+						name = GIGACHADV1
+						skill = 6
+						attack_skill = 6
+						defense_skill = 10
+						planning_skill = 10
+						logistics_skill = 10
+						traits = {
+							organizer trickster infantry_leader ranger skilled_staffer commando panzer_leader cavalry_leader trait_engineer urban_assault_specialist swamp_fox winter_specialist
+						}
+					}
+				}
+				EST = {
+					create_corps_commander = {
+						name = GIGACHADV2
+						skill = 6
+						attack_skill = 6
+						defense_skill = 10
+						planning_skill = 10
+						logistics_skill = 10
+						traits = {
+							organizer trickster infantry_leader ranger skilled_staffer commando panzer_leader cavalry_leader trait_engineer urban_assault_specialist swamp_fox winter_specialist
+						}
+					}
+				}
+			}
+        }
+    }
+	on_declare_war = {
+		effect = {
+			if = {
+				limit = {
+					original_tag = SOV
+					FROM = { original_tag = SOV }
+				}
+				add_threat = 5
+			}
+			if = {
+				limit = {
+					original_tag = SPR
+					FROM = { original_tag = SPR }
+					NOT = {
+						has_global_flag = spanish_civil_war
+					}	
+				}
+				add_threat = 3
+			}
+		}
+	}
+	on_ruling_party_change = {
+		# temp var old_ideology_token is available for effects
+		effect = {
+			every_controlled_state = {
+				limit = {
+					has_resistance = yes
+				}
+				set_temp_variable = { new_compliance = compliance }
+				multiply_temp_variable = { new_compliance = 2 }
+				set_compliance = new_compliance
+			}
+		}
+	}
+	on_before_peace_conference_start = {
+		effect = {
+			if = {
+				limit = {
+					FROM = {
+						OR = {
+							original_tag = ARG
+							original_tag = BRA
+							original_tag = VEN
+							original_tag = COL
+							original_tag = ECU
+							original_tag = PRU
+							original_tag = BOL
+							original_tag = PAR
+							original_tag = URG
+							original_tag = CHL
+						}
+					}
+					ROOT = {
+						OR = {
+							original_tag = ARG
+							original_tag = BRA
+							original_tag = VEN
+							original_tag = COL
+							original_tag = ECU
+							original_tag = PRU
+							original_tag = BOL
+							original_tag = PAR
+							original_tag = URG
+							original_tag = CHL
+						}
+					}
+				}
+				ROOT = {
+					annex_country = { target = FROM transfer_troops = yes }
+				}
+			}
+		}
+	}
+	on_unit_leader_created = {
+	#AS KAR NO GRINDIND NEW GENS
+		effect = {
+			if = {
+				limit = {
+					has_game_rule = { rule = select_pregrinds_status option = askar_pregrind_no_grind }
+				}
+				every_country = {
+					every_army_leader = {
+						add_unit_leader_trait = No_grinding_askar
+					}
+				}
+			}
+		}
+	}
+	#AS KAR MOD INSTANT MASTERY
+	on_weekly = {
+		effect = {
+			if = {
+				limit = { is_ai = no }
+				add_daily_mastery = {
+					amount = 1
+					days = 5
+					name = Mastery
+				}
+			}
+			if = {
+				limit = {
+					has_war = no
+					NOT = {
+						has_idea = askar_peace_time_training
+					}
+				}
+				add_ideas = {
+					askar_peace_time_training
+				}
+			}
+			if = { #AMTRAC
+				limit = {
+					NOT = {
+						has_tech = marines_commandoes_mechanised
+					}
+				}
+				remove_ideas = {
+					GEN_cheaper_amphib
+				}
+			}
+		}
+	}
+	
+	
+}

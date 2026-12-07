@@ -1,0 +1,386 @@
+spriteTypes = {
+	spriteType = {
+		name = "GFX_idea_FRA_defenders_of_the_commune"
+		texturefile = "gfx/interface/ideas/FRA_cw/FRA_defenders_of_the_commune.png"
+	}
+	spriteType = {
+		name = "GFX_idea_FRA_national_awakening"
+		texturefile = "gfx/interface/ideas/FRA_cw/FRA_national_awakening.png"
+	}
+	spriteType = {
+		name = "GFX_idea_FRA_france_divided"
+		texturefile = "gfx/interface/ideas/FRA_cw/FRA_france_divided.png"
+	}
+	spriteType = {
+		name = "GFX_idea_FRA_cw_short_supply_lines"
+		texturefile = "gfx/interface/ideas/FRA_cw/FRA_cw_short_supply_lines.png"
+	}
+	spriteType = {
+		name = "GFX_idea_FRA_cw_call_for_volunteers"
+		texturefile = "gfx/interface/ideas/FRA_cw/FRA_cw_call_for_volunteers.png"
+	}
+	spriteType = {
+		name = "GFX_idea_FRA_cw_volunteers_for_france"
+		texturefile = "gfx/interface/ideas/FRA_cw/FRA_cw_volunteers_for_france.png"
+	}
+	spriteType = {
+		name = "GFX_idea_FRA_cw_anticolonial_pledge"
+		texturefile = "gfx/interface/ideas/FRA_cw/FRA_cw_anticolonial_pledge.png"
+	}
+	spriteType = {
+		name = "GFX_idea_FRA_cw_foreign_paramilitaries"
+		texturefile = "gfx/interface/ideas/FRA_cw/FRA_cw_foreign_paramilitaries.png"
+	}
+	spriteType = {
+		name = "GFX_idea_FRA_cw_german_concessions"
+		texturefile = "gfx/interface/ideas/FRA_cw/FRA_cw_german_concessions.png"
+	}
+	spriteType = {
+		name = "GFX_idea_FRA_cw_french_concessions"
+		texturefile = "gfx/interface/ideas/FRA_cw/FRA_cw_french_concessions.png"
+	}
+	spriteType = {
+		name = "GFX_idea_FRA_cw_royalist_alliance"
+		texturefile = "gfx/interface/ideas/FRA_cw/FRA_cw_royalist_alliance.png"
+	}
+	spriteType = {
+		name = "GFX_idea_FRA_cw_anarchist_disorder"
+		texturefile = "gfx/interface/ideas/FRA_cw/FRA_cw_anarchist_disorder.png"
+	}
+	spriteType = {
+		name = "GFX_idea_FRA_idea_liberal_recovery"
+		texturefile = "gfx/interface/ideas/FRA_cw/FRA_idea_liberal_recovery.png"
+	}
+	spriteType = {
+		name = "GFX_idea_FRA_idea_social_reform"
+		texturefile = "gfx/interface/ideas/FRA_cw/FRA_idea_social_reform.png"
+	}
+	spriteType = {
+		name = "GFX_idea_FRA_idea_guild_corporatism"
+		texturefile = "gfx/interface/ideas/FRA_cw/FRA_idea_guild_corporatism.png"
+	}
+	spriteType = {
+		name = "GFX_idea_FRA_idea_command_economy"
+		texturefile = "gfx/interface/ideas/FRA_cw/FRA_idea_command_economy.png"
+	}
+	spriteType = {
+		name = "GFX_idea_FRA_idea_stronger_executive"
+		texturefile = "gfx/interface/ideas/FRA_cw/FRA_idea_stronger_executive.png"
+	}
+	spriteType = {
+		name = "GFX_idea_FRA_idea_republic_reborn"
+		texturefile = "gfx/interface/ideas/FRA_cw/FRA_idea_republic_reborn.png"
+	}
+	spriteType = {
+		name = "GFX_idea_FRA_idea_integral_nationalism"
+		texturefile = "gfx/interface/ideas/FRA_cw/FRA_idea_integral_nationalism.png"
+	}
+	spriteType = {
+		name = "GFX_idea_FRA_idea_leader_principle"
+		texturefile = "gfx/interface/ideas/FRA_cw/FRA_idea_leader_principle.png"
+	}
+	spriteType = {
+		name = "GFX_idea_FRA_idea_political_commissars"
+		texturefile = "gfx/interface/ideas/FRA_cw/FRA_idea_political_commissars.png"
+	}
+	spriteType = {
+		name = "GFX_idea_FRA_idea_world_revolution"
+		texturefile = "gfx/interface/ideas/FRA_cw/FRA_idea_world_revolution.png"
+	}
+	spriteType = {
+		name = "GFX_idea_FRA_idea_assault_battalions"
+		texturefile = "gfx/interface/ideas/FRA_cw/FRA_idea_assault_battalions.png"
+	}
+	spriteType = {
+		name = "GFX_idea_FRA_idea_new_french_state"
+		texturefile = "gfx/interface/ideas/FRA_cw/FRA_idea_new_french_state.png"
+	}
+	spriteType = {
+		name = "GFX_idea_FRA_idea_commune_of_europe"
+		texturefile = "gfx/interface/ideas/FRA_cw/FRA_idea_commune_of_europe.png"
+	}
+	spriteType = {
+		name = "GFX_idea_FRA_idea_greater_france"
+		texturefile = "gfx/interface/ideas/FRA_cw/FRA_idea_greater_france.png"
+	}
+	spriteType = {
+		name = "GFX_idea_FRA_idea_stalinist_state"
+		texturefile = "gfx/interface/ideas/FRA_cw/FRA_idea_stalinist_state.png"
+	}
+	spriteType = {
+		name = "GFX_idea_FRA_idea_permanent_revolution"
+		texturefile = "gfx/interface/ideas/FRA_cw/FRA_idea_permanent_revolution.png"
+	}
+	spriteType = {
+		name = "GFX_idea_FRA_idea_new_economic_policy"
+		texturefile = "gfx/interface/ideas/FRA_cw/FRA_idea_new_economic_policy.png"
+	}
+	spriteType = {
+		name = "GFX_idea_FRA_cw_territorial_losses"
+		texturefile = "gfx/interface/ideas/FRA_cw/FRA_cw_territorial_losses.png"
+	}
+	spriteType = {
+		name = "GFX_idea_FRA_cw_gaullist_junta"
+		texturefile = "gfx/interface/ideas/FRA_cw/FRA_cw_gaullist_junta.png"
+	}
+	spriteType = {
+		name = "GFX_idea_FRA_nep_economy"
+		texturefile = "gfx/interface/ideas/FRA_cw/FRA_nep_economy.png"
+	}
+	spriteType = {
+		name = "GFX_idea_FRA_military_acceleration"
+		texturefile = "gfx/interface/ideas/FRA_cw/FRA_military_acceleration.png"
+	}
+	spriteType = {
+		name = "GFX_idea_FRA_agri_industrial_union"
+		texturefile = "gfx/interface/ideas/FRA_cw/FRA_agri_industrial_union.png"
+	}
+	spriteType = {
+		name = "GFX_idea_FRA_red_gold_franc"
+		texturefile = "gfx/interface/ideas/FRA_cw/FRA_red_gold_franc.png"
+	}
+	spriteType = {
+		name = "GFX_idea_FRA_rail_reconstruction"
+		texturefile = "gfx/interface/ideas/FRA_cw/FRA_rail_reconstruction.png"
+	}
+	spriteType = {
+		name = "GFX_idea_FRA_enrichissez_vous"
+		texturefile = "gfx/interface/ideas/FRA_cw/FRA_enrichissez_vous.png"
+	}
+	spriteType = {
+		name = "GFX_idea_SOV_french_soviet_armament"
+		texturefile = "gfx/interface/ideas/FRA_cw/SOV_french_soviet_armament.png"
+	}
+	spriteType = {
+		name = "GFX_idea_FRA_french_soviet_design_bureau"
+		texturefile = "gfx/interface/ideas/FRA_cw/FRA_french_soviet_design_bureau.png"
+	}
+	spriteType = {
+		name = "GFX_idea_FRA_fyp_law"
+		texturefile = "gfx/interface/ideas/FRA_cw/FRA_fyp_law.png"
+	}
+	spriteType = {
+		name = "GFX_idea_FRA_fyp_industry"
+		texturefile = "gfx/interface/ideas/FRA_cw/FRA_fyp_industry.png"
+	}
+	spriteType = {
+		name = "GFX_idea_FRA_fyp_defence"
+		texturefile = "gfx/interface/ideas/FRA_cw/FRA_fyp_defence.png"
+	}
+	spriteType = {
+		name = "GFX_idea_FRA_fyp_collective_farms"
+		texturefile = "gfx/interface/ideas/FRA_cw/FRA_fyp_collective_farms.png"
+	}
+	spriteType = {
+		name = "GFX_idea_FRA_fyp_gosplan"
+		texturefile = "gfx/interface/ideas/FRA_cw/FRA_fyp_gosplan.png"
+	}
+	spriteType = {
+		name = "GFX_idea_FRA_fyp_stakhanovites"
+		texturefile = "gfx/interface/ideas/FRA_cw/FRA_fyp_stakhanovites.png"
+	}
+	spriteType = {
+		name = "GFX_idea_FRA_fypsov_coordination"
+		texturefile = "gfx/interface/ideas/FRA_cw/FRA_fypsov_coordination.png"
+	}
+	spriteType = {
+		name = "GFX_idea_FRA_fypsov_joint_research"
+		texturefile = "gfx/interface/ideas/FRA_cw/FRA_fypsov_joint_research.png"
+	}
+	spriteType = {
+		name = "GFX_idea_FRA_trot_revolution"
+		texturefile = "gfx/interface/ideas/FRA_cw/FRA_trot_revolution.png"
+	}
+	spriteType = {
+		name = "GFX_idea_FRA_trot_struggle"
+		texturefile = "gfx/interface/ideas/FRA_cw/FRA_trot_struggle.png"
+	}
+	spriteType = {
+		name = "GFX_idea_FRA_trot_arms"
+		texturefile = "gfx/interface/ideas/FRA_cw/FRA_trot_arms.png"
+	}
+	spriteType = {
+		name = "GFX_idea_FRA_trot_armed_proletariat"
+		texturefile = "gfx/interface/ideas/FRA_cw/FRA_trot_armed_proletariat.png"
+	}
+	spriteType = {
+		name = "GFX_idea_FRA_trot_export_revolution"
+		texturefile = "gfx/interface/ideas/FRA_cw/FRA_trot_export_revolution.png"
+	}
+	spriteType = {
+		name = "GFX_idea_FRA_trotsov_solidarity"
+		texturefile = "gfx/interface/ideas/FRA_cw/FRA_trotsov_solidarity.png"
+	}
+	spriteType = {
+		name = "GFX_idea_FRA_ind_road"
+		texturefile = "gfx/interface/ideas/FRA_cw/FRA_ind_road.png"
+	}
+	spriteType = {
+		name = "GFX_idea_FRA_ind_partnership"
+		texturefile = "gfx/interface/ideas/FRA_cw/FRA_ind_partnership.png"
+	}
+	spriteType = {
+		name = "GFX_idea_FRA_ind_self_management"
+		texturefile = "gfx/interface/ideas/FRA_cw/FRA_ind_self_management.png"
+	}
+	spriteType = {
+		name = "GFX_idea_FRA_ind_socialist_democracy"
+		texturefile = "gfx/interface/ideas/FRA_cw/FRA_ind_socialist_democracy.png"
+	}
+	spriteType = {
+		name = "GFX_idea_FRA_pret_au_mariage"
+		texturefile = "gfx/interface/ideas/FRA_cw/FRA_pret_au_mariage.png"
+	}
+	spriteType = {
+		name = "GFX_idea_FRA_fas_rrp"
+		texturefile = "gfx/interface/ideas/FRA_cw/FRA_fas_rrp.png"
+	}
+	spriteType = {
+		name = "GFX_idea_FRA_fas_rearm"
+		texturefile = "gfx/interface/ideas/FRA_cw/FRA_fas_rearm.png"
+	}
+	spriteType = {
+		name = "GFX_idea_FRA_fas_autarky"
+		texturefile = "gfx/interface/ideas/FRA_cw/FRA_fas_autarky.png"
+	}
+	spriteType = {
+		name = "GFX_idea_FRA_spain_legion"
+		texturefile = "gfx/interface/ideas/FRA_cw/FRA_spain_legion.png"
+	}
+	spriteType = {
+		name = "GFX_idea_FRA_corp_mon"
+		texturefile = "gfx/interface/ideas/FRA_cw/FRA_corp_mon.png"
+	}
+	spriteType = {
+		name = "GFX_idea_FRA_corp_real"
+		texturefile = "gfx/interface/ideas/FRA_cw/FRA_corp_real.png"
+	}
+	spriteType = {
+		name = "GFX_idea_FRA_corp_guilds"
+		texturefile = "gfx/interface/ideas/FRA_cw/FRA_corp_guilds.png"
+	}
+	spriteType = {
+		name = "GFX_idea_FRA_fas_bread_and_circuses"
+		texturefile = "gfx/interface/ideas/FRA_cw/FRA_fas_bread_and_circuses.png"
+	}
+	spriteType = {
+		name = "GFX_idea_FRA_fas_labour_service"
+		texturefile = "gfx/interface/ideas/FRA_cw/FRA_fas_labour_service.png"
+	}
+	spriteType = {
+		name = "GFX_idea_FRA_corp_chamber"
+		texturefile = "gfx/interface/ideas/FRA_cw/FRA_corp_chamber.png"
+	}
+	spriteType = {
+		name = "GFX_idea_FRA_corp_social_order"
+		texturefile = "gfx/interface/ideas/FRA_cw/FRA_corp_social_order.png"
+	}
+	spriteType = {
+		name = "GFX_idea_FRA_left_cw_order"
+		texturefile = "gfx/interface/ideas/FRA_cw/FRA_left_cw_order.png"
+	}
+	spriteType = {
+		name = "GFX_idea_FRA_rs_cw_order"
+		texturefile = "gfx/interface/ideas/FRA_cw/FRA_rs_cw_order.png"
+	}
+	spriteType = {
+		name = "GFX_idea_FRA_bk_reinstated_concerns"
+		texturefile = "gfx/interface/ideas/FRA_cw/FRA_bk_reinstated_concerns.png"
+	}
+	spriteType = {
+		name = "GFX_idea_FRA_bk_industrial_exchange"
+		texturefile = "gfx/interface/ideas/FRA_cw/FRA_bk_industrial_exchange.png"
+	}
+	spriteType = {
+		name = "GFX_idea_FRA_left_cw_time_is_now"
+		texturefile = "gfx/interface/ideas/FRA_cw/FRA_left_cw_time_is_now.png"
+	}
+	spriteType = {
+		name = "GFX_idea_FRA_left_cw_eradicate_anarchists"
+		texturefile = "gfx/interface/ideas/FRA_cw/FRA_left_cw_eradicate_anarchists.png"
+	}
+	spriteType = {
+		name = "GFX_idea_FRA_left_cw_out_with_the_old"
+		texturefile = "gfx/interface/ideas/FRA_cw/FRA_left_cw_out_with_the_old.png"
+	}
+	spriteType = {
+		name = "GFX_idea_FRA_left_cw_purge_nationalists"
+		texturefile = "gfx/interface/ideas/FRA_cw/FRA_left_cw_purge_nationalists.png"
+	}
+	spriteType = {
+		name = "GFX_idea_FRA_rs_cw_time_is_now"
+		texturefile = "gfx/interface/ideas/FRA_cw/FRA_rs_cw_time_is_now.png"
+	}
+	spriteType = {
+		name = "GFX_idea_FRA_rs_cw_crush_the_collective"
+		texturefile = "gfx/interface/ideas/FRA_cw/FRA_rs_cw_crush_the_collective.png"
+	}
+	spriteType = {
+		name = "GFX_idea_FRA_rs_cw_cure_mind_virus"
+		texturefile = "gfx/interface/ideas/FRA_cw/FRA_rs_cw_cure_mind_virus.png"
+	}
+	spriteType = {
+		name = "GFX_idea_FRA_rs_cw_decapitate_republic"
+		texturefile = "gfx/interface/ideas/FRA_cw/FRA_rs_cw_decapitate_republic.png"
+	}
+	spriteType = {
+		name = "GFX_idea_FRA_bk_army"
+		texturefile = "gfx/interface/ideas/FRA_cw/FRA_bk_army.png"
+	}
+	spriteType = {
+		name = "GFX_idea_FRA_bk_char_production"
+		texturefile = "gfx/interface/ideas/FRA_cw/FRA_bk_char_production.png"
+	}
+	spriteType = {
+		name = "GFX_idea_FRA_st_army"
+		texturefile = "gfx/interface/ideas/FRA_cw/FRA_st_army.png"
+	}
+	spriteType = {
+		name = "GFX_idea_FRA_tr_army"
+		texturefile = "gfx/interface/ideas/FRA_cw/FRA_tr_army.png"
+	}
+	spriteType = {
+		name = "GFX_idea_FRA_in_army"
+		texturefile = "gfx/interface/ideas/FRA_cw/FRA_in_army.png"
+	}
+	spriteType = {
+		name = "GFX_idea_FRA_fa_army"
+		texturefile = "gfx/interface/ideas/FRA_cw/FRA_fa_army.png"
+	}
+	spriteType = {
+		name = "GFX_idea_FRA_mo_army"
+		texturefile = "gfx/interface/ideas/FRA_cw/FRA_mo_army.png"
+	}
+	spriteType = {
+		name = "GFX_idea_FRA_ce_army"
+		texturefile = "gfx/interface/ideas/FRA_cw/FRA_ce_army.png"
+	}
+	spriteType = {
+		name = "GFX_idea_FRA_no_training_before_cw"
+		texturefile = "gfx/interface/ideas/FRA_cw/FRA_no_training_before_cw.png"
+	}
+	spriteType = {
+		name = "GFX_idea_FCA_colonial_administration"
+		texturefile = "gfx/interface/ideas/FRA_cw/FCA_colonial_administration.png"
+	}
+	spriteType = {
+		name = "GFX_idea_UOI_iberian_communism"
+		texturefile = "gfx/interface/ideas/FRA_cw/UOI_iberian_communism.png"
+	}
+	spriteType = {
+		name = "GFX_idea_FRA_political_violence_spirit"
+		texturefile = "gfx/interface/ideas/FRA_cw/FRA_political_violence_spirit.png"
+	}
+	spriteType = {
+		name = "GFX_idea_FRA_path_left_spirit"
+		texturefile = "gfx/interface/ideas/FRA_cw/FRA_path_left_spirit.png"
+	}
+	spriteType = {
+		name = "GFX_idea_FRA_path_right_spirit"
+		texturefile = "gfx/interface/ideas/FRA_cw/FRA_path_right_spirit.png"
+	}
+	spriteType = {
+		name = "GFX_idea_FRA_bk_swiss_gold"
+		texturefile = "gfx/interface/ideas/FRA_cw/FRA_bk_swiss_gold.png"
+	}
+}

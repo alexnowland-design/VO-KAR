@@ -1,0 +1,12 @@
+############################################################
+#  BUKHARINIST COMMUNE - army branch effects
+#  File: common/scripted_effects/FRA_bk_effects.txt
+############################################################
+
+# Stacking spirit: added the first time any army focus is done
+FRA_bk_army_refresh = {
+    if = {
+        limit = { NOT = { has_dynamic_modifier = { modifier = FRA_bk_army } } }
+        add_dynamic_modifier = { modifier = FRA_bk_army }
+    }
+}

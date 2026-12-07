@@ -1,0 +1,29 @@
+# History file: the starting setup of the country.
+# FNS does not exist at game start; this is used once it is created.
+capital = 21
+
+set_research_slots = 3
+set_stability = 0.5
+set_war_support = 0.7
+
+set_politics = {
+    ruling_party = fascism
+    last_election = "1932.5.1"
+    election_frequency = 48
+    elections_allowed = no
+}
+set_popularities = {
+    democratic = 5
+    fascism = 75
+    communism = 5
+    neutrality = 15
+}
+
+create_country_leader = {
+    name = "Marcel Bucard"
+    picture = "gfx/leaders/FRA/portrait_FRA_marcel_bucard.dds"
+    desc = ""
+    expire = "1965.1.1"
+    ideology = fascism_ideology
+    traits = { }
+}
