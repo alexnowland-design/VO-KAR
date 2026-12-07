@@ -1372,10 +1372,6 @@ spriteTypes = {
 		texturefile = "gfx/interface/goals/FRA_cw/fpr_unite_revolutionaries.dds"
 	}
 	spriteType = {
-		name = "GFX_FRA_bk_open_the_borders"
-		texturefile = "gfx/interface/goals/FRA_cw/fpr_longlivetheworkersrevolution.dds"
-	}
-	spriteType = {
 		name = "GFX_FRA_bk_peaceful_coexistence"
 		texturefile = "gfx/interface/goals/FRA_cw/fpr_millenia_of_peace.dds"
 	}

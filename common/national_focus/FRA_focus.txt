@@ -3963,28 +3963,6 @@ focus_tree = {
     }
 
     focus = {
-        id = FRA_bk_open_the_borders
-        icon = GFX_FRA_bk_open_the_borders
-        x = 24
-        y = 7
-        cost = 5.71    # 40 days
-        # AI order (Bukharinist centre): after the opening sequence
-        ai_will_do = {
-            factor = 10
-            modifier = { factor = 0 NOT = { OR = { has_completed_focus = FRA_bk_stabilize_spanish_situation has_completed_focus = FRA_bk_establish_iberian_communism } } }
-        }
-        prerequisite = { focus = FRA_bk_asylum_for_the_right }
-        allow_branch = {
-            has_country_flag = FRA_moscow_outcome_asylum
-        }
-        search_filters = { FOCUS_FILTER_POLITICAL }
-        completion_reward = {
-            add_political_power = 50
-            custom_effect_tooltip = FRA_bk_open_the_borders_tt
-        }
-    }
-
-    focus = {
         id = FRA_bk_peaceful_coexistence
         icon = GFX_FRA_bk_peaceful_coexistence
         x = 24
