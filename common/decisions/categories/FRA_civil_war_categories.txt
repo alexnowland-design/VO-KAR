@@ -111,7 +111,7 @@ FRA_moscow_category = {
                 has_completed_focus = FRA_bk_convene_the_commune
                 FRA_sov_right_plotting = yes
             }
-            has_completed_focus = FRA_bk_open_the_borders
+            has_completed_focus = FRA_bk_asylum_for_the_right
             has_completed_focus = FRA_bk_heirs_of_october
             AND = {
                 has_completed_focus = FRA_bk_convene_the_commune

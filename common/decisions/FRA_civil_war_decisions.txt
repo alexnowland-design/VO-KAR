@@ -895,7 +895,7 @@ FRA_moscow_category = {
         cost = 25
         fire_only_once = yes
         visible = {
-            has_completed_focus = FRA_bk_open_the_borders
+            has_completed_focus = FRA_bk_asylum_for_the_right
             NOT = { has_country_flag = FRA_rescued_bukharin }
         }
         available = {
@@ -921,7 +921,7 @@ FRA_moscow_category = {
         cost = 25
         fire_only_once = yes
         visible = {
-            has_completed_focus = FRA_bk_open_the_borders
+            has_completed_focus = FRA_bk_asylum_for_the_right
             NOT = { has_country_flag = FRA_rescued_rykov }
         }
         available = {
@@ -947,7 +947,7 @@ FRA_moscow_category = {
         cost = 25
         fire_only_once = yes
         visible = {
-            has_completed_focus = FRA_bk_open_the_borders
+            has_completed_focus = FRA_bk_asylum_for_the_right
             NOT = { has_country_flag = FRA_rescued_tomsky }
         }
         available = {
@@ -973,7 +973,7 @@ FRA_moscow_category = {
         cost = 25
         fire_only_once = yes
         visible = {
-            has_completed_focus = FRA_bk_open_the_borders
+            has_completed_focus = FRA_bk_asylum_for_the_right
             NOT = { has_country_flag = FRA_rescued_sokolnikov }
         }
         available = {
@@ -999,7 +999,7 @@ FRA_moscow_category = {
         cost = 25
         fire_only_once = yes
         visible = {
-            has_completed_focus = FRA_bk_open_the_borders
+            has_completed_focus = FRA_bk_asylum_for_the_right
             NOT = { has_country_flag = FRA_rescued_ryutin }
         }
         available = {
@@ -1032,7 +1032,7 @@ FRA_moscow_category = {
             has_global_flag = SOV_soviet_civil_war
         }
         available = {
-            SOV = { surrender_progress > 0.3 }
+            SOV = { surrender_progress > 0.8 }
         }
         complete_effect = {
             custom_effect_tooltip = FRA_bkc_evacuate_the_right_tt
