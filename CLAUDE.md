@@ -35,7 +35,10 @@ explain changes in plain language, short, and say what was and wasn't tested.
 - Preserve each file's line endings (many VO-KAR files are CRLF).
 - European powers get focus factories only in core mainland-Europe states, unless the focus
   is a dedicated colonial / off-continent development focus.
-- Focus icons only from Alex's own icon pack. No vanilla icons. No Bonaparte icons outside
+- Focus and idea icons only from Alex's own icon pack: Workshop item 3480919866
+  (`/mnt/user-data/uploads/7458e98e-3480919866.zip`, `gfx/interface/goals/*.dds`).
+  NOT `/mnt/project-files/FRA.zip`. Lay focuses at least 2 x-units apart in a row.
+  No vanilla icons. No Bonaparte icons outside
   Bonapartist paths. Avoid foreign flags in focus trees; use the nation's own flag where fitting.
 - Stacking spirits: coloured per-focus descriptions, `§Y` name and `§G` value on each line.
 - Never download from YouTube; ask Alex for audio files.
