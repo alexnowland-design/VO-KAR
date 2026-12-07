@@ -403,4 +403,8 @@ spriteTypes = {
 		name = "GFX_idea_FRA_bkc_grand_exposition"
 		texturefile = "gfx/interface/ideas/FRA_cw/FRA_bkc_grand_exposition.png"
 	}
+	spriteType = {
+		name = "GFX_idea_FRA_bkc_red_army_in_exile"
+		texturefile = "gfx/interface/ideas/FRA_cw/FRA_bkc_red_army_in_exile.png"
+	}
 }

@@ -1547,6 +1547,18 @@ ideas = {
                 stability_factor = 0.02
             }
         }
+        # Decision: Evacuate the Right Opposition (exiled Red Army officers)
+        FRA_bkc_red_army_in_exile = {
+            picture = FRA_bkc_red_army_in_exile
+            allowed = { always = no }
+            allowed_civil_war = { always = yes }
+            removal_cost = -1
+            modifier = {
+                army_org_factor = 0.03                # +3% division organisation
+                army_defence_factor = 0.03            # +3% division defence
+                experience_gain_army_factor = 0.10    # +10% army experience gain
+            }
+        }
         # Decision: Grand Exposition of Labour (one year)
         FRA_bkc_grand_exposition = {
             picture = FRA_bkc_grand_exposition

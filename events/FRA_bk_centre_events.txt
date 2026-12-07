@@ -10,6 +10,7 @@
 #  FRA_bkc.7   Target country: France offers non-aggression
 #  FRA_bkc.8   Cuba: France offers its Caribbean holdings
 #  FRA_bkc.10  France: the CGT reunification congress
+#  FRA_bkc.11  France: the Right is collapsing (evacuation can start)
 ############################################################
 
 add_namespace = FRA_bkc
@@ -234,5 +235,33 @@ country_event = {
         name = FRA_bkc.10.b
         add_stability = 0.03
         ai_chance = { base = 50 }
+    }
+}
+
+# The Right is collapsing: tells France the evacuation decision is open.
+# Same conditions as FRA_bkc_evacuate_the_right in
+# common/decisions/FRA_civil_war_decisions.txt
+country_event = {
+    id = FRA_bkc.11
+    title = FRA_bkc.11.t
+    desc = FRA_bkc.11.desc
+    picture = GFX_report_event_soviet_purge_trial
+    fire_only_once = yes
+    trigger = {
+        original_tag = FRA
+        has_completed_focus = FRA_bk_convene_the_commune
+        NOT = { has_country_flag = FRA_bkc_evacuated }
+        has_global_flag = SOV_soviet_civil_war
+        country_exists = SOV
+        SOV = {
+            has_cosmetic_tag = SOV_right_opposition
+            surrender_progress > 0.8
+        }
+    }
+    mean_time_to_happen = { days = 1 }
+
+    option = {
+        name = FRA_bkc.11.a
+        custom_effect_tooltip = FRA_bkc.11.a_tt
     }
 }

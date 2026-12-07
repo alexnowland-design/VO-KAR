@@ -1036,6 +1036,8 @@ FRA_moscow_category = {
         }
         complete_effect = {
             custom_effect_tooltip = FRA_bkc_evacuate_the_right_tt
+            set_country_flag = FRA_bkc_evacuated
+            add_ideas = FRA_bkc_red_army_in_exile
             hidden_effect = { FRA_bkc_evacuate_the_right = yes }
         }
         ai_will_do = { factor = 100 }
