@@ -1337,74 +1337,74 @@ spriteTypes = {
 	}
 	spriteType = {
 		name = "GFX_FRA_bk_commune_at_peace"
-		texturefile = "gfx/interface/goals/FRA_cw/fpr_vanguard_of_peace.dds"
+		texturefile = "gfx/interface/goals/FRA_cw/the_congress_of_paris.dds"
 	}
 	spriteType = {
 		name = "GFX_FRA_bk_communes_constitution"
-		texturefile = "gfx/interface/goals/FRA_cw/fpr_constitution.dds"
+		texturefile = "gfx/interface/goals/FRA_cw/constitutional_convention.dds"
 	}
 	spriteType = {
 		name = "GFX_FRA_bk_civil_war_amnesty"
-		texturefile = "gfx/interface/goals/FRA_cw/fra_demobiliseourpeople.dds"
+		texturefile = "gfx/interface/goals/FRA_cw/reconciliation.dds"
 	}
 	spriteType = {
 		name = "GFX_FRA_bk_socialist_humanism"
-		texturefile = "gfx/interface/goals/FRA_cw/fpr_renaissance_of_the_rational.dds"
+		texturefile = "gfx/interface/goals/FRA_cw/secure_democratic_principles.dds"
 	}
 	spriteType = {
 		name = "GFX_FRA_bk_moscow_question"
-		texturefile = "gfx/interface/goals/FRA_cw/fpr_assist_communist_partisans.dds"
+		texturefile = "gfx/interface/goals/FRA_cw/loyalty_to_moscow.dds"
 	}
 	spriteType = {
 		name = "GFX_FRA_bk_comrades_in_moscow"
-		texturefile = "gfx/interface/goals/FRA_cw/fpr_embrace_our_red_brothers.dds"
+		texturefile = "gfx/interface/goals/FRA_cw/join_the_global_fight_against_fascism.dds"
 	}
 	spriteType = {
 		name = "GFX_FRA_bk_asylum_for_the_right"
-		texturefile = "gfx/interface/goals/FRA_cw/fpr_new_partisans.dds"
+		texturefile = "gfx/interface/goals/FRA_cw/hinder_nkvd_interference.dds"
 	}
 	spriteType = {
 		name = "GFX_FRA_bk_heirs_of_october"
-		texturefile = "gfx/interface/goals/FRA_cw/fra_theredbanner.dds"
+		texturefile = "gfx/interface/goals/FRA_cw/militarize_the_people.dds"
 	}
 	spriteType = {
 		name = "GFX_FRA_bk_french_soviet_cooperation"
-		texturefile = "gfx/interface/goals/FRA_cw/fpr_unite_revolutionaries.dds"
+		texturefile = "gfx/interface/goals/FRA_cw/the_five_year_plan.dds"
 	}
 	spriteType = {
 		name = "GFX_FRA_bk_peaceful_coexistence"
-		texturefile = "gfx/interface/goals/FRA_cw/fpr_millenia_of_peace.dds"
+		texturefile = "gfx/interface/goals/FRA_cw/global_defense_council.dds"
 	}
 	spriteType = {
 		name = "GFX_FRA_bk_reunite_the_cgt"
-		texturefile = "gfx/interface/goals/FRA_cw/fpr_national_trade_union.dds"
+		texturefile = "gfx/interface/goals/FRA_cw/syndicalize_production.dds"
 	}
 	spriteType = {
 		name = "GFX_FRA_bk_colonial_question"
-		texturefile = "gfx/interface/goals/FRA_cw/fra_a_new_african_union.dds"
+		texturefile = "gfx/interface/goals/FRA_cw/colonial_assimilation_policy.dds"
 	}
 	spriteType = {
 		name = "GFX_FRA_bk_federation_of_soviet_republics"
-		texturefile = "gfx/interface/goals/FRA_cw/fpr_establish_sister_republics.dds"
+		texturefile = "gfx/interface/goals/FRA_cw/establish_spheres_of_influence.dds"
 	}
 	spriteType = {
 		name = "GFX_FRA_bk_develop_overseas_territories"
-		texturefile = "gfx/interface/goals/FRA_cw/fra_african_economic_expansion.dds"
+		texturefile = "gfx/interface/goals/FRA_cw/invest_in_west_africa.dds"
 	}
 	spriteType = {
 		name = "GFX_FRA_bk_colonial_development_plan"
-		texturefile = "gfx/interface/goals/FRA_cw/fra_civic_construction_programs.dds"
+		texturefile = "gfx/interface/goals/FRA_cw/invest_in_indochina.dds"
 	}
 	spriteType = {
 		name = "GFX_FRA_bk_north_african_sss"
-		texturefile = "gfx/interface/goals/FRA_cw/fra_reclaim_algerian_departments.dds"
+		texturefile = "gfx/interface/goals/FRA_cw/algerie_france.dds"
 	}
 	spriteType = {
 		name = "GFX_FRA_bk_caribbean_question"
-		texturefile = "gfx/interface/goals/FRA_cw/fra_stabilize_the_caribbean.dds"
+		texturefile = "gfx/interface/goals/FRA_cw/expand_the_citizenship.dds"
 	}
 	spriteType = {
 		name = "GFX_FRA_bk_socialist_commonwealth"
-		texturefile = "gfx/interface/goals/FRA_cw/fpr_revolution_realized.dds"
+		texturefile = "gfx/interface/goals/FRA_cw/popular_front.dds"
 	}
 }
