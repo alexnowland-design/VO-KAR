@@ -114,6 +114,7 @@ FRA_nep_enrichissez_vous_effect = {
 # ==========================================================
 #  "Accelerated Rearmament": offer a partnership to Moscow
 #  (event FRA_nepsov.1, answered by the Soviet Union)
+#  Only offered to a Right Opposition Soviet Union.
 # ==========================================================
 FRA_nep_soviet_offer_effect = {
     custom_effect_tooltip = FRA_nep_soviet_offer_tt
@@ -122,6 +123,8 @@ FRA_nep_soviet_offer_effect = {
             limit = {
                 country_exists = SOV
                 NOT = { has_war_with = SOV }
+                # Only a Soviet Union of the Right Opposition is a partner
+                SOV_is_right_opposition = yes
             }
             SOV = { country_event = { id = FRA_nepsov.1 days = 1 } }
         }

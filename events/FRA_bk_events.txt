@@ -35,6 +35,7 @@ country_event = {
         trigger = {
             country_exists = SOV
             SOV = { has_government = communism NOT = { has_war_with = ROOT } }
+            SOV_is_right_opposition = yes
         }
         custom_effect_tooltip = FRA_bk.1.b_tt
         SOV = { country_event = { id = FRA_bk.2 days = 2 } }
