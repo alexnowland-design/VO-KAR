@@ -1,0 +1,28 @@
+# History file: the starting setup of the country.
+# WAS does not exist at game start. The French Commune creates it
+# (FRA_bkc_create_WAS in common/scripted_effects/FRA_bk_centre_effects.txt).
+capital = 272
+
+set_research_slots = 2
+set_stability = 0.5
+set_war_support = 0.4
+
+set_politics = {
+    ruling_party = communism
+    elections_allowed = no
+}
+set_popularities = {
+    communism = 70
+    democratic = 10
+    neutrality = 15
+    fascism = 5
+}
+
+create_country_leader = {
+    name = "Central Committee of the West African Soviet Socialist State"
+    picture = "gfx/leaders/SOV/portrait_SOV_supreme_soviet.dds"
+    desc = ""
+    expire = "1965.1.1"
+    ideology = marxism
+    traits = { }
+}

@@ -1,0 +1,5 @@
+# Country file: graphics style and map colour (red green blue, 0-255)
+graphical_culture = african_gfx
+graphical_culture_2d = african_2d
+
+color = rgb { 200 70 40 }

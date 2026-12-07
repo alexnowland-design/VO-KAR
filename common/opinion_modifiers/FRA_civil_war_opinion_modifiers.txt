@@ -28,4 +28,41 @@ opinion_modifiers = {
     FRA_bk_shared_concerns = {
         value = 40
     }
+    # ---- Bukharinist centre branch ----
+    # Comrades in Moscow: France and a Right Opposition USSR
+    FRA_bkc_comrades = {
+        value = 30
+    }
+    # French-Soviet Cooperation
+    FRA_bkc_fraternity = {
+        value = 50
+    }
+    # France shelters the Right Opposition from Moscow
+    FRA_bkc_harbouring_dissidents = {
+        value = -30
+    }
+    # Moscow's protest over a rescue
+    FRA_bkc_protest = {
+        value = -15
+    }
+    # France refused to hand over a rescued Soviet leader
+    FRA_bkc_extradition_refused = {
+        value = -25
+    }
+    # A Visitor from Moscow: a polite reception
+    FRA_bkc_cordial = {
+        value = 10
+    }
+    # Fund Fraternal Parties: the delegation was welcomed / expelled
+    FRA_bkc_fraternal_delegation = {
+        value = 10
+    }
+    FRA_bkc_expelled_delegation = {
+        value = -10
+    }
+    # Socialist Trade Bloc
+    FRA_bkc_trade_partner = {
+        trade = yes
+        value = 30
+    }
 }

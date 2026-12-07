@@ -302,3 +302,26 @@ FRA_ce_army = {
     production_speed_dockyard_factor = FRA_ce_army_dock_speed
     navy_org_factor = FRA_ce_army_navy_org
 }
+
+# ----------------------------------------------------------
+# SOCIALIST LEGALITY (Bukharinist centre branch): grows with
+# the centre focuses, in any order. Effects:
+# common/scripted_effects/FRA_bk_centre_effects.txt
+# ----------------------------------------------------------
+FRA_bkc_socialist_legality = {
+    icon = GFX_idea_FRA_bkc_socialist_legality
+    stability_factor = FRA_sl_stab
+    political_power_gain = FRA_sl_pp
+    drift_defence_factor = FRA_sl_drift
+    production_factory_max_efficiency_factor = FRA_sl_output
+    consumer_goods_factor = FRA_sl_cg
+    improve_relations_maintain_cost_factor = FRA_sl_rel
+    opinion_gain_monthly_factor = FRA_sl_opinion
+    political_power_factor = FRA_sl_ppf
+}
+
+# Colonial development: mines and wells (state)
+FRA_bkc_colonial_mines = {
+    icon = GFX_idea_FRA_bkc_socialist_legality
+    local_resources_factor = 0.25
+}

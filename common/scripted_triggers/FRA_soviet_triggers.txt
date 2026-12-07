@@ -19,12 +19,18 @@ FRA_sov_right_rules = {
         country_exists = SOV
         SOV = {
             has_government = communism
-            has_completed_focus = SOV_the_right_opposition
             OR = {
-                has_cosmetic_tag = SOV_right_opposition
+                # Reinstated by France (Heirs of October)
+                has_country_flag = FRA_restored_right_ussr
                 AND = {
-                    has_completed_focus = SOV_coup_detat
-                    has_global_flag = SOV_soviet_civil_war_over
+                    has_completed_focus = SOV_the_right_opposition
+                    OR = {
+                        has_cosmetic_tag = SOV_right_opposition
+                        AND = {
+                            has_completed_focus = SOV_coup_detat
+                            has_global_flag = SOV_soviet_civil_war_over
+                        }
+                    }
                 }
             }
         }
@@ -44,5 +50,17 @@ FRA_sov_right_plotting = {
         }
         NOT = { has_global_flag = SOV_soviet_civil_war }
         NOT = { has_global_flag = SOV_soviet_civil_war_over }
+    }
+}
+
+# "A Visitor from Moscow": Bukharin can still come to Paris
+FRA_bkc_visitor_possible = {
+    country_exists = SOV
+    NOT = { has_country_flag = FRA_rescued_bukharin }
+    SOV = {
+        has_government = communism
+        NOT = { has_completed_focus = SOV_the_right_opposition }
+        has_character = SOV_nikolay_bukharin
+        SOV_nikolay_bukharin = { NOT = { has_character_flag = SOV_character_purged_flag } }
     }
 }

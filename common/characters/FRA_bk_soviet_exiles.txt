@@ -1,0 +1,107 @@
+############################################################
+#  RESCUED RIGHT OPPOSITION LEADERS (Bukharinist Commune)
+#  File: common/characters/FRA_bk_soviet_exiles.txt
+#  French copies of the vanilla Soviet characters, with the
+#  Soviet portraits and their vanilla traits. Recruited by the
+#  rescue decisions (FRA_bkc_rescue_* effects); the Soviet
+#  original is retired at the same moment.
+############################################################
+characters = {
+    FRA_bk_exile_bukharin = {
+        name = "Nikolai Bukharin"
+        portraits = {
+            civilian = {
+                large = "GFX_portrait_SOV_nikolay_bukharin"
+                small = "GFX_idea_SOV_nikolay_bukharin"
+            }
+        }
+        country_leader = {
+            ideology = marxism
+            traits = { defender_of_the_peasantry }
+            expire = "1965.1.1.1"
+        }
+        advisor = {
+            slot = political_advisor
+            idea_token = FRA_bk_exile_bukharin
+            allowed = { original_tag = FRA }
+            available = { has_government = communism }
+            traits = { economy_reformer }
+            cost = 150
+            ai_will_do = { factor = 1 }
+        }
+    }
+    FRA_bk_exile_rykov = {
+        name = "Alexei Rykov"
+        portraits = {
+            civilian = {
+                large = "GFX_portrait_SOV_aleksey_rykov"
+                small = "GFX_idea_SOV_aleksey_rykov"
+            }
+        }
+        country_leader = {
+            ideology = marxism
+            traits = { labor_defense_organizer }
+            expire = "1965.1.1.1"
+        }
+        advisor = {
+            slot = political_advisor
+            idea_token = FRA_bk_exile_rykov
+            allowed = { original_tag = FRA }
+            available = { has_government = communism }
+            traits = { peoples_commissar_for_posts_and_telegraphs }
+            cost = 150
+            ai_will_do = { factor = 1 }
+        }
+    }
+    FRA_bk_exile_tomsky = {
+        name = "Mikhail Tomsky"
+        portraits = {
+            civilian = {
+                small = "GFX_idea_SOV_mikhail_tomsky"
+            }
+        }
+        advisor = {
+            slot = political_advisor
+            idea_token = FRA_bk_exile_tomsky
+            allowed = { original_tag = FRA }
+            available = { has_government = communism }
+            traits = { right_trade_unionist }
+            cost = 150
+            ai_will_do = { factor = 1 }
+        }
+    }
+    FRA_bk_exile_sokolnikov = {
+        name = "Grigory Sokolnikov"
+        portraits = {
+            civilian = {
+                small = "GFX_idea_SOV_grigory_sokolnikov"
+            }
+        }
+        advisor = {
+            slot = political_advisor
+            idea_token = FRA_bk_exile_sokolnikov
+            allowed = { original_tag = FRA }
+            available = { has_government = communism }
+            traits = { peoples_commissar_of_finance }
+            cost = 150
+            ai_will_do = { factor = 1 }
+        }
+    }
+    FRA_bk_exile_ryutin = {
+        name = "Martemyan Ryutin"
+        portraits = {
+            civilian = {
+                small = "GFX_idea_SOV_martemyan_ryutin_imprisoned"
+            }
+        }
+        advisor = {
+            slot = political_advisor
+            idea_token = FRA_bk_exile_ryutin
+            allowed = { original_tag = FRA }
+            available = { has_government = communism }
+            traits = { anti_stalinist_propagandist }
+            cost = 150
+            ai_will_do = { factor = 1 }
+        }
+    }
+}

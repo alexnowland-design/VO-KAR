@@ -1,0 +1,479 @@
+############################################################
+#  BUKHARINIST CENTRE BRANCH - effects
+#  File: common/scripted_effects/FRA_bk_centre_effects.txt
+############################################################
+
+# Socialist Legality: one stacking spirit, grows with every
+# centre focus (variables FRA_sl_*; dynamic modifier in
+# common/dynamic_modifiers/FRA_civil_war_dynamic_modifiers.txt)
+FRA_bkc_refresh_legality = {
+    if = {
+        limit = { NOT = { has_dynamic_modifier = { modifier = FRA_bkc_socialist_legality } } }
+        add_dynamic_modifier = { modifier = FRA_bkc_socialist_legality }
+    }
+}
+
+# Scope: France. Money and safe houses for the Right's plot.
+FRA_bkc_fund_the_right = {
+    SOV = {
+        add_to_variable = { SOV_opposition_popular_support = 3 }
+        clamp_variable = { var = SOV_opposition_popular_support max = 60 min = 0 }
+        add_to_variable = { SOV_right_opposition_army_support = 0.05 }
+        clamp_variable = { var = SOV_right_opposition_army_support max = 0.9 min = 0.1 }
+    }
+}
+
+# Scope: France. Nikolai Bukharin leaves the Soviet Union for Paris.
+FRA_bkc_rescue_bukharin = {
+    set_country_flag = FRA_rescued_bukharin
+    if = {
+        limit = { SOV = { has_character = SOV_nikolay_bukharin } }
+        SOV = {
+            SOV_nikolay_bukharin = { set_character_flag = FRA_rescued_to_paris }
+            retire_character = SOV_nikolay_bukharin
+        }
+    }
+    recruit_character = FRA_bk_exile_bukharin
+    # A Soviet Union not ruled by the Right protests
+    if = {
+        limit = { country_exists = SOV NOT = { FRA_sov_right_rules = yes } }
+        SOV = { country_event = { id = FRA_bkc.4 days = 3 } }
+    }
+}
+
+# Scope: France. Alexei Rykov leaves the Soviet Union for Paris.
+FRA_bkc_rescue_rykov = {
+    set_country_flag = FRA_rescued_rykov
+    if = {
+        limit = { SOV = { has_character = SOV_aleksey_rykov } }
+        SOV = {
+            SOV_aleksey_rykov = { set_character_flag = FRA_rescued_to_paris }
+            retire_character = SOV_aleksey_rykov
+        }
+    }
+    recruit_character = FRA_bk_exile_rykov
+    # A Soviet Union not ruled by the Right protests
+    if = {
+        limit = { country_exists = SOV NOT = { FRA_sov_right_rules = yes } }
+        SOV = { country_event = { id = FRA_bkc.4 days = 3 } }
+    }
+}
+
+# Scope: France. Mikhail Tomsky leaves the Soviet Union for Paris.
+FRA_bkc_rescue_tomsky = {
+    set_country_flag = FRA_rescued_tomsky
+    if = {
+        limit = { SOV = { has_character = SOV_mikhail_tomsky } }
+        SOV = {
+            SOV_mikhail_tomsky = { set_character_flag = FRA_rescued_to_paris }
+            retire_character = SOV_mikhail_tomsky
+        }
+    }
+    recruit_character = FRA_bk_exile_tomsky
+    # A Soviet Union not ruled by the Right protests
+    if = {
+        limit = { country_exists = SOV NOT = { FRA_sov_right_rules = yes } }
+        SOV = { country_event = { id = FRA_bkc.4 days = 3 } }
+    }
+}
+
+# Scope: France. Grigory Sokolnikov leaves the Soviet Union for Paris.
+FRA_bkc_rescue_sokolnikov = {
+    set_country_flag = FRA_rescued_sokolnikov
+    if = {
+        limit = { SOV = { has_character = SOV_grigory_sokolnikov } }
+        SOV = {
+            SOV_grigory_sokolnikov = { set_character_flag = FRA_rescued_to_paris }
+            retire_character = SOV_grigory_sokolnikov
+        }
+    }
+    recruit_character = FRA_bk_exile_sokolnikov
+    # A Soviet Union not ruled by the Right protests
+    if = {
+        limit = { country_exists = SOV NOT = { FRA_sov_right_rules = yes } }
+        SOV = { country_event = { id = FRA_bkc.4 days = 3 } }
+    }
+}
+
+# Scope: France. Martemyan Ryutin leaves the Soviet Union for Paris.
+FRA_bkc_rescue_ryutin = {
+    set_country_flag = FRA_rescued_ryutin
+    if = {
+        limit = { SOV = { has_character = SOV_martemyan_ryutin } }
+        SOV = {
+            SOV_martemyan_ryutin = { set_character_flag = FRA_rescued_to_paris }
+            retire_character = SOV_martemyan_ryutin
+        }
+    }
+    recruit_character = FRA_bk_exile_ryutin
+    # A Soviet Union not ruled by the Right protests
+    if = {
+        limit = { country_exists = SOV NOT = { FRA_sov_right_rules = yes } }
+        SOV = { country_event = { id = FRA_bkc.4 days = 3 } }
+    }
+}
+
+# Scope: France. The Right is losing its civil war: its leaders
+# and every general marked Bukharinist come to France.
+FRA_bkc_evacuate_the_right = {
+    if = {
+        limit = {
+            NOT = { has_country_flag = FRA_rescued_bukharin }
+            SOV = { has_character = SOV_nikolay_bukharin SOV_nikolay_bukharin = { NOT = { has_character_flag = SOV_character_purged_flag } } }
+        }
+        FRA_bkc_rescue_bukharin = yes
+    }
+    if = {
+        limit = {
+            NOT = { has_country_flag = FRA_rescued_rykov }
+            SOV = { has_character = SOV_aleksey_rykov SOV_aleksey_rykov = { NOT = { has_character_flag = SOV_character_purged_flag } } }
+        }
+        FRA_bkc_rescue_rykov = yes
+    }
+    if = {
+        limit = {
+            NOT = { has_country_flag = FRA_rescued_tomsky }
+            SOV = { has_character = SOV_mikhail_tomsky SOV_mikhail_tomsky = { NOT = { has_character_flag = SOV_character_purged_flag } } }
+        }
+        FRA_bkc_rescue_tomsky = yes
+    }
+    if = {
+        limit = {
+            NOT = { has_country_flag = FRA_rescued_sokolnikov }
+            SOV = { has_character = SOV_grigory_sokolnikov SOV_grigory_sokolnikov = { NOT = { has_character_flag = SOV_character_purged_flag } } }
+        }
+        FRA_bkc_rescue_sokolnikov = yes
+    }
+    if = {
+        limit = {
+            NOT = { has_country_flag = FRA_rescued_ryutin }
+            SOV = { has_character = SOV_martemyan_ryutin SOV_martemyan_ryutin = { NOT = { has_character_flag = SOV_character_purged_flag } } }
+        }
+        FRA_bkc_rescue_ryutin = yes
+    }
+    SOV = {
+        every_army_leader = {
+            limit = {
+                OR = {
+                    has_trait = trait_SOV_bukharinist
+                    has_character_flag = SOV_aligned_right_opposition_flag
+                }
+                is_country_leader = no
+            }
+            set_nationality = FRA
+        }
+    }
+}
+
+# Scope: France. Reinstate the Soviet Union under the Right
+# Opposition (path Heirs of October).
+FRA_bkc_restore_ussr = {
+    if = {
+        limit = { NOT = { country_exists = SOV } }
+        every_owned_state = {
+            limit = { is_core_of = SOV }
+            SOV = { transfer_state = PREV }
+        }
+        if = {
+            limit = { country_exists = SOV }
+            set_autonomy = { target = SOV autonomy_state = autonomy_puppet }
+        }
+    }
+    if = {
+        limit = { country_exists = SOV }
+        SOV = {
+            set_politics = { ruling_party = communism elections_allowed = no }
+            set_popularities = { communism = 70 democratic = 10 neutrality = 15 fascism = 5 }
+            set_cosmetic_tag = SOV_right_opposition
+            set_country_flag = FRA_restored_right_ussr
+            if = {
+                limit = { has_character = SOV_nikolay_bukharin SOV_nikolay_bukharin = { NOT = { has_character_flag = SOV_character_purged_flag } } }
+                SOV_promote_to_country_leader_bukharin = yes
+            }
+            else_if = {
+                limit = { has_character = SOV_aleksey_rykov SOV_aleksey_rykov = { NOT = { has_character_flag = SOV_character_purged_flag } } }
+                SOV_promote_to_country_leader_rykov = yes
+            }
+            else = {
+                create_country_leader = {
+                    name = "Central Committee of the Right Opposition"
+                    picture = "gfx/leaders/SOV/portrait_SOV_supreme_soviet.dds"
+                    desc = ""
+                    expire = "1965.1.1"
+                    ideology = marxism
+                    traits = { strong_party_discipline }
+                }
+            }
+        }
+        set_global_flag = FRA_ussr_restored
+    }
+}
+
+# Scope: France. Creates the North African Soviet Socialist State (NAS) as a puppet.
+FRA_bkc_create_NAS = {
+    every_state = {
+        limit = {
+            OR = { is_core_of = ALG is_core_of = TUN is_core_of = MOR }
+        }
+        add_core_of = NAS
+    }
+    every_owned_state = {
+        limit = { is_core_of = NAS }
+        NAS = { transfer_state = PREV }
+    }
+    if = {
+        limit = { country_exists = NAS }
+        NAS = {
+            FRA_puppet_inherit_from_france = yes
+            set_politics = { ruling_party = communism elections_allowed = no }
+            set_popularities = { communism = 70 democratic = 10 neutrality = 15 fascism = 5 }
+            create_country_leader = {
+                name = "Ben Ali Boukort"
+                desc = ""
+                expire = "1965.1.1"
+                ideology = marxism
+                traits = { }
+            }
+            if = { limit = { 459 = { is_owned_by = NAS } } set_capital = { state = 459 } }
+        }
+        set_autonomy = { target = NAS autonomy_state = autonomy_puppet }
+        if = {
+            limit = { is_faction_leader = yes }
+            add_to_faction = NAS
+        }
+        set_global_flag = FRA_NAS_created
+    }
+}
+
+# Scope: France. Creates the West African Soviet Socialist State (WAS) as a puppet.
+FRA_bkc_create_WAS = {
+    every_state = {
+        limit = {
+            OR = { is_core_of = SEN is_core_of = MLI is_core_of = MRT is_core_of = VOL is_core_of = IVO is_core_of = GNA is_core_of = NGR is_core_of = DAH is_core_of = TOG }
+        }
+        add_core_of = WAS
+    }
+    every_owned_state = {
+        limit = { is_core_of = WAS }
+        WAS = { transfer_state = PREV }
+    }
+    if = {
+        limit = { country_exists = WAS }
+        WAS = {
+            FRA_puppet_inherit_from_france = yes
+            set_politics = { ruling_party = communism elections_allowed = no }
+            set_popularities = { communism = 70 democratic = 10 neutrality = 15 fascism = 5 }
+            create_country_leader = {
+                name = "Tiemoko Garan Kouyate"
+                desc = ""
+                expire = "1965.1.1"
+                ideology = marxism
+                traits = { }
+            }
+            if = { limit = { 272 = { is_owned_by = WAS } } set_capital = { state = 272 } }
+        }
+        set_autonomy = { target = WAS autonomy_state = autonomy_puppet }
+        if = {
+            limit = { is_faction_leader = yes }
+            add_to_faction = WAS
+        }
+        set_global_flag = FRA_WAS_created
+    }
+}
+
+# Scope: France. Creates the Equatorial African Soviet Socialist State (EAS) as a puppet.
+FRA_bkc_create_EAS = {
+    every_state = {
+        limit = {
+            OR = { is_core_of = GAB is_core_of = RCG is_core_of = CMR is_core_of = CHA is_core_of = CAR }
+        }
+        add_core_of = EAS
+    }
+    every_owned_state = {
+        limit = { is_core_of = EAS }
+        EAS = { transfer_state = PREV }
+    }
+    if = {
+        limit = { country_exists = EAS }
+        EAS = {
+            FRA_puppet_inherit_from_france = yes
+            set_politics = { ruling_party = communism elections_allowed = no }
+            set_popularities = { communism = 70 democratic = 10 neutrality = 15 fascism = 5 }
+            create_country_leader = {
+                name = "Central Committee of the Equatorial African Soviet Socialist State"
+                picture = "gfx/leaders/SOV/portrait_SOV_supreme_soviet.dds"
+                desc = ""
+                expire = "1965.1.1"
+                ideology = marxism
+                traits = { strong_party_discipline }
+            }
+            if = { limit = { 772 = { is_owned_by = EAS } } set_capital = { state = 772 } }
+        }
+        set_autonomy = { target = EAS autonomy_state = autonomy_puppet }
+        if = {
+            limit = { is_faction_leader = yes }
+            add_to_faction = EAS
+        }
+        set_global_flag = FRA_EAS_created
+    }
+}
+
+# Scope: France. Creates the Indochinese Soviet Socialist State (ICS) as a puppet.
+FRA_bkc_create_ICS = {
+    every_state = {
+        limit = {
+            OR = { is_core_of = VIN is_core_of = CAM is_core_of = LAO is_core_of = CHM state = 728 }
+        }
+        add_core_of = ICS
+    }
+    every_owned_state = {
+        limit = { is_core_of = ICS }
+        ICS = { transfer_state = PREV }
+    }
+    if = {
+        limit = { country_exists = ICS }
+        ICS = {
+            FRA_puppet_inherit_from_france = yes
+            set_politics = { ruling_party = communism elections_allowed = no }
+            set_popularities = { communism = 70 democratic = 10 neutrality = 15 fascism = 5 }
+            create_country_leader = {
+                name = "Ho Chi Minh"
+                desc = ""
+                expire = "1965.1.1"
+                ideology = marxism
+                traits = { }
+            }
+            if = { limit = { 286 = { is_owned_by = ICS } } set_capital = { state = 286 } }
+        }
+        set_autonomy = { target = ICS autonomy_state = autonomy_puppet }
+        if = {
+            limit = { is_faction_leader = yes }
+            add_to_faction = ICS
+        }
+        set_global_flag = FRA_ICS_created
+    }
+}
+
+# Scope: France. Creates the Indian Ocean Soviet Socialist State (IOS) as a puppet.
+FRA_bkc_create_IOS = {
+    every_state = {
+        limit = {
+            OR = { is_core_of = MAD is_core_of = DJI state = 268 }
+        }
+        add_core_of = IOS
+    }
+    every_owned_state = {
+        limit = { is_core_of = IOS }
+        IOS = { transfer_state = PREV }
+    }
+    if = {
+        limit = { country_exists = IOS }
+        IOS = {
+            FRA_puppet_inherit_from_france = yes
+            set_politics = { ruling_party = communism elections_allowed = no }
+            set_popularities = { communism = 70 democratic = 10 neutrality = 15 fascism = 5 }
+            create_country_leader = {
+                name = "Jean Ralaimongo"
+                desc = ""
+                expire = "1965.1.1"
+                ideology = marxism
+                traits = { }
+            }
+            if = { limit = { 543 = { is_owned_by = IOS } } set_capital = { state = 543 } }
+        }
+        set_autonomy = { target = IOS autonomy_state = autonomy_puppet }
+        if = {
+            limit = { is_faction_leader = yes }
+            add_to_faction = IOS
+        }
+        set_global_flag = FRA_IOS_created
+    }
+}
+
+# Scope: France. Creates the Levantine Soviet Socialist State (LVS) as a puppet.
+FRA_bkc_create_LVS = {
+    # Syria and Lebanon are French subjects: they join first
+    if = { limit = { country_exists = SYR SYR = { is_subject_of = ROOT } } annex_country = { target = SYR transfer_troops = no } }
+    if = { limit = { country_exists = LEB LEB = { is_subject_of = ROOT } } annex_country = { target = LEB transfer_troops = no } }
+    every_state = {
+        limit = {
+            OR = { is_core_of = SYR is_core_of = LEB }
+        }
+        add_core_of = LVS
+    }
+    every_owned_state = {
+        limit = { is_core_of = LVS }
+        LVS = { transfer_state = PREV }
+    }
+    if = {
+        limit = { country_exists = LVS }
+        LVS = {
+            FRA_puppet_inherit_from_france = yes
+            set_politics = { ruling_party = communism elections_allowed = no }
+            set_popularities = { communism = 70 democratic = 10 neutrality = 15 fascism = 5 }
+            create_country_leader = {
+                name = "Khalid Bakdash"
+                desc = ""
+                expire = "1965.1.1"
+                ideology = marxism
+                traits = { }
+            }
+            if = { limit = { 554 = { is_owned_by = LVS } } set_capital = { state = 554 } }
+        }
+        set_autonomy = { target = LVS autonomy_state = autonomy_puppet }
+        if = {
+            limit = { is_faction_leader = yes }
+            add_to_faction = LVS
+        }
+        set_global_flag = FRA_LVS_created
+    }
+}
+
+# Scope: France. Creates the Antillean Soviet Socialist State (ATS) as a puppet.
+FRA_bkc_create_ATS = {
+    every_state = {
+        limit = {
+            OR = { is_core_of = GDL is_core_of = CAY state = 730 }
+        }
+        add_core_of = ATS
+    }
+    every_owned_state = {
+        limit = { is_core_of = ATS }
+        ATS = { transfer_state = PREV }
+    }
+    if = {
+        limit = { country_exists = ATS }
+        ATS = {
+            FRA_puppet_inherit_from_france = yes
+            set_politics = { ruling_party = communism elections_allowed = no }
+            set_popularities = { communism = 70 democratic = 10 neutrality = 15 fascism = 5 }
+            create_country_leader = {
+                name = "Central Committee of the Antillean Soviet Socialist State"
+                picture = "gfx/leaders/SOV/portrait_SOV_supreme_soviet.dds"
+                desc = ""
+                expire = "1965.1.1"
+                ideology = marxism
+                traits = { strong_party_discipline }
+            }
+            if = { limit = { 694 = { is_owned_by = ATS } } set_capital = { state = 694 } }
+        }
+        set_autonomy = { target = ATS autonomy_state = autonomy_puppet }
+        if = {
+            limit = { is_faction_leader = yes }
+            add_to_faction = ATS
+        }
+        set_global_flag = FRA_ATS_created
+    }
+}
+
+# Scope: France. Hand our North African conquests to the NAS
+FRA_bkc_nas_hand_over = {
+    every_owned_state = {
+        limit = {
+            OR = { is_core_of = ALG is_core_of = TUN is_core_of = MOR is_core_of = LBA is_core_of = EGY is_core_of = NAS }
+            NOT = { is_core_of = ROOT }
+        }
+        add_core_of = NAS
+        NAS = { transfer_state = PREV }
+    }
+}

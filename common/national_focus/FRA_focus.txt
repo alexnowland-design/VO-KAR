@@ -3578,7 +3578,7 @@ focus_tree = {
     focus = {
         id = FRA_bk_operations_in_central_europe
         icon = GFX_FRA_bk_operations_in_central_europe
-        x = 26
+        x = 29
         y = 4
         cost = 5
         # AI order (Bukharinist): step 21 of 22
@@ -3602,7 +3602,7 @@ focus_tree = {
     focus = {
         id = FRA_bk_workers_of_germany
         icon = GFX_FRA_bk_workers_of_germany
-        x = 25
+        x = 28
         y = 5
         cost = 5
         # AI order (Bukharinist): after the fixed opening sequence
@@ -3629,7 +3629,7 @@ focus_tree = {
     focus = {
         id = FRA_bk_end_of_roman_fascism
         icon = GFX_FRA_bk_end_of_roman_fascism
-        x = 27
+        x = 30
         y = 5
         cost = 5
         # AI order (Bukharinist): after the fixed opening sequence
@@ -3708,6 +3708,475 @@ focus_tree = {
     }
 
     ############################################################
+    #  BUKHARINIST CENTRE BRANCH: THE COMMUNE AT PEACE
+    #  Legality (x 22), Moscow (x 24), Labour and Empire (x 26-28)
+    #  Effects: common/scripted_effects/FRA_bk_centre_effects.txt
+    ############################################################
+
+    focus = {
+        id = FRA_bk_commune_at_peace
+        icon = GFX_FRA_bk_commune_at_peace
+        x = 23
+        y = 4
+        cost = 5    # 35 days
+        # AI order (Bukharinist centre): step 23
+        ai_will_do = {
+            factor = 100
+            modifier = { factor = 0 NOT = { OR = { has_completed_focus = FRA_bk_stabilize_spanish_situation has_completed_focus = FRA_bk_establish_iberian_communism } } }
+        }
+        prerequisite = { focus = FRA_bk_time_is_now }
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        completion_reward = {
+            custom_effect_tooltip = FRA_bkc_legality_added_tt
+            add_to_variable = { FRA_sl_stab = 0.05 }
+            add_to_variable = { FRA_sl_pp = 0.1 }
+            FRA_bkc_refresh_legality = yes
+            custom_effect_tooltip = FRA_bk_commune_at_peace_tt
+            hidden_effect = {
+                # A Visitor from Moscow: Bukharin in Paris (1936)
+                if = {
+                    limit = { FRA_bkc_visitor_possible = yes }
+                    country_event = { id = FRA_bkc.3 days = 20 random_days = 40 }
+                }
+            }
+        }
+    }
+
+    focus = {
+        id = FRA_bk_communes_constitution
+        icon = GFX_FRA_bk_communes_constitution
+        x = 22
+        y = 5
+        cost = 5.71    # 40 days
+        # AI order (Bukharinist centre): step 25
+        ai_will_do = {
+            factor = 100
+            modifier = { factor = 0 NOT = { has_completed_focus = FRA_bk_reunite_the_cgt } }
+        }
+        prerequisite = { focus = FRA_bk_commune_at_peace }
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        completion_reward = {
+            add_to_variable = { FRA_sl_drift = 0.1 }
+            FRA_bkc_refresh_legality = yes
+            country_event = { id = FRA_bkc.1 hours = 6 }
+        }
+    }
+
+    focus = {
+        id = FRA_bk_civil_war_amnesty
+        icon = GFX_FRA_bk_civil_war_amnesty
+        x = 22
+        y = 6
+        cost = 5    # 35 days
+        # AI order (Bukharinist centre): step 28
+        ai_will_do = {
+            factor = 100
+            modifier = { factor = 0 NOT = { has_completed_focus = FRA_bk_moscow_question } }
+        }
+        prerequisite = { focus = FRA_bk_communes_constitution }
+        search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_MANPOWER }
+        completion_reward = {
+            add_manpower = 15000
+            add_to_variable = { FRA_sl_drift = 0.05 }
+            FRA_bkc_refresh_legality = yes
+        }
+    }
+
+    focus = {
+        id = FRA_bk_socialist_humanism
+        icon = GFX_FRA_bk_socialist_humanism
+        x = 22
+        y = 7
+        cost = 5    # 35 days
+        # AI order (Bukharinist centre): step 32
+        ai_will_do = {
+            factor = 100
+            modifier = { factor = 0 NOT = { OR = { has_completed_focus = FRA_bk_colonial_development_plan has_completed_focus = FRA_bk_federation_of_soviet_republics } } }
+        }
+        prerequisite = { focus = FRA_bk_civil_war_amnesty }
+        search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_STABILITY }
+        completion_reward = {
+            # A copy of the Soviet focus SOV_socialist_humanism
+            add_stability = 0.1
+            add_war_support = -0.1
+            add_research_slot = 1
+            add_breakthrough_progress = { specialization = specialization_land value = 1.0 }
+            add_breakthrough_progress = { specialization = specialization_naval value = 1.0 }
+            add_breakthrough_progress = { specialization = specialization_air value = 1.0 }
+        }
+    }
+
+    focus = {
+        id = FRA_bk_moscow_question
+        icon = GFX_FRA_bk_moscow_question
+        x = 24
+        y = 5
+        cost = 5    # 35 days
+        # AI order (Bukharinist centre): step 26
+        ai_will_do = {
+            factor = 100
+            modifier = { factor = 0 NOT = { has_completed_focus = FRA_bk_communes_constitution } }
+        }
+        prerequisite = { focus = FRA_bk_commune_at_peace }
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        completion_reward = {
+            custom_effect_tooltip = FRA_bk_moscow_question_tt
+            hidden_effect = {
+                if = {
+                    limit = { country_exists = SOV SOV = { has_government = communism has_completed_focus = SOV_the_right_opposition } }
+                    set_country_flag = FRA_moscow_outcome_right
+                }
+                else_if = {
+                    limit = { OR = { NOT = { country_exists = SOV } SOV = { NOT = { has_government = communism } } } }
+                    set_country_flag = FRA_moscow_outcome_heirs
+                }
+                else = {
+                    set_country_flag = FRA_moscow_outcome_asylum
+                }
+                mark_focus_tree_layout_dirty = yes
+                country_event = { id = FRA_bkc.2 hours = 6 }
+            }
+        }
+    }
+
+    focus = {
+        id = FRA_bk_comrades_in_moscow
+        icon = GFX_FRA_bk_comrades_in_moscow
+        x = 24
+        y = 6
+        cost = 5    # 35 days
+        # AI order (Bukharinist centre): step 27
+        ai_will_do = {
+            factor = 100
+            modifier = { factor = 0 NOT = { has_completed_focus = FRA_bk_moscow_question } }
+        }
+        prerequisite = { focus = FRA_bk_moscow_question }
+        mutually_exclusive = { focus = FRA_bk_asylum_for_the_right focus = FRA_bk_heirs_of_october }
+        allow_branch = {
+            has_country_flag = FRA_moscow_outcome_right
+        }
+        available = {
+            OR = { FRA_sov_right_rules = yes FRA_sov_right_plotting = yes }
+        }
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        completion_reward = {
+            SOV = { add_opinion_modifier = { target = ROOT modifier = FRA_bkc_comrades } }
+            add_opinion_modifier = { target = SOV modifier = FRA_bkc_comrades }
+            add_to_variable = { FRA_sl_opinion = 0.1 }
+            FRA_bkc_refresh_legality = yes
+            # Still plotting under Stalin: Paris backs the plot once
+            if = {
+                limit = { FRA_sov_right_plotting = yes }
+                custom_effect_tooltip = FRA_moscow_fund_right_opposition_tt
+                hidden_effect = { FRA_bkc_fund_the_right = yes }
+            }
+        }
+    }
+
+    focus = {
+        id = FRA_bk_asylum_for_the_right
+        icon = GFX_FRA_bk_asylum_for_the_right
+        x = 24
+        y = 6
+        cost = 5    # 35 days
+        # AI order (Bukharinist centre): step 27
+        ai_will_do = {
+            factor = 100
+            modifier = { factor = 0 NOT = { has_completed_focus = FRA_bk_moscow_question } }
+        }
+        prerequisite = { focus = FRA_bk_moscow_question }
+        mutually_exclusive = { focus = FRA_bk_comrades_in_moscow focus = FRA_bk_heirs_of_october }
+        allow_branch = {
+            has_country_flag = FRA_moscow_outcome_asylum
+        }
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        completion_reward = {
+            add_political_power = 50
+            SOV = { add_opinion_modifier = { target = ROOT modifier = FRA_bkc_harbouring_dissidents } }
+            custom_effect_tooltip = FRA_bk_asylum_for_the_right_tt
+        }
+    }
+
+    focus = {
+        id = FRA_bk_heirs_of_october
+        icon = GFX_FRA_bk_heirs_of_october
+        x = 24
+        y = 6
+        cost = 5    # 35 days
+        # AI order (Bukharinist centre): step 27
+        ai_will_do = {
+            factor = 100
+            modifier = { factor = 0 NOT = { has_completed_focus = FRA_bk_moscow_question } }
+        }
+        prerequisite = { focus = FRA_bk_moscow_question }
+        mutually_exclusive = { focus = FRA_bk_comrades_in_moscow focus = FRA_bk_asylum_for_the_right }
+        allow_branch = {
+            has_country_flag = FRA_moscow_outcome_heirs
+        }
+        search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_WAR_SUPPORT }
+        completion_reward = {
+            add_political_power = 75
+            add_ideas = FRA_bkc_comintern_in_paris
+            if = {
+                limit = { country_exists = SOV SOV = { NOT = { has_government = communism } } NOT = { has_war_with = SOV } }
+                create_wargoal = { type = topple_government target = SOV }
+            }
+            custom_effect_tooltip = FRA_bk_heirs_of_october_tt
+        }
+    }
+
+    focus = {
+        id = FRA_bk_french_soviet_cooperation
+        icon = GFX_FRA_bk_french_soviet_cooperation
+        x = 24
+        y = 7
+        cost = 5.71    # 40 days
+        # AI order (Bukharinist centre): after the opening sequence
+        ai_will_do = {
+            factor = 10
+            modifier = { factor = 0 NOT = { OR = { has_completed_focus = FRA_bk_stabilize_spanish_situation has_completed_focus = FRA_bk_establish_iberian_communism } } }
+        }
+        prerequisite = { focus = FRA_bk_comrades_in_moscow }
+        allow_branch = {
+            has_country_flag = FRA_moscow_outcome_right
+        }
+        available = {
+            FRA_sov_right_rules = yes
+            NOT = { has_war_with = SOV }
+        }
+        search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_INDUSTRY }
+        completion_reward = {
+            custom_effect_tooltip = FRA_bk_french_soviet_cooperation_tt
+            hidden_effect = {
+                add_ideas = FRA_bkc_franco_soviet_fraternity
+                SOV = { add_ideas = FRA_bkc_franco_soviet_fraternity }
+                give_guarantee = SOV
+                SOV = { give_guarantee = ROOT }
+                SOV = { add_opinion_modifier = { target = ROOT modifier = FRA_bkc_fraternity } }
+                add_opinion_modifier = { target = SOV modifier = FRA_bkc_fraternity }
+                if = {
+                    limit = { is_faction_leader = yes SOV = { is_in_faction = no } }
+                    SOV = { country_event = { id = FRA_bic.1 days = 1 } }
+                }
+            }
+        }
+    }
+
+    focus = {
+        id = FRA_bk_open_the_borders
+        icon = GFX_FRA_bk_open_the_borders
+        x = 24
+        y = 7
+        cost = 5.71    # 40 days
+        # AI order (Bukharinist centre): after the opening sequence
+        ai_will_do = {
+            factor = 10
+            modifier = { factor = 0 NOT = { OR = { has_completed_focus = FRA_bk_stabilize_spanish_situation has_completed_focus = FRA_bk_establish_iberian_communism } } }
+        }
+        prerequisite = { focus = FRA_bk_asylum_for_the_right }
+        allow_branch = {
+            has_country_flag = FRA_moscow_outcome_asylum
+        }
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        completion_reward = {
+            add_political_power = 50
+            custom_effect_tooltip = FRA_bk_open_the_borders_tt
+        }
+    }
+
+    focus = {
+        id = FRA_bk_peaceful_coexistence
+        icon = GFX_FRA_bk_peaceful_coexistence
+        x = 24
+        y = 8
+        cost = 5    # 35 days
+        # AI order (Bukharinist centre): step 33
+        ai_will_do = {
+            factor = 100
+            modifier = { factor = 0 NOT = { has_completed_focus = FRA_bk_socialist_humanism } }
+        }
+        prerequisite = { focus = FRA_bk_moscow_question }
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        completion_reward = {
+            add_to_variable = { FRA_sl_cg = -0.05 }
+            add_to_variable = { FRA_sl_rel = -0.25 }
+            FRA_bkc_refresh_legality = yes
+            custom_effect_tooltip = FRA_bk_peaceful_coexistence_tt
+        }
+    }
+
+    focus = {
+        id = FRA_bk_reunite_the_cgt
+        icon = GFX_FRA_bk_reunite_the_cgt
+        x = 26
+        y = 5
+        cost = 5    # 35 days
+        # AI order (Bukharinist centre): step 24
+        ai_will_do = {
+            factor = 100
+            modifier = { factor = 0 NOT = { has_completed_focus = FRA_bk_commune_at_peace } }
+        }
+        prerequisite = { focus = FRA_bk_commune_at_peace }
+        search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_STABILITY }
+        completion_reward = {
+            add_to_variable = { FRA_sl_output = 0.05 }
+            add_to_variable = { FRA_sl_stab = 0.03 }
+            FRA_bkc_refresh_legality = yes
+            country_event = { id = FRA_bkc.10 hours = 6 }
+        }
+    }
+
+    focus = {
+        id = FRA_bk_colonial_question
+        icon = GFX_FRA_bk_colonial_question
+        x = 26
+        y = 6
+        cost = 5    # 35 days
+        # AI order (Bukharinist centre): step 29
+        ai_will_do = {
+            factor = 100
+            modifier = { factor = 0 NOT = { has_completed_focus = FRA_bk_civil_war_amnesty } }
+        }
+        prerequisite = { focus = FRA_bk_reunite_the_cgt }
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        completion_reward = {
+            add_political_power = 50
+            custom_effect_tooltip = FRA_bk_colonial_question_tt
+        }
+    }
+
+    focus = {
+        id = FRA_bk_federation_of_soviet_republics
+        icon = GFX_FRA_bk_federation_of_soviet_republics
+        x = 26
+        y = 7
+        cost = 5.71    # 40 days
+        # AI order (Bukharinist centre): the AI keeps the empire
+        ai_will_do = { factor = 1 }
+        prerequisite = { focus = FRA_bk_colonial_question }
+        mutually_exclusive = { focus = FRA_bk_develop_overseas_territories }
+        search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_ANNEXATION }
+        completion_reward = {
+            custom_effect_tooltip = FRA_bk_federation_of_soviet_republics_tt
+        }
+    }
+
+    focus = {
+        id = FRA_bk_develop_overseas_territories
+        icon = GFX_FRA_bk_develop_overseas_territories
+        x = 28
+        y = 7
+        cost = 5.71    # 40 days
+        # AI order (Bukharinist centre): step 30
+        ai_will_do = {
+            factor = 100
+            modifier = { factor = 0 NOT = { has_completed_focus = FRA_bk_colonial_question } }
+        }
+        prerequisite = { focus = FRA_bk_colonial_question }
+        mutually_exclusive = { focus = FRA_bk_federation_of_soviet_republics }
+        search_filters = { FOCUS_FILTER_INDUSTRY }
+        completion_reward = {
+            # Dedicated colonial development focus: factories outside Europe allowed
+            every_owned_state = {
+                limit = { OR = { is_core_of = ALG is_core_of = TUN is_core_of = MOR } }
+                add_core_of = ROOT
+            }
+            random_owned_controlled_state = { limit = { is_core_of = ALG free_building_slots = { building = industrial_complex size > 0 include_locked = yes } } add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
+            random_owned_controlled_state = { limit = { is_core_of = ALG free_building_slots = { building = industrial_complex size > 0 include_locked = yes } } add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
+            every_owned_state = {
+                limit = { OR = { is_core_of = ALG is_core_of = TUN is_core_of = MOR } }
+                add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+            }
+        }
+    }
+
+    focus = {
+        id = FRA_bk_colonial_development_plan
+        icon = GFX_FRA_bk_colonial_development_plan
+        x = 28
+        y = 8
+        cost = 5    # 35 days
+        # AI order (Bukharinist centre): step 31
+        ai_will_do = {
+            factor = 100
+            modifier = { factor = 0 NOT = { has_completed_focus = FRA_bk_develop_overseas_territories } }
+        }
+        prerequisite = { focus = FRA_bk_develop_overseas_territories }
+        search_filters = { FOCUS_FILTER_INDUSTRY }
+        completion_reward = {
+            add_political_power = 50
+            custom_effect_tooltip = FRA_bk_colonial_development_plan_tt
+        }
+    }
+
+    focus = {
+        id = FRA_bk_north_african_sss
+        icon = GFX_FRA_bk_north_african_sss
+        x = 26
+        y = 8
+        cost = 5    # 35 days
+        # AI order (Bukharinist centre): after the opening sequence
+        ai_will_do = {
+            factor = 10
+            modifier = { factor = 0 NOT = { OR = { has_completed_focus = FRA_bk_stabilize_spanish_situation has_completed_focus = FRA_bk_establish_iberian_communism } } }
+        }
+        prerequisite = { focus = FRA_bk_federation_of_soviet_republics }
+        search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_ANNEXATION }
+        completion_reward = {
+            custom_effect_tooltip = FRA_bk_north_african_sss_tt
+            hidden_effect = { FRA_bkc_create_NAS = yes }
+        }
+    }
+
+    focus = {
+        id = FRA_bk_caribbean_question
+        icon = GFX_FRA_bk_caribbean_question
+        x = 27
+        y = 8
+        cost = 5    # 35 days
+        # AI order (Bukharinist centre): after the opening sequence
+        ai_will_do = {
+            factor = 10
+            modifier = { factor = 0 NOT = { OR = { has_completed_focus = FRA_bk_stabilize_spanish_situation has_completed_focus = FRA_bk_establish_iberian_communism } } }
+        }
+        prerequisite = { focus = FRA_bk_federation_of_soviet_republics }
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        completion_reward = {
+            custom_effect_tooltip = FRA_bk_caribbean_question_tt
+            hidden_effect = {
+                if = {
+                    limit = { country_exists = CUB CUB = { has_government = communism NOT = { has_war_with = ROOT } } }
+                    CUB = { country_event = { id = FRA_bkc.8 days = 1 } }
+                }
+                else = { FRA_bkc_create_ATS = yes }
+            }
+        }
+    }
+
+    focus = {
+        id = FRA_bk_socialist_commonwealth
+        icon = GFX_FRA_bk_socialist_commonwealth
+        x = 24
+        y = 9
+        cost = 5.71    # 40 days
+        # AI order (Bukharinist centre): step 34
+        ai_will_do = {
+            factor = 100
+            modifier = { factor = 0 NOT = { has_completed_focus = FRA_bk_peaceful_coexistence } }
+        }
+        prerequisite = { focus = FRA_bk_peaceful_coexistence }
+        prerequisite = { focus = FRA_bk_socialist_humanism focus = FRA_bk_civil_war_amnesty }
+        prerequisite = { focus = FRA_bk_federation_of_soviet_republics focus = FRA_bk_colonial_development_plan }
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        completion_reward = {
+            add_to_variable = { FRA_sl_ppf = 0.1 }
+            FRA_bkc_refresh_legality = yes
+            custom_effect_tooltip = FRA_bk_socialist_commonwealth_tt
+        }
+    }
+
+
+    ############################################################
     #  CIVIL WAR BATTLE FOCUSES (left and right path)
     #  Shown only while the civil war is going on. "The Time is
     #  Now!" (1 day) gives +25% division speed; the three below it
@@ -3715,6 +4184,7 @@ focus_tree = {
     #  All their spirits are removed when the civil war ends
     #  (common/on_actions/FRA_civil_war_on_actions.txt).
     ############################################################
+
     focus = {
         id = FRA_left_cw_time_is_now
         icon = GFX_FRA_left_cw_time_is_now

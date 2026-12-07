@@ -882,3 +882,653 @@ FRA_moscow_category = {
         }
     }
 }
+
+############################################################
+#  BUKHARINIST CENTRE BRANCH - decisions
+############################################################
+
+# Relations with Moscow: rescues, evacuation, Heirs of October
+FRA_moscow_category = {
+
+    FRA_bkc_rescue_bukharin_decision = {
+        icon = generic_civil_support
+        cost = 25
+        fire_only_once = yes
+        visible = {
+            has_completed_focus = FRA_bk_open_the_borders
+            NOT = { has_country_flag = FRA_rescued_bukharin }
+        }
+        available = {
+            country_exists = SOV
+            NOT = { has_war_with = SOV }
+            SOV = {
+                has_character = SOV_nikolay_bukharin
+                SOV_nikolay_bukharin = {
+                    NOT = { has_character_flag = SOV_character_purged_flag }
+                    is_country_leader = no
+                }
+            }
+        }
+        complete_effect = {
+            custom_effect_tooltip = FRA_bkc_rescue_bukharin_tt
+            hidden_effect = { FRA_bkc_rescue_bukharin = yes }
+        }
+        ai_will_do = { factor = 50 }
+    }
+
+    FRA_bkc_rescue_rykov_decision = {
+        icon = generic_civil_support
+        cost = 25
+        fire_only_once = yes
+        visible = {
+            has_completed_focus = FRA_bk_open_the_borders
+            NOT = { has_country_flag = FRA_rescued_rykov }
+        }
+        available = {
+            country_exists = SOV
+            NOT = { has_war_with = SOV }
+            SOV = {
+                has_character = SOV_aleksey_rykov
+                SOV_aleksey_rykov = {
+                    NOT = { has_character_flag = SOV_character_purged_flag }
+                    is_country_leader = no
+                }
+            }
+        }
+        complete_effect = {
+            custom_effect_tooltip = FRA_bkc_rescue_rykov_tt
+            hidden_effect = { FRA_bkc_rescue_rykov = yes }
+        }
+        ai_will_do = { factor = 50 }
+    }
+
+    FRA_bkc_rescue_tomsky_decision = {
+        icon = generic_civil_support
+        cost = 25
+        fire_only_once = yes
+        visible = {
+            has_completed_focus = FRA_bk_open_the_borders
+            NOT = { has_country_flag = FRA_rescued_tomsky }
+        }
+        available = {
+            country_exists = SOV
+            NOT = { has_war_with = SOV }
+            SOV = {
+                has_character = SOV_mikhail_tomsky
+                SOV_mikhail_tomsky = {
+                    NOT = { has_character_flag = SOV_character_purged_flag }
+                    is_country_leader = no
+                }
+            }
+        }
+        complete_effect = {
+            custom_effect_tooltip = FRA_bkc_rescue_tomsky_tt
+            hidden_effect = { FRA_bkc_rescue_tomsky = yes }
+        }
+        ai_will_do = { factor = 50 }
+    }
+
+    FRA_bkc_rescue_sokolnikov_decision = {
+        icon = generic_civil_support
+        cost = 25
+        fire_only_once = yes
+        visible = {
+            has_completed_focus = FRA_bk_open_the_borders
+            NOT = { has_country_flag = FRA_rescued_sokolnikov }
+        }
+        available = {
+            country_exists = SOV
+            NOT = { has_war_with = SOV }
+            SOV = {
+                has_character = SOV_grigory_sokolnikov
+                SOV_grigory_sokolnikov = {
+                    NOT = { has_character_flag = SOV_character_purged_flag }
+                    is_country_leader = no
+                }
+            }
+        }
+        complete_effect = {
+            custom_effect_tooltip = FRA_bkc_rescue_sokolnikov_tt
+            hidden_effect = { FRA_bkc_rescue_sokolnikov = yes }
+        }
+        ai_will_do = { factor = 50 }
+    }
+
+    FRA_bkc_rescue_ryutin_decision = {
+        icon = generic_civil_support
+        cost = 25
+        fire_only_once = yes
+        visible = {
+            has_completed_focus = FRA_bk_open_the_borders
+            NOT = { has_country_flag = FRA_rescued_ryutin }
+        }
+        available = {
+            country_exists = SOV
+            NOT = { has_war_with = SOV }
+            SOV = {
+                has_character = SOV_martemyan_ryutin
+                SOV_martemyan_ryutin = {
+                    NOT = { has_character_flag = SOV_character_purged_flag }
+                    is_country_leader = no
+                }
+            }
+        }
+        complete_effect = {
+            custom_effect_tooltip = FRA_bkc_rescue_ryutin_tt
+            hidden_effect = { FRA_bkc_rescue_ryutin = yes }
+        }
+        ai_will_do = { factor = 50 }
+    }
+
+    # The Right is losing its civil war: bring its people to France
+    FRA_bkc_evacuate_the_right = {
+        icon = generic_civil_support
+        cost = 25
+        fire_only_once = yes
+        visible = {
+            has_completed_focus = FRA_bk_convene_the_commune
+            country_exists = SOV
+            SOV = { has_cosmetic_tag = SOV_right_opposition }
+            has_global_flag = SOV_soviet_civil_war
+        }
+        available = {
+            SOV = { surrender_progress > 0.3 }
+        }
+        complete_effect = {
+            custom_effect_tooltip = FRA_bkc_evacuate_the_right_tt
+            hidden_effect = { FRA_bkc_evacuate_the_right = yes }
+        }
+        ai_will_do = { factor = 100 }
+    }
+
+    # Heirs of October: stir up the communist underground in Russia
+    FRA_bkc_support_russian_underground = {
+        icon = generic_political_rally
+        cost = 50
+        days_re_enable = 180
+        visible = { has_completed_focus = FRA_bk_heirs_of_october }
+        available = {
+            country_exists = SOV
+            SOV = { NOT = { has_government = communism } }
+        }
+        complete_effect = {
+            SOV = { add_popularity = { ideology = communism popularity = 0.03 } }
+        }
+        ai_will_do = { factor = 10 }
+    }
+
+    # Heirs of October: reinstate the Soviet Union under the Right
+    FRA_bkc_reinstate_the_ussr = {
+        icon = generic_form_nation
+        cost = 50
+        fire_only_once = yes
+        visible = { has_completed_focus = FRA_bk_heirs_of_october }
+        available = {
+            OR = {
+                AND = {
+                    country_exists = SOV
+                    SOV = { is_subject_of = ROOT }
+                }
+                AND = {
+                    NOT = { country_exists = SOV }
+                    controls_state = 219
+                }
+            }
+        }
+        complete_effect = {
+            custom_effect_tooltip = FRA_bkc_reinstate_the_ussr_tt
+            hidden_effect = { FRA_bkc_restore_ussr = yes }
+        }
+        ai_will_do = { factor = 100 }
+    }
+}
+
+# The Socialist Commonwealth
+FRA_commonwealth_category = {
+
+    # Free non-aggression pacts, communist countries only
+    FRA_bkc_offer_nap = {
+        icon = generic_foreign_policy
+        cost = 0
+        days_re_enable = 90
+        visible = { has_completed_focus = FRA_bk_peaceful_coexistence }
+        target_trigger = {
+            FROM = {
+                NOT = { tag = ROOT }
+                has_government = communism
+                NOT = { has_war_with = ROOT }
+                NOT = { is_subject_of = ROOT }
+                NOT = { has_non_aggression_pact_with = ROOT }
+            }
+        }
+        complete_effect = {
+            FROM = { country_event = { id = FRA_bkc.7 days = 1 } }
+        }
+        ai_will_do = { factor = 5 }
+    }
+
+    # Small help for communist parties in Europe (kept small for multiplayer)
+    FRA_bkc_fund_fraternal_parties = {
+        icon = generic_political_rally
+        cost = 25
+        days_re_enable = 120
+        visible = { has_completed_focus = FRA_bk_commune_at_peace }
+        target_trigger = {
+            FROM = {
+                NOT = { tag = ROOT }
+                capital_scope = { is_on_continent = europe }
+                NOT = { has_government = communism }
+                NOT = { has_war_with = ROOT }
+                NOT = { has_country_flag = FRA_bkc_delegation_recent }
+            }
+        }
+        complete_effect = {
+            FROM = {
+                set_country_flag = { flag = FRA_bkc_delegation_recent days = 365 value = 1 }
+                country_event = { id = FRA_bkc.6 days = 1 }
+            }
+        }
+        ai_will_do = { factor = 3 }
+    }
+
+    FRA_bkc_socialist_trade_bloc_decision = {
+        icon = generic_foreign_policy
+        cost = 75
+        fire_only_once = yes
+        visible = { has_completed_focus = FRA_bk_federation_of_soviet_republics }
+        available = {
+            any_subject_country = {
+                OR = { tag = NAS tag = WAS tag = EAS tag = ICS tag = IOS tag = LVS tag = ATS }
+            }
+        }
+        complete_effect = {
+            add_ideas = FRA_bkc_socialist_trade_bloc
+            every_subject_country = {
+                limit = { OR = { tag = NAS tag = WAS tag = EAS tag = ICS tag = IOS tag = LVS tag = ATS } }
+                add_opinion_modifier = { target = ROOT modifier = FRA_bkc_trade_partner }
+                ROOT = { add_opinion_modifier = { target = PREV modifier = FRA_bkc_trade_partner } }
+            }
+            if = {
+                limit = { FRA_sov_right_rules = yes }
+                SOV = { add_opinion_modifier = { target = ROOT modifier = FRA_bkc_trade_partner } }
+                add_opinion_modifier = { target = SOV modifier = FRA_bkc_trade_partner }
+            }
+        }
+        ai_will_do = { factor = 20 }
+    }
+
+    FRA_bkc_grand_exposition = {
+        icon = generic_political_rally
+        cost = 100
+        fire_only_once = yes
+        visible = { has_completed_focus = FRA_bk_socialist_commonwealth }
+        complete_effect = {
+            add_timed_idea = { idea = FRA_bkc_grand_exposition days = 365 }
+        }
+        ai_will_do = { factor = 20 }
+    }
+}
+
+# The empire
+FRA_overseas_category = {
+
+    FRA_bkc_proclaim_WAS = {
+        icon = generic_form_nation
+        cost = 25
+        fire_only_once = yes
+        visible = {
+            has_completed_focus = FRA_bk_federation_of_soviet_republics
+            NOT = { country_exists = WAS }
+        }
+        available = {
+            any_owned_state = { OR = { is_core_of = SEN is_core_of = MLI is_core_of = MRT is_core_of = VOL is_core_of = IVO is_core_of = GNA is_core_of = NGR is_core_of = DAH is_core_of = TOG } }
+        }
+        complete_effect = {
+            custom_effect_tooltip = FRA_bkc_proclaim_WAS_tt
+            hidden_effect = { FRA_bkc_create_WAS = yes }
+        }
+        ai_will_do = { factor = 10 }
+    }
+
+    FRA_bkc_proclaim_EAS = {
+        icon = generic_form_nation
+        cost = 25
+        fire_only_once = yes
+        visible = {
+            has_completed_focus = FRA_bk_federation_of_soviet_republics
+            NOT = { country_exists = EAS }
+        }
+        available = {
+            any_owned_state = { OR = { is_core_of = GAB is_core_of = RCG is_core_of = CMR is_core_of = CHA is_core_of = CAR } }
+        }
+        complete_effect = {
+            custom_effect_tooltip = FRA_bkc_proclaim_EAS_tt
+            hidden_effect = { FRA_bkc_create_EAS = yes }
+        }
+        ai_will_do = { factor = 10 }
+    }
+
+    FRA_bkc_proclaim_ICS = {
+        icon = generic_form_nation
+        cost = 25
+        fire_only_once = yes
+        visible = {
+            has_completed_focus = FRA_bk_federation_of_soviet_republics
+            NOT = { country_exists = ICS }
+        }
+        available = {
+            any_owned_state = { OR = { is_core_of = VIN is_core_of = CAM is_core_of = LAO is_core_of = CHM state = 728 } }
+        }
+        complete_effect = {
+            custom_effect_tooltip = FRA_bkc_proclaim_ICS_tt
+            hidden_effect = { FRA_bkc_create_ICS = yes }
+        }
+        ai_will_do = { factor = 10 }
+    }
+
+    FRA_bkc_proclaim_IOS = {
+        icon = generic_form_nation
+        cost = 25
+        fire_only_once = yes
+        visible = {
+            has_completed_focus = FRA_bk_federation_of_soviet_republics
+            NOT = { country_exists = IOS }
+        }
+        available = {
+            any_owned_state = { OR = { is_core_of = MAD is_core_of = DJI state = 268 } }
+        }
+        complete_effect = {
+            custom_effect_tooltip = FRA_bkc_proclaim_IOS_tt
+            hidden_effect = { FRA_bkc_create_IOS = yes }
+        }
+        ai_will_do = { factor = 10 }
+    }
+
+    FRA_bkc_proclaim_LVS = {
+        icon = generic_form_nation
+        cost = 25
+        fire_only_once = yes
+        visible = {
+            has_completed_focus = FRA_bk_federation_of_soviet_republics
+            NOT = { country_exists = LVS }
+        }
+        available = {
+            OR = {
+                any_owned_state = { OR = { is_core_of = SYR is_core_of = LEB } }
+                AND = { country_exists = SYR SYR = { is_subject_of = ROOT } }
+                AND = { country_exists = LEB LEB = { is_subject_of = ROOT } }
+            }
+        }
+        complete_effect = {
+            custom_effect_tooltip = FRA_bkc_proclaim_LVS_tt
+            hidden_effect = { FRA_bkc_create_LVS = yes }
+        }
+        ai_will_do = { factor = 10 }
+    }
+
+    # North Africa reaches for Libya and Egypt
+    FRA_bkc_nas_claim_libya = {
+        icon = generic_territorial_claim
+        cost = 50
+        fire_only_once = yes
+        visible = {
+            has_completed_focus = FRA_bk_north_african_sss
+            country_exists = NAS
+            NAS = { is_subject_of = ROOT }
+        }
+        available = {
+            661 = { NOT = { is_owned_by = NAS } NOT = { is_owned_by = ROOT } }
+            NOT = { 661 = { owner = { is_subject_of = ROOT } } }
+        }
+        complete_effect = {
+            custom_effect_tooltip = FRA_bkc_nas_claim_libya_tt
+            set_country_flag = FRA_bkc_claimed_libya
+            hidden_effect = {
+                every_state = {
+                    limit = { is_core_of = LBA }
+                    add_claim_by = NAS
+                }
+                661 = { owner = { save_event_target_as = FRA_libya_owner } }
+                NAS = { create_wargoal = { type = take_state_focus target = event_target:FRA_libya_owner generator = { 448 449 661 663 } } }
+            }
+        }
+        ai_will_do = { factor = 5 }
+    }
+
+    FRA_bkc_nas_claim_egypt = {
+        icon = generic_territorial_claim
+        cost = 50
+        fire_only_once = yes
+        visible = {
+            has_completed_focus = FRA_bk_north_african_sss
+            has_country_flag = FRA_bkc_claimed_libya
+            country_exists = NAS
+            NAS = { is_subject_of = ROOT }
+        }
+        available = {
+            446 = { NOT = { is_owned_by = NAS } NOT = { is_owned_by = ROOT } }
+            NOT = { 446 = { owner = { is_subject_of = ROOT } } }
+        }
+        complete_effect = {
+            custom_effect_tooltip = FRA_bkc_nas_claim_egypt_tt
+            hidden_effect = {
+                every_state = {
+                    limit = { is_core_of = EGY }
+                    add_claim_by = NAS
+                }
+                446 = { owner = { save_event_target_as = FRA_egypt_owner } }
+                NAS = { create_wargoal = { type = take_state_focus target = event_target:FRA_egypt_owner generator = { 446 447 453 457 552 907 } } }
+            }
+        }
+        ai_will_do = { factor = 5 }
+    }
+
+    FRA_bkc_nas_hand_over = {
+        icon = generic_form_nation
+        cost = 0
+        days_re_enable = 30
+        visible = {
+            has_completed_focus = FRA_bk_north_african_sss
+            country_exists = NAS
+            NAS = { is_subject_of = ROOT }
+        }
+        available = {
+            any_owned_state = {
+                OR = { is_core_of = ALG is_core_of = TUN is_core_of = MOR is_core_of = LBA is_core_of = EGY is_core_of = NAS }
+                NOT = { is_core_of = ROOT }
+            }
+        }
+        complete_effect = {
+            custom_effect_tooltip = FRA_bkc_nas_hand_over_tt
+            hidden_effect = { FRA_bkc_nas_hand_over = yes }
+        }
+        ai_will_do = { factor = 10 }
+    }
+
+    # Only North Africa can be reintegrated with cores
+    FRA_bkc_reintegrate_nas = {
+        icon = generic_form_nation
+        cost = 100
+        fire_only_once = yes
+        visible = {
+            has_completed_focus = FRA_bk_north_african_sss
+            country_exists = NAS
+        }
+        available = {
+            has_completed_focus = FRA_bk_socialist_commonwealth
+            NAS = { is_subject_of = ROOT }
+            NOT = { has_war_with = NAS }
+        }
+        complete_effect = {
+            custom_effect_tooltip = FRA_bkc_reintegrate_nas_tt
+            hidden_effect = {
+                NAS = { every_owned_state = { add_core_of = ROOT } }
+                annex_country = { target = NAS transfer_troops = yes }
+            }
+        }
+        ai_will_do = { factor = 0 }
+    }
+
+    FRA_bkc_develop_resources = {
+        icon = generic_industry
+        cost = 50
+        state_target = yes
+        on_map_mode = map_and_decisions_view
+        days_re_enable = 180
+        days_remove = 90
+        visible = { has_completed_focus = FRA_bk_colonial_development_plan }
+        target_trigger = {
+            FROM = {
+                is_owned_by = ROOT
+                is_controlled_by = ROOT
+                NOT = { is_on_continent = europe }
+            }
+        }
+        modifier = { civilian_factory_use = 2 }
+        complete_effect = {
+            custom_effect_tooltip = FRA_bkc_develop_resources_tt
+        }
+        remove_effect = {
+            FROM = {
+            add_dynamic_modifier = { modifier = FRA_bkc_colonial_mines }
+            }
+        }
+        ai_will_do = { factor = 5 }
+    }
+
+    FRA_bkc_develop_infrastructure = {
+        icon = generic_construction
+        cost = 50
+        state_target = yes
+        on_map_mode = map_and_decisions_view
+        days_re_enable = 180
+        days_remove = 90
+        visible = { has_completed_focus = FRA_bk_colonial_development_plan }
+        target_trigger = {
+            FROM = {
+                is_owned_by = ROOT
+                is_controlled_by = ROOT
+                NOT = { is_on_continent = europe }
+            }
+        }
+        modifier = { civilian_factory_use = 2 }
+        complete_effect = {
+            custom_effect_tooltip = FRA_bkc_develop_infrastructure_tt
+        }
+        remove_effect = {
+            FROM = {
+            add_building_construction = { type = infrastructure level = 2 instant_build = yes }
+            }
+        }
+        ai_will_do = { factor = 5 }
+    }
+
+    FRA_bkc_develop_industry = {
+        icon = generic_factory
+        cost = 50
+        state_target = yes
+        on_map_mode = map_and_decisions_view
+        days_re_enable = 180
+        days_remove = 90
+        visible = { has_completed_focus = FRA_bk_colonial_development_plan }
+        target_trigger = {
+            FROM = {
+                is_owned_by = ROOT
+                is_controlled_by = ROOT
+                NOT = { is_on_continent = europe }
+                free_building_slots = { building = industrial_complex size > 0 include_locked = yes }
+            }
+        }
+        modifier = { civilian_factory_use = 2 }
+        complete_effect = {
+            custom_effect_tooltip = FRA_bkc_develop_industry_tt
+        }
+        remove_effect = {
+            FROM = {
+            add_extra_state_shared_building_slots = 1
+            add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+            }
+        }
+        ai_will_do = { factor = 5 }
+    }
+
+    FRA_bkc_develop_ports = {
+        icon = generic_naval
+        cost = 50
+        state_target = yes
+        on_map_mode = map_and_decisions_view
+        days_re_enable = 180
+        days_remove = 90
+        visible = { has_completed_focus = FRA_bk_colonial_development_plan }
+        target_trigger = {
+            FROM = {
+                is_owned_by = ROOT
+                is_controlled_by = ROOT
+                NOT = { is_on_continent = europe }
+                is_coastal = yes
+                any_province_building_level = {
+                    province = { all_provinces = yes limit_to_naval_base = yes }
+                    building = naval_base
+                    level > 0
+                }
+            }
+        }
+        modifier = { civilian_factory_use = 2 }
+        complete_effect = {
+            custom_effect_tooltip = FRA_bkc_develop_ports_tt
+        }
+        remove_effect = {
+            FROM = {
+            add_building_construction = { type = air_base level = 2 instant_build = yes }
+            add_building_construction = { type = naval_base level = 2 province = { all_provinces = yes limit_to_naval_base = yes } instant_build = yes }
+            }
+        }
+        ai_will_do = { factor = 5 }
+    }
+}
+
+# The Supreme Soviet: a rescued Russian as Chairman
+FRA_supreme_soviet_category = {
+
+    FRA_bkc_elect_bukharin_chairman = {
+        icon = generic_political_discourse
+        cost = 100
+        fire_only_once = yes
+        visible = {
+            has_completed_focus = FRA_bk_the_supreme_soviet
+            has_country_flag = FRA_rescued_bukharin
+        }
+        available = {
+            has_government = communism
+            has_character = FRA_bk_exile_bukharin
+            NOT = { has_country_flag = FRA_russian_chairman }
+        }
+        complete_effect = {
+            add_stability = -0.10
+            set_country_flag = FRA_russian_chairman
+            promote_character = FRA_bk_exile_bukharin
+        }
+        ai_will_do = { factor = 0 }
+    }
+
+    FRA_bkc_elect_rykov_chairman = {
+        icon = generic_political_discourse
+        cost = 100
+        fire_only_once = yes
+        visible = {
+            has_completed_focus = FRA_bk_the_supreme_soviet
+            has_country_flag = FRA_rescued_rykov
+        }
+        available = {
+            has_government = communism
+            has_character = FRA_bk_exile_rykov
+            NOT = { has_country_flag = FRA_russian_chairman }
+        }
+        complete_effect = {
+            add_stability = -0.10
+            set_country_flag = FRA_russian_chairman
+            promote_character = FRA_bk_exile_rykov
+        }
+        ai_will_do = { factor = 0 }
+    }
+}

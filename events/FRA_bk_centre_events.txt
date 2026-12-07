@@ -1,0 +1,238 @@
+############################################################
+#  BUKHARINIST CENTRE BRANCH - events
+#  File: events/FRA_bk_centre_events.txt
+#  FRA_bkc.1   France: drafting the Constitution
+#  FRA_bkc.2   France: the Moscow Question (briefing)
+#  FRA_bkc.3   France: a visitor from Moscow (Bukharin in Paris)
+#  FRA_bkc.4   Soviet Union: France shelters a Soviet dissident
+#  FRA_bkc.5   France: Moscow demands extradition
+#  FRA_bkc.6   Target country: a French fraternal delegation
+#  FRA_bkc.7   Target country: France offers non-aggression
+#  FRA_bkc.8   Cuba: France offers its Caribbean holdings
+#  FRA_bkc.10  France: the CGT reunification congress
+############################################################
+
+add_namespace = FRA_bkc
+
+# Drafting the Constitution
+country_event = {
+    id = FRA_bkc.1
+    title = FRA_bkc.1.t
+    desc = FRA_bkc.1.desc
+    picture = GFX_report_event_generic_parliament
+    is_triggered_only = yes
+
+    # A broad commission with the Socialists and Radicals
+    option = {
+        name = FRA_bkc.1.a
+        add_stability = 0.05
+        ai_chance = {
+            base = 50
+            modifier = { factor = 0.1 has_completed_focus = FRA_bk_the_supreme_soviet }
+        }
+    }
+    # A Party text: the Hardline Party Stance
+    option = {
+        name = FRA_bkc.1.b
+        add_political_power = 100
+        if = {
+            limit = { has_completed_focus = FRA_bk_the_supreme_soviet }
+            custom_effect_tooltip = FRA_bkc.1.b_tt
+            add_political_power = 50
+            add_to_variable = { FRA_sl_drift = 0.05 }
+            FRA_bkc_refresh_legality = yes
+        }
+        ai_chance = {
+            base = 50
+            modifier = { factor = 10 has_completed_focus = FRA_bk_the_supreme_soviet }
+        }
+    }
+}
+
+# The Moscow Question (briefing)
+country_event = {
+    id = FRA_bkc.2
+    title = FRA_bkc.2.t
+    desc = {
+        text = FRA_bkc.2.desc_right
+        trigger = { has_country_flag = FRA_moscow_outcome_right }
+    }
+    desc = {
+        text = FRA_bkc.2.desc_asylum
+        trigger = { has_country_flag = FRA_moscow_outcome_asylum }
+    }
+    desc = {
+        text = FRA_bkc.2.desc_heirs
+        trigger = { has_country_flag = FRA_moscow_outcome_heirs }
+    }
+    picture = GFX_report_event_generic_read_write
+    is_triggered_only = yes
+    option = { name = FRA_bkc.2.a }
+}
+
+# A Visitor from Moscow
+country_event = {
+    id = FRA_bkc.3
+    title = FRA_bkc.3.t
+    desc = FRA_bkc.3.desc
+    picture = GFX_report_event_generic_sign_treaty2
+    is_triggered_only = yes
+    trigger = { FRA_bkc_visitor_possible = yes }
+
+    # Offer him asylum
+    option = {
+        name = FRA_bkc.3.a
+        custom_effect_tooltip = FRA_bkc.3.a_tt
+        hidden_effect = { FRA_bkc_rescue_bukharin = yes }
+        ai_chance = { base = 50 }
+    }
+    # A polite reception
+    option = {
+        name = FRA_bkc.3.b
+        SOV = { add_opinion_modifier = { target = ROOT modifier = FRA_bkc_cordial } }
+        add_opinion_modifier = { target = SOV modifier = FRA_bkc_cordial }
+        ai_chance = { base = 50 }
+    }
+}
+
+# Moscow Responds (to the Soviet Union, FROM = France)
+country_event = {
+    id = FRA_bkc.4
+    title = FRA_bkc.4.t
+    desc = FRA_bkc.4.desc
+    picture = GFX_report_event_generic_read_write
+    is_triggered_only = yes
+
+    option = {
+        name = FRA_bkc.4.a
+        add_opinion_modifier = { target = FROM modifier = FRA_bkc_protest }
+        FROM = { add_opinion_modifier = { target = ROOT modifier = FRA_bkc_protest } }
+        ai_chance = { base = 50 }
+    }
+    option = {
+        name = FRA_bkc.4.b
+        FROM = { country_event = { id = FRA_bkc.5 days = 2 } }
+        ai_chance = { base = 30 }
+    }
+    option = {
+        name = FRA_bkc.4.c
+        ai_chance = { base = 20 }
+    }
+}
+
+# Moscow demands extradition (to France, FROM = Soviet Union)
+country_event = {
+    id = FRA_bkc.5
+    title = FRA_bkc.5.t
+    desc = FRA_bkc.5.desc
+    picture = GFX_report_event_generic_read_write
+    is_triggered_only = yes
+
+    option = {
+        name = FRA_bkc.5.a
+        FROM = { add_opinion_modifier = { target = ROOT modifier = FRA_bkc_extradition_refused } }
+        add_war_support = 0.02
+        ai_chance = { base = 70 }
+    }
+    option = {
+        name = FRA_bkc.5.b
+        add_political_power = -50
+        ai_chance = { base = 30 }
+    }
+}
+
+# A French fraternal delegation (to the target, FROM = France)
+country_event = {
+    id = FRA_bkc.6
+    title = FRA_bkc.6.t
+    desc = FRA_bkc.6.desc
+    picture = GFX_report_event_generic_rally
+    is_triggered_only = yes
+
+    option = {
+        name = FRA_bkc.6.a
+        add_popularity = { ideology = communism popularity = 0.02 }
+        add_opinion_modifier = { target = FROM modifier = FRA_bkc_fraternal_delegation }
+        ai_chance = {
+            base = 40
+            modifier = { factor = 3 has_government = communism }
+            modifier = { factor = 0.2 has_government = fascism }
+        }
+    }
+    option = {
+        name = FRA_bkc.6.b
+        FROM = { add_opinion_modifier = { target = ROOT modifier = FRA_bkc_expelled_delegation } }
+        ai_chance = { base = 60 }
+    }
+}
+
+# France offers non-aggression (to a communist country, FROM = France)
+country_event = {
+    id = FRA_bkc.7
+    title = FRA_bkc.7.t
+    desc = FRA_bkc.7.desc
+    picture = GFX_report_event_generic_sign_treaty1
+    is_triggered_only = yes
+
+    option = {
+        name = FRA_bkc.7.a
+        diplomatic_relation = { country = FROM relation = non_aggression_pact active = yes }
+        ai_chance = { base = 80 }
+    }
+    option = {
+        name = FRA_bkc.7.b
+        ai_chance = { base = 20 }
+    }
+}
+
+# France offers its Caribbean holdings (to Cuba, FROM = France)
+country_event = {
+    id = FRA_bkc.8
+    title = FRA_bkc.8.t
+    desc = FRA_bkc.8.desc
+    picture = GFX_report_event_generic_sign_treaty2
+    is_triggered_only = yes
+
+    option = {
+        name = FRA_bkc.8.a
+        FROM = {
+            every_owned_state = {
+                limit = { OR = { is_core_of = GDL is_core_of = CAY state = 730 } }
+                add_core_of = ROOT
+                ROOT = { transfer_state = PREV }
+            }
+            if = {
+                limit = { is_faction_leader = yes ROOT = { is_in_faction = no } }
+                add_to_faction = ROOT
+            }
+        }
+        ai_chance = { base = 90 }
+    }
+    option = {
+        name = FRA_bkc.8.b
+        FROM = { FRA_bkc_create_ATS = yes }
+        ai_chance = { base = 10 }
+    }
+}
+
+# The CGT reunification congress
+country_event = {
+    id = FRA_bkc.10
+    title = FRA_bkc.10.t
+    desc = FRA_bkc.10.desc
+    picture = GFX_report_event_generic_communist_congress
+    is_triggered_only = yes
+
+    # Frachon and the former CGTU take the lead
+    option = {
+        name = FRA_bkc.10.a
+        add_political_power = 50
+        ai_chance = { base = 50 }
+    }
+    # Jouhaux keeps the chair: a united front
+    option = {
+        name = FRA_bkc.10.b
+        add_stability = 0.03
+        ai_chance = { base = 50 }
+    }
+}

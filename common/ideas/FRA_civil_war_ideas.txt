@@ -1512,4 +1512,50 @@ ideas = {
             }
         }
     }
+
+    country = {
+        # ---- Bukharinist centre branch ----
+        # Heirs of October: the communist centre moves to Paris
+        FRA_bkc_comintern_in_paris = {
+            picture = FRA_bkc_comintern_in_paris
+            allowed = { always = no }
+            removal_cost = -1
+            modifier = {
+                political_power_gain = 0.1
+                drift_defence_factor = 0.1
+                subversive_activites_upkeep = -0.1
+            }
+        }
+        # French-Soviet Cooperation (France and a Right Opposition USSR)
+        FRA_bkc_franco_soviet_fraternity = {
+            picture = FRA_bkc_franco_soviet_fraternity
+            allowed = { always = no }
+            allowed_civil_war = { always = yes }
+            removal_cost = -1
+            modifier = {
+                research_speed_factor = 0.05
+                industrial_capacity_factory = 0.05
+            }
+        }
+        # Decision: Socialist Trade Bloc
+        FRA_bkc_socialist_trade_bloc = {
+            picture = FRA_bkc_socialist_trade_bloc
+            allowed = { always = no }
+            removal_cost = -1
+            modifier = {
+                trade_opinion_factor = 0.25
+                stability_factor = 0.02
+            }
+        }
+        # Decision: Grand Exposition of Labour (one year)
+        FRA_bkc_grand_exposition = {
+            picture = FRA_bkc_grand_exposition
+            allowed = { always = no }
+            removal_cost = -1
+            modifier = {
+                research_speed_factor = 0.05
+                stability_factor = 0.05
+            }
+        }
+    }
 }

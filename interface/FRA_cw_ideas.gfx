@@ -383,4 +383,24 @@ spriteTypes = {
 		name = "GFX_idea_FRA_bk_swiss_gold"
 		texturefile = "gfx/interface/ideas/FRA_cw/FRA_bk_swiss_gold.png"
 	}
+	spriteType = {
+		name = "GFX_idea_FRA_bkc_socialist_legality"
+		texturefile = "gfx/interface/ideas/FRA_cw/FRA_bkc_socialist_legality.png"
+	}
+	spriteType = {
+		name = "GFX_idea_FRA_bkc_comintern_in_paris"
+		texturefile = "gfx/interface/ideas/FRA_cw/FRA_bkc_comintern_in_paris.png"
+	}
+	spriteType = {
+		name = "GFX_idea_FRA_bkc_franco_soviet_fraternity"
+		texturefile = "gfx/interface/ideas/FRA_cw/FRA_bkc_franco_soviet_fraternity.png"
+	}
+	spriteType = {
+		name = "GFX_idea_FRA_bkc_socialist_trade_bloc"
+		texturefile = "gfx/interface/ideas/FRA_cw/FRA_bkc_socialist_trade_bloc.png"
+	}
+	spriteType = {
+		name = "GFX_idea_FRA_bkc_grand_exposition"
+		texturefile = "gfx/interface/ideas/FRA_cw/FRA_bkc_grand_exposition.png"
+	}
 }

@@ -2077,3 +2077,38 @@ FRA_UESSS = {
 	color = rgb { 174 28 28 }
 	color_ui = rgb { 174 28 28 }
 }
+
+NAS = {
+	color = rgb { 176 30 30 }
+	color_ui = rgb { 176 30 30 }
+}
+
+WAS = {
+	color = rgb { 200 70 40 }
+	color_ui = rgb { 200 70 40 }
+}
+
+EAS = {
+	color = rgb { 150 50 70 }
+	color_ui = rgb { 150 50 70 }
+}
+
+ICS = {
+	color = rgb { 210 40 60 }
+	color_ui = rgb { 210 40 60 }
+}
+
+IOS = {
+	color = rgb { 180 70 100 }
+	color_ui = rgb { 180 70 100 }
+}
+
+LVS = {
+	color = rgb { 140 30 45 }
+	color_ui = rgb { 140 30 45 }
+}
+
+ATS = {
+	color = rgb { 220 80 80 }
+	color_ui = rgb { 220 80 80 }
+}
