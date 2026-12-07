@@ -1,0 +1,216 @@
+# VO-KAR music. Main menu: Battlefield 1942 theme.
+music = {
+	name = "maintheme"
+	file = "vokar_bf1942_theme.ogg"
+	volume = 0.65
+}
+
+# Radio songs
+music = {
+	name = "vokar_albinoni_adagio"
+	file = "vokar_albinoni_adagio.ogg"
+	volume = 0.65
+}
+music = {
+	name = "vokar_marcello_adagio"
+	file = "vokar_marcello_adagio.ogg"
+	volume = 0.65
+}
+music = {
+	name = "vokar_bach_badinerie"
+	file = "vokar_bach_badinerie.ogg"
+	volume = 0.65
+}
+music = {
+	name = "vokar_berlioz_rakoczi"
+	file = "vokar_berlioz_rakoczi.ogg"
+	volume = 0.65
+}
+music = {
+	name = "vokar_gluck_blessed_spirits"
+	file = "vokar_gluck_blessed_spirits.ogg"
+	volume = 0.65
+}
+music = {
+	name = "vokar_rodrigo_aranjuez"
+	file = "vokar_rodrigo_aranjuez.ogg"
+	volume = 0.65
+}
+music = {
+	name = "vokar_grieg_mountain_king"
+	file = "vokar_grieg_mountain_king.ogg"
+	volume = 0.65
+}
+music = {
+	name = "vokar_chabrier_espana"
+	file = "vokar_chabrier_espana.ogg"
+	volume = 0.65
+}
+music = {
+	name = "vokar_georgian_war_march"
+	file = "vokar_georgian_war_march.ogg"
+	volume = 0.65
+}
+music = {
+	name = "vokar_grieg_morning_mood"
+	file = "vokar_grieg_morning_mood.ogg"
+	volume = 0.65
+}
+music = {
+	name = "vokar_grieg_homecoming"
+	file = "vokar_grieg_homecoming.ogg"
+	volume = 0.65
+}
+music = {
+	name = "vokar_berlioz_faust_march"
+	file = "vokar_berlioz_faust_march.ogg"
+	volume = 0.65
+}
+music = {
+	name = "vokar_bach_suite_3"
+	file = "vokar_bach_suite_3.ogg"
+	volume = 0.65
+}
+music = {
+	name = "vokar_mussorgsky_baba_yaga"
+	file = "vokar_mussorgsky_baba_yaga.ogg"
+	volume = 0.65
+}
+music = {
+	name = "vokar_mussorgsky_great_gate"
+	file = "vokar_mussorgsky_great_gate.ogg"
+	volume = 0.65
+}
+music = {
+	name = "vokar_wagner_valkyries"
+	file = "vokar_wagner_valkyries.ogg"
+	volume = 0.65
+}
+
+# The old vanilla song names now point to VO-KAR songs, so no
+# vanilla file plays even if another station still lists them.
+music = {
+	name = "general_peace_1"
+	file = "vokar_albinoni_adagio.ogg"
+	volume = 0.65
+}
+music = {
+	name = "general_peace_2"
+	file = "vokar_marcello_adagio.ogg"
+	volume = 0.65
+}
+music = {
+	name = "general_peace_3"
+	file = "vokar_bach_badinerie.ogg"
+	volume = 0.65
+}
+music = {
+	name = "general_war_1"
+	file = "vokar_berlioz_rakoczi.ogg"
+	volume = 0.65
+}
+music = {
+	name = "general_war_2"
+	file = "vokar_gluck_blessed_spirits.ogg"
+	volume = 0.65
+}
+music = {
+	name = "allies_peace_1"
+	file = "vokar_rodrigo_aranjuez.ogg"
+	volume = 0.65
+}
+music = {
+	name = "allies_peace_2"
+	file = "vokar_grieg_mountain_king.ogg"
+	volume = 0.65
+}
+music = {
+	name = "allies_war_1"
+	file = "vokar_chabrier_espana.ogg"
+	volume = 0.65
+}
+music = {
+	name = "allies_war_2"
+	file = "vokar_georgian_war_march.ogg"
+	volume = 0.65
+}
+music = {
+	name = "axis_peace_1"
+	file = "vokar_grieg_morning_mood.ogg"
+	volume = 0.65
+}
+music = {
+	name = "axis_peace_2"
+	file = "vokar_grieg_homecoming.ogg"
+	volume = 0.65
+}
+music = {
+	name = "axis_war_1"
+	file = "vokar_berlioz_faust_march.ogg"
+	volume = 0.65
+}
+music = {
+	name = "axis_war_2"
+	file = "vokar_bach_suite_3.ogg"
+	volume = 0.65
+}
+music = {
+	name = "axis_war_3"
+	file = "vokar_mussorgsky_baba_yaga.ogg"
+	volume = 0.65
+}
+music = {
+	name = "axis_war_4"
+	file = "vokar_mussorgsky_great_gate.ogg"
+	volume = 0.65
+}
+music = {
+	name = "comintern_peace_1"
+	file = "vokar_wagner_valkyries.ogg"
+	volume = 0.65
+}
+music = {
+	name = "comintern_peace_2"
+	file = "vokar_albinoni_adagio.ogg"
+	volume = 0.65
+}
+music = {
+	name = "comintern_peace_3"
+	file = "vokar_marcello_adagio.ogg"
+	volume = 0.65
+}
+music = {
+	name = "comintern_war_1"
+	file = "vokar_bach_badinerie.ogg"
+	volume = 0.65
+}
+music = {
+	name = "comintern_war_2"
+	file = "vokar_berlioz_rakoczi.ogg"
+	volume = 0.65
+}
+music = {
+	name = "comintern_war_3"
+	file = "vokar_gluck_blessed_spirits.ogg"
+	volume = 0.65
+}
+music = {
+	name = "resistance_spanish"
+	file = "vokar_rodrigo_aranjuez.ogg"
+	volume = 0.65
+}
+music = {
+	name = "resistance_french"
+	file = "vokar_grieg_mountain_king.ogg"
+	volume = 0.65
+}
+music = {
+	name = "resistance_fascist"
+	file = "vokar_chabrier_espana.ogg"
+	volume = 0.65
+}
+music = {
+	name = "resistance_spying"
+	file = "vokar_georgian_war_march.ogg"
+	volume = 0.65
+}
