@@ -1,0 +1,11 @@
+spriteTypes = {
+
+
+
+
+	SpriteType = {
+		name = "GFX_FRA_Political_Violence"
+		texturefile = "gfx/interface/goals/FRA/FRA_Political_Violence.dds"
+	}
+	
+}
