@@ -506,6 +506,8 @@ FRA_iberia_category = {
         visible = {
             has_global_flag = FRA_iberian_state_exists
             NOT = { 118 = { is_owned_by = event_target:FRA_iberian_state } }
+            NOT = { has_country_flag = FRA_western_union_formed }
+            NOT = { has_country_flag = FRA_european_union_formed }
         }
         available = {
             118 = {
@@ -651,6 +653,28 @@ FRA_europe_category = {
             hidden_effect = { FRA_form_western_union = yes }
         }
         ai_will_do = { factor = 10 }
+    }
+
+    # After either union: demand Gibraltar for the union itself
+    FRA_union_demand_gibraltar = {
+        icon = generic_territorial_claim
+        cost = 50
+        days_re_enable = 180
+        visible = {
+            OR = {
+                has_country_flag = FRA_western_union_formed
+                has_country_flag = FRA_european_union_formed
+            }
+            NOT = { 118 = { is_owned_by = ROOT } }
+        }
+        available = {
+            NOT = { 118 = { owner = { is_subject_of = ROOT } } }
+            NOT = { 118 = { owner = { has_war_with = ROOT } } }
+        }
+        complete_effect = {
+            118 = { owner = { country_event = { id = FRA_europe.2 } } }
+        }
+        ai_will_do = { factor = 5 }
     }
 
     FRA_form_european_union_decision = {

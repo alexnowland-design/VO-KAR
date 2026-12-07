@@ -4,27 +4,10 @@
 ############################################################
 
 # A state is "ours" if France or one of its puppets owns it
-# Every mainland Spanish and Portuguese core state
+# Every mainland Spanish and Portuguese core state (Gibraltar, state 118, is never required)
 FRA_owns_or_puppets_iberia = {
     custom_trigger_tooltip = {
         tooltip = FRA_owns_or_puppets_iberia_tt
-        all_state = {
-            OR = {
-                NOT = { is_on_continent = europe }
-                NOT = { OR = { is_core_of = SPR is_core_of = POR } }
-                is_owned_by = ROOT
-                owner = { is_subject_of = ROOT }
-            }
-        }
-    }
-}
-
-
-# Same as above, but Gibraltar (state 118) is never required
-# (used by the focus "Union of European Soviet Socialist States")
-FRA_owns_or_puppets_iberia_no_gibraltar = {
-    custom_trigger_tooltip = {
-        tooltip = FRA_owns_or_puppets_iberia_no_gibraltar_tt
         all_state = {
             OR = {
                 state = 118

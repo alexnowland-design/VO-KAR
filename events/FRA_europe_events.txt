@@ -2,6 +2,8 @@
 #  BUKHARINIST EUROPE - events
 #  File: events/FRA_europe_events.txt
 #  FRA_europe.1  France: annex the Iberian puppet or not
+#  FRA_europe.2  Owner of Gibraltar: the Union demands it (FROM = France)
+#  FRA_europe.3  France: the demand was refused -> war goal
 #  FRA_levant.1  Syria / Lebanon: France demands it back
 #  FRA_levant.2  France: the demand was accepted
 #  FRA_levant.3  France: the demand was refused -> war goal
@@ -31,6 +33,48 @@ country_event = {
     option = {
         name = FRA_europe.1.b
         ai_chance = { factor = 50 }
+    }
+}
+
+
+# FROM = France (after forming a union). ROOT = owner of Gibraltar.
+country_event = {
+    id = FRA_europe.2
+    title = FRA_europe.2.t
+    desc = FRA_europe.2.d
+    picture = GFX_report_event_generic_sign_treaty2
+    is_triggered_only = yes
+
+    # Hand it over
+    option = {
+        name = FRA_europe.2.a
+        ai_chance = {
+            base = 20
+            modifier = { factor = 0 has_war = yes NOT = { has_war_with = FROM } }
+            modifier = { factor = 3 FROM = { strength_ratio = { tag = ROOT ratio > 2 } } }
+        }
+        FROM = { transfer_state = 118 }
+    }
+    # Refuse: the Union gets a war goal on us
+    option = {
+        name = FRA_europe.2.b
+        ai_chance = { base = 80 }
+        FROM = {
+            create_wargoal = { type = take_state_focus target = ROOT generator = { 118 } }
+            country_event = { id = FRA_europe.3 }
+        }
+    }
+}
+
+country_event = {
+    id = FRA_europe.3
+    title = FRA_europe.3.t
+    desc = FRA_europe.3.d
+    picture = GFX_report_event_generic_sign_treaty2
+    is_triggered_only = yes
+
+    option = {
+        name = FRA_europe.3.a
     }
 }
 

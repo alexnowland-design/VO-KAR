@@ -3691,7 +3691,7 @@ focus_tree = {
 
         # Iberia owned or puppeted, and the Benelux owned
         available = {
-            FRA_owns_or_puppets_iberia_no_gibraltar = yes
+            FRA_owns_or_puppets_iberia = yes
             FRA_owns_benelux = yes
         }
 
