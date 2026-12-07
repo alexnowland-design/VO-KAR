@@ -87,46 +87,51 @@ FRA_military_acceleration_refresh = {
 
 # ==========================================================
 #  "Enrichissez-vous !"
-#  France gets the spirit. If the Soviet Union took the Right
-#  Opposition path (vanilla focus SOV_the_right_opposition),
-#  both countries get the stronger version with +10% civilian
-#  factory construction speed.
+#  France gets the spirit. If the Right Opposition rules in
+#  Moscow (FRA_sov_right_rules), both countries get the
+#  stronger version with +10% civilian factory construction.
+#  If not yet, the offer waits as a free decision
+#  (FRA_moscow_propose_enrichissez).
 # ==========================================================
 FRA_nep_enrichissez_vous_effect = {
-    if = {
-        limit = {
-            country_exists = SOV
-            SOV = { has_completed_focus = SOV_the_right_opposition }
-        }
-        add_ideas = FRA_enrichissez_vous_2
-        SOV = {
-            if = {
-                limit = { NOT = { has_idea = FRA_enrichissez_vous_2 } }
-                add_ideas = FRA_enrichissez_vous_2
+    custom_effect_tooltip = FRA_nep_enrichissez_vous_sov_tt
+    hidden_effect = {
+        if = {
+            limit = { FRA_sov_right_rules = yes }
+            add_ideas = FRA_enrichissez_vous_2
+            SOV = {
+                if = {
+                    limit = { NOT = { has_idea = FRA_enrichissez_vous_2 } }
+                    add_ideas = FRA_enrichissez_vous_2
+                }
             }
         }
-    }
-    else = {
-        add_ideas = FRA_enrichissez_vous
+        else = {
+            add_ideas = FRA_enrichissez_vous
+            set_country_flag = FRA_pending_sov_enrichissez
+        }
     }
 }
 
 # ==========================================================
 #  "Accelerated Rearmament": offer a partnership to Moscow
 #  (event FRA_nepsov.1, answered by the Soviet Union)
-#  Only offered to a Right Opposition Soviet Union.
+#  Only sent while the Right Opposition rules in Moscow;
+#  otherwise it waits as the decision FRA_moscow_propose_rearmament.
 # ==========================================================
 FRA_nep_soviet_offer_effect = {
     custom_effect_tooltip = FRA_nep_soviet_offer_tt
     hidden_effect = {
         if = {
             limit = {
-                country_exists = SOV
+                FRA_sov_right_rules = yes
                 NOT = { has_war_with = SOV }
-                # Only a Soviet Union of the Right Opposition is a partner
-                SOV_is_right_opposition = yes
             }
             SOV = { country_event = { id = FRA_nepsov.1 days = 1 } }
+        }
+        else = {
+            # Moscow is not ready yet: the offer waits as a free decision
+            set_country_flag = FRA_pending_sov_rearmament
         }
     }
 }

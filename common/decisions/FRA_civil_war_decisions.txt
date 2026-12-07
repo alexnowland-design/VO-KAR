@@ -721,3 +721,164 @@ FRA_europe_category = {
         ai_will_do = { factor = 10 }
     }
 }
+
+############################################################
+#  RELATIONS WITH MOSCOW (Bukharinist Commune)
+#  The main programmes with the Soviet Union only start once
+#  the Right Opposition rules in Moscow (FRA_sov_right_rules:
+#  its coup succeeded, or its civil war began). Offers made by
+#  focuses before that wait here as free decisions.
+############################################################
+FRA_moscow_category = {
+
+    # Help the Right's plot while Stalin still rules
+    FRA_moscow_fund_right_opposition = {
+        icon = generic_civil_support
+        cost = 50
+        days_re_enable = 120
+        visible = {
+            has_completed_focus = FRA_bk_convene_the_commune
+            FRA_sov_right_plotting = yes
+        }
+        available = {
+            NOT = { has_war_with = SOV }
+        }
+        complete_effect = {
+            custom_effect_tooltip = FRA_moscow_fund_right_opposition_tt
+            hidden_effect = {
+                SOV = {
+                    add_to_variable = { SOV_opposition_popular_support = 3 }
+                    clamp_variable = { var = SOV_opposition_popular_support max = 60 min = 0 }
+                    add_to_variable = { SOV_right_opposition_army_support = 0.05 }
+                    clamp_variable = { var = SOV_right_opposition_army_support max = 0.9 min = 0.1 }
+                }
+            }
+        }
+        ai_will_do = { factor = 20 }
+    }
+
+    # "Enrichissez-vous !": the stronger shared spirit
+    FRA_moscow_propose_enrichissez = {
+        icon = generic_foreign_policy
+        cost = 0
+        visible = {
+            has_country_flag = FRA_pending_sov_enrichissez
+            OR = {
+                FRA_sov_right_rules = yes
+                FRA_sov_right_plotting = yes
+            }
+        }
+        available = {
+            FRA_sov_right_rules = yes
+            NOT = { has_war_with = SOV }
+        }
+        complete_effect = {
+            clr_country_flag = FRA_pending_sov_enrichissez
+            if = {
+                limit = { has_idea = FRA_enrichissez_vous }
+                swap_ideas = { remove_idea = FRA_enrichissez_vous add_idea = FRA_enrichissez_vous_2 }
+            }
+            else_if = {
+                limit = { NOT = { has_idea = FRA_enrichissez_vous_2 } }
+                add_ideas = FRA_enrichissez_vous_2
+            }
+            SOV = {
+                if = {
+                    limit = { NOT = { has_idea = FRA_enrichissez_vous_2 } }
+                    add_ideas = FRA_enrichissez_vous_2
+                }
+            }
+        }
+        ai_will_do = { factor = 100 }
+    }
+
+    # "Accelerated Rearmament": the rearmament partnership
+    FRA_moscow_propose_rearmament = {
+        icon = generic_foreign_policy
+        cost = 0
+        visible = {
+            has_country_flag = FRA_pending_sov_rearmament
+            OR = {
+                FRA_sov_right_rules = yes
+                FRA_sov_right_plotting = yes
+            }
+        }
+        available = {
+            FRA_sov_right_rules = yes
+            NOT = { has_war_with = SOV }
+        }
+        complete_effect = {
+            clr_country_flag = FRA_pending_sov_rearmament
+            custom_effect_tooltip = FRA_nep_soviet_offer_tt
+            SOV = { country_event = { id = FRA_nepsov.1 days = 1 } }
+        }
+        ai_will_do = { factor = 100 }
+    }
+
+    # "Convene the Commune": invite Moscow into the BIC
+    FRA_moscow_invite_bic = {
+        icon = generic_foreign_policy
+        cost = 0
+        visible = {
+            has_country_flag = FRA_pending_sov_bic
+            OR = {
+                FRA_sov_right_rules = yes
+                FRA_sov_right_plotting = yes
+            }
+        }
+        available = {
+            FRA_sov_right_rules = yes
+            is_faction_leader = yes
+            SOV = { is_in_faction = no }
+            NOT = { has_war_with = SOV }
+        }
+        complete_effect = {
+            clr_country_flag = FRA_pending_sov_bic
+            SOV = { country_event = { id = FRA_bic.1 days = 1 } }
+        }
+        ai_will_do = { factor = 100 }
+    }
+
+    # "Convene the Commune" event: the concerns held for Moscow
+    FRA_moscow_share_concerns = {
+        icon = generic_foreign_policy
+        cost = 0
+        visible = {
+            has_country_flag = FRA_pending_sov_concerns
+        }
+        available = {
+            FRA_sov_right_rules = yes
+            NOT = { has_war_with = SOV }
+        }
+        complete_effect = {
+            clr_country_flag = FRA_pending_sov_concerns
+            custom_effect_tooltip = FRA_bk.1.b_tt
+            SOV = { country_event = { id = FRA_bk.2 days = 2 } }
+        }
+        ai_will_do = { factor = 100 }
+    }
+
+    # Stop waiting for Moscow: run the concerns ourselves after all
+    FRA_moscow_reclaim_concerns = {
+        icon = generic_industry
+        cost = 0
+        visible = {
+            has_country_flag = FRA_pending_sov_concerns
+        }
+        complete_effect = {
+            clr_country_flag = FRA_pending_sov_concerns
+            custom_effect_tooltip = FRA_bk.1.a_tt
+            hidden_effect = {
+                every_military_industrial_organization = {
+                    add_mio_size = 1
+                }
+            }
+            add_ideas = FRA_bk_reinstated_concerns
+        }
+        ai_will_do = {
+            factor = 0
+            # The AI gives up if the Right can no longer win
+            modifier = { add = 100 NOT = { FRA_sov_right_plotting = yes } NOT = { FRA_sov_right_rules = yes } }
+        }
+    }
+}

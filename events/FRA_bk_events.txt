@@ -35,10 +35,22 @@ country_event = {
         trigger = {
             country_exists = SOV
             SOV = { has_government = communism NOT = { has_war_with = ROOT } }
-            SOV_is_right_opposition = yes
+            OR = {
+                FRA_sov_right_rules = yes
+                FRA_sov_right_plotting = yes
+            }
         }
         custom_effect_tooltip = FRA_bk.1.b_tt
-        SOV = { country_event = { id = FRA_bk.2 days = 2 } }
+        if = {
+            limit = { FRA_sov_right_rules = yes }
+            SOV = { country_event = { id = FRA_bk.2 days = 2 } }
+        }
+        else = {
+            # The Right still plots under Stalin: the concerns are held
+            # for Moscow until it rules (decision FRA_moscow_share_concerns)
+            custom_effect_tooltip = FRA_bk.1.b_wait_tt
+            set_country_flag = FRA_pending_sov_concerns
+        }
         ai_chance = { base = 50 }
     }
 }

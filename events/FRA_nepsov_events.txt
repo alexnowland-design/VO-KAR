@@ -32,6 +32,15 @@ country_event = {
         }
         # The Soviet Union's own spirit: +15% military factory construction
         add_ideas = SOV_french_soviet_armament
+        # If France already finished the Design Bureau, Moscow gets its half now
+        if = {
+            limit = {
+                FROM = { has_completed_focus = FRA_nep_bureaux_etudes }
+                NOT = { has_idea = FRA_french_soviet_design_bureau }
+            }
+            add_research_slot = 1
+            add_ideas = FRA_french_soviet_design_bureau
+        }
         FROM = {
             set_country_flag = FRA_soviet_partnership
             country_event = { id = FRA_nepsov.2 hours = 6 }

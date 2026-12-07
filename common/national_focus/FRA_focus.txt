@@ -3302,16 +3302,21 @@ focus_tree = {
                 limit = { is_in_faction = no }
                 create_faction = FRA_bic_faction
             }
-            # A Soviet Union of the Right Opposition is invited
-            if = {
-                limit = {
-                    country_exists = SOV
-                    SOV = {
-                        has_completed_focus = SOV_the_right_opposition
-                        is_in_faction = no
+            # A Soviet Union ruled by the Right Opposition is invited.
+            # If the Right still plots under Stalin, the invitation
+            # waits as the free decision FRA_moscow_invite_bic.
+            custom_effect_tooltip = FRA_bk_convene_bic_sov_tt
+            hidden_effect = {
+                if = {
+                    limit = {
+                        FRA_sov_right_rules = yes
+                        SOV = { is_in_faction = no }
                     }
+                    SOV = { country_event = { id = FRA_bic.1 days = 1 } }
                 }
-                SOV = { country_event = { id = FRA_bic.1 days = 1 } }
+                else = {
+                    set_country_flag = FRA_pending_sov_bic
+                }
             }
             custom_effect_tooltip = FRA_bk_convene_advisors_tt
             hidden_effect = {

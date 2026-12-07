@@ -95,3 +95,22 @@ FRA_europe_category = {
         }
     }
 }
+
+# Bukharinist Commune: dealings with Moscow. Offers that wait until
+# the Right Opposition rules, and help for the Right's plot.
+FRA_moscow_category = {
+    icon = generic_political_actions
+    allowed = { original_tag = FRA }
+    visible = {
+        OR = {
+            has_country_flag = FRA_pending_sov_enrichissez
+            has_country_flag = FRA_pending_sov_rearmament
+            has_country_flag = FRA_pending_sov_bic
+            has_country_flag = FRA_pending_sov_concerns
+            AND = {
+                has_completed_focus = FRA_bk_convene_the_commune
+                FRA_sov_right_plotting = yes
+            }
+        }
+    }
+}

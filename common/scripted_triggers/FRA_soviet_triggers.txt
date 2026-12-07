@@ -1,0 +1,48 @@
+############################################################
+#  FRENCH COMMUNE AND THE SOVIET UNION
+#  File: common/scripted_triggers/FRA_soviet_triggers.txt
+#
+#  The vanilla focus SOV_the_right_opposition only starts the
+#  Right's plot against Stalin. Stalin stays in charge until:
+#   - the coup succeeds (SOV_coup_detat, global flag
+#     SOV_soviet_civil_war_over), or
+#   - the Soviet civil war begins: the SOV tag becomes the
+#     Right's side and gets the cosmetic tag
+#     SOV_right_opposition (Stalin's side splits off).
+############################################################
+
+# The Right Opposition rules in Moscow: our main programmes
+# with the Soviet Union are open.
+FRA_sov_right_rules = {
+    custom_trigger_tooltip = {
+        tooltip = FRA_sov_right_rules_tt
+        country_exists = SOV
+        SOV = {
+            has_government = communism
+            has_completed_focus = SOV_the_right_opposition
+            OR = {
+                has_cosmetic_tag = SOV_right_opposition
+                AND = {
+                    has_completed_focus = SOV_coup_detat
+                    has_global_flag = SOV_soviet_civil_war_over
+                }
+            }
+        }
+    }
+}
+
+# The Right Opposition is still plotting under Stalin: France
+# can help the plot, but the main programmes must wait.
+FRA_sov_right_plotting = {
+    custom_trigger_tooltip = {
+        tooltip = FRA_sov_right_plotting_tt
+        country_exists = SOV
+        SOV = {
+            has_government = communism
+            has_completed_focus = SOV_the_right_opposition
+            NOT = { has_cosmetic_tag = SOV_right_opposition }
+        }
+        NOT = { has_global_flag = SOV_soviet_civil_war }
+        NOT = { has_global_flag = SOV_soviet_civil_war_over }
+    }
+}
