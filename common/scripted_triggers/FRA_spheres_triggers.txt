@@ -31,7 +31,8 @@ FRA_sov_sphere_state = {
         is_core_of = NOR
         is_core_of = DEN
         is_core_of = FIN
-        is_core_of = ICE
+        # Iceland follows the Nordic choice: Soviet unless it went to the GCU
+        AND = { is_core_of = ICE NOT = { FRA = { has_country_flag = FRA_nordic_choice_gcu } } }
         is_core_of = TUR
         is_core_of = CZE
         is_core_of = SLO
@@ -55,7 +56,51 @@ FRA_fra_sphere_state = {
         is_core_of = AUS
         is_core_of = GER
         is_core_of = ITA
+        AND = { is_core_of = ICE FRA = { has_country_flag = FRA_nordic_choice_gcu } }
     }
+}
+
+# Scope: state. Held by France or one of its subjects (not France's own core)
+FRA_spheres_held_by_france = {
+    NOT = { is_core_of = FRA }
+    OR = { is_owned_by = FRA owner = { is_subject_of = FRA } }
+}
+
+# Scope: state. Held by the Soviet Union or one of its subjects (not a Soviet core)
+FRA_spheres_held_by_soviets = {
+    NOT = { is_core_of = SOV }
+    OR = { is_owned_by = SOV owner = { is_subject_of = SOV } }
+}
+
+# Scope: state. Soviet sphere lands that go to Soviet puppets, not to Moscow itself
+# The Nordic SSS: Sweden, Norway, Denmark (and Iceland, unless it went to the GCU)
+FRA_sphere_nordic_state = {
+    is_on_continent = europe
+    OR = {
+        is_core_of = SWE
+        is_core_of = NOR
+        is_core_of = DEN
+        AND = { is_core_of = ICE NOT = { FRA = { has_country_flag = FRA_nordic_choice_gcu } } }
+    }
+}
+# Yugoslavia: modern Yugoslavia and Bulgaria (Zara, Istria and Litorale are Yugoslav cores)
+FRA_sphere_yugoslav_state = {
+    OR = {
+        is_core_of = YUG
+        is_core_of = BUL
+        state = 77     # Southern Dobruja
+    }
+}
+FRA_sphere_greek_state = {
+    is_core_of = GRE
+    NOT = { FRA_sphere_yugoslav_state = yes }
+}
+# Turkey, without Istanbul (which goes to the Soviet Union)
+FRA_sphere_turkish_state = {
+    is_core_of = TUR
+    NOT = { state = 797 }
+    NOT = { FRA_sphere_yugoslav_state = yes }
+    NOT = { FRA_sphere_greek_state = yes }
 }
 
 # Scope: state. Held by one side (or its subject) inside the other side's sphere

@@ -756,7 +756,7 @@ FRA_europe_category = {
             GCU = { is_subject_of = ROOT }
             any_state = {
                 is_on_continent = europe
-                OR = { is_core_of = SWE is_core_of = NOR is_core_of = DEN }
+                OR = { is_core_of = SWE is_core_of = NOR is_core_of = DEN is_core_of = ICE }
                 OR = { is_owned_by = ROOT is_controlled_by = ROOT }
                 NOT = { is_core_of = ROOT }
             }
@@ -782,7 +782,7 @@ FRA_europe_category = {
         available = {
             any_state = {
                 is_on_continent = europe
-                OR = { is_core_of = SWE is_core_of = NOR is_core_of = DEN }
+                OR = { is_core_of = SWE is_core_of = NOR is_core_of = DEN is_core_of = ICE }
                 OR = { is_owned_by = ROOT is_controlled_by = ROOT }
                 NOT = { is_core_of = ROOT }
             }
@@ -807,7 +807,7 @@ FRA_europe_category = {
         available = {
             any_state = {
                 is_on_continent = europe
-                OR = { is_core_of = SWE is_core_of = NOR is_core_of = DEN }
+                OR = { is_core_of = SWE is_core_of = NOR is_core_of = DEN is_core_of = ICE }
                 OR = { is_owned_by = ROOT is_controlled_by = ROOT }
                 NOT = { is_core_of = ROOT }
             }

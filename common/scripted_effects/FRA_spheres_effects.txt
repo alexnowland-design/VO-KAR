@@ -4,29 +4,354 @@
 #  Triggers: common/scripted_triggers/FRA_spheres_triggers.txt
 ############################################################
 
-# Any scope. Every state one side (or its subject) holds in the
-# other side's sphere goes to the agreed side.
+# Any scope. Runs when the spheres are agreed and on every
+# "Settle the Sphere Borders". Order matters:
+#  1. Nordics: France's Nordic lands go to the Nordic SSS (created if
+#     needed), which becomes the Soviet Union's integrated puppet.
+#  2. Yugoslavia (if gone, or France's puppet): gets modern Yugoslavia
+#     and Bulgaria, Zara, Istria and Litorale; becomes a Soviet puppet.
+#  3. Greece, 4. Turkey (if France holds them or puppets them): Soviet
+#     puppets. The Soviet Union takes Istanbul.
+#  5. Everything else held on the wrong side of the line changes hands.
 FRA_spheres_settle = {
     if = {
         limit = { country_exists = SOV }
-        every_state = {
-            limit = {
-                FRA_sov_sphere_state = yes
-                NOT = { is_core_of = FRA }
-                OR = { is_owned_by = FRA owner = { is_subject_of = FRA } }
-            }
-            SOV = { transfer_state = PREV }
-        }
+        FRA_spheres_settle_soviet_side = yes
     }
     if = {
         limit = { country_exists = FRA }
         every_state = {
             limit = {
                 FRA_fra_sphere_state = yes
-                NOT = { is_core_of = SOV }
-                OR = { is_owned_by = SOV owner = { is_subject_of = SOV } }
+                FRA_spheres_held_by_soviets = yes
             }
             FRA = { transfer_state = PREV }
         }
+    }
+}
+
+FRA_spheres_settle_soviet_side = {
+    # 1. The Nordic SSS (unless it exists on its own, outside both camps)
+    if = {
+        limit = {
+            OR = {
+                NOT = { country_exists = NSS }
+                NSS = { is_subject_of = FRA }
+                NSS = { is_subject_of = SOV }
+            }
+            OR = {
+                any_state = { FRA_sphere_nordic_state = yes FRA_spheres_held_by_france = yes NOT = { is_owned_by = NSS } }
+                AND = { country_exists = NSS NSS = { is_subject_of = FRA } }
+            }
+        }
+        if = {
+            limit = { NOT = { country_exists = NSS } }
+            set_global_flag = FRA_spheres_new_NSS
+        }
+        every_state = {
+            limit = {
+                FRA_sphere_nordic_state = yes
+                NOT = { is_owned_by = NSS }
+                FRA_spheres_held_by_france = yes
+            }
+            add_core_of = NSS
+            NSS = { transfer_state = PREV }
+        }
+        # NSS: becomes the Soviet Union's puppet
+        if = {
+            limit = {
+                country_exists = NSS
+                OR = {
+                    has_global_flag = FRA_spheres_new_NSS
+                    NSS = { is_subject_of = FRA }
+                }
+            }
+            if = {
+                limit = { NSS = { is_subject_of = FRA } }
+                FRA = { end_puppet = NSS }
+            }
+            if = {
+                limit = { has_global_flag = FRA_spheres_new_NSS }
+                SOV = { NSS = { FRA_puppet_inherit_from_france = yes } }
+                NSS = {
+                    set_politics = { ruling_party = communism elections_allowed = no }
+                    create_country_leader = {
+                        name = "Supreme Soviet of the Nordic Soviet Socialist State"
+                        picture = "gfx/leaders/SOV/portrait_SOV_supreme_soviet.dds"
+                        desc = ""
+                        expire = "1965.1.1"
+                        ideology = marxism
+                        traits = { strong_party_discipline }
+                    }
+                    add_ideas = NSS_nordic_communism
+                    if = { limit = { 38 = { is_owned_by = NSS } } set_capital = { state = 38 } }
+                    else_if = { limit = { 37 = { is_owned_by = NSS } } set_capital = { state = 37 } }
+                    else_if = { limit = { 110 = { is_owned_by = NSS } } set_capital = { state = 110 } }
+                }
+            }
+            NSS = {
+                if = {
+                    limit = { NOT = { has_government = communism } }
+                    set_politics = { ruling_party = communism elections_allowed = no }
+                }
+                set_popularities = { communism = 100 democratic = 0 neutrality = 0 fascism = 0 }
+                if = {
+                    limit = { is_in_faction = yes NOT = { is_in_faction_with = SOV } }
+                    leave_faction = yes
+                }
+            }
+            SOV = {
+                set_autonomy = { target = NSS autonomy_state = autonomy_integrated_puppet }
+                if = {
+                    limit = { is_faction_leader = yes NOT = { is_in_faction_with = NSS } }
+                    add_to_faction = NSS
+                }
+            }
+        }
+        clr_global_flag = FRA_spheres_new_NSS
+        set_global_flag = FRA_NSS_created
+    }
+
+    # 2. Yugoslavia
+    if = {
+        limit = {
+            OR = {
+                NOT = { country_exists = YUG }
+                YUG = { is_subject_of = FRA }
+                YUG = { is_subject_of = SOV }
+            }
+        }
+        if = {
+            limit = { NOT = { country_exists = YUG } }
+            set_global_flag = FRA_spheres_new_YUG
+        }
+        every_state = {
+            limit = {
+                FRA_sphere_yugoslav_state = yes
+                NOT = { is_owned_by = YUG }
+                OR = { FRA_spheres_held_by_france = yes FRA_spheres_held_by_soviets = yes }
+            }
+            add_core_of = YUG
+            YUG = { transfer_state = PREV }
+        }
+        # YUG: becomes the Soviet Union's puppet
+        if = {
+            limit = {
+                country_exists = YUG
+                OR = {
+                    has_global_flag = FRA_spheres_new_YUG
+                    YUG = { is_subject_of = FRA }
+                }
+            }
+            if = {
+                limit = { YUG = { is_subject_of = FRA } }
+                FRA = { end_puppet = YUG }
+            }
+            if = {
+                limit = { has_global_flag = FRA_spheres_new_YUG }
+                SOV = { YUG = { FRA_puppet_inherit_from_france = yes } }
+                YUG = {
+                    set_politics = { ruling_party = communism elections_allowed = no }
+                    create_country_leader = {
+                        name = "Supreme Soviet of Yugoslavia"
+                        picture = "gfx/leaders/SOV/portrait_SOV_supreme_soviet.dds"
+                        desc = ""
+                        expire = "1965.1.1"
+                        ideology = marxism
+                        traits = { strong_party_discipline }
+                    }
+                }
+            }
+            YUG = {
+                if = {
+                    limit = { NOT = { has_government = communism } }
+                    set_politics = { ruling_party = communism elections_allowed = no }
+                }
+                set_popularities = { communism = 100 democratic = 0 neutrality = 0 fascism = 0 }
+                if = {
+                    limit = { is_in_faction = yes NOT = { is_in_faction_with = SOV } }
+                    leave_faction = yes
+                }
+            }
+            SOV = {
+                set_autonomy = { target = YUG autonomy_state = autonomy_puppet }
+                if = {
+                    limit = { is_faction_leader = yes NOT = { is_in_faction_with = YUG } }
+                    add_to_faction = YUG
+                }
+            }
+        }
+        clr_global_flag = FRA_spheres_new_YUG
+    }
+
+    # 3. Greece
+    if = {
+        limit = {
+            OR = {
+                AND = { country_exists = GRE GRE = { OR = { is_subject_of = FRA is_subject_of = SOV } } }
+                AND = {
+                    NOT = { country_exists = GRE }
+                    any_state = { FRA_sphere_greek_state = yes FRA_spheres_held_by_france = yes }
+                }
+            }
+        }
+        if = {
+            limit = { NOT = { country_exists = GRE } }
+            set_global_flag = FRA_spheres_new_GRE
+        }
+        every_state = {
+            limit = {
+                FRA_sphere_greek_state = yes
+                NOT = { is_owned_by = GRE }
+                FRA_spheres_held_by_france = yes
+            }
+            add_core_of = GRE
+            GRE = { transfer_state = PREV }
+        }
+        # GRE: becomes the Soviet Union's puppet
+        if = {
+            limit = {
+                country_exists = GRE
+                OR = {
+                    has_global_flag = FRA_spheres_new_GRE
+                    GRE = { is_subject_of = FRA }
+                }
+            }
+            if = {
+                limit = { GRE = { is_subject_of = FRA } }
+                FRA = { end_puppet = GRE }
+            }
+            if = {
+                limit = { has_global_flag = FRA_spheres_new_GRE }
+                SOV = { GRE = { FRA_puppet_inherit_from_france = yes } }
+                GRE = {
+                    set_politics = { ruling_party = communism elections_allowed = no }
+                    create_country_leader = {
+                        name = "Supreme Soviet of Greece"
+                        picture = "gfx/leaders/SOV/portrait_SOV_supreme_soviet.dds"
+                        desc = ""
+                        expire = "1965.1.1"
+                        ideology = marxism
+                        traits = { strong_party_discipline }
+                    }
+                }
+            }
+            GRE = {
+                if = {
+                    limit = { NOT = { has_government = communism } }
+                    set_politics = { ruling_party = communism elections_allowed = no }
+                }
+                set_popularities = { communism = 100 democratic = 0 neutrality = 0 fascism = 0 }
+                if = {
+                    limit = { is_in_faction = yes NOT = { is_in_faction_with = SOV } }
+                    leave_faction = yes
+                }
+            }
+            SOV = {
+                set_autonomy = { target = GRE autonomy_state = autonomy_puppet }
+                if = {
+                    limit = { is_faction_leader = yes NOT = { is_in_faction_with = GRE } }
+                    add_to_faction = GRE
+                }
+            }
+        }
+        clr_global_flag = FRA_spheres_new_GRE
+    }
+
+    # 4. Turkey (Istanbul goes to the Soviet Union)
+    if = {
+        limit = {
+            OR = {
+                AND = { country_exists = TUR TUR = { OR = { is_subject_of = FRA is_subject_of = SOV } } }
+                AND = {
+                    NOT = { country_exists = TUR }
+                    any_state = { FRA_sphere_turkish_state = yes FRA_spheres_held_by_france = yes }
+                }
+            }
+        }
+        if = {
+            limit = { NOT = { country_exists = TUR } }
+            set_global_flag = FRA_spheres_new_TUR
+        }
+        every_state = {
+            limit = {
+                FRA_sphere_turkish_state = yes
+                NOT = { is_owned_by = TUR }
+                FRA_spheres_held_by_france = yes
+            }
+            add_core_of = TUR
+            TUR = { transfer_state = PREV }
+        }
+        # TUR: becomes the Soviet Union's puppet
+        if = {
+            limit = {
+                country_exists = TUR
+                OR = {
+                    has_global_flag = FRA_spheres_new_TUR
+                    TUR = { is_subject_of = FRA }
+                }
+            }
+            if = {
+                limit = { TUR = { is_subject_of = FRA } }
+                FRA = { end_puppet = TUR }
+            }
+            if = {
+                limit = { has_global_flag = FRA_spheres_new_TUR }
+                SOV = { TUR = { FRA_puppet_inherit_from_france = yes } }
+                TUR = {
+                    set_politics = { ruling_party = communism elections_allowed = no }
+                    create_country_leader = {
+                        name = "Supreme Soviet of Turkey"
+                        picture = "gfx/leaders/SOV/portrait_SOV_supreme_soviet.dds"
+                        desc = ""
+                        expire = "1965.1.1"
+                        ideology = marxism
+                        traits = { strong_party_discipline }
+                    }
+                }
+            }
+            TUR = {
+                if = {
+                    limit = { NOT = { has_government = communism } }
+                    set_politics = { ruling_party = communism elections_allowed = no }
+                }
+                set_popularities = { communism = 100 democratic = 0 neutrality = 0 fascism = 0 }
+                if = {
+                    limit = { is_in_faction = yes NOT = { is_in_faction_with = SOV } }
+                    leave_faction = yes
+                }
+            }
+            SOV = {
+                set_autonomy = { target = TUR autonomy_state = autonomy_puppet }
+                if = {
+                    limit = { is_faction_leader = yes NOT = { is_in_faction_with = TUR } }
+                    add_to_faction = TUR
+                }
+            }
+        }
+        clr_global_flag = FRA_spheres_new_TUR
+        797 = {
+            if = {
+                limit = {
+                    NOT = { is_owned_by = SOV }
+                    OR = {
+                        is_owned_by = TUR
+                        FRA_spheres_held_by_france = yes
+                        FRA_spheres_held_by_soviets = yes
+                    }
+                }
+                add_core_of = SOV
+                SOV = { transfer_state = PREV }
+            }
+        }
+    }
+
+    # 5. Everything else France or its subjects hold in the Soviet sphere
+    every_state = {
+        limit = {
+            FRA_sov_sphere_state = yes
+            FRA_spheres_held_by_france = yes
+        }
+        SOV = { transfer_state = PREV }
     }
 }

@@ -498,7 +498,7 @@ FRA_bkc_create_NSS = {
     every_state = {
         limit = {
             is_on_continent = europe
-            OR = { is_core_of = SWE is_core_of = NOR is_core_of = DEN }
+            OR = { is_core_of = SWE is_core_of = NOR is_core_of = DEN is_core_of = ICE }
         }
         add_core_of = NSS
     }
@@ -544,7 +544,7 @@ FRA_bkc_nordic_to_gcu = {
     every_state = {
         limit = {
             is_on_continent = europe
-            OR = { is_core_of = SWE is_core_of = NOR is_core_of = DEN }
+            OR = { is_core_of = SWE is_core_of = NOR is_core_of = DEN is_core_of = ICE }
             OR = { is_owned_by = ROOT is_controlled_by = ROOT }
             NOT = { is_core_of = ROOT }
         }
@@ -556,7 +556,7 @@ FRA_bkc_nordic_to_nss = {
     every_state = {
         limit = {
             is_on_continent = europe
-            OR = { is_core_of = SWE is_core_of = NOR is_core_of = DEN }
+            OR = { is_core_of = SWE is_core_of = NOR is_core_of = DEN is_core_of = ICE }
             OR = { is_owned_by = ROOT is_controlled_by = ROOT }
             NOT = { is_core_of = ROOT }
         }
