@@ -31,6 +31,20 @@ FRA_spheres_settle = {
 }
 
 FRA_spheres_settle_soviet_side = {
+    # 0. Soviet cores on the lands Moscow takes itself: the Baltics, Finland,
+    #    Poland, Czechoslovakia, Romania, the east German lands and Istanbul
+    every_state = {
+        limit = {
+            FRA_sov_sphere_state = yes
+            NOT = { FRA_sphere_nordic_state = yes }
+            NOT = { FRA_sphere_yugoslav_state = yes }
+            NOT = { FRA_sphere_greek_state = yes }
+            NOT = { FRA_sphere_turkish_state = yes }
+            NOT = { is_core_of = SOV }
+        }
+        add_core_of = SOV
+    }
+
     # 1. The Nordic SSS (unless it exists on its own, outside both camps)
     if = {
         limit = {
