@@ -83,11 +83,12 @@ FRA_sphere_nordic_state = {
         AND = { is_core_of = ICE NOT = { FRA = { has_country_flag = FRA_nordic_choice_gcu } } }
     }
 }
-# Yugoslavia: modern Yugoslavia and Bulgaria (Zara, Istria and Litorale are Yugoslav cores)
+# Yugoslavia: modern Yugoslavia, Bulgaria and Albania (Zara, Istria and Litorale are Yugoslav cores)
 FRA_sphere_yugoslav_state = {
     OR = {
         is_core_of = YUG
         is_core_of = BUL
+        is_core_of = ALB
         state = 77     # Southern Dobruja
     }
 }
