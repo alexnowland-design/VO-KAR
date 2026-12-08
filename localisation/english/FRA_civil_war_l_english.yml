@@ -1798,7 +1798,7 @@
  FRA_owns_or_puppets_iberia_tt:0 "We or our puppets own every mainland Spanish and Portuguese state (Gibraltar not required)"
  FRA_owns_benelux_tt:0 "We own every Belgian, Dutch and Luxembourgish state"
  FRA_owns_or_puppets_germany_tt:0 "We or our puppets own every German state (East Prussia, Further Pomerania, Silesia and the Ostmark are not needed)"
- FRA_owns_or_puppets_italy_tt:0 "We or our puppets own every Italian state in Europe"
+ FRA_owns_or_puppets_italy_tt:0 "We or our puppets own every Italian state in Europe (Zara, Istria and Litorale are not needed)"
  FRA_bk_central_europe_armor:0 "Operations in Central Europe"
  FRA_bk_central_europe_armor_desc:0 "The tank armies of the Commune train for the war in Central Europe."
  FRA_bk_war_on_germany:0 "Liberate the German Workers"
