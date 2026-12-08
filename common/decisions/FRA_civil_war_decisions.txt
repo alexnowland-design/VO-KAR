@@ -1586,158 +1586,6 @@ FRA_overseas_category = {
         ai_will_do = { factor = 0 }
     }
 
-    FRA_bkc_develop_resources = {
-        icon = generic_industry
-        cost = 50
-        state_target = yes
-        on_map_mode = map_and_decisions_view
-        days_re_enable = 180
-        days_remove = 90
-        visible = {
-            OR = {
-                has_completed_focus = FRA_bk_colonial_development_plan
-                has_completed_focus = FRA_bk_federation_of_soviet_republics
-            }
-        }
-        target_trigger = {
-            FROM = {
-                # Ours or one of our puppets', outside Europe
-                OR = {
-                    is_owned_by = ROOT
-                    owner = { is_subject_of = ROOT }
-                }
-                is_controlled_by = OWNER
-                NOT = { is_on_continent = europe }
-            }
-        }
-        modifier = { civilian_factory_use = 2 }
-        complete_effect = {
-            custom_effect_tooltip = FRA_bkc_develop_resources_tt
-        }
-        remove_effect = {
-            FROM = {
-            add_dynamic_modifier = { modifier = FRA_bkc_colonial_mines }
-            }
-        }
-        ai_will_do = { factor = 5 }
-    }
-
-    FRA_bkc_develop_infrastructure = {
-        icon = generic_construction
-        cost = 50
-        state_target = yes
-        on_map_mode = map_and_decisions_view
-        days_re_enable = 180
-        days_remove = 90
-        visible = {
-            OR = {
-                has_completed_focus = FRA_bk_colonial_development_plan
-                has_completed_focus = FRA_bk_federation_of_soviet_republics
-            }
-        }
-        target_trigger = {
-            FROM = {
-                # Ours or one of our puppets', outside Europe
-                OR = {
-                    is_owned_by = ROOT
-                    owner = { is_subject_of = ROOT }
-                }
-                is_controlled_by = OWNER
-                NOT = { is_on_continent = europe }
-            }
-        }
-        modifier = { civilian_factory_use = 2 }
-        complete_effect = {
-            custom_effect_tooltip = FRA_bkc_develop_infrastructure_tt
-        }
-        remove_effect = {
-            FROM = {
-            add_building_construction = { type = infrastructure level = 2 instant_build = yes }
-            }
-        }
-        ai_will_do = { factor = 5 }
-    }
-
-    FRA_bkc_develop_industry = {
-        icon = generic_factory
-        cost = 50
-        state_target = yes
-        on_map_mode = map_and_decisions_view
-        days_re_enable = 180
-        days_remove = 90
-        visible = {
-            OR = {
-                has_completed_focus = FRA_bk_colonial_development_plan
-                has_completed_focus = FRA_bk_federation_of_soviet_republics
-            }
-        }
-        target_trigger = {
-            FROM = {
-                # Ours or one of our puppets', outside Europe
-                OR = {
-                    is_owned_by = ROOT
-                    owner = { is_subject_of = ROOT }
-                }
-                is_controlled_by = OWNER
-                NOT = { is_on_continent = europe }
-                free_building_slots = { building = industrial_complex size > 0 include_locked = yes }
-            }
-        }
-        modifier = { civilian_factory_use = 2 }
-        complete_effect = {
-            custom_effect_tooltip = FRA_bkc_develop_industry_tt
-        }
-        remove_effect = {
-            FROM = {
-            add_extra_state_shared_building_slots = 1
-            add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
-            }
-        }
-        ai_will_do = { factor = 5 }
-    }
-
-    FRA_bkc_develop_ports = {
-        icon = generic_naval
-        cost = 50
-        state_target = yes
-        on_map_mode = map_and_decisions_view
-        days_re_enable = 180
-        days_remove = 90
-        visible = {
-            OR = {
-                has_completed_focus = FRA_bk_colonial_development_plan
-                has_completed_focus = FRA_bk_federation_of_soviet_republics
-            }
-        }
-        target_trigger = {
-            FROM = {
-                # Ours or one of our puppets', outside Europe
-                OR = {
-                    is_owned_by = ROOT
-                    owner = { is_subject_of = ROOT }
-                }
-                is_controlled_by = OWNER
-                NOT = { is_on_continent = europe }
-                is_coastal = yes
-                any_province_building_level = {
-                    province = { all_provinces = yes limit_to_naval_base = yes }
-                    building = naval_base
-                    level > 0
-                }
-            }
-        }
-        modifier = { civilian_factory_use = 2 }
-        complete_effect = {
-            custom_effect_tooltip = FRA_bkc_develop_ports_tt
-        }
-        remove_effect = {
-            FROM = {
-            add_building_construction = { type = air_base level = 2 instant_build = yes }
-            add_building_construction = { type = naval_base level = 2 province = { all_provinces = yes limit_to_naval_base = yes } instant_build = yes }
-            }
-        }
-        ai_will_do = { factor = 5 }
-    }
 }
 
 # The Supreme Soviet: a rescued Russian as Chairman
@@ -1825,5 +1673,91 @@ FRA_spheres_category = {
             }
         }
         ai_will_do = { factor = 10 }
+    }
+}
+
+############################################################
+#  DEVELOPMENT (Bukharinist Commune and its puppets)
+#  One decision of each kind, for the country's own states
+#  outside Europe. France: after the Colonial Development Plan
+#  or the Federation. Our puppets, in their own decisions:
+#  after the Federation.
+############################################################
+FRA_development_category = {
+
+    FRA_bkc_develop_resources = {
+        icon = generic_industry
+        cost = 50
+        days_remove = 90
+        days_re_enable = 30
+        visible = {
+            any_owned_state = { is_owned_by = ROOT is_controlled_by = ROOT NOT = { is_on_continent = europe } NOT = { has_dynamic_modifier = { modifier = FRA_bkc_colonial_mines } } }
+        }
+        available = {
+            any_owned_state = { is_owned_by = ROOT is_controlled_by = ROOT NOT = { is_on_continent = europe } NOT = { has_dynamic_modifier = { modifier = FRA_bkc_colonial_mines } } }
+        }
+        modifier = { civilian_factory_use = 2 }
+        complete_effect = {
+            custom_effect_tooltip = FRA_bkc_develop_resources_tt
+        }
+        remove_effect = {
+            every_owned_state = {
+                limit = { is_owned_by = ROOT is_controlled_by = ROOT NOT = { is_on_continent = europe } NOT = { has_dynamic_modifier = { modifier = FRA_bkc_colonial_mines } } }
+                random_select_amount = 3
+                add_dynamic_modifier = { modifier = FRA_bkc_colonial_mines }
+            }
+        }
+        ai_will_do = { factor = 5 }
+    }
+
+    FRA_bkc_develop_infrastructure = {
+        icon = generic_construction
+        cost = 50
+        days_remove = 90
+        days_re_enable = 30
+        visible = {
+            any_owned_state = { is_owned_by = ROOT is_controlled_by = ROOT NOT = { is_on_continent = europe } free_building_slots = { building = infrastructure size > 0 } }
+        }
+        available = {
+            any_owned_state = { is_owned_by = ROOT is_controlled_by = ROOT NOT = { is_on_continent = europe } free_building_slots = { building = infrastructure size > 0 } }
+        }
+        modifier = { civilian_factory_use = 2 }
+        complete_effect = {
+            custom_effect_tooltip = FRA_bkc_develop_infrastructure_tt
+        }
+        remove_effect = {
+            every_owned_state = {
+                limit = { is_owned_by = ROOT is_controlled_by = ROOT NOT = { is_on_continent = europe } free_building_slots = { building = infrastructure size > 0 } }
+                random_select_amount = 3
+                add_building_construction = { type = infrastructure level = 2 instant_build = yes }
+            }
+        }
+        ai_will_do = { factor = 5 }
+    }
+
+    FRA_bkc_develop_industry = {
+        icon = generic_factory
+        cost = 50
+        days_remove = 90
+        days_re_enable = 30
+        visible = {
+            any_owned_state = { is_owned_by = ROOT is_controlled_by = ROOT NOT = { is_on_continent = europe } free_building_slots = { building = industrial_complex size > 0 include_locked = yes } }
+        }
+        available = {
+            any_owned_state = { is_owned_by = ROOT is_controlled_by = ROOT NOT = { is_on_continent = europe } free_building_slots = { building = industrial_complex size > 0 include_locked = yes } }
+        }
+        modifier = { civilian_factory_use = 2 }
+        complete_effect = {
+            custom_effect_tooltip = FRA_bkc_develop_industry_tt
+        }
+        remove_effect = {
+            every_owned_state = {
+                limit = { is_owned_by = ROOT is_controlled_by = ROOT NOT = { is_on_continent = europe } free_building_slots = { building = industrial_complex size > 0 include_locked = yes } }
+                random_select_amount = 3
+                add_extra_state_shared_building_slots = 1
+                add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+            }
+        }
+        ai_will_do = { factor = 5 }
     }
 }

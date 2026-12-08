@@ -3498,6 +3498,7 @@ focus_tree = {
                     limit = { has_event_target = FRA_poum_spain }
                     # POUM Spain becomes our puppet
                     set_autonomy = { target = event_target:FRA_poum_spain autonomy_state = autonomy_puppet }
+                    event_target:FRA_poum_spain = { set_popularities = { communism = 100 democratic = 0 neutrality = 0 fascism = 0 } }
                     # We join its war against the other Spains
                     every_country = {
                         limit = {

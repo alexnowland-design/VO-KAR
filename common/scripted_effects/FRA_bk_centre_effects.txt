@@ -183,7 +183,7 @@ FRA_bkc_restore_ussr = {
         limit = { country_exists = SOV }
         SOV = {
             set_politics = { ruling_party = communism elections_allowed = no }
-            set_popularities = { communism = 70 democratic = 10 neutrality = 15 fascism = 5 }
+            set_popularities = { communism = 100 democratic = 0 neutrality = 0 fascism = 0 }
             set_cosmetic_tag = SOV_right_opposition
             set_country_flag = FRA_restored_right_ussr
             if = {
@@ -226,7 +226,7 @@ FRA_bkc_create_NAS = {
         NAS = {
             FRA_puppet_inherit_from_france = yes
             set_politics = { ruling_party = communism elections_allowed = no }
-            set_popularities = { communism = 70 democratic = 10 neutrality = 15 fascism = 5 }
+            set_popularities = { communism = 100 democratic = 0 neutrality = 0 fascism = 0 }
             create_country_leader = {
                 name = "Ben Ali Boukort"
                 desc = ""
@@ -237,7 +237,7 @@ FRA_bkc_create_NAS = {
             add_ideas = NAS_north_african_communism
             if = { limit = { 459 = { is_owned_by = NAS } } set_capital = { state = 459 } }
         }
-        set_autonomy = { target = NAS autonomy_state = autonomy_puppet }
+        set_autonomy = { target = NAS autonomy_state = autonomy_integrated_puppet }
         if = {
             limit = { is_faction_leader = yes }
             add_to_faction = NAS
@@ -263,7 +263,7 @@ FRA_bkc_create_WAS = {
         WAS = {
             FRA_puppet_inherit_from_france = yes
             set_politics = { ruling_party = communism elections_allowed = no }
-            set_popularities = { communism = 70 democratic = 10 neutrality = 15 fascism = 5 }
+            set_popularities = { communism = 100 democratic = 0 neutrality = 0 fascism = 0 }
             create_country_leader = {
                 name = "Tiemoko Garan Kouyate"
                 desc = ""
@@ -274,7 +274,7 @@ FRA_bkc_create_WAS = {
             add_ideas = WAS_west_african_communism
             if = { limit = { 272 = { is_owned_by = WAS } } set_capital = { state = 272 } }
         }
-        set_autonomy = { target = WAS autonomy_state = autonomy_puppet }
+        set_autonomy = { target = WAS autonomy_state = autonomy_integrated_puppet }
         if = {
             limit = { is_faction_leader = yes }
             add_to_faction = WAS
@@ -300,7 +300,7 @@ FRA_bkc_create_EAS = {
         EAS = {
             FRA_puppet_inherit_from_france = yes
             set_politics = { ruling_party = communism elections_allowed = no }
-            set_popularities = { communism = 70 democratic = 10 neutrality = 15 fascism = 5 }
+            set_popularities = { communism = 100 democratic = 0 neutrality = 0 fascism = 0 }
             create_country_leader = {
                 name = "Central Committee of the Equatorial African Soviet Socialist State"
                 picture = "gfx/leaders/SOV/portrait_SOV_supreme_soviet.dds"
@@ -312,7 +312,7 @@ FRA_bkc_create_EAS = {
             add_ideas = EAS_equatorial_african_communism
             if = { limit = { 772 = { is_owned_by = EAS } } set_capital = { state = 772 } }
         }
-        set_autonomy = { target = EAS autonomy_state = autonomy_puppet }
+        set_autonomy = { target = EAS autonomy_state = autonomy_integrated_puppet }
         if = {
             limit = { is_faction_leader = yes }
             add_to_faction = EAS
@@ -338,7 +338,7 @@ FRA_bkc_create_ICS = {
         ICS = {
             FRA_puppet_inherit_from_france = yes
             set_politics = { ruling_party = communism elections_allowed = no }
-            set_popularities = { communism = 70 democratic = 10 neutrality = 15 fascism = 5 }
+            set_popularities = { communism = 100 democratic = 0 neutrality = 0 fascism = 0 }
             create_country_leader = {
                 name = "Ho Chi Minh"
                 desc = ""
@@ -349,7 +349,7 @@ FRA_bkc_create_ICS = {
             add_ideas = ICS_indochinese_communism
             if = { limit = { 286 = { is_owned_by = ICS } } set_capital = { state = 286 } }
         }
-        set_autonomy = { target = ICS autonomy_state = autonomy_puppet }
+        set_autonomy = { target = ICS autonomy_state = autonomy_integrated_puppet }
         if = {
             limit = { is_faction_leader = yes }
             add_to_faction = ICS
@@ -375,7 +375,7 @@ FRA_bkc_create_IOS = {
         IOS = {
             FRA_puppet_inherit_from_france = yes
             set_politics = { ruling_party = communism elections_allowed = no }
-            set_popularities = { communism = 70 democratic = 10 neutrality = 15 fascism = 5 }
+            set_popularities = { communism = 100 democratic = 0 neutrality = 0 fascism = 0 }
             create_country_leader = {
                 name = "Jean Ralaimongo"
                 desc = ""
@@ -386,7 +386,7 @@ FRA_bkc_create_IOS = {
             add_ideas = IOS_indian_ocean_communism
             if = { limit = { 543 = { is_owned_by = IOS } } set_capital = { state = 543 } }
         }
-        set_autonomy = { target = IOS autonomy_state = autonomy_puppet }
+        set_autonomy = { target = IOS autonomy_state = autonomy_integrated_puppet }
         if = {
             limit = { is_faction_leader = yes }
             add_to_faction = IOS
@@ -415,7 +415,7 @@ FRA_bkc_create_LVS = {
         LVS = {
             FRA_puppet_inherit_from_france = yes
             set_politics = { ruling_party = communism elections_allowed = no }
-            set_popularities = { communism = 70 democratic = 10 neutrality = 15 fascism = 5 }
+            set_popularities = { communism = 100 democratic = 0 neutrality = 0 fascism = 0 }
             create_country_leader = {
                 name = "Khalid Bakdash"
                 desc = ""
@@ -426,7 +426,7 @@ FRA_bkc_create_LVS = {
             add_ideas = LVS_levantine_communism
             if = { limit = { 554 = { is_owned_by = LVS } } set_capital = { state = 554 } }
         }
-        set_autonomy = { target = LVS autonomy_state = autonomy_puppet }
+        set_autonomy = { target = LVS autonomy_state = autonomy_integrated_puppet }
         if = {
             limit = { is_faction_leader = yes }
             add_to_faction = LVS
@@ -458,7 +458,7 @@ FRA_bkc_create_ATS = {
         ATS = {
             FRA_puppet_inherit_from_france = yes
             set_politics = { ruling_party = communism elections_allowed = no }
-            set_popularities = { communism = 70 democratic = 10 neutrality = 15 fascism = 5 }
+            set_popularities = { communism = 100 democratic = 0 neutrality = 0 fascism = 0 }
             create_country_leader = {
                 name = "Central Committee of the Antillean Soviet Socialist State"
                 picture = "gfx/leaders/SOV/portrait_SOV_supreme_soviet.dds"
@@ -471,7 +471,7 @@ FRA_bkc_create_ATS = {
             if = { limit = { 315 = { is_owned_by = ATS } } set_capital = { state = 315 } }
             else_if = { limit = { 694 = { is_owned_by = ATS } } set_capital = { state = 694 } }
         }
-        set_autonomy = { target = ATS autonomy_state = autonomy_puppet }
+        set_autonomy = { target = ATS autonomy_state = autonomy_integrated_puppet }
         if = {
             limit = { is_faction_leader = yes }
             add_to_faction = ATS
@@ -515,7 +515,7 @@ FRA_bkc_create_NSS = {
         NSS = {
             FRA_puppet_inherit_from_france = yes
             set_politics = { ruling_party = communism elections_allowed = no }
-            set_popularities = { communism = 80 democratic = 10 neutrality = 5 fascism = 5 }
+            set_popularities = { communism = 100 democratic = 0 neutrality = 0 fascism = 0 }
             create_country_leader = {
                 name = "Supreme Soviet of the Nordic Soviet Socialist State"
                 picture = "gfx/leaders/SOV/portrait_SOV_supreme_soviet.dds"

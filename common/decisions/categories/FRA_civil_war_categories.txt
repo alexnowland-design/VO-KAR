@@ -165,3 +165,24 @@ FRA_spheres_category = {
         OR = { tag = FRA tag = SOV }
     }
 }
+
+# Development: France's own states outside Europe, and (in their own
+# decisions) the states of France's puppets after the Federation
+FRA_development_category = {
+    icon = generic_political_actions
+    visible = {
+        OR = {
+            AND = {
+                original_tag = FRA
+                OR = {
+                    has_completed_focus = FRA_bk_federation_of_soviet_republics
+                    has_completed_focus = FRA_bk_colonial_development_plan
+                }
+            }
+            AND = {
+                is_subject_of = FRA
+                FRA = { has_completed_focus = FRA_bk_federation_of_soviet_republics }
+            }
+        }
+    }
+}
