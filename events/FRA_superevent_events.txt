@@ -9,7 +9,11 @@ news_event = {
 
     option = {
         name = FRA_se_cw_start_close
-        hidden_effect = { set_country_flag = FRA_se_cw_start_open }
+        hidden_effect = {
+            set_country_flag = FRA_se_cw_start_open
+            # One minute of silence on this player's radio while the superevent plays
+            scoped_play_song = "FRA_se_silence"
+        }
     }
 }
 
@@ -22,7 +26,11 @@ news_event = {
 
     option = {
         name = FRA_se_commune_victory_close
-        hidden_effect = { set_country_flag = FRA_se_commune_victory_open }
+        hidden_effect = {
+            set_country_flag = FRA_se_commune_victory_open
+            # One minute of silence on this player's radio while the superevent plays
+            scoped_play_song = "FRA_se_silence"
+        }
     }
 }
 
@@ -35,6 +43,10 @@ news_event = {
 
     option = {
         name = FRA_se_national_victory_close
-        hidden_effect = { set_country_flag = FRA_se_national_victory_open }
+        hidden_effect = {
+            set_country_flag = FRA_se_national_victory_open
+            # One minute of silence on this player's radio while the superevent plays
+            scoped_play_song = "FRA_se_silence"
+        }
     }
 }

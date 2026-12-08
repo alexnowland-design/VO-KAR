@@ -577,3 +577,16 @@ FRA_bkc_ireland_to_bss = {
         BSS = { transfer_state = PREV }
     }
 }
+
+# Scope: France. The Austrian states we hold go to the Germanic Cultural Union
+FRA_bkc_austria_to_gcu = {
+    every_state = {
+        limit = {
+            is_core_of = AUS
+            OR = { is_owned_by = ROOT is_controlled_by = ROOT }
+            NOT = { is_core_of = ROOT }
+        }
+        add_core_of = GCU
+        GCU = { transfer_state = PREV }
+    }
+}

@@ -117,6 +117,11 @@ FRA_moscow_category = {
             has_completed_focus = FRA_bk_heirs_of_october
             AND = {
                 has_completed_focus = FRA_bk_convene_the_commune
+                FRA_sov_right_rules = yes
+                NOT = { has_global_flag = FRA_spheres_agreed }
+            }
+            AND = {
+                has_completed_focus = FRA_bk_convene_the_commune
                 country_exists = SOV
                 SOV = { has_cosmetic_tag = SOV_right_opposition }
                 has_global_flag = SOV_soviet_civil_war
@@ -149,4 +154,14 @@ FRA_supreme_soviet_category = {
     icon = generic_political_actions
     allowed = { original_tag = FRA }
     visible = { has_completed_focus = FRA_bk_the_supreme_soviet }
+}
+
+# Spheres of influence: France and the Right Opposition's Soviet Union
+FRA_spheres_category = {
+    icon = generic_political_actions
+    allowed = { OR = { original_tag = FRA original_tag = SOV } }
+    visible = {
+        has_global_flag = FRA_spheres_agreed
+        OR = { tag = FRA tag = SOV }
+    }
 }

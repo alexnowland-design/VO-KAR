@@ -214,3 +214,8 @@ music = {
 	file = "vokar_georgian_war_march.ogg"
 	volume = 0.65
 }
+music = {
+	name = "FRA_se_silence"
+	file = "FRA_se_silence.ogg"
+	volume = 0.65
+}

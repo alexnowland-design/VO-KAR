@@ -1,0 +1,88 @@
+############################################################
+#  SPHERES OF INFLUENCE (Bukharinist Commune and the Right
+#  Opposition's Soviet Union)
+#  File: common/scripted_triggers/FRA_spheres_triggers.txt
+#  Agreed by decision FRA_spheres_propose and event FRA_spheres.1.
+#  Effects: common/scripted_effects/FRA_spheres_effects.txt
+############################################################
+
+# Scope: state. The Soviet sphere: the Baltics, the Balkans, the
+# Nordics, Turkey, Czechoslovakia, Poland, and the German lands
+# inside modern Poland and Russia.
+FRA_sov_sphere_state = {
+    OR = {
+        state = 5      # Ermland-Masuren (East Prussia)
+        state = 763    # Koenigsberg (East Prussia)
+        state = 63     # Hinterpommern (Stettin, Koeslin)
+        state = 66     # Lower Silesia
+        state = 67     # Upper Silesia
+        state = 68     # Ostmark (Lubusz)
+        state = 85     # Danzig
+        state = 188    # Memel
+        is_core_of = EST
+        is_core_of = LAT
+        is_core_of = LIT
+        is_core_of = YUG
+        is_core_of = ROM
+        is_core_of = BUL
+        is_core_of = GRE
+        is_core_of = ALB
+        is_core_of = SWE
+        is_core_of = NOR
+        is_core_of = DEN
+        is_core_of = FIN
+        is_core_of = ICE
+        is_core_of = TUR
+        is_core_of = CZE
+        is_core_of = SLO
+        is_core_of = POL
+    }
+}
+
+# Scope: state. The French sphere: the Benelux, Iberia, Britain,
+# Switzerland, Austria, Germany (minus the Soviet part) and Italy.
+FRA_fra_sphere_state = {
+    NOT = { FRA_sov_sphere_state = yes }
+    is_on_continent = europe
+    OR = {
+        is_core_of = BEL
+        is_core_of = HOL
+        is_core_of = LUX
+        is_core_of = SPR
+        is_core_of = POR
+        is_core_of = ENG
+        is_core_of = SWI
+        is_core_of = AUS
+        is_core_of = GER
+        is_core_of = ITA
+    }
+}
+
+# Scope: state. Held by one side (or its subject) inside the other side's sphere
+FRA_spheres_state_misplaced = {
+    OR = {
+        AND = {
+            FRA_sov_sphere_state = yes
+            NOT = { is_core_of = FRA }
+            OR = { is_owned_by = FRA owner = { is_subject_of = FRA } }
+        }
+        AND = {
+            FRA_fra_sphere_state = yes
+            NOT = { is_core_of = SOV }
+            OR = { is_owned_by = SOV owner = { is_subject_of = SOV } }
+        }
+    }
+}
+
+# Scope: any. Germany has been beaten: gone, our subject, or capitulated
+FRA_germany_defeated = {
+    custom_trigger_tooltip = {
+        tooltip = FRA_germany_defeated_tt
+        OR = {
+            NOT = { country_exists = GER }
+            GER = { is_subject_of = FRA }
+            GER = { has_capitulated = yes }
+            has_global_flag = FRA_GCU_created
+        }
+    }
+}

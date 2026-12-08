@@ -689,6 +689,59 @@ FRA_europe_category = {
         ai_will_do = { factor = 10 }
     }
 
+    # Germany beaten: a war goal on Austria, if it was never part of Germany
+    FRA_bkc_austria_wargoal = {
+        icon = generic_territorial_claim
+        cost = 50
+        fire_only_once = yes
+        visible = {
+            has_completed_focus = FRA_bk_workers_of_germany
+            country_exists = AUS
+            NOT = { AUS = { is_subject_of = ROOT } }
+        }
+        available = {
+            FRA_germany_defeated = yes
+            NOT = { has_war_with = AUS }
+        }
+        complete_effect = {
+            set_country_flag = FRA_bkc_austria_claimed
+            create_wargoal = { type = annex_everything target = AUS }
+        }
+        ai_will_do = { factor = 5 }
+    }
+
+    # Austria goes to the Germanic Cultural Union
+    FRA_bkc_austria_to_gcu_decision = {
+        icon = generic_form_nation
+        cost = 0
+        days_re_enable = 30
+        visible = {
+            has_global_flag = FRA_GCU_created
+            country_exists = GCU
+            GCU = { is_subject_of = ROOT }
+            OR = {
+                has_country_flag = FRA_bkc_austria_claimed
+                any_state = {
+                    is_core_of = AUS
+                    OR = { is_owned_by = ROOT is_controlled_by = ROOT }
+                    NOT = { is_core_of = ROOT }
+                }
+            }
+        }
+        available = {
+            any_state = {
+                is_core_of = AUS
+                OR = { is_owned_by = ROOT is_controlled_by = ROOT }
+                NOT = { is_core_of = ROOT }
+            }
+        }
+        complete_effect = {
+            custom_effect_tooltip = FRA_bkc_austria_to_gcu_decision_tt
+            hidden_effect = { FRA_bkc_austria_to_gcu = yes }
+        }
+        ai_will_do = { factor = 10 }
+    }
+
     # La Révolution du Nord: Scandinavia goes to the GCU ...
     FRA_bkc_nordic_to_gcu_decision = {
         icon = generic_form_nation
@@ -861,6 +914,29 @@ FRA_europe_category = {
 #  focuses before that wait here as free decisions.
 ############################################################
 FRA_moscow_category = {
+
+    # Spheres of influence with the Right Opposition's Soviet Union
+    FRA_spheres_propose = {
+        icon = generic_political_discourse
+        cost = 25
+        visible = {
+            has_completed_focus = FRA_bk_convene_the_commune
+            NOT = { has_global_flag = FRA_spheres_agreed }
+        }
+        available = {
+            FRA_sov_right_rules = yes
+            NOT = { has_war_with = SOV }
+            custom_trigger_tooltip = {
+                tooltip = FRA_spheres_not_refused_tt
+                NOT = { has_country_flag = FRA_spheres_refused }
+            }
+        }
+        complete_effect = {
+            custom_effect_tooltip = FRA_spheres_list_tt
+            hidden_effect = { SOV = { country_event = { id = FRA_spheres.1 } } }
+        }
+        ai_will_do = { factor = 10 }
+    }
 
     # Help the Right's plot while Stalin still rules
     FRA_moscow_fund_right_opposition = {
@@ -1707,5 +1783,47 @@ FRA_supreme_soviet_category = {
             promote_character = FRA_bk_exile_rykov
         }
         ai_will_do = { factor = 0 }
+    }
+}
+
+############################################################
+#  SPHERES OF INFLUENCE (France and the Right Opposition's
+#  Soviet Union). Both sides see this category once agreed.
+#  Triggers: common/scripted_triggers/FRA_spheres_triggers.txt
+############################################################
+FRA_spheres_category = {
+
+    # Ask the other side to hand over what it holds in our sphere,
+    # and give back what we hold in theirs
+    FRA_spheres_settle = {
+        icon = generic_territorial_claim
+        cost = 0
+        days_re_enable = 30
+        visible = {
+            has_global_flag = FRA_spheres_agreed
+            OR = { tag = FRA tag = SOV }
+        }
+        available = {
+            FRA_sov_right_rules = yes
+            country_exists = FRA
+            NOT = { FRA = { has_war_with = SOV } }
+            custom_trigger_tooltip = {
+                tooltip = FRA_spheres_misplaced_tt
+                any_state = { FRA_spheres_state_misplaced = yes }
+            }
+        }
+        complete_effect = {
+            custom_effect_tooltip = FRA_spheres_settle_tt
+            hidden_effect = {
+                if = {
+                    limit = { tag = FRA }
+                    SOV = { country_event = { id = FRA_spheres.4 } }
+                }
+                else = {
+                    FRA = { country_event = { id = FRA_spheres.4 } }
+                }
+            }
+        }
+        ai_will_do = { factor = 10 }
     }
 }

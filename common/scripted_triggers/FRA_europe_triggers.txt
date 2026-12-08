@@ -44,6 +44,13 @@ FRA_owns_or_puppets_germany = {
                 NOT = { is_core_of = GER }
                 is_owned_by = ROOT
                 owner = { is_subject_of = ROOT }
+                # Not needed: the German lands inside modern Poland and Russia
+                state = 5
+                state = 763
+                state = 63
+                state = 66
+                state = 67
+                state = 68
             }
         }
     }

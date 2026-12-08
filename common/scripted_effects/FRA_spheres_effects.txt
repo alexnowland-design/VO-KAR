@@ -1,0 +1,32 @@
+############################################################
+#  SPHERES OF INFLUENCE - effects
+#  File: common/scripted_effects/FRA_spheres_effects.txt
+#  Triggers: common/scripted_triggers/FRA_spheres_triggers.txt
+############################################################
+
+# Any scope. Every state one side (or its subject) holds in the
+# other side's sphere goes to the agreed side.
+FRA_spheres_settle = {
+    if = {
+        limit = { country_exists = SOV }
+        every_state = {
+            limit = {
+                FRA_sov_sphere_state = yes
+                NOT = { is_core_of = FRA }
+                OR = { is_owned_by = FRA owner = { is_subject_of = FRA } }
+            }
+            SOV = { transfer_state = PREV }
+        }
+    }
+    if = {
+        limit = { country_exists = FRA }
+        every_state = {
+            limit = {
+                FRA_fra_sphere_state = yes
+                NOT = { is_core_of = SOV }
+                OR = { is_owned_by = SOV owner = { is_subject_of = SOV } }
+            }
+            FRA = { transfer_state = PREV }
+        }
+    }
+}

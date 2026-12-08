@@ -1,0 +1,98 @@
+############################################################
+#  SPHERES OF INFLUENCE
+#  File: events/FRA_spheres_events.txt
+#  .1 Soviet Union: France proposes the spheres
+#  .2 / .3 France: accepted / refused
+#  .4 The other side: a request to settle the sphere borders
+#  .5 The asking side: the borders are settled
+############################################################
+add_namespace = FRA_spheres
+
+# Soviet Union: the proposal (FROM = France)
+country_event = {
+    id = FRA_spheres.1
+    title = FRA_spheres.1.t
+    desc = FRA_spheres.1.d
+    picture = GFX_report_event_generic_sign_treaty2
+    is_triggered_only = yes
+
+    option = {
+        name = FRA_spheres.1.a
+        ai_chance = { factor = 95 }
+        custom_effect_tooltip = FRA_spheres_list_tt
+        set_global_flag = FRA_spheres_agreed
+        custom_effect_tooltip = FRA_spheres_settle_tt
+        hidden_effect = {
+            FRA_spheres_settle = yes
+            FROM = { country_event = { id = FRA_spheres.2 } }
+        }
+    }
+    option = {
+        name = FRA_spheres.1.b
+        ai_chance = { factor = 5 }
+        custom_effect_tooltip = FRA_spheres_refuse_tt
+        hidden_effect = {
+            FROM = {
+                set_country_flag = { flag = FRA_spheres_refused days = 180 value = 1 }
+                country_event = { id = FRA_spheres.3 }
+            }
+        }
+    }
+}
+
+# France: accepted
+country_event = {
+    id = FRA_spheres.2
+    title = FRA_spheres.2.t
+    desc = FRA_spheres.2.d
+    picture = GFX_report_event_generic_sign_treaty2
+    is_triggered_only = yes
+
+    option = {
+        name = FRA_spheres.2.a
+    }
+}
+
+# France: refused
+country_event = {
+    id = FRA_spheres.3
+    title = FRA_spheres.3.t
+    desc = FRA_spheres.3.d
+    picture = GFX_report_event_generic_read_write
+    is_triggered_only = yes
+
+    option = {
+        name = FRA_spheres.3.a
+    }
+}
+
+# The other side: settle the sphere borders (FROM = the asking side)
+country_event = {
+    id = FRA_spheres.4
+    title = FRA_spheres.4.t
+    desc = FRA_spheres.4.d
+    picture = GFX_report_event_generic_sign_treaty1
+    is_triggered_only = yes
+
+    option = {
+        name = FRA_spheres.4.a
+        custom_effect_tooltip = FRA_spheres_settle_tt
+        hidden_effect = {
+            FRA_spheres_settle = yes
+            FROM = { country_event = { id = FRA_spheres.5 } }
+        }
+    }
+}
+
+# The asking side: done
+country_event = {
+    id = FRA_spheres.5
+    title = FRA_spheres.5.t
+    desc = FRA_spheres.5.d
+    picture = GFX_report_event_generic_sign_treaty1
+    is_triggered_only = yes
+
+    option = {
+        name = FRA_spheres.5.a
+    }
+}

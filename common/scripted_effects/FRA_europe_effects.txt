@@ -140,6 +140,7 @@ FRA_form_european_union = {
         limit = {
             is_on_continent = europe
             OR = { is_core_of = GER is_core_of = ITA }
+            NOT = { AND = { has_global_flag = FRA_spheres_agreed FRA_sov_sphere_state = yes } }
         }
         add_core_of = ROOT
     }
