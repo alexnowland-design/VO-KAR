@@ -3654,6 +3654,65 @@ focus_tree = {
     }
 
     focus = {
+        id = FRA_bk_operations_in_the_nordics
+        icon = GFX_FRA_bk_operations_in_the_nordics
+        x = 33
+        y = 4
+        cost = 5
+        # AI order (Bukharinist): after the fixed opening sequence
+        ai_will_do = {
+            factor = 10
+            modifier = { factor = 0 NOT = { OR = { has_completed_focus = FRA_bk_stabilize_spanish_situation has_completed_focus = FRA_bk_establish_iberian_communism } } }
+        }
+        prerequisite = { focus = FRA_bk_time_is_now }
+
+        allow_branch = {
+            has_country_flag = FRA_rightist_communism
+        }
+
+        search_filters = { FOCUS_FILTER_ARMY_XP }
+
+        completion_reward = {
+            add_ideas = FRA_bk_nordic_operations
+        }
+    }
+
+    focus = {
+        id = FRA_bk_la_revolution_du_nord
+        icon = GFX_FRA_bk_la_revolution_du_nord
+        x = 33
+        y = 5
+        cost = 5
+        # AI order (Bukharinist): after the fixed opening sequence
+        ai_will_do = {
+            factor = 10
+            modifier = { factor = 0 NOT = { OR = { has_completed_focus = FRA_bk_stabilize_spanish_situation has_completed_focus = FRA_bk_establish_iberian_communism } } }
+            # AI: only with 150+ factories
+            modifier = { factor = 0 num_of_factories < 150 }
+        }
+        prerequisite = { focus = FRA_bk_operations_in_the_nordics }
+
+        search_filters = { FOCUS_FILTER_ANNEXATION }
+
+        completion_reward = {
+            if = {
+                limit = { country_exists = SWE NOT = { has_war_with = SWE } NOT = { SWE = { is_subject_of = ROOT } } }
+                create_wargoal = { type = annex_everything target = SWE }
+            }
+            if = {
+                limit = { country_exists = NOR NOT = { has_war_with = NOR } NOT = { NOR = { is_subject_of = ROOT } } }
+                create_wargoal = { type = annex_everything target = NOR }
+            }
+            if = {
+                limit = { country_exists = DEN NOT = { has_war_with = DEN } NOT = { DEN = { is_subject_of = ROOT } } }
+                create_wargoal = { type = annex_everything target = DEN }
+            }
+            add_timed_idea = { idea = FRA_bk_war_on_the_north days = 180 }
+            custom_effect_tooltip = FRA_bk_la_revolution_du_nord_tt
+        }
+    }
+
+    focus = {
         id = FRA_bk_british_soviet_socialist_state
         icon = GFX_FRA_bk_british_soviet_socialist_state
         x = 16
@@ -3767,7 +3826,7 @@ focus_tree = {
         icon = GFX_FRA_bk_civil_war_amnesty
         x = 23
         y = 6
-        cost = 5    # 35 days
+        cost = 1.43    # 10 days
         # AI order (Bukharinist centre): step 28
         ai_will_do = {
             factor = 100
@@ -3777,7 +3836,10 @@ focus_tree = {
         search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_MANPOWER }
         completion_reward = {
             add_manpower = 15000
+            custom_effect_tooltip = FRA_bkc_legality_added_tt
             add_to_variable = { FRA_sl_drift = 0.05 }
+            add_to_variable = { FRA_sl_weekly_stab = 0.0001 }
+            add_to_variable = { FRA_sl_pop = 0.025 }
             FRA_bkc_refresh_legality = yes
         }
     }
@@ -3988,7 +4050,7 @@ focus_tree = {
         icon = GFX_FRA_bk_reunite_the_cgt
         x = 27
         y = 5
-        cost = 5    # 35 days
+        cost = 1.43    # 10 days
         # AI order (Bukharinist centre): step 24
         ai_will_do = {
             factor = 100
@@ -4327,7 +4389,7 @@ focus_tree = {
     focus = {
         id = FRA_bk_army_national_peoples_army
         icon = GFX_FRA_bk_army_national_peoples_army
-        x = 36
+        x = 41
         y = 0
         cost = 5.72
         # AI order (Bukharinist): step 14 of 22
@@ -4360,7 +4422,7 @@ focus_tree = {
     focus = {
         id = FRA_bk_army_expand_npa_programme
         icon = GFX_FRA_bk_army_expand_npa_programme
-        x = 32
+        x = 37
         y = 1
         cost = 5.72
         # AI order (Bukharinist): after the fixed opening sequence
@@ -4385,7 +4447,7 @@ focus_tree = {
     focus = {
         id = FRA_bk_army_introduce_deep_battle
         icon = GFX_FRA_bk_army_introduce_deep_battle
-        x = 35
+        x = 40
         y = 1
         cost = 5.72
         # AI order (Bukharinist): step 15 of 22
@@ -4407,7 +4469,7 @@ focus_tree = {
     focus = {
         id = FRA_bk_army_enhance_grand_battleplan
         icon = GFX_FRA_bk_army_enhance_grand_battleplan
-        x = 37
+        x = 42
         y = 1
         cost = 5.72
         # AI order (Bukharinist): after the fixed opening sequence
@@ -4430,7 +4492,7 @@ focus_tree = {
     focus = {
         id = FRA_bk_army_naval_rearmament_program
         icon = GFX_FRA_bk_army_naval_rearmament_program
-        x = 40
+        x = 45
         y = 1
         cost = 5.72
         # AI order (Bukharinist): after the fixed opening sequence
@@ -4487,7 +4549,7 @@ focus_tree = {
     focus = {
         id = FRA_bk_army_reform_officer_corps
         icon = GFX_FRA_bk_army_reform_officer_corps
-        x = 31
+        x = 36
         y = 2
         cost = 5.72
         # AI order (Bukharinist): after the fixed opening sequence
@@ -4512,7 +4574,7 @@ focus_tree = {
     focus = {
         id = FRA_bk_army_centralize_military_structures
         icon = GFX_FRA_bk_army_centralize_military_structures
-        x = 33
+        x = 38
         y = 2
         cost = 5.72
         # AI order (Bukharinist): after the fixed opening sequence
@@ -4538,7 +4600,7 @@ focus_tree = {
     focus = {
         id = FRA_bk_army_revolutionary_zeal
         icon = GFX_FRA_bk_army_revolutionary_zeal
-        x = 35
+        x = 40
         y = 2
         cost = 5.72
         # AI order (Bukharinist): after the fixed opening sequence
@@ -4564,7 +4626,7 @@ focus_tree = {
     focus = {
         id = FRA_bk_army_science_of_the_service
         icon = GFX_FRA_bk_army_science_of_the_service
-        x = 37
+        x = 42
         y = 2
         cost = 5.72
         # AI order (Bukharinist): after the fixed opening sequence
@@ -4599,7 +4661,7 @@ focus_tree = {
     focus = {
         id = FRA_bk_army_build_up_air_and_sea_fleets
         icon = GFX_FRA_bk_army_build_up_air_and_sea_fleets
-        x = 40
+        x = 45
         y = 2
         cost = 5.72
         # AI order (Bukharinist): after the fixed opening sequence
@@ -4625,7 +4687,7 @@ focus_tree = {
     focus = {
         id = FRA_bk_army_give_way_to_youth
         icon = GFX_FRA_bk_army_give_way_to_youth
-        x = 31
+        x = 36
         y = 3
         cost = 5.72
         # AI order (Bukharinist): after the fixed opening sequence
@@ -4650,7 +4712,7 @@ focus_tree = {
     focus = {
         id = FRA_bk_army_military_commissars
         icon = GFX_FRA_bk_army_military_commissars
-        x = 33
+        x = 38
         y = 3
         cost = 5.72
         # AI order (Bukharinist): after the fixed opening sequence
@@ -4674,7 +4736,7 @@ focus_tree = {
     focus = {
         id = FRA_bk_army_promote_reliable_cadres
         icon = GFX_FRA_bk_army_promote_reliable_cadres
-        x = 35
+        x = 40
         y = 3
         cost = 5.72
         # AI order (Bukharinist): after the fixed opening sequence
@@ -4698,7 +4760,7 @@ focus_tree = {
     focus = {
         id = FRA_bk_army_expand_char_production
         icon = GFX_FRA_bk_army_expand_char_production
-        x = 37
+        x = 42
         y = 3
         cost = 5.72
         # AI order (Bukharinist): after the fixed opening sequence
@@ -4719,7 +4781,7 @@ focus_tree = {
     focus = {
         id = FRA_bk_army_the_arl_project
         icon = GFX_FRA_bk_army_the_arl_project
-        x = 39
+        x = 44
         y = 3
         cost = 5.72
         # AI order (Bukharinist): after the fixed opening sequence
@@ -4746,7 +4808,7 @@ focus_tree = {
     focus = {
         id = FRA_bk_army_navy_program_finalization
         icon = GFX_FRA_bk_army_navy_program_finalization
-        x = 41
+        x = 46
         y = 3
         cost = 5.72
         # AI order (Bukharinist): after the fixed opening sequence
@@ -4772,7 +4834,7 @@ focus_tree = {
     focus = {
         id = FRA_bk_army_new_french_revolutionary_army
         icon = GFX_FRA_bk_army_new_french_revolutionary_army
-        x = 35
+        x = 40
         y = 4
         cost = 5.72
         # AI order (Bukharinist): after the fixed opening sequence

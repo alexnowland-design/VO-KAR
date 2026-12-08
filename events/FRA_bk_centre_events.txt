@@ -11,6 +11,7 @@
 #  FRA_bkc.8   Cuba: France offers its Caribbean holdings
 #  FRA_bkc.10  France: the CGT reunification congress
 #  FRA_bkc.11  France: the Right is collapsing (evacuation can start)
+#  FRA_bkc.12  Antillean SSS: Havana becomes the capital (hidden)
 ############################################################
 
 add_namespace = FRA_bkc
@@ -36,12 +37,11 @@ country_event = {
     option = {
         name = FRA_bkc.1.b
         add_political_power = 100
+        add_ideas = FRA_bkc_hardline_party_stance
         if = {
             limit = { has_completed_focus = FRA_bk_the_supreme_soviet }
             custom_effect_tooltip = FRA_bkc.1.b_tt
             add_political_power = 50
-            add_to_variable = { FRA_sl_drift = 0.05 }
-            FRA_bkc_refresh_legality = yes
         }
         ai_chance = {
             base = 50
@@ -142,7 +142,8 @@ country_event = {
     }
 }
 
-# A French fraternal delegation (to the target, FROM = France)
+# A French fraternal delegation (to the target, FROM = France).
+# Notice only: the effect is applied by the decision and cannot be refused.
 country_event = {
     id = FRA_bkc.6
     title = FRA_bkc.6.t
@@ -152,18 +153,6 @@ country_event = {
 
     option = {
         name = FRA_bkc.6.a
-        add_popularity = { ideology = communism popularity = 0.02 }
-        add_opinion_modifier = { target = FROM modifier = FRA_bkc_fraternal_delegation }
-        ai_chance = {
-            base = 40
-            modifier = { factor = 3 has_government = communism }
-            modifier = { factor = 0.2 has_government = fascism }
-        }
-    }
-    option = {
-        name = FRA_bkc.6.b
-        FROM = { add_opinion_modifier = { target = ROOT modifier = FRA_bkc_expelled_delegation } }
-        ai_chance = { base = 60 }
     }
 }
 
@@ -264,4 +253,17 @@ country_event = {
         name = FRA_bkc.11.a
         custom_effect_tooltip = FRA_bkc.11.a_tt
     }
+}
+
+# The Antillean SSS moves its capital to Havana once it holds Cuba (hidden)
+country_event = {
+    id = FRA_bkc.12
+    hidden = yes
+    trigger = {
+        tag = ATS
+        315 = { is_owned_by = ROOT is_controlled_by = ROOT }
+        NOT = { capital_scope = { state = 315 } }
+    }
+    mean_time_to_happen = { days = 1 }
+    immediate = { set_capital = { state = 315 } }
 }

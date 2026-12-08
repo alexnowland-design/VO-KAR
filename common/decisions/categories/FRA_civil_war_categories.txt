@@ -92,6 +92,8 @@ FRA_europe_category = {
             has_completed_focus = FRA_bk_end_of_roman_fascism
             has_completed_focus = FRA_bk_british_soviet_socialist_state
             has_completed_focus = FRA_bk_union_of_european_sss
+            has_completed_focus = FRA_bk_la_revolution_du_nord
+            has_global_flag = FRA_BSS_created
         }
     }
 }

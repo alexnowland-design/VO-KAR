@@ -635,6 +635,137 @@ FRA_europe_category = {
         ai_will_do = { factor = 10 }
     }
 
+    # British SSS: a war goal on Ireland
+    FRA_bkc_ireland_wargoal = {
+        icon = generic_territorial_claim
+        cost = 50
+        fire_only_once = yes
+        visible = {
+            has_global_flag = FRA_BSS_created
+            country_exists = BSS
+            BSS = { is_subject_of = ROOT }
+            country_exists = IRE
+            NOT = { IRE = { is_subject_of = ROOT } }
+        }
+        available = {
+            NOT = { has_war_with = IRE }
+        }
+        complete_effect = {
+            set_country_flag = FRA_bkc_ireland_claimed
+            create_wargoal = { type = annex_everything target = IRE }
+        }
+        ai_will_do = { factor = 5 }
+    }
+
+    # Ireland goes to the British SSS, with cores
+    FRA_bkc_ireland_to_bss_decision = {
+        icon = generic_form_nation
+        cost = 0
+        days_re_enable = 30
+        visible = {
+            has_global_flag = FRA_BSS_created
+            country_exists = BSS
+            BSS = { is_subject_of = ROOT }
+            OR = {
+                has_country_flag = FRA_bkc_ireland_claimed
+                any_state = {
+                    OR = { is_core_of = IRE state = 113 state = 119 state = 135 }
+                    OR = { is_owned_by = ROOT is_controlled_by = ROOT }
+                    NOT = { is_core_of = ROOT }
+                }
+            }
+        }
+        available = {
+            any_state = {
+                OR = { is_core_of = IRE state = 113 state = 119 state = 135 }
+                OR = { is_owned_by = ROOT is_controlled_by = ROOT }
+                NOT = { is_core_of = ROOT }
+            }
+        }
+        complete_effect = {
+            custom_effect_tooltip = FRA_bkc_ireland_to_bss_decision_tt
+            hidden_effect = { FRA_bkc_ireland_to_bss = yes }
+        }
+        ai_will_do = { factor = 10 }
+    }
+
+    # La Révolution du Nord: Scandinavia goes to the GCU ...
+    FRA_bkc_nordic_to_gcu_decision = {
+        icon = generic_form_nation
+        cost = 0
+        days_re_enable = 30
+        visible = {
+            has_completed_focus = FRA_bk_la_revolution_du_nord
+            NOT = { has_country_flag = FRA_nordic_choice_nss }
+        }
+        available = {
+            country_exists = GCU
+            GCU = { is_subject_of = ROOT }
+            any_state = {
+                is_on_continent = europe
+                OR = { is_core_of = SWE is_core_of = NOR is_core_of = DEN }
+                OR = { is_owned_by = ROOT is_controlled_by = ROOT }
+                NOT = { is_core_of = ROOT }
+            }
+        }
+        complete_effect = {
+            set_country_flag = FRA_nordic_choice_gcu
+            custom_effect_tooltip = FRA_bkc_nordic_to_gcu_decision_tt
+            hidden_effect = { FRA_bkc_nordic_to_gcu = yes }
+        }
+        ai_will_do = { factor = 10 }
+    }
+
+    # ... or becomes its own Nordic Soviet Socialist State
+    FRA_bkc_proclaim_NSS = {
+        icon = generic_form_nation
+        cost = 50
+        fire_only_once = yes
+        visible = {
+            has_completed_focus = FRA_bk_la_revolution_du_nord
+            NOT = { has_country_flag = FRA_nordic_choice_gcu }
+            NOT = { country_exists = NSS }
+        }
+        available = {
+            any_state = {
+                is_on_continent = europe
+                OR = { is_core_of = SWE is_core_of = NOR is_core_of = DEN }
+                OR = { is_owned_by = ROOT is_controlled_by = ROOT }
+                NOT = { is_core_of = ROOT }
+            }
+        }
+        complete_effect = {
+            set_country_flag = FRA_nordic_choice_nss
+            custom_effect_tooltip = FRA_bkc_proclaim_NSS_tt
+            hidden_effect = { FRA_bkc_create_NSS = yes }
+        }
+        ai_will_do = { factor = 5 }
+    }
+
+    FRA_bkc_nordic_to_nss_decision = {
+        icon = generic_form_nation
+        cost = 0
+        days_re_enable = 30
+        visible = {
+            has_country_flag = FRA_nordic_choice_nss
+            country_exists = NSS
+            NSS = { is_subject_of = ROOT }
+        }
+        available = {
+            any_state = {
+                is_on_continent = europe
+                OR = { is_core_of = SWE is_core_of = NOR is_core_of = DEN }
+                OR = { is_owned_by = ROOT is_controlled_by = ROOT }
+                NOT = { is_core_of = ROOT }
+            }
+        }
+        complete_effect = {
+            custom_effect_tooltip = FRA_bkc_nordic_to_nss_decision_tt
+            hidden_effect = { FRA_bkc_nordic_to_nss = yes }
+        }
+        ai_will_do = { factor = 10 }
+    }
+
     # Disappears once the big union is formed first
     FRA_form_western_union_decision = {
         icon = generic_political_discourse
@@ -1113,12 +1244,16 @@ FRA_commonwealth_category = {
     FRA_bkc_fund_fraternal_parties = {
         icon = generic_political_rally
         cost = 25
-        days_re_enable = 120
+        days_re_enable = 90
         visible = { has_completed_focus = FRA_bk_commune_at_peace }
+        # Only our neighbours, and Britain
         target_trigger = {
             FROM = {
                 NOT = { tag = ROOT }
-                capital_scope = { is_on_continent = europe }
+                OR = {
+                    is_neighbor_of = ROOT
+                    tag = ENG
+                }
                 NOT = { has_government = communism }
                 NOT = { has_war_with = ROOT }
                 NOT = { has_country_flag = FRA_bkc_delegation_recent }
@@ -1126,8 +1261,12 @@ FRA_commonwealth_category = {
         }
         complete_effect = {
             FROM = {
-                set_country_flag = { flag = FRA_bkc_delegation_recent days = 365 value = 1 }
-                country_event = { id = FRA_bkc.6 days = 1 }
+                add_popularity = { ideology = communism popularity = 0.075 }
+                add_opinion_modifier = { target = ROOT modifier = FRA_bkc_fraternal_delegation }
+                hidden_effect = {
+                    set_country_flag = { flag = FRA_bkc_delegation_recent days = 90 value = 1 }
+                    country_event = { id = FRA_bkc.6 days = 1 }
+                }
             }
         }
         ai_will_do = { factor = 3 }
@@ -1378,11 +1517,20 @@ FRA_overseas_category = {
         on_map_mode = map_and_decisions_view
         days_re_enable = 180
         days_remove = 90
-        visible = { has_completed_focus = FRA_bk_colonial_development_plan }
+        visible = {
+            OR = {
+                has_completed_focus = FRA_bk_colonial_development_plan
+                has_completed_focus = FRA_bk_federation_of_soviet_republics
+            }
+        }
         target_trigger = {
             FROM = {
-                is_owned_by = ROOT
-                is_controlled_by = ROOT
+                # Ours or one of our puppets', outside Europe
+                OR = {
+                    is_owned_by = ROOT
+                    owner = { is_subject_of = ROOT }
+                }
+                is_controlled_by = OWNER
                 NOT = { is_on_continent = europe }
             }
         }
@@ -1405,11 +1553,20 @@ FRA_overseas_category = {
         on_map_mode = map_and_decisions_view
         days_re_enable = 180
         days_remove = 90
-        visible = { has_completed_focus = FRA_bk_colonial_development_plan }
+        visible = {
+            OR = {
+                has_completed_focus = FRA_bk_colonial_development_plan
+                has_completed_focus = FRA_bk_federation_of_soviet_republics
+            }
+        }
         target_trigger = {
             FROM = {
-                is_owned_by = ROOT
-                is_controlled_by = ROOT
+                # Ours or one of our puppets', outside Europe
+                OR = {
+                    is_owned_by = ROOT
+                    owner = { is_subject_of = ROOT }
+                }
+                is_controlled_by = OWNER
                 NOT = { is_on_continent = europe }
             }
         }
@@ -1432,11 +1589,20 @@ FRA_overseas_category = {
         on_map_mode = map_and_decisions_view
         days_re_enable = 180
         days_remove = 90
-        visible = { has_completed_focus = FRA_bk_colonial_development_plan }
+        visible = {
+            OR = {
+                has_completed_focus = FRA_bk_colonial_development_plan
+                has_completed_focus = FRA_bk_federation_of_soviet_republics
+            }
+        }
         target_trigger = {
             FROM = {
-                is_owned_by = ROOT
-                is_controlled_by = ROOT
+                # Ours or one of our puppets', outside Europe
+                OR = {
+                    is_owned_by = ROOT
+                    owner = { is_subject_of = ROOT }
+                }
+                is_controlled_by = OWNER
                 NOT = { is_on_continent = europe }
                 free_building_slots = { building = industrial_complex size > 0 include_locked = yes }
             }
@@ -1461,11 +1627,20 @@ FRA_overseas_category = {
         on_map_mode = map_and_decisions_view
         days_re_enable = 180
         days_remove = 90
-        visible = { has_completed_focus = FRA_bk_colonial_development_plan }
+        visible = {
+            OR = {
+                has_completed_focus = FRA_bk_colonial_development_plan
+                has_completed_focus = FRA_bk_federation_of_soviet_republics
+            }
+        }
         target_trigger = {
             FROM = {
-                is_owned_by = ROOT
-                is_controlled_by = ROOT
+                # Ours or one of our puppets', outside Europe
+                OR = {
+                    is_owned_by = ROOT
+                    owner = { is_subject_of = ROOT }
+                }
+                is_controlled_by = OWNER
                 NOT = { is_on_continent = europe }
                 is_coastal = yes
                 any_province_building_level = {

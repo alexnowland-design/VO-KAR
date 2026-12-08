@@ -234,6 +234,7 @@ FRA_bkc_create_NAS = {
                 ideology = marxism
                 traits = { }
             }
+            add_ideas = NAS_north_african_communism
             if = { limit = { 459 = { is_owned_by = NAS } } set_capital = { state = 459 } }
         }
         set_autonomy = { target = NAS autonomy_state = autonomy_puppet }
@@ -270,6 +271,7 @@ FRA_bkc_create_WAS = {
                 ideology = marxism
                 traits = { }
             }
+            add_ideas = WAS_west_african_communism
             if = { limit = { 272 = { is_owned_by = WAS } } set_capital = { state = 272 } }
         }
         set_autonomy = { target = WAS autonomy_state = autonomy_puppet }
@@ -307,6 +309,7 @@ FRA_bkc_create_EAS = {
                 ideology = marxism
                 traits = { strong_party_discipline }
             }
+            add_ideas = EAS_equatorial_african_communism
             if = { limit = { 772 = { is_owned_by = EAS } } set_capital = { state = 772 } }
         }
         set_autonomy = { target = EAS autonomy_state = autonomy_puppet }
@@ -343,6 +346,7 @@ FRA_bkc_create_ICS = {
                 ideology = marxism
                 traits = { }
             }
+            add_ideas = ICS_indochinese_communism
             if = { limit = { 286 = { is_owned_by = ICS } } set_capital = { state = 286 } }
         }
         set_autonomy = { target = ICS autonomy_state = autonomy_puppet }
@@ -379,6 +383,7 @@ FRA_bkc_create_IOS = {
                 ideology = marxism
                 traits = { }
             }
+            add_ideas = IOS_indian_ocean_communism
             if = { limit = { 543 = { is_owned_by = IOS } } set_capital = { state = 543 } }
         }
         set_autonomy = { target = IOS autonomy_state = autonomy_puppet }
@@ -418,6 +423,7 @@ FRA_bkc_create_LVS = {
                 ideology = marxism
                 traits = { }
             }
+            add_ideas = LVS_levantine_communism
             if = { limit = { 554 = { is_owned_by = LVS } } set_capital = { state = 554 } }
         }
         set_autonomy = { target = LVS autonomy_state = autonomy_puppet }
@@ -433,7 +439,13 @@ FRA_bkc_create_LVS = {
 FRA_bkc_create_ATS = {
     every_state = {
         limit = {
-            OR = { is_core_of = GDL is_core_of = CAY state = 730 }
+            OR = {
+                is_core_of = GDL is_core_of = CAY state = 730
+                # the whole Caribbean: Cuba, Haiti, Dominican Republic, Puerto Rico,
+                # Jamaica, Bahamas, Trinidad, Windward Islands, French Caribbean, Curacao
+                state = 315 state = 318 state = 319 state = 686 state = 689 state = 690
+                state = 691 state = 692 state = 693 state = 694 state = 695
+            }
         }
         add_core_of = ATS
     }
@@ -455,7 +467,9 @@ FRA_bkc_create_ATS = {
                 ideology = marxism
                 traits = { strong_party_discipline }
             }
-            if = { limit = { 694 = { is_owned_by = ATS } } set_capital = { state = 694 } }
+            add_ideas = ATS_antillean_communism
+            if = { limit = { 315 = { is_owned_by = ATS } } set_capital = { state = 315 } }
+            else_if = { limit = { 694 = { is_owned_by = ATS } } set_capital = { state = 694 } }
         }
         set_autonomy = { target = ATS autonomy_state = autonomy_puppet }
         if = {
@@ -475,5 +489,91 @@ FRA_bkc_nas_hand_over = {
         }
         add_core_of = NAS
         NAS = { transfer_state = PREV }
+    }
+}
+
+# Scope: France. Creates the Nordic Soviet Socialist State (NSS) as a puppet
+# from the Swedish, Norwegian and Danish states France holds.
+FRA_bkc_create_NSS = {
+    every_state = {
+        limit = {
+            is_on_continent = europe
+            OR = { is_core_of = SWE is_core_of = NOR is_core_of = DEN }
+        }
+        add_core_of = NSS
+    }
+    every_state = {
+        limit = {
+            is_core_of = NSS
+            OR = { is_owned_by = ROOT is_controlled_by = ROOT }
+            NOT = { is_core_of = ROOT }
+        }
+        NSS = { transfer_state = PREV }
+    }
+    if = {
+        limit = { country_exists = NSS }
+        NSS = {
+            FRA_puppet_inherit_from_france = yes
+            set_politics = { ruling_party = communism elections_allowed = no }
+            set_popularities = { communism = 80 democratic = 10 neutrality = 5 fascism = 5 }
+            create_country_leader = {
+                name = "Supreme Soviet of the Nordic Soviet Socialist State"
+                picture = "gfx/leaders/SOV/portrait_SOV_supreme_soviet.dds"
+                desc = ""
+                expire = "1965.1.1"
+                ideology = marxism
+                traits = { strong_party_discipline }
+            }
+            add_ideas = NSS_nordic_communism
+            if = { limit = { 38 = { is_owned_by = NSS } } set_capital = { state = 38 } }
+            else_if = { limit = { 37 = { is_owned_by = NSS } } set_capital = { state = 37 } }
+            else_if = { limit = { 110 = { is_owned_by = NSS } } set_capital = { state = 110 } }
+        }
+        set_autonomy = { target = NSS autonomy_state = autonomy_puppet }
+        if = {
+            limit = { is_faction_leader = yes }
+            add_to_faction = NSS
+        }
+        set_global_flag = FRA_NSS_created
+    }
+}
+
+# Scope: France. Hand Swedish, Norwegian and Danish states we hold or occupy
+# to TARGET's puppet: used for the GCU and the NSS.
+FRA_bkc_nordic_to_gcu = {
+    every_state = {
+        limit = {
+            is_on_continent = europe
+            OR = { is_core_of = SWE is_core_of = NOR is_core_of = DEN }
+            OR = { is_owned_by = ROOT is_controlled_by = ROOT }
+            NOT = { is_core_of = ROOT }
+        }
+        add_core_of = GCU
+        GCU = { transfer_state = PREV }
+    }
+}
+FRA_bkc_nordic_to_nss = {
+    every_state = {
+        limit = {
+            is_on_continent = europe
+            OR = { is_core_of = SWE is_core_of = NOR is_core_of = DEN }
+            OR = { is_owned_by = ROOT is_controlled_by = ROOT }
+            NOT = { is_core_of = ROOT }
+        }
+        add_core_of = NSS
+        NSS = { transfer_state = PREV }
+    }
+}
+
+# Scope: France. Hand Irish states we hold or occupy to the British SSS.
+FRA_bkc_ireland_to_bss = {
+    every_state = {
+        limit = {
+            OR = { is_core_of = IRE state = 113 state = 119 state = 135 }
+            OR = { is_owned_by = ROOT is_controlled_by = ROOT }
+            NOT = { is_core_of = ROOT }
+        }
+        add_core_of = BSS
+        BSS = { transfer_state = PREV }
     }
 }

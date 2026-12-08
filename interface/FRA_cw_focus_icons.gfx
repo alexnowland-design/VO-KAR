@@ -1407,4 +1407,12 @@ spriteTypes = {
 		name = "GFX_FRA_bk_socialist_commonwealth"
 		texturefile = "gfx/interface/goals/FRA_cw/popular_front.dds"
 	}
+	spriteType = {
+		name = "GFX_FRA_bk_operations_in_the_nordics"
+		texturefile = "gfx/interface/goals/FRA_cw/metropolitan_army.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_bk_la_revolution_du_nord"
+		texturefile = "gfx/interface/goals/FRA_cw/plant_the_seeds_of_revolution.dds"
+	}
 }

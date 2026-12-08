@@ -318,6 +318,8 @@ FRA_bkc_socialist_legality = {
     improve_relations_maintain_cost_factor = FRA_sl_rel
     opinion_gain_monthly_factor = FRA_sl_opinion
     political_power_factor = FRA_sl_ppf
+    stability_weekly = FRA_sl_weekly_stab
+    monthly_population = FRA_sl_pop
 }
 
 # Colonial development: mines and wells (state)

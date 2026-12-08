@@ -2112,3 +2112,8 @@ ATS = {
 	color = rgb { 220 80 80 }
 	color_ui = rgb { 220 80 80 }
 }
+
+NSS = {
+	color = rgb { 170 30 50 }
+	color_ui = rgb { 170 30 50 }
+}

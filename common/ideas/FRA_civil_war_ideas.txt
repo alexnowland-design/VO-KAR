@@ -1231,6 +1231,169 @@ ideas = {
                 industrial_capacity_factory = 0.15
             }
         }
+        # Same modifiers as the Iberian Union spirit
+        NAS_north_african_communism = {
+            picture = UOI_iberian_communism
+            allowed_civil_war = { always = yes }
+            removal_cost = -1
+            modifier = {
+                local_resources_factor = 0.15
+                communism_drift = 0.20
+                army_attack_factor = 0.15
+                army_defence_factor = 0.15
+                army_speed_factor = 0.10
+                production_speed_buildings_factor = 0.10
+                industrial_capacity_factory = 0.15
+            }
+        }
+        # Same modifiers as the Iberian Union spirit
+        WAS_west_african_communism = {
+            picture = UOI_iberian_communism
+            allowed_civil_war = { always = yes }
+            removal_cost = -1
+            modifier = {
+                local_resources_factor = 0.15
+                communism_drift = 0.20
+                army_attack_factor = 0.15
+                army_defence_factor = 0.15
+                army_speed_factor = 0.10
+                production_speed_buildings_factor = 0.10
+                industrial_capacity_factory = 0.15
+            }
+        }
+        # Same modifiers as the Iberian Union spirit
+        EAS_equatorial_african_communism = {
+            picture = UOI_iberian_communism
+            allowed_civil_war = { always = yes }
+            removal_cost = -1
+            modifier = {
+                local_resources_factor = 0.15
+                communism_drift = 0.20
+                army_attack_factor = 0.15
+                army_defence_factor = 0.15
+                army_speed_factor = 0.10
+                production_speed_buildings_factor = 0.10
+                industrial_capacity_factory = 0.15
+            }
+        }
+        # Same modifiers as the Iberian Union spirit
+        ICS_indochinese_communism = {
+            picture = UOI_iberian_communism
+            allowed_civil_war = { always = yes }
+            removal_cost = -1
+            modifier = {
+                local_resources_factor = 0.15
+                communism_drift = 0.20
+                army_attack_factor = 0.15
+                army_defence_factor = 0.15
+                army_speed_factor = 0.10
+                production_speed_buildings_factor = 0.10
+                industrial_capacity_factory = 0.15
+            }
+        }
+        # Same modifiers as the Iberian Union spirit
+        IOS_indian_ocean_communism = {
+            picture = UOI_iberian_communism
+            allowed_civil_war = { always = yes }
+            removal_cost = -1
+            modifier = {
+                local_resources_factor = 0.15
+                communism_drift = 0.20
+                army_attack_factor = 0.15
+                army_defence_factor = 0.15
+                army_speed_factor = 0.10
+                production_speed_buildings_factor = 0.10
+                industrial_capacity_factory = 0.15
+            }
+        }
+        # Same modifiers as the Iberian Union spirit
+        LVS_levantine_communism = {
+            picture = UOI_iberian_communism
+            allowed_civil_war = { always = yes }
+            removal_cost = -1
+            modifier = {
+                local_resources_factor = 0.15
+                communism_drift = 0.20
+                army_attack_factor = 0.15
+                army_defence_factor = 0.15
+                army_speed_factor = 0.10
+                production_speed_buildings_factor = 0.10
+                industrial_capacity_factory = 0.15
+            }
+        }
+        # Same modifiers as the Iberian Union spirit
+        ATS_antillean_communism = {
+            picture = UOI_iberian_communism
+            allowed_civil_war = { always = yes }
+            removal_cost = -1
+            modifier = {
+                local_resources_factor = 0.15
+                communism_drift = 0.20
+                army_attack_factor = 0.15
+                army_defence_factor = 0.15
+                army_speed_factor = 0.10
+                production_speed_buildings_factor = 0.10
+                industrial_capacity_factory = 0.15
+            }
+        }
+        # Same modifiers as the Iberian Union spirit
+        NSS_nordic_communism = {
+            picture = UOI_iberian_communism
+            allowed_civil_war = { always = yes }
+            removal_cost = -1
+            modifier = {
+                local_resources_factor = 0.15
+                communism_drift = 0.20
+                army_attack_factor = 0.15
+                army_defence_factor = 0.15
+                army_speed_factor = 0.10
+                production_speed_buildings_factor = 0.10
+                industrial_capacity_factory = 0.15
+            }
+        }
+        # The Constitution, Party text (Hardline Party Stance)
+        FRA_bkc_hardline_party_stance = {
+            picture = FRA_bkc_hardline_party_stance
+            allowed = { always = no }
+            removal_cost = -1
+            modifier = {
+                drift_defence_factor = 0.05
+                max_command_power = 20
+                command_power_gain_mult = 0.10
+            }
+        }
+        # Operations in the Nordics
+        FRA_bk_nordic_operations = {
+            picture = FRA_bk_char_production
+            allowed_civil_war = { always = yes }
+            removal_cost = -1
+            modifier = {
+                acclimatization_cold_climate_gain_factor = 0.05
+                terrain_penalty_reduction = 0.05      # stands in for forest and mountain attack
+                supply_consumption_factor = -0.05
+            }
+        }
+        # La Révolution du Nord (180 days)
+        FRA_bk_war_on_the_north = {
+            picture = FRA_political_violence_spirit
+            allowed_civil_war = { always = yes }
+            removal_cost = -1
+            targeted_modifier = {
+                tag = SWE
+                attack_bonus_against = 0.10
+                defense_bonus_against = 0.10
+            }
+            targeted_modifier = {
+                tag = NOR
+                attack_bonus_against = 0.10
+                defense_bonus_against = 0.10
+            }
+            targeted_modifier = {
+                tag = DEN
+                attack_bonus_against = 0.10
+                defense_bonus_against = 0.10
+            }
+        }
         # Bukharinist army branch
         FRA_bk_char_production = {
             picture = FRA_bk_char_production
