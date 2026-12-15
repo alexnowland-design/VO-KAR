@@ -1415,4 +1415,148 @@ spriteTypes = {
 		name = "GFX_FRA_bk_la_revolution_du_nord"
 		texturefile = "gfx/interface/goals/FRA_cw/plant_the_seeds_of_revolution.dds"
 	}
+	spriteType = {
+		name = "GFX_FRA_tk_internationalist_workers_party"
+		texturefile = "gfx/interface/goals/FRA_cw/invite_communist_ministers.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_tk_la_commune"
+		texturefile = "gfx/interface/goals/FRA_cw/form_the_popular_front.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_tk_unite_the_bolshevik_leninists"
+		texturefile = "gfx/interface/goals/FRA_cw/communists_in_the_government.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_tk_tout_est_possible"
+		texturefile = "gfx/interface/goals/FRA_cw/appeal_to_the_french_nation.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_tk_socialist_united_states_of_europe"
+		texturefile = "gfx/interface/goals/FRA_cw/national_regeneration.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_tk_transitional_programme"
+		texturefile = "gfx/interface/goals/FRA_cw/guarantee_the_constitution.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_tk_germany_key"
+		texturefile = "gfx/interface/goals/FRA_cw/disunite_germany.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_tk_revolution_in_the_north"
+		texturefile = "gfx/interface/goals/FRA_cw/stamp_out_the_maquis.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_tk_borinage_miners"
+		texturefile = "gfx/interface/goals/FRA_cw/mandatory_work_service.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_tk_win_the_poum"
+		texturefile = "gfx/interface/goals/FRA_cw/reaffirm_the_popular_front_strategy.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_tk_barcelona_commune"
+		texturefile = "gfx/interface/goals/FRA_cw/claim_the_aragonese_possessions.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_tk_spanish_revolution"
+		texturefile = "gfx/interface/goals/FRA_cw/the_popular_front.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_tk_spirit_of_zimmerwald"
+		texturefile = "gfx/interface/goals/FRA_cw/facilitate_pyrenees_freight_transports.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_tk_soviet_democracy"
+		texturefile = "gfx/interface/goals/FRA_cw/allow_free_elections.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_tk_russian_question"
+		texturefile = "gfx/interface/goals/FRA_cw/loyalty_to_moscow.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_tk_factory_committees"
+		texturefile = "gfx/interface/goals/FRA_cw/seize_public_transport.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_tk_arm_the_german_underground"
+		texturefile = "gfx/interface/goals/FRA_cw/the_army_of_africa.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_tk_new_italian_opposition"
+		texturefile = "gfx/interface/goals/FRA_cw/latin_entente.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_tk_red_scandinavia"
+		texturefile = "gfx/interface/goals/FRA_cw/encourage_immigration.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_tk_low_countries_councils"
+		texturefile = "gfx/interface/goals/FRA_cw/reorganize_the_dutch.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_tk_civil_war_amnesty"
+		texturefile = "gfx/interface/goals/FRA_cw/reconciliation.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_tk_comrades_of_the_opposition"
+		texturefile = "gfx/interface/goals/FRA_cw/oppose_the_communists.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_tk_asylum_for_the_opposition"
+		texturefile = "gfx/interface/goals/FRA_cw/invite_anti_fascist_emigrants.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_tk_defend_october"
+		texturefile = "gfx/interface/goals/FRA_cw/suspend_the_constitution.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_tk_colonial_revolution"
+		texturefile = "gfx/interface/goals/FRA_cw/colonial_army.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_tk_marxist_group"
+		texturefile = "gfx/interface/goals/FRA_cw/secure_democratic_principles.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_tk_socialist_united_states"
+		texturefile = "gfx/interface/goals/FRA_cw/france_undividable.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_tk_independent_revolutionary_art"
+		texturefile = "gfx/interface/goals/FRA_cw/the_blum_viollette_proposal.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_tk_political_revolution"
+		texturefile = "gfx/interface/goals/FRA_cw/the_five_year_plan.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_tk_self_determination"
+		texturefile = "gfx/interface/goals/FRA_cw/constitutional_convention.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_tk_colonial_soviets"
+		texturefile = "gfx/interface/goals/FRA_cw/invest_in_west_africa.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_tk_world_party"
+		texturefile = "gfx/interface/goals/FRA_cw/anti_fascist_coalition.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_tk_north_african_star"
+		texturefile = "gfx/interface/goals/FRA_cw/demand_french_north_africa.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_tk_black_jacobins"
+		texturefile = "gfx/interface/goals/FRA_cw/expand_the_citizenship.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_tk_electrify_the_colonies"
+		texturefile = "gfx/interface/goals/FRA_cw/invest_in_syria.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_tk_proletarians_of_all_countries"
+		texturefile = "gfx/interface/goals/FRA_cw/popular_front.dds"
+	}
 }

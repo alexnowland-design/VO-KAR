@@ -29,3 +29,22 @@ FRA_spain_went_poum = {
         FRA_is_poum_spain = yes
     }
 }
+
+# The Spanish Republic: a Spanish faction that is not POUM and is
+# governed by the democrats or the (Stalinist) communists
+FRA_tk_is_spanish_republic = {
+    FRA_is_spanish_faction = yes
+    NOT = { FRA_is_poum_spain = yes }
+    OR = {
+        has_government = democratic
+        has_government = communism
+    }
+}
+
+# The Spanish Republic is still at war with another Spanish faction
+FRA_tk_spanish_republic_at_war = {
+    any_country = {
+        FRA_tk_is_spanish_republic = yes
+        any_enemy_country = { FRA_is_spanish_faction = yes }
+    }
+}

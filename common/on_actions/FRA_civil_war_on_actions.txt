@@ -256,4 +256,33 @@ on_actions = {
             }
         }
     }
+
+    # Trotskyist Commune: an insurrection we called has won its civil
+    # war (ROOT = winner, FROM = loser). The new workers' state becomes
+    # a dominion of France (high autonomy), as Alex asked.
+    on_civil_war_end = {
+        effect = {
+            if = {
+                limit = {
+                    OR = {
+                        has_country_flag = FRA_tk_insurgents
+                        AND = {
+                            has_country_flag = FRA_tk_insurrection_called
+                            has_government = communism
+                        }
+                    }
+                    country_exists = FRA
+                    FRA = {
+                        has_country_flag = FRA_trotskyist_communism
+                        has_government = communism
+                        NOT = { has_war_with = ROOT }
+                    }
+                    is_subject = no
+                }
+                set_popularities = { communism = 100 democratic = 0 neutrality = 0 fascism = 0 }
+                FRA = { set_autonomy = { target = ROOT autonomy_state = autonomy_dominion } }
+                FRA = { country_event = { id = FRA_tkc.42 days = 1 } }
+            }
+        }
+    }
 }

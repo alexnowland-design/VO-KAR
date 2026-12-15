@@ -78,6 +78,10 @@ FRA_iberia_category = {
             has_completed_focus = FRA_bk_establish_iberian_communism
             has_completed_focus = FRA_bk_stabilize_spanish_situation
             has_completed_focus = FRA_bk_red_helvetia
+            has_completed_focus = FRA_tk_spanish_revolution
+            has_completed_focus = FRA_tk_win_the_poum
+            has_completed_focus = FRA_tk_barcelona_commune
+            has_completed_focus = FRA_tk_spirit_of_zimmerwald
         }
     }
 }
@@ -93,6 +97,11 @@ FRA_europe_category = {
             has_completed_focus = FRA_bk_british_soviet_socialist_state
             has_completed_focus = FRA_bk_union_of_european_sss
             has_completed_focus = FRA_bk_la_revolution_du_nord
+            has_completed_focus = FRA_tk_arm_the_german_underground
+            has_completed_focus = FRA_tk_new_italian_opposition
+            has_completed_focus = FRA_tk_marxist_group
+            has_completed_focus = FRA_tk_socialist_united_states
+            has_completed_focus = FRA_tk_red_scandinavia
             has_global_flag = FRA_BSS_created
         }
     }
@@ -134,7 +143,13 @@ FRA_moscow_category = {
 FRA_commonwealth_category = {
     icon = generic_political_actions
     allowed = { original_tag = FRA }
-    visible = { has_completed_focus = FRA_bk_commune_at_peace }
+    visible = {
+        OR = {
+            has_completed_focus = FRA_bk_commune_at_peace
+            has_completed_focus = FRA_tk_self_determination
+            has_completed_focus = FRA_tk_proletarians_of_all_countries
+        }
+    }
 }
 
 # Bukharinist centre branch: the empire (Federation or Overseas Territories)
@@ -145,6 +160,8 @@ FRA_overseas_category = {
         OR = {
             has_completed_focus = FRA_bk_federation_of_soviet_republics
             has_completed_focus = FRA_bk_colonial_development_plan
+            has_completed_focus = FRA_tk_self_determination
+            has_completed_focus = FRA_tk_electrify_the_colonies
         }
     }
 }
@@ -177,11 +194,13 @@ FRA_development_category = {
                 OR = {
                     has_completed_focus = FRA_bk_federation_of_soviet_republics
                     has_completed_focus = FRA_bk_colonial_development_plan
+                    has_completed_focus = FRA_tk_self_determination
+                    has_completed_focus = FRA_tk_electrify_the_colonies
                 }
             }
             AND = {
                 is_subject_of = FRA
-                FRA = { has_completed_focus = FRA_bk_federation_of_soviet_republics }
+                FRA = { OR = { has_completed_focus = FRA_bk_federation_of_soviet_republics has_completed_focus = FRA_tk_self_determination } }
             }
         }
     }

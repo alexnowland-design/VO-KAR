@@ -1,0 +1,136 @@
+############################################################
+#  TROTSKYIST COMMUNE - characters
+#  File: common/characters/FRA_tk_characters.txt
+#
+#  1. Rescued Left Opposition leaders: French copies of the
+#     vanilla Soviet characters, with their Soviet portraits and
+#     vanilla traits. Recruited by the rescue decisions
+#     (FRA_tkc_rescue_* effects); the Soviet original is retired
+#     at the same moment. Each can be elected leader of France
+#     (decisions in The Political Bureau).
+#  2. Political advisors from "Unite the Bolshevik-Leninists".
+#     Same traits as the Bukharinist "Convene the Commune" ones,
+#     so both paths stay even. (Rous, Molinier, Craipeau and
+#     Frank are already Trotskyist army advisors.)
+############################################################
+characters = {
+    FRA_tk_exile_trotsky = {
+        name = "Leon Trotsky"
+        portraits = {
+            civilian = {
+                large = "GFX_portrait_SOV_lev_trotsky"
+                small = "GFX_idea_SOV_lev_trotsky"
+            }
+        }
+        country_leader = {
+            ideology = leninism
+            traits = { permanent_revolutionary }
+            expire = "1965.1.1.1"
+        }
+        advisor = {
+            slot = political_advisor
+            idea_token = FRA_tk_exile_trotsky
+            allowed = { original_tag = FRA }
+            available = { has_government = communism }
+            traits = { pc_military_naval_affairs }
+            cost = 150
+            ai_will_do = { factor = 1 }
+        }
+    }
+    FRA_tk_exile_kamenev = {
+        name = "Lev Kamenev"
+        portraits = {
+            civilian = {
+                large = "GFX_portrait_SOV_lev_kamenev"
+                small = "GFX_idea_SOV_lev_kamenev"
+            }
+        }
+        country_leader = {
+            ideology = leninism
+            traits = { the_faded_star }
+            expire = "1965.1.1.1"
+        }
+        advisor = {
+            slot = political_advisor
+            idea_token = FRA_tk_exile_kamenev
+            allowed = { original_tag = FRA }
+            available = { has_government = communism }
+            traits = { appeasing_technocrat }
+            cost = 150
+            ai_will_do = { factor = 1 }
+        }
+    }
+    FRA_tk_exile_smirnov = {
+        name = "Ivan Smirnov"
+        portraits = {
+            civilian = {
+                large = "GFX_portrait_SOV_ivan_smirnov"
+                small = "GFX_idea_SOV_ivan_smirnov"
+            }
+        }
+        country_leader = {
+            ideology = leninism
+            traits = { the_siberian_lenin }
+            expire = "1965.1.1.1"
+        }
+        advisor = {
+            slot = political_advisor
+            idea_token = FRA_tk_exile_smirnov
+            allowed = { original_tag = FRA }
+            available = { has_government = communism }
+            traits = { head_directorate_of_new_buildings }
+            cost = 150
+            ai_will_do = { factor = 1 }
+        }
+    }
+
+    # Unite the Bolshevik-Leninists
+    FRA_tk_alfred_rosmer = {
+        name = "Alfred Rosmer"
+        advisor = {
+            slot = political_advisor
+            idea_token = FRA_tk_alfred_rosmer
+            allowed = { original_tag = FRA }
+            available = { has_government = communism }
+            traits = { communist_revolutionary }
+            cost = 150
+            ai_will_do = { factor = 1 }
+        }
+    }
+    FRA_tk_marceau_pivert = {
+        name = "Marceau Pivert"
+        advisor = {
+            slot = political_advisor
+            idea_token = FRA_tk_marceau_pivert
+            allowed = { original_tag = FRA }
+            available = { has_government = communism }
+            traits = { silent_workhorse }
+            cost = 150
+            ai_will_do = { factor = 1 }
+        }
+    }
+    FRA_tk_daniel_guerin = {
+        name = "Daniel Guérin"
+        advisor = {
+            slot = political_advisor
+            idea_token = FRA_tk_daniel_guerin
+            allowed = { original_tag = FRA }
+            available = { has_government = communism }
+            traits = { captain_of_industry }
+            cost = 150
+            ai_will_do = { factor = 1 }
+        }
+    }
+    FRA_tk_henri_molinier = {
+        name = "Henri Molinier"
+        advisor = {
+            slot = political_advisor
+            idea_token = FRA_tk_henri_molinier
+            allowed = { original_tag = FRA }
+            available = { has_government = communism }
+            traits = { war_industrialist }
+            cost = 150
+            ai_will_do = { factor = 1 }
+        }
+    }
+}

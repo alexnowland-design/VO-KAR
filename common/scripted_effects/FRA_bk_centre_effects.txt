@@ -238,6 +238,8 @@ FRA_bkc_create_NAS = {
             if = { limit = { 459 = { is_owned_by = NAS } } set_capital = { state = 459 } }
         }
         set_autonomy = { target = NAS autonomy_state = autonomy_integrated_puppet }
+        # Trotskyist Commune: puppets keep a high autonomy
+        if = { limit = { has_country_flag = FRA_trotskyist_communism } set_autonomy = { target = NAS autonomy_state = autonomy_dominion } }
         if = {
             limit = { is_faction_leader = yes }
             add_to_faction = NAS
@@ -275,6 +277,8 @@ FRA_bkc_create_WAS = {
             if = { limit = { 272 = { is_owned_by = WAS } } set_capital = { state = 272 } }
         }
         set_autonomy = { target = WAS autonomy_state = autonomy_integrated_puppet }
+        # Trotskyist Commune: puppets keep a high autonomy
+        if = { limit = { has_country_flag = FRA_trotskyist_communism } set_autonomy = { target = WAS autonomy_state = autonomy_dominion } }
         if = {
             limit = { is_faction_leader = yes }
             add_to_faction = WAS
@@ -313,6 +317,8 @@ FRA_bkc_create_EAS = {
             if = { limit = { 772 = { is_owned_by = EAS } } set_capital = { state = 772 } }
         }
         set_autonomy = { target = EAS autonomy_state = autonomy_integrated_puppet }
+        # Trotskyist Commune: puppets keep a high autonomy
+        if = { limit = { has_country_flag = FRA_trotskyist_communism } set_autonomy = { target = EAS autonomy_state = autonomy_dominion } }
         if = {
             limit = { is_faction_leader = yes }
             add_to_faction = EAS
@@ -350,6 +356,8 @@ FRA_bkc_create_ICS = {
             if = { limit = { 286 = { is_owned_by = ICS } } set_capital = { state = 286 } }
         }
         set_autonomy = { target = ICS autonomy_state = autonomy_integrated_puppet }
+        # Trotskyist Commune: puppets keep a high autonomy
+        if = { limit = { has_country_flag = FRA_trotskyist_communism } set_autonomy = { target = ICS autonomy_state = autonomy_dominion } }
         if = {
             limit = { is_faction_leader = yes }
             add_to_faction = ICS
@@ -387,6 +395,8 @@ FRA_bkc_create_IOS = {
             if = { limit = { 543 = { is_owned_by = IOS } } set_capital = { state = 543 } }
         }
         set_autonomy = { target = IOS autonomy_state = autonomy_integrated_puppet }
+        # Trotskyist Commune: puppets keep a high autonomy
+        if = { limit = { has_country_flag = FRA_trotskyist_communism } set_autonomy = { target = IOS autonomy_state = autonomy_dominion } }
         if = {
             limit = { is_faction_leader = yes }
             add_to_faction = IOS
@@ -427,6 +437,8 @@ FRA_bkc_create_LVS = {
             if = { limit = { 554 = { is_owned_by = LVS } } set_capital = { state = 554 } }
         }
         set_autonomy = { target = LVS autonomy_state = autonomy_integrated_puppet }
+        # Trotskyist Commune: puppets keep a high autonomy
+        if = { limit = { has_country_flag = FRA_trotskyist_communism } set_autonomy = { target = LVS autonomy_state = autonomy_dominion } }
         if = {
             limit = { is_faction_leader = yes }
             add_to_faction = LVS
@@ -472,6 +484,8 @@ FRA_bkc_create_ATS = {
             else_if = { limit = { 694 = { is_owned_by = ATS } } set_capital = { state = 694 } }
         }
         set_autonomy = { target = ATS autonomy_state = autonomy_integrated_puppet }
+        # Trotskyist Commune: puppets keep a high autonomy
+        if = { limit = { has_country_flag = FRA_trotskyist_communism } set_autonomy = { target = ATS autonomy_state = autonomy_dominion } }
         if = {
             limit = { is_faction_leader = yes }
             add_to_faction = ATS
@@ -530,6 +544,8 @@ FRA_bkc_create_NSS = {
             else_if = { limit = { 110 = { is_owned_by = NSS } } set_capital = { state = 110 } }
         }
         set_autonomy = { target = NSS autonomy_state = autonomy_puppet }
+        # Trotskyist Commune: puppets keep a high autonomy
+        if = { limit = { has_country_flag = FRA_trotskyist_communism } set_autonomy = { target = NSS autonomy_state = autonomy_dominion } }
         if = {
             limit = { is_faction_leader = yes }
             add_to_faction = NSS

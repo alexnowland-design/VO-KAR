@@ -1,0 +1,299 @@
+############################################################
+#  TROTSKYIST CENTRE BRANCH - effects
+#  File: common/scripted_effects/FRA_tk_centre_effects.txt
+#  Focuses FRA_tk_* in common/national_focus/FRA_focus.txt,
+#  decisions in common/decisions/FRA_tk_decisions.txt,
+#  events in events/FRA_tk_centre_events.txt (FRA_tkc.*)
+############################################################
+
+# Workers' Democracy: one stacking spirit, grows with every
+# centre focus. Same variables (FRA_sl_*) and values as the
+# Bukharinist Socialist Legality, so both paths stay even.
+FRA_tkc_refresh_democracy = {
+    if = {
+        limit = { NOT = { has_dynamic_modifier = { modifier = FRA_tkc_workers_democracy } } }
+        add_dynamic_modifier = { modifier = FRA_tkc_workers_democracy }
+    }
+}
+
+# Scope: France. Money, printing presses and safe houses for
+# the Left Opposition's plot (twin of FRA_bkc_fund_the_right).
+FRA_tkc_fund_the_left = {
+    SOV = {
+        add_to_variable = { SOV_opposition_popular_support = 3 }
+        clamp_variable = { var = SOV_opposition_popular_support max = 60 min = 0 }
+        add_to_variable = { SOV_left_opposition_army_support = 0.05 }
+        clamp_variable = { var = SOV_left_opposition_army_support max = 0.9 min = 0.1 }
+    }
+}
+
+# Scope: France. Runs after every rescue: the Counter-Trial, the
+# Mole and the hand of the GPU follow the exiles to Paris.
+FRA_tkc_after_rescue = {
+    set_country_flag = FRA_tk_has_exiles
+    if = {
+        limit = { NOT = { has_country_flag = FRA_tk_counter_trial_planned } }
+        set_country_flag = FRA_tk_counter_trial_planned
+        country_event = { id = FRA_tkc.5 days = 60 random_days = 30 }
+    }
+    if = {
+        limit = { NOT = { has_country_flag = FRA_tk_mole_planned } }
+        set_country_flag = FRA_tk_mole_planned
+        country_event = { id = FRA_tkc.55 days = 90 random_days = 60 }
+    }
+    if = {
+        limit = { NOT = { has_country_flag = FRA_tk_gpu_planned } }
+        set_country_flag = FRA_tk_gpu_planned
+        country_event = { id = FRA_tkc.50 days = 150 random_days = 120 }
+    }
+    # A Soviet Union not ruled by the Left protests
+    if = {
+        limit = { country_exists = SOV NOT = { FRA_sov_left_rules = yes } }
+        SOV = { country_event = { id = FRA_tkc.4 days = 3 } }
+    }
+}
+
+# Scope: France. "Bring the Old Man Home": Leon Trotsky comes to Paris
+# from Norway or Mexico. He can no longer return to the USSR.
+FRA_tkc_rescue_trotsky = {
+    set_country_flag = FRA_rescued_trotsky
+    set_global_flag = FRA_trotsky_in_paris
+    clr_global_flag = NOR_trotsky_in_norway
+    clr_global_flag = AAT_trotsky_in_mexico
+    if = {
+        limit = { SOV = { has_character = SOV_lev_trotsky } }
+        SOV = {
+            SOV_lev_trotsky = { set_character_flag = FRA_rescued_to_paris }
+            retire_character = SOV_lev_trotsky
+        }
+    }
+    recruit_character = FRA_tk_exile_trotsky
+    FRA_tkc_after_rescue = yes
+}
+
+# Scope: France. Lev Kamenev leaves the Soviet Union for Paris.
+FRA_tkc_rescue_kamenev = {
+    set_country_flag = FRA_rescued_kamenev
+    if = {
+        limit = { SOV = { has_character = SOV_lev_kamenev } }
+        SOV = {
+            SOV_lev_kamenev = { set_character_flag = FRA_rescued_to_paris }
+            retire_character = SOV_lev_kamenev
+        }
+    }
+    recruit_character = FRA_tk_exile_kamenev
+    FRA_tkc_after_rescue = yes
+}
+
+# Scope: France. Ivan Nikitich Smirnov leaves the Soviet Union for Paris.
+FRA_tkc_rescue_smirnov = {
+    set_country_flag = FRA_rescued_smirnov
+    if = {
+        limit = { SOV = { has_character = SOV_ivan_smirnov } }
+        SOV = {
+            SOV_ivan_smirnov = { set_character_flag = FRA_rescued_to_paris }
+            retire_character = SOV_ivan_smirnov
+        }
+    }
+    recruit_character = FRA_tk_exile_smirnov
+    FRA_tkc_after_rescue = yes
+}
+
+# Scope: France. The Left is losing its civil war: its leaders
+# and every general marked for the Left come to France.
+FRA_tkc_evacuate_the_left = {
+    if = {
+        limit = {
+            NOT = { has_country_flag = FRA_rescued_trotsky }
+            NOT = { has_global_flag = trotsky_dead }
+            NOT = { has_global_flag = flag_trotsky_dead }
+            SOV = { has_character = SOV_lev_trotsky SOV_lev_trotsky = { NOT = { has_character_flag = SOV_character_purged_flag } } }
+        }
+        FRA_tkc_rescue_trotsky = yes
+    }
+    if = {
+        limit = {
+            NOT = { has_country_flag = FRA_rescued_kamenev }
+            SOV = { has_character = SOV_lev_kamenev SOV_lev_kamenev = { NOT = { has_character_flag = SOV_character_purged_flag } } }
+        }
+        FRA_tkc_rescue_kamenev = yes
+    }
+    if = {
+        limit = {
+            NOT = { has_country_flag = FRA_rescued_smirnov }
+            SOV = { has_character = SOV_ivan_smirnov SOV_ivan_smirnov = { NOT = { has_character_flag = SOV_character_purged_flag } } }
+        }
+        FRA_tkc_rescue_smirnov = yes
+    }
+    SOV = {
+        every_army_leader = {
+            limit = {
+                has_character_flag = SOV_aligned_left_opposition_flag
+                is_country_leader = no
+            }
+            set_nationality = FRA
+        }
+    }
+}
+
+# Scope: France. Reinstate the Soviet Union under the Left
+# Opposition (path Defend the Gains of October). A dominion of
+# France, as Alex asked for Trotskyist-made states.
+FRA_tkc_restore_ussr = {
+    if = {
+        limit = { NOT = { country_exists = SOV } }
+        every_owned_state = {
+            limit = { is_core_of = SOV }
+            SOV = { transfer_state = PREV }
+        }
+        if = {
+            limit = { country_exists = SOV }
+            set_autonomy = { target = SOV autonomy_state = autonomy_dominion }
+        }
+    }
+    if = {
+        limit = { country_exists = SOV }
+        SOV = {
+            set_politics = { ruling_party = communism elections_allowed = no }
+            set_popularities = { communism = 100 democratic = 0 neutrality = 0 fascism = 0 }
+            set_cosmetic_tag = SOV_left_opposition
+            set_country_flag = FRA_restored_left_ussr
+            if = {
+                limit = {
+                    has_character = SOV_lev_trotsky
+                    SOV_lev_trotsky = { NOT = { has_character_flag = SOV_character_purged_flag } }
+                    NOT = { has_global_flag = trotsky_dead }
+                    NOT = { has_global_flag = flag_trotsky_dead }
+                }
+                SOV_promote_to_country_leader_trotsky = yes
+            }
+            else_if = {
+                limit = { has_character = SOV_ivan_smirnov SOV_ivan_smirnov = { NOT = { has_character_flag = SOV_character_purged_flag } } }
+                SOV_promote_to_country_leader_smirnov = yes
+            }
+            else_if = {
+                limit = { has_character = SOV_lev_kamenev SOV_lev_kamenev = { NOT = { has_character_flag = SOV_character_purged_flag } } }
+                SOV_promote_to_country_leader_kamenev = yes
+            }
+            else = {
+                create_country_leader = {
+                    name = "Central Committee of the Left Opposition"
+                    picture = "gfx/leaders/SOV/portrait_SOV_supreme_soviet.dds"
+                    desc = ""
+                    expire = "1965.1.1"
+                    ideology = leninism
+                    traits = { strong_party_discipline }
+                }
+            }
+        }
+        set_global_flag = FRA_ussr_restored
+    }
+}
+
+# Scope: France. War goals on every Spanish faction that is not
+# ours, and on Portugal (The Spanish Revolution).
+FRA_tk_spanish_wargoals = {
+    every_country = {
+        limit = {
+            OR = { FRA_is_spanish_faction = yes original_tag = POR }
+            exists = yes
+            NOT = { has_war_with = ROOT }
+            NOT = { is_subject_of = ROOT }
+        }
+        ROOT = { create_wargoal = { type = annex_everything target = PREV } }
+    }
+}
+
+# Any scope (run from the Republic's event FRA_tkc.32). Catalonia and
+# Aragon break away from the Republic as the Iberian Workers' Republic
+# (UOI), a dominion of France. France is named by its tag (FRA).
+# event_target:FRA_tk_spanish_republic (global) = the Republic.
+FRA_tk_create_barcelona_commune = {
+    every_state = {
+        limit = {
+            OR = { state = 165 state = 166 state = 794 }
+            is_owned_by = event_target:FRA_tk_spanish_republic
+        }
+        UOI = { transfer_state = PREV }
+    }
+    if = {
+        limit = { country_exists = UOI }
+        UOI = {
+            FRA = { UOI = { FRA_puppet_inherit_from_france = yes } }
+            set_politics = { ruling_party = communism elections_allowed = no }
+            set_popularities = { communism = 100 democratic = 0 neutrality = 0 fascism = 0 }
+            set_cosmetic_tag = UOI_IBERIAN_WORKERS
+            FRA_iberia_add_cores = yes
+            add_ideas = UOI_iberian_communism
+            create_country_leader = {
+                name = "Julián Gorkin"
+                desc = "POLITICS_JULIAN_GORKIN_DESC"
+                picture = "GFX_portrait_SPR_julian_gorkin"
+                expire = "1965.1.1"
+                ideology = leninism
+                traits = { }
+            }
+            if = { limit = { 165 = { is_owned_by = UOI } } set_capital = { state = 165 } }
+            save_global_event_target_as = FRA_iberian_state
+            add_manpower = 20000
+            add_equipment_to_stockpile = { type = infantry_equipment amount = 4000 }
+            division_template = {
+                name = "Columna Obrera"
+                regiments = {
+                    infantry = { x = 0 y = 0 }
+                    infantry = { x = 0 y = 1 }
+                    infantry = { x = 0 y = 2 }
+                    infantry = { x = 1 y = 0 }
+                    infantry = { x = 1 y = 1 }
+                    infantry = { x = 1 y = 2 }
+                }
+            }
+            create_unit = { division = "name = \"1a Columna Obrera\" division_template = \"Columna Obrera\" start_experience_factor = 0.2" owner = UOI }
+            create_unit = { division = "name = \"2a Columna Obrera\" division_template = \"Columna Obrera\" start_experience_factor = 0.2" owner = UOI }
+            create_unit = { division = "name = \"3a Columna Obrera\" division_template = \"Columna Obrera\" start_experience_factor = 0.2" owner = UOI }
+        }
+        FRA = { set_autonomy = { target = UOI autonomy_state = autonomy_dominion } }
+        set_global_flag = FRA_iberian_state_exists
+        if = {
+            limit = { FRA = { is_faction_leader = yes } }
+            FRA = { add_to_faction = UOI }
+        }
+        # The workers' republic fights the Nationalists beside the Republic
+        every_country = {
+            limit = {
+                FRA_is_spanish_faction = yes
+                has_war_with = event_target:FRA_tk_spanish_republic
+                NOT = { has_war_with = UOI }
+            }
+            UOI = { declare_war_on = { target = PREV type = annex_everything } }
+        }
+        # And we get war goals on the Nationalists and Portugal
+        every_country = {
+            limit = {
+                OR = {
+                    AND = { FRA_is_spanish_faction = yes has_war_with = event_target:FRA_tk_spanish_republic }
+                    original_tag = POR
+                }
+                exists = yes
+                NOT = { has_war_with = FRA }
+                NOT = { is_subject_of = FRA }
+            }
+            FRA = { create_wargoal = { type = annex_everything target = PREV } }
+        }
+    }
+}
+
+# Scope: the target country, ROOT = France. Calls the section out:
+# a communist civil war starts, sized by the communist share.
+FRA_tk_call_insurrection = {
+    set_country_flag = FRA_tk_insurrection_called
+    save_global_event_target_as = FRA_tk_insurrection_old
+    start_civil_war = {
+        ideology = communism
+        size = party_popularity@communism
+        set_country_flag = FRA_tk_insurgents
+        set_popularities = { communism = 100 democratic = 0 neutrality = 0 fascism = 0 }
+        save_global_event_target_as = FRA_tk_insurrection_new
+        FRA = { country_event = { id = FRA_tkc.41 days = 1 } }
+    }
+}

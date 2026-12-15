@@ -411,4 +411,24 @@ spriteTypes = {
 		name = "GFX_idea_FRA_bkc_hardline_party_stance"
 		texturefile = "gfx/interface/ideas/FRA_cw/FRA_bkc_hardline_party_stance.png"
 	}
+	spriteType = {
+		name = "GFX_idea_FRA_tkc_workers_democracy"
+		texturefile = "gfx/interface/ideas/FRA_cw/FRA_tkc_workers_democracy.png"
+	}
+	spriteType = {
+		name = "GFX_idea_FRA_tkc_free_factions"
+		texturefile = "gfx/interface/ideas/FRA_cw/FRA_tkc_free_factions.png"
+	}
+	spriteType = {
+		name = "GFX_idea_FRA_tkc_international_in_paris"
+		texturefile = "gfx/interface/ideas/FRA_cw/FRA_tkc_international_in_paris.png"
+	}
+	spriteType = {
+		name = "GFX_idea_FRA_tkc_soviet_unity"
+		texturefile = "gfx/interface/ideas/FRA_cw/FRA_tkc_soviet_unity.png"
+	}
+	spriteType = {
+		name = "GFX_idea_FRA_tkc_red_guard_in_exile"
+		texturefile = "gfx/interface/ideas/FRA_cw/FRA_tkc_red_guard_in_exile.png"
+	}
 }

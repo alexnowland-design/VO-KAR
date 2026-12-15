@@ -1,0 +1,483 @@
+############################################################
+#  TROTSKYIST COMMUNE - decisions
+#  File: common/decisions/FRA_tk_decisions.txt
+#  Categories: common/decisions/categories/FRA_tk_categories.txt
+#  Effects:    common/scripted_effects/FRA_tk_centre_effects.txt
+#  Events:     events/FRA_tk_centre_events.txt (FRA_tkc.*)
+#
+#  Twins of the Bukharinist Moscow decisions, for the Left
+#  Opposition. There is no spheres deal on this path.
+############################################################
+
+FRA_tk_moscow_category = {
+
+    # "Unite the Bolshevik-Leninists": invite Moscow into our front
+    # once the Left rules there
+    FRA_tkc_invite_sov = {
+        icon = generic_foreign_policy
+        cost = 0
+        visible = {
+            has_country_flag = FRA_pending_sov_tk_invite
+            OR = {
+                FRA_sov_left_rules = yes
+                FRA_sov_left_plotting = yes
+            }
+        }
+        available = {
+            FRA_sov_left_rules = yes
+            is_faction_leader = yes
+            SOV = { is_in_faction = no }
+            NOT = { has_war_with = SOV }
+        }
+        complete_effect = {
+            clr_country_flag = FRA_pending_sov_tk_invite
+            SOV = { country_event = { id = FRA_tkc.20 days = 1 } }
+        }
+        ai_will_do = { factor = 100 }
+    }
+
+    # Help the Left's plot while Stalin still rules
+    FRA_tkc_fund_the_left_decision = {
+        icon = generic_civil_support
+        cost = 50
+        days_re_enable = 120
+        visible = {
+            has_completed_focus = FRA_tk_unite_the_bolshevik_leninists
+            FRA_sov_left_plotting = yes
+        }
+        available = {
+            NOT = { has_war_with = SOV }
+        }
+        complete_effect = {
+            custom_effect_tooltip = FRA_tkc_fund_the_left_tt
+            hidden_effect = { FRA_tkc_fund_the_left = yes }
+        }
+        ai_will_do = { factor = 20 }
+    }
+
+    # Leon Sedov printed the Bulletin in Paris and smuggled it into the USSR
+    FRA_tkc_smuggle_bulletin = {
+        icon = generic_political_rally
+        cost = 25
+        days_re_enable = 90
+        visible = {
+            has_completed_focus = FRA_tk_unite_the_bolshevik_leninists
+            OR = {
+                FRA_sov_left_plotting = yes
+                FRA_sov_stalin_rules = yes
+            }
+        }
+        available = {
+            NOT = { has_war_with = SOV }
+        }
+        complete_effect = {
+            custom_effect_tooltip = FRA_tkc_smuggle_bulletin_tt
+            hidden_effect = {
+                SOV = {
+                    add_to_variable = { SOV_opposition_popular_support = 2 }
+                    clamp_variable = { var = SOV_opposition_popular_support max = 60 min = 0 }
+                }
+            }
+            SOV = { add_stability = -0.02 }
+        }
+        ai_will_do = { factor = 10 }
+    }
+
+    # Leon Trotsky comes to Paris from Norway or Mexico
+    FRA_tkc_bring_trotsky_home = {
+        icon = generic_civil_support
+        cost = 25
+        fire_only_once = yes
+        visible = {
+            has_completed_focus = FRA_tk_russian_question
+            NOT = { has_country_flag = FRA_rescued_trotsky }
+            NOT = { has_global_flag = trotsky_dead }
+            NOT = { has_global_flag = flag_trotsky_dead }
+        }
+        available = {
+            FRA_tkc_trotsky_abroad = yes
+        }
+        complete_effect = {
+            custom_effect_tooltip = FRA_tkc_bring_trotsky_home_tt
+            hidden_effect = { FRA_tkc_rescue_trotsky = yes }
+        }
+        ai_will_do = { factor = 50 }
+    }
+
+    FRA_tkc_rescue_kamenev_decision = {
+        icon = generic_civil_support
+        cost = 25
+        fire_only_once = yes
+        visible = {
+            has_completed_focus = FRA_tk_asylum_for_the_opposition
+            NOT = { has_country_flag = FRA_rescued_kamenev }
+        }
+        available = {
+            country_exists = SOV
+            NOT = { has_war_with = SOV }
+            SOV = {
+                has_character = SOV_lev_kamenev
+                SOV_lev_kamenev = {
+                    NOT = { has_character_flag = SOV_character_purged_flag }
+                    is_country_leader = no
+                }
+            }
+        }
+        complete_effect = {
+            custom_effect_tooltip = FRA_tkc_rescue_kamenev_tt
+            hidden_effect = { FRA_tkc_rescue_kamenev = yes }
+        }
+        ai_will_do = { factor = 50 }
+    }
+
+    FRA_tkc_rescue_smirnov_decision = {
+        icon = generic_civil_support
+        cost = 25
+        fire_only_once = yes
+        visible = {
+            has_completed_focus = FRA_tk_asylum_for_the_opposition
+            NOT = { has_country_flag = FRA_rescued_smirnov }
+        }
+        available = {
+            country_exists = SOV
+            NOT = { has_war_with = SOV }
+            SOV = {
+                has_character = SOV_ivan_smirnov
+                SOV_ivan_smirnov = {
+                    NOT = { has_character_flag = SOV_character_purged_flag }
+                    is_country_leader = no
+                }
+            }
+        }
+        complete_effect = {
+            custom_effect_tooltip = FRA_tkc_rescue_smirnov_tt
+            hidden_effect = { FRA_tkc_rescue_smirnov = yes }
+        }
+        ai_will_do = { factor = 50 }
+    }
+
+    # Bodyguards and safe houses for the exiles (against the GPU)
+    FRA_tkc_guard_the_exiles = {
+        icon = generic_civil_support
+        cost = 25
+        days_re_enable = 180
+        visible = {
+            has_country_flag = FRA_tk_has_exiles
+            FRA_sov_stalin_rules = yes
+        }
+        available = {
+            NOT = { has_country_flag = FRA_tk_exiles_guarded }
+        }
+        complete_effect = {
+            custom_effect_tooltip = FRA_tkc_guard_the_exiles_tt
+            set_country_flag = { flag = FRA_tk_exiles_guarded days = 180 value = 1 }
+        }
+        ai_will_do = { factor = 20 }
+    }
+
+    # The Left is losing its civil war: bring its people to France
+    FRA_tkc_evacuate_the_left = {
+        icon = generic_civil_support
+        cost = 25
+        fire_only_once = yes
+        visible = {
+            has_completed_focus = FRA_tk_unite_the_bolshevik_leninists
+            country_exists = SOV
+            SOV = { has_cosmetic_tag = SOV_left_opposition }
+            has_global_flag = SOV_soviet_civil_war
+        }
+        available = {
+            SOV = { surrender_progress > 0.8 }
+        }
+        complete_effect = {
+            custom_effect_tooltip = FRA_tkc_evacuate_the_left_tt
+            set_country_flag = FRA_tkc_evacuated
+            add_ideas = FRA_tkc_red_guard_in_exile
+            hidden_effect = { FRA_tkc_evacuate_the_left = yes }
+        }
+        ai_will_do = { factor = 100 }
+    }
+
+    # Defend the Gains of October: the communist underground in Russia
+    FRA_tkc_support_russian_underground = {
+        icon = generic_political_rally
+        cost = 50
+        days_re_enable = 180
+        visible = { has_completed_focus = FRA_tk_defend_october }
+        available = {
+            country_exists = SOV
+            SOV = { NOT = { has_government = communism } }
+        }
+        complete_effect = {
+            SOV = { add_popularity = { ideology = communism popularity = 0.03 } }
+        }
+        ai_will_do = { factor = 10 }
+    }
+
+    # Defend the Gains of October: reinstate the Soviet Union under the Left
+    FRA_tkc_reinstate_the_ussr = {
+        icon = generic_form_nation
+        cost = 50
+        fire_only_once = yes
+        visible = { has_completed_focus = FRA_tk_defend_october }
+        available = {
+            OR = {
+                AND = {
+                    country_exists = SOV
+                    SOV = { is_subject_of = ROOT }
+                }
+                AND = {
+                    NOT = { country_exists = SOV }
+                    controls_state = 219
+                }
+            }
+        }
+        complete_effect = {
+            custom_effect_tooltip = FRA_tkc_reinstate_the_ussr_tt
+            hidden_effect = { FRA_tkc_restore_ussr = yes }
+        }
+        ai_will_do = { factor = 100 }
+    }
+}
+
+# The Political Bureau: a rescued exile as leader of France
+FRA_tk_politburo_category = {
+
+    FRA_tkc_elect_trotsky_chairman = {
+        icon = generic_political_discourse
+        cost = 100
+        fire_only_once = yes
+        visible = {
+            has_completed_focus = FRA_tk_internationalist_workers_party
+            has_country_flag = FRA_rescued_trotsky
+        }
+        available = {
+            has_government = communism
+            has_character = FRA_tk_exile_trotsky
+            NOT = { has_country_flag = FRA_russian_chairman }
+        }
+        complete_effect = {
+            add_stability = -0.10
+            set_country_flag = FRA_russian_chairman
+            promote_character = FRA_tk_exile_trotsky
+        }
+        ai_will_do = { factor = 0 }
+    }
+
+    FRA_tkc_elect_kamenev_chairman = {
+        icon = generic_political_discourse
+        cost = 100
+        fire_only_once = yes
+        visible = {
+            has_completed_focus = FRA_tk_internationalist_workers_party
+            has_country_flag = FRA_rescued_kamenev
+        }
+        available = {
+            has_government = communism
+            has_character = FRA_tk_exile_kamenev
+            NOT = { has_country_flag = FRA_russian_chairman }
+        }
+        complete_effect = {
+            add_stability = -0.10
+            set_country_flag = FRA_russian_chairman
+            promote_character = FRA_tk_exile_kamenev
+        }
+        ai_will_do = { factor = 0 }
+    }
+
+    FRA_tkc_elect_smirnov_chairman = {
+        icon = generic_political_discourse
+        cost = 100
+        fire_only_once = yes
+        visible = {
+            has_completed_focus = FRA_tk_internationalist_workers_party
+            has_country_flag = FRA_rescued_smirnov
+        }
+        available = {
+            has_government = communism
+            has_character = FRA_tk_exile_smirnov
+            NOT = { has_country_flag = FRA_russian_chairman }
+        }
+        complete_effect = {
+            add_stability = -0.10
+            set_country_flag = FRA_russian_chairman
+            promote_character = FRA_tk_exile_smirnov
+        }
+        ai_will_do = { factor = 0 }
+    }
+}
+
+############################################################
+#  THE FOURTH INTERNATIONAL: sections abroad and insurrections.
+#  Insurrections only ever target AI countries (multiplayer rule:
+#  never start a civil war in a human player's country).
+############################################################
+FRA_tk_international_category = {
+
+    # Found a section in a non-communist country in Europe, or in a
+    # colony of a European power
+    FRA_tkc_found_section = {
+        icon = generic_political_rally
+        cost = 50
+        visible = { has_completed_focus = FRA_tk_transitional_programme }
+        target_trigger = {
+            FROM = {
+                exists = yes
+                NOT = { tag = ROOT }
+                NOT = { has_government = communism }
+                NOT = { has_country_flag = FRA_tk_section }
+                NOT = { is_subject_of = ROOT }
+                NOT = { OR = { original_tag = FRA original_tag = FCM original_tag = FNS original_tag = FRR original_tag = FAC original_tag = FCA } }
+                OR = {
+                    capital_scope = { is_on_continent = europe }
+                    AND = {
+                        is_subject = yes
+                        OVERLORD = { capital_scope = { is_on_continent = europe } }
+                    }
+                }
+            }
+        }
+        complete_effect = {
+            FROM = {
+                add_popularity = { ideology = communism popularity = 0.05 }
+                set_country_flag = FRA_tk_section
+                hidden_effect = {
+                    set_country_flag = { flag = FRA_tk_section_recent days = 90 value = 1 }
+                    country_event = { id = FRA_tkc.40 days = 1 }
+                }
+            }
+        }
+        ai_will_do = { factor = 3 }
+    }
+
+    # Build the section up (cannot be declined)
+    FRA_tkc_build_section = {
+        icon = generic_political_rally
+        cost = 25
+        visible = { has_completed_focus = FRA_tk_transitional_programme }
+        target_trigger = {
+            FROM = {
+                exists = yes
+                has_country_flag = FRA_tk_section
+                NOT = { has_government = communism }
+                NOT = { has_country_flag = FRA_tk_section_recent }
+            }
+        }
+        complete_effect = {
+            FROM = {
+                add_popularity = { ideology = communism popularity = 0.025 }
+                set_country_flag = { flag = FRA_tk_section_recent days = 90 value = 1 }
+            }
+        }
+        ai_will_do = { factor = 2 }
+    }
+
+    # Call the section out: a communist civil war in the target.
+    # AI countries only, never a human player, at war or not.
+    FRA_tkc_call_insurrection = {
+        icon = generic_prepare_civil_war
+        custom_cost_trigger = {
+            political_power > 99
+            command_power > 24
+        }
+        custom_cost_text = FRA_tkc_cost_100pp_25cp
+        visible = { has_completed_focus = FRA_tk_world_party }
+        target_trigger = {
+            FROM = {
+                exists = yes
+                is_ai = yes
+                has_country_flag = FRA_tk_section
+                NOT = { has_country_flag = FRA_tk_insurrection_called }
+                NOT = { has_government = communism }
+                has_civil_war = no
+                NOT = { is_subject_of = ROOT }
+                NOT = { tag = ROOT }
+            }
+        }
+        available = {
+            FROM = {
+                is_ai = yes
+                custom_trigger_tooltip = {
+                    tooltip = FRA_tkc_communism_35_tt
+                    communism > 0.35
+                }
+            }
+        }
+        complete_effect = {
+            add_political_power = -100
+            add_command_power = -25
+            custom_effect_tooltip = FRA_tkc_call_insurrection_tt
+            hidden_effect = { FROM = { FRA_tk_call_insurrection = yes } }
+        }
+        ai_will_do = { factor = 5 }
+    }
+
+    # Germany only, with a lower bar: the KPD was the largest
+    # communist party in Europe before 1933
+    FRA_tkc_call_german_insurrection = {
+        icon = generic_prepare_civil_war
+        custom_cost_trigger = {
+            political_power > 99
+            command_power > 24
+        }
+        custom_cost_text = FRA_tkc_cost_100pp_25cp
+        fire_only_once = yes
+        visible = {
+            has_completed_focus = FRA_tk_arm_the_german_underground
+            country_exists = GER
+            GER = {
+                NOT = { has_country_flag = FRA_tk_insurrection_called }
+                NOT = { has_government = communism }
+                NOT = { is_subject_of = ROOT }
+            }
+        }
+        available = {
+            GER = {
+                is_ai = yes
+                has_civil_war = no
+                has_country_flag = FRA_tk_section
+                custom_trigger_tooltip = {
+                    tooltip = FRA_tkc_communism_25_tt
+                    communism > 0.25
+                }
+            }
+        }
+        complete_effect = {
+            add_political_power = -100
+            add_command_power = -25
+            custom_effect_tooltip = FRA_tkc_call_insurrection_tt
+            hidden_effect = { GER = { FRA_tk_call_insurrection = yes } }
+        }
+        ai_will_do = { factor = 10 }
+    }
+}
+
+# The Barcelona Commune: once Spain's war is over, the rest of
+# Iberia (the Iberian decisions are in FRA_civil_war_decisions.txt)
+FRA_iberia_category = {
+
+    FRA_tkc_finish_spanish_revolution = {
+        icon = generic_territorial_claim
+        cost = 25
+        fire_only_once = yes
+        visible = {
+            has_completed_focus = FRA_tk_barcelona_commune
+        }
+        available = {
+            NOT = { FRA_tk_spanish_republic_at_war = yes }
+            any_country = {
+                OR = { FRA_is_spanish_faction = yes original_tag = POR }
+                NOT = { is_subject_of = ROOT }
+                NOT = { has_war_with = ROOT }
+            }
+        }
+        complete_effect = {
+            custom_effect_tooltip = FRA_tk_spanish_revolution_tt
+            hidden_effect = {
+                FRA_tk_spanish_wargoals = yes
+                set_country_flag = FRA_iberian_conquest
+            }
+        }
+        ai_will_do = { factor = 10 }
+    }
+}

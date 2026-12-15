@@ -64,3 +64,85 @@ FRA_bkc_visitor_possible = {
         SOV_nikolay_bukharin = { NOT = { has_character_flag = SOV_character_purged_flag } }
     }
 }
+
+############################################################
+#  THE LEFT OPPOSITION (Trotskyist Commune). Same rules as
+#  the Right above, for the vanilla focus SOV_the_left_opposition:
+#  the coup is SOV_left_opposition_coup, and in a civil war the
+#  SOV tag gets the cosmetic tag SOV_left_opposition.
+############################################################
+
+# The Left Opposition rules in Moscow
+FRA_sov_left_rules = {
+    custom_trigger_tooltip = {
+        tooltip = FRA_sov_left_rules_tt
+        country_exists = SOV
+        SOV = {
+            has_government = communism
+            OR = {
+                # Reinstated by France (Defend the Gains of October)
+                has_country_flag = FRA_restored_left_ussr
+                AND = {
+                    has_completed_focus = SOV_the_left_opposition
+                    OR = {
+                        has_cosmetic_tag = SOV_left_opposition
+                        AND = {
+                            has_completed_focus = SOV_left_opposition_coup
+                            has_global_flag = SOV_soviet_civil_war_over
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+# The Left Opposition is still plotting under Stalin
+FRA_sov_left_plotting = {
+    custom_trigger_tooltip = {
+        tooltip = FRA_sov_left_plotting_tt
+        country_exists = SOV
+        SOV = {
+            has_government = communism
+            has_completed_focus = SOV_the_left_opposition
+            NOT = { has_cosmetic_tag = SOV_left_opposition }
+        }
+        NOT = { has_global_flag = SOV_soviet_civil_war }
+        NOT = { has_global_flag = SOV_soviet_civil_war_over }
+    }
+}
+
+# Stalin (or anyone but the two Oppositions) rules a communist
+# Soviet Union: the purges go on and the GPU hunts exiles abroad
+FRA_sov_stalin_rules = {
+    country_exists = SOV
+    SOV = { has_government = communism }
+    NOT = { FRA_sov_left_rules = yes }
+    NOT = { FRA_sov_right_rules = yes }
+}
+
+# Trotsky is alive and abroad (Norway, Mexico or anywhere outside
+# the USSR), not in a foreign government, and can come to Paris
+FRA_tkc_trotsky_abroad = {
+    custom_trigger_tooltip = {
+        tooltip = FRA_tkc_trotsky_abroad_tt
+        NOT = { has_country_flag = FRA_rescued_trotsky }
+        NOT = { has_global_flag = trotsky_dead }
+        NOT = { has_global_flag = flag_trotsky_dead }
+        NOT = { has_global_flag = flag_mexico_invited_trotsky_to_government }
+        NOT = { has_global_flag = trotsky_in_norwegian_government }
+        country_exists = SOV
+        SOV = {
+            has_character = SOV_lev_trotsky
+            SOV_lev_trotsky = {
+                is_country_leader = no
+                NOT = { has_character_flag = SOV_character_purged_flag }
+            }
+        }
+        OR = {
+            has_global_flag = NOR_trotsky_in_norway
+            has_global_flag = AAT_trotsky_in_mexico
+            SOV = { SOV_lev_trotsky = { has_character_flag = SOV_exiled_flag } }
+        }
+    }
+}

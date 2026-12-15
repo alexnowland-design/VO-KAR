@@ -1,0 +1,579 @@
+############################################################
+#  TROTSKYIST CENTRE BRANCH - events
+#  File: events/FRA_tk_centre_events.txt
+#  FRA_tkc.1   France: Soviet Democracy (legal soviet parties or free factions)
+#  FRA_tkc.2   France: the Russian Question (briefing)
+#  FRA_tkc.4   Soviet Union: France shelters an Oppositionist
+#  FRA_tkc.5   France: the Counter-Trial (the Moscow trials judged in Paris)
+#  FRA_tkc.10  France: the congress of the factory committees
+#  FRA_tkc.20  Soviet Union: France invites a Left Opposition Moscow into its front
+#  FRA_tkc.21  France: Moscow joins / declines
+#  FRA_tkc.30  POUM Spain: France asks the POUM to join the Fourth International
+#  FRA_tkc.31  France: the POUM answers
+#  FRA_tkc.32  Spanish Republic: the Barcelona Commune asks to break away
+#  FRA_tkc.33  France: the Republic refuses
+#  FRA_tkc.34  France: the Barcelona Commune is proclaimed
+#  FRA_tkc.40  Target country: a section of the Fourth International is founded
+#  FRA_tkc.41  France: the insurrection has begun
+#  FRA_tkc.42  France: the insurrection has won
+#  FRA_tkc.50  France: the hand of the GPU (hidden, picks the outcome)
+#  FRA_tkc.51  France: an attempt on an exile is foiled
+#  FRA_tkc.52  France: an exile is murdered
+#  FRA_tkc.55  France: the Mole (Mark Zborowski)
+############################################################
+
+add_namespace = FRA_tkc
+
+# Soviet Democracy
+country_event = {
+    id = FRA_tkc.1
+    title = FRA_tkc.1.t
+    desc = FRA_tkc.1.desc
+    picture = GFX_report_event_generic_parliament
+    is_triggered_only = yes
+
+    # Every soviet party that accepts the revolution is legal
+    option = {
+        name = FRA_tkc.1.a
+        add_stability = 0.05
+        ai_chance = {
+            base = 50
+            modifier = { factor = 0.1 has_completed_focus = FRA_tk_internationalist_workers_party }
+        }
+    }
+    # One party, with the right to form factions inside it
+    option = {
+        name = FRA_tkc.1.b
+        add_political_power = 100
+        add_ideas = FRA_tkc_free_factions
+        if = {
+            limit = { has_completed_focus = FRA_tk_internationalist_workers_party }
+            custom_effect_tooltip = FRA_tkc.1.b_tt
+            add_political_power = 50
+        }
+        ai_chance = {
+            base = 50
+            modifier = { factor = 10 has_completed_focus = FRA_tk_internationalist_workers_party }
+        }
+    }
+}
+
+# The Russian Question (briefing)
+country_event = {
+    id = FRA_tkc.2
+    title = FRA_tkc.2.t
+    desc = {
+        text = FRA_tkc.2.desc_left
+        trigger = { has_country_flag = FRA_russia_outcome_left }
+    }
+    desc = {
+        text = FRA_tkc.2.desc_asylum
+        trigger = { has_country_flag = FRA_russia_outcome_asylum }
+    }
+    desc = {
+        text = FRA_tkc.2.desc_october
+        trigger = { has_country_flag = FRA_russia_outcome_october }
+    }
+    picture = GFX_report_event_generic_read_write
+    is_triggered_only = yes
+    option = { name = FRA_tkc.2.a }
+}
+
+# To the Soviet Union (FROM = France): France shelters an Oppositionist
+country_event = {
+    id = FRA_tkc.4
+    title = FRA_tkc.4.t
+    desc = FRA_tkc.4.desc
+    picture = GFX_report_event_generic_read_write
+    is_triggered_only = yes
+
+    option = {
+        name = FRA_tkc.4.a
+        add_opinion_modifier = { target = FROM modifier = FRA_bkc_protest }
+        FROM = { add_opinion_modifier = { target = ROOT modifier = FRA_bkc_protest } }
+        ai_chance = { base = 50 }
+    }
+    option = {
+        name = FRA_tkc.4.b
+        FROM = { country_event = { id = FRA_bkc.5 days = 2 } }
+        ai_chance = { base = 30 }
+    }
+    option = {
+        name = FRA_tkc.4.c
+        ai_chance = { base = 20 }
+    }
+}
+
+# The Counter-Trial
+country_event = {
+    id = FRA_tkc.5
+    title = FRA_tkc.5.t
+    desc = FRA_tkc.5.desc
+    picture = GFX_report_event_soviet_purge_trial
+    is_triggered_only = yes
+    trigger = {
+        FRA_sov_stalin_rules = yes
+        OR = {
+            has_character = FRA_tk_exile_trotsky
+            has_character = FRA_tk_exile_kamenev
+            has_character = FRA_tk_exile_smirnov
+        }
+    }
+
+    # Hold the hearings in public
+    option = {
+        name = FRA_tkc.5.a
+        add_political_power = 25
+        SOV = { add_stability = -0.05 }
+        custom_effect_tooltip = FRA_tkc.5.a_tt
+        hidden_effect = {
+            SOV = {
+                add_to_variable = { SOV_opposition_popular_support = 5 }
+                clamp_variable = { var = SOV_opposition_popular_support max = 60 min = 0 }
+                add_opinion_modifier = { target = ROOT modifier = FRA_bkc_harbouring_dissidents }
+            }
+        }
+        ai_chance = { base = 70 }
+    }
+    # Keep it quiet: we still trade with Moscow
+    option = {
+        name = FRA_tkc.5.b
+        add_political_power = 50
+        ai_chance = { base = 30 }
+    }
+}
+
+# The congress of the factory committees
+country_event = {
+    id = FRA_tkc.10
+    title = FRA_tkc.10.t
+    desc = FRA_tkc.10.desc
+    picture = GFX_report_event_generic_communist_congress
+    is_triggered_only = yes
+
+    # The committees run the factories
+    option = {
+        name = FRA_tkc.10.a
+        add_political_power = 50
+        ai_chance = { base = 50 }
+    }
+    # The committees answer to the unions: a united front
+    option = {
+        name = FRA_tkc.10.b
+        add_stability = 0.03
+        ai_chance = { base = 50 }
+    }
+}
+
+# To the Soviet Union (FROM = France): join France's front
+country_event = {
+    id = FRA_tkc.20
+    title = FRA_tkc.20.t
+    desc = FRA_tkc.20.desc
+    picture = GFX_report_event_generic_sign_treaty1
+    is_triggered_only = yes
+
+    option = {
+        name = FRA_tkc.20.a
+        FROM = { add_to_faction = ROOT }
+        FROM = { country_event = { id = FRA_tkc.21 days = 1 } }
+        ai_chance = {
+            base = 90
+            modifier = { factor = 0 NOT = { FRA_sov_left_rules = yes } }
+        }
+    }
+    option = {
+        name = FRA_tkc.20.b
+        FROM = { country_event = { id = FRA_tkc.21 days = 1 } }
+        ai_chance = { base = 10 }
+    }
+}
+
+# To France (FROM = Soviet Union): the answer
+country_event = {
+    id = FRA_tkc.21
+    title = FRA_tkc.21.t
+    desc = {
+        text = FRA_tkc.21.desc_yes
+        trigger = { is_in_faction_with = SOV }
+    }
+    desc = {
+        text = FRA_tkc.21.desc_no
+        trigger = { NOT = { is_in_faction_with = SOV } }
+    }
+    picture = GFX_report_event_generic_sign_treaty1
+    is_triggered_only = yes
+    option = { name = FRA_tkc.21.a }
+}
+
+# To POUM Spain (FROM = France): join the Fourth International
+country_event = {
+    id = FRA_tkc.30
+    title = FRA_tkc.30.t
+    desc = FRA_tkc.30.desc
+    picture = GFX_report_event_spain_civil_war_volunteers_01
+    is_triggered_only = yes
+
+    # Yes: the Iberian Workers' Republic, a dominion of the Commune
+    option = {
+        name = FRA_tkc.30.a
+        custom_effect_tooltip = FRA_tkc.30.a_tt
+        hidden_effect = {
+            FROM = { set_autonomy = { target = ROOT autonomy_state = autonomy_dominion } }
+            set_popularities = { communism = 100 democratic = 0 neutrality = 0 fascism = 0 }
+            set_cosmetic_tag = UOI_IBERIAN_WORKERS
+            FROM = { ROOT = { FRA_puppet_inherit_from_france = yes } }
+            FRA_iberia_add_cores = yes
+            add_ideas = UOI_iberian_communism
+            save_global_event_target_as = FRA_iberian_state
+            set_global_flag = FRA_iberian_state_exists
+            if = {
+                limit = { FROM = { is_faction_leader = yes } is_in_faction = no }
+                FROM = { add_to_faction = ROOT }
+            }
+            # France joins the war against the other Spains
+            every_country = {
+                limit = {
+                    FRA_is_spanish_faction = yes
+                    NOT = { tag = ROOT }
+                    has_war_with = ROOT
+                    NOT = { has_war_with = FROM }
+                }
+                FROM = { declare_war_on = { target = PREV type = annex_everything } }
+            }
+        }
+        FROM = { country_event = { id = FRA_tkc.31 days = 1 } }
+        ai_chance = {
+            base = 80
+            modifier = { factor = 0 has_war_with = FROM }
+        }
+    }
+    # No: Nin's party stays its own master
+    option = {
+        name = FRA_tkc.30.b
+        set_country_flag = FRA_tk_poum_refused
+        FROM = { country_event = { id = FRA_tkc.31 days = 1 } }
+        ai_chance = { base = 20 }
+    }
+}
+
+# To France (FROM = POUM Spain): the answer
+country_event = {
+    id = FRA_tkc.31
+    title = FRA_tkc.31.t
+    desc = {
+        text = FRA_tkc.31.desc_yes
+        trigger = { NOT = { FROM = { has_country_flag = FRA_tk_poum_refused } } }
+    }
+    desc = {
+        text = FRA_tkc.31.desc_no
+        trigger = { FROM = { has_country_flag = FRA_tk_poum_refused } }
+    }
+    picture = GFX_report_event_spain_civil_war_volunteers_01
+    is_triggered_only = yes
+
+    option = {
+        name = FRA_tkc.31.a
+        trigger = { NOT = { FROM = { has_country_flag = FRA_tk_poum_refused } } }
+    }
+    # Refused: the Spanish Revolution goes on without the POUM
+    option = {
+        name = FRA_tkc.31.b
+        trigger = { FROM = { has_country_flag = FRA_tk_poum_refused } }
+        custom_effect_tooltip = FRA_tk_spanish_revolution_tt
+        hidden_effect = {
+            FRA_tk_spanish_wargoals = yes
+            set_country_flag = FRA_iberian_conquest
+        }
+    }
+}
+
+# To the Spanish Republic (FROM = France): the Barcelona Commune
+country_event = {
+    id = FRA_tkc.32
+    title = FRA_tkc.32.t
+    desc = FRA_tkc.32.desc
+    picture = GFX_report_event_spr_spanish_civil_war
+    is_triggered_only = yes
+
+    immediate = {
+        hidden_effect = {
+            # French rifles for the Republic, whatever its answer
+            add_equipment_to_stockpile = { type = infantry_equipment amount = 2000 }
+            FROM = { add_equipment_to_stockpile = { type = infantry_equipment amount = -2000 } }
+        }
+    }
+
+    # Let Catalonia and Aragon go: they fight on beside us
+    option = {
+        name = FRA_tkc.32.a
+        add_political_power = 50
+        custom_effect_tooltip = FRA_tkc.32.a_tt
+        hidden_effect = {
+            save_global_event_target_as = FRA_tk_spanish_republic
+            FRA_tk_create_barcelona_commune = yes
+        }
+        FROM = { country_event = { id = FRA_tkc.34 days = 1 } }
+        ai_chance = { base = 60 }
+    }
+    # Spain stays one Republic
+    option = {
+        name = FRA_tkc.32.b
+        FROM = { country_event = { id = FRA_tkc.33 days = 1 } }
+        ai_chance = { base = 40 }
+    }
+}
+
+# To France (FROM = the Republic): the Republic refuses
+country_event = {
+    id = FRA_tkc.33
+    title = FRA_tkc.33.t
+    desc = FRA_tkc.33.desc
+    picture = GFX_report_event_spr_spanish_civil_war
+    is_triggered_only = yes
+
+    # Fight the Nationalists beside the Republic, for now
+    option = {
+        name = FRA_tkc.33.a
+        custom_effect_tooltip = FRA_tkc.33.a_tt
+        hidden_effect = {
+            every_country = {
+                limit = {
+                    FRA_is_spanish_faction = yes
+                    has_war_with = FROM
+                    NOT = { has_war_with = ROOT }
+                    NOT = { is_subject_of = ROOT }
+                }
+                ROOT = { create_wargoal = { type = annex_everything target = PREV } }
+            }
+        }
+        ai_chance = { base = 70 }
+    }
+    # The revolution will not wait for the Republic
+    option = {
+        name = FRA_tkc.33.b
+        custom_effect_tooltip = FRA_tk_spanish_revolution_tt
+        hidden_effect = {
+            FRA_tk_spanish_wargoals = yes
+            set_country_flag = FRA_iberian_conquest
+        }
+        ai_chance = { base = 30 }
+    }
+}
+
+# To France: the Barcelona Commune is proclaimed
+country_event = {
+    id = FRA_tkc.34
+    title = FRA_tkc.34.t
+    desc = FRA_tkc.34.desc
+    picture = GFX_report_event_spain_civil_war_soldiers
+    is_triggered_only = yes
+    option = { name = FRA_tkc.34.a }
+}
+
+# To the target (FROM = France): a section of the Fourth International.
+# Notice only: the effect is applied by the decision.
+country_event = {
+    id = FRA_tkc.40
+    title = FRA_tkc.40.t
+    desc = FRA_tkc.40.desc
+    picture = GFX_report_event_generic_rally
+    is_triggered_only = yes
+    option = { name = FRA_tkc.40.a }
+}
+
+# To France: the insurrection has begun.
+# event_target:FRA_tk_insurrection_new = the rebels,
+# event_target:FRA_tk_insurrection_old = the government they rose against.
+country_event = {
+    id = FRA_tkc.41
+    title = FRA_tkc.41.t
+    desc = FRA_tkc.41.desc
+    picture = GFX_report_event_generic_riot
+    is_triggered_only = yes
+    trigger = {
+        has_event_target = FRA_tk_insurrection_new
+        has_event_target = FRA_tk_insurrection_old
+    }
+
+    # Join the war on the side of the insurgents
+    option = {
+        name = FRA_tkc.41.a
+        trigger = {
+            event_target:FRA_tk_insurrection_old = { NOT = { has_war_with = ROOT } }
+        }
+        add_to_war = {
+            targeted_alliance = event_target:FRA_tk_insurrection_new
+            enemy = event_target:FRA_tk_insurrection_old
+            hostility_reason = asked_to_join
+        }
+        ai_chance = { base = 50 }
+    }
+    # Arms, not armies: 3,000 rifles
+    option = {
+        name = FRA_tkc.41.b
+        custom_effect_tooltip = FRA_tkc.41.b_tt
+        hidden_effect = {
+            add_equipment_to_stockpile = { type = infantry_equipment amount = -3000 }
+            event_target:FRA_tk_insurrection_new = { add_equipment_to_stockpile = { type = infantry_equipment amount = 3000 } }
+        }
+        ai_chance = { base = 50 }
+    }
+}
+
+# To France: the insurrection has won (from on_civil_war_end)
+country_event = {
+    id = FRA_tkc.42
+    title = FRA_tkc.42.t
+    desc = FRA_tkc.42.desc
+    picture = GFX_report_event_communists_cheer
+    is_triggered_only = yes
+    option = { name = FRA_tkc.42.a }
+}
+
+# The hand of the GPU (hidden): while Stalin rules, an attempt on an
+# exile every eight to sixteen months. Guards (decision Guard the
+# Exiles) or the Red Cheka cut the risk from 50% to 15%; a mole
+# inside the guard (FRA_tkc.55) brings it back to 50% once.
+country_event = {
+    id = FRA_tkc.50
+    hidden = yes
+    is_triggered_only = yes
+    trigger = {
+        FRA_sov_stalin_rules = yes
+    }
+    immediate = {
+        if = {
+            limit = {
+                OR = {
+                    AND = { has_character = FRA_tk_exile_trotsky FRA_tk_exile_trotsky = { is_country_leader = no } }
+                    AND = { has_character = FRA_tk_exile_kamenev FRA_tk_exile_kamenev = { is_country_leader = no } }
+                    AND = { has_character = FRA_tk_exile_smirnov FRA_tk_exile_smirnov = { is_country_leader = no } }
+                }
+            }
+            if = {
+                limit = {
+                    OR = {
+                        has_country_flag = FRA_tk_mole_active
+                        AND = {
+                            NOT = { has_country_flag = FRA_tk_exiles_guarded }
+                            NOT = { has_completed_focus = FRA_trot_red_cheka }
+                        }
+                    }
+                }
+                random_list = {
+                    50 = { country_event = { id = FRA_tkc.52 } }
+                    50 = { country_event = { id = FRA_tkc.51 } }
+                }
+            }
+            else = {
+                random_list = {
+                    15 = { country_event = { id = FRA_tkc.52 } }
+                    85 = { country_event = { id = FRA_tkc.51 } }
+                }
+            }
+            clr_country_flag = FRA_tk_mole_active
+        }
+        country_event = { id = FRA_tkc.50 days = 240 random_days = 240 }
+    }
+}
+
+# An attempt is foiled
+country_event = {
+    id = FRA_tkc.51
+    title = FRA_tkc.51.t
+    desc = FRA_tkc.51.desc
+    picture = GFX_report_event_generic_read_write
+    is_triggered_only = yes
+    option = {
+        name = FRA_tkc.51.a
+        add_war_support = 0.02
+        SOV = { add_opinion_modifier = { target = ROOT modifier = FRA_bkc_protest } }
+        add_opinion_modifier = { target = SOV modifier = FRA_bkc_protest }
+    }
+}
+
+# An exile is murdered
+country_event = {
+    id = FRA_tkc.52
+    title = FRA_tkc.52.t
+    desc = {
+        text = FRA_tkc.52.desc_trotsky
+        trigger = { has_country_flag = FRA_tk_killed_trotsky }
+    }
+    desc = {
+        text = FRA_tkc.52.desc_kamenev
+        trigger = { has_country_flag = FRA_tk_killed_kamenev }
+    }
+    desc = {
+        text = FRA_tkc.52.desc_smirnov
+        trigger = { has_country_flag = FRA_tk_killed_smirnov }
+    }
+    picture = GFX_report_event_soviet_purge_politicians
+    is_triggered_only = yes
+
+    immediate = {
+        hidden_effect = {
+            random_list = {
+                10 = {
+                    modifier = { factor = 0 NOT = { AND = { has_character = FRA_tk_exile_trotsky FRA_tk_exile_trotsky = { is_country_leader = no } } } }
+                    set_country_flag = FRA_tk_killed_trotsky
+                    retire_character = FRA_tk_exile_trotsky
+                    set_global_flag = trotsky_dead
+                    set_global_flag = flag_trotsky_dead
+                }
+                10 = {
+                    modifier = { factor = 0 NOT = { AND = { has_character = FRA_tk_exile_kamenev FRA_tk_exile_kamenev = { is_country_leader = no } } } }
+                    set_country_flag = FRA_tk_killed_kamenev
+                    retire_character = FRA_tk_exile_kamenev
+                }
+                10 = {
+                    modifier = { factor = 0 NOT = { AND = { has_character = FRA_tk_exile_smirnov FRA_tk_exile_smirnov = { is_country_leader = no } } } }
+                    set_country_flag = FRA_tk_killed_smirnov
+                    retire_character = FRA_tk_exile_smirnov
+                }
+            }
+        }
+    }
+
+    option = {
+        name = FRA_tkc.52.a
+        add_war_support = 0.03
+        add_stability = -0.02
+        SOV = { add_opinion_modifier = { target = ROOT modifier = FRA_bkc_protest } }
+        add_opinion_modifier = { target = SOV modifier = FRA_bkc_protest }
+    }
+}
+
+# The Mole: Mark Zborowski ("Étienne"), Sedov's assistant and an NKVD agent
+country_event = {
+    id = FRA_tkc.55
+    title = FRA_tkc.55.t
+    desc = FRA_tkc.55.desc
+    picture = GFX_report_event_generic_read_write
+    is_triggered_only = yes
+    trigger = {
+        FRA_sov_stalin_rules = yes
+    }
+
+    # Unmask him: needs an intelligence agency, or the Red Cheka
+    option = {
+        name = FRA_tkc.55.a
+        trigger = {
+            OR = {
+                has_intelligence_agency = yes
+                has_completed_focus = FRA_trot_red_cheka
+            }
+        }
+        add_political_power = 25
+        SOV = { add_opinion_modifier = { target = ROOT modifier = FRA_bkc_protest } }
+        ai_chance = { base = 100 }
+    }
+    # He is one of us
+    option = {
+        name = FRA_tkc.55.b
+        custom_effect_tooltip = FRA_tkc.55.b_tt
+        set_country_flag = FRA_tk_mole_active
+        ai_chance = { base = 1 }
+    }
+}

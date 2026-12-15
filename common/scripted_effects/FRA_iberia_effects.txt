@@ -108,5 +108,9 @@ FRA_create_iberian_union = {
         UOI = { recruit_character = SPR_carmel_rosa_baserba }
     }
         set_autonomy = { target = UOI autonomy_state = autonomy_integrated_puppet }
+        # Trotskyist Commune: puppets keep a high autonomy
+        if = { limit = { has_country_flag = FRA_trotskyist_communism } set_autonomy = { target = UOI autonomy_state = autonomy_dominion } }
+        # ... and the Iberian Union is named the Iberian Workers' Republic
+        if = { limit = { has_country_flag = FRA_trotskyist_communism } UOI = { set_cosmetic_tag = UOI_IBERIAN_WORKERS } }
     }
 }

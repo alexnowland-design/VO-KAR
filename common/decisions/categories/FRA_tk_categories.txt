@@ -1,0 +1,57 @@
+############################################################
+#  TROTSKYIST COMMUNE - decision categories
+#  File: common/decisions/categories/FRA_tk_categories.txt
+#  Decisions: common/decisions/FRA_tk_decisions.txt
+############################################################
+
+# The Russian Question: the Left Opposition, the exiles, Moscow
+FRA_tk_moscow_category = {
+    icon = generic_political_actions
+    allowed = { original_tag = FRA }
+    visible = {
+        has_country_flag = FRA_trotskyist_communism
+        OR = {
+            has_country_flag = FRA_pending_sov_tk_invite
+            AND = {
+                has_completed_focus = FRA_tk_unite_the_bolshevik_leninists
+                OR = {
+                    FRA_sov_left_plotting = yes
+                    FRA_sov_stalin_rules = yes
+                    AND = {
+                        country_exists = SOV
+                        SOV = { has_cosmetic_tag = SOV_left_opposition }
+                        has_global_flag = SOV_soviet_civil_war
+                    }
+                }
+            }
+            has_completed_focus = FRA_tk_russian_question
+            has_country_flag = FRA_tk_has_exiles
+        }
+    }
+}
+
+# The Fourth International: sections abroad and insurrections
+FRA_tk_international_category = {
+    icon = generic_political_actions
+    allowed = { original_tag = FRA }
+    visible = {
+        OR = {
+            has_completed_focus = FRA_tk_transitional_programme
+            has_completed_focus = FRA_tk_arm_the_german_underground
+        }
+    }
+}
+
+# The Political Bureau: a rescued exile as leader of France
+FRA_tk_politburo_category = {
+    icon = generic_political_actions
+    allowed = { original_tag = FRA }
+    visible = {
+        has_completed_focus = FRA_tk_internationalist_workers_party
+        OR = {
+            has_country_flag = FRA_rescued_trotsky
+            has_country_flag = FRA_rescued_kamenev
+            has_country_flag = FRA_rescued_smirnov
+        }
+    }
+}

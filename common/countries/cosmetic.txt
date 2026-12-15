@@ -2033,6 +2033,12 @@ UOI_IBERIAN = {
 	color_ui = rgb { 174 28 28 }
 }
 
+# Trotskyist Commune: the Iberian Workers' Republic
+UOI_IBERIAN_WORKERS = {
+	color = rgb { 174 28 28 }
+	color_ui = rgb { 174 28 28 }
+}
+
 FRA_RFSSR = {
 	color = rgb { 174 28 28 }
 	color_ui = rgb { 174 28 28 }

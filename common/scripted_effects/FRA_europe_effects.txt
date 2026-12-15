@@ -37,6 +37,8 @@ FRA_create_GCU = {
             if = { limit = { 64 = { is_owned_by = GCU } } set_capital = { state = 64 } }
         }
         set_autonomy = { target = GCU autonomy_state = autonomy_puppet }
+        # Trotskyist Commune: puppets keep a high autonomy
+        if = { limit = { has_country_flag = FRA_trotskyist_communism } set_autonomy = { target = GCU autonomy_state = autonomy_dominion } }
         set_global_flag = FRA_GCU_created
     }
 }
@@ -69,6 +71,8 @@ FRA_create_ISS = {
             if = { limit = { 2 = { is_owned_by = ISS } } set_capital = { state = 2 } }
         }
         set_autonomy = { target = ISS autonomy_state = autonomy_puppet }
+        # Trotskyist Commune: puppets keep a high autonomy
+        if = { limit = { has_country_flag = FRA_trotskyist_communism } set_autonomy = { target = ISS autonomy_state = autonomy_dominion } }
         set_global_flag = FRA_ISS_created
     }
 }
@@ -101,6 +105,8 @@ FRA_create_BSS = {
             if = { limit = { 126 = { is_owned_by = BSS } } set_capital = { state = 126 } }
         }
         set_autonomy = { target = BSS autonomy_state = autonomy_puppet }
+        # Trotskyist Commune: puppets keep a high autonomy
+        if = { limit = { has_country_flag = FRA_trotskyist_communism } set_autonomy = { target = BSS autonomy_state = autonomy_dominion } }
         set_global_flag = FRA_BSS_created
     }
 }

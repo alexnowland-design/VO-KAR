@@ -1732,5 +1732,53 @@ ideas = {
                 stability_factor = 0.05
             }
         }
+        # ---- Trotskyist centre branch (twins of the Bukharinist ones,
+        #      same values) ----
+        # Soviet Democracy event, one party with free factions
+        # (twin of Hardline Party Stance)
+        FRA_tkc_free_factions = {
+            picture = FRA_tkc_free_factions
+            allowed = { always = no }
+            removal_cost = -1
+            modifier = {
+                drift_defence_factor = 0.05
+                max_command_power = 20
+                command_power_gain_mult = 0.10
+            }
+        }
+        # Defend the Gains of October (twin of The Comintern in Paris)
+        FRA_tkc_international_in_paris = {
+            picture = FRA_tkc_international_in_paris
+            allowed = { always = no }
+            removal_cost = -1
+            modifier = {
+                political_power_gain = 0.1
+                drift_defence_factor = 0.1
+                subversive_activites_upkeep = -0.1
+            }
+        }
+        # The Political Revolution (twin of Franco-Soviet Fraternity)
+        FRA_tkc_soviet_unity = {
+            picture = FRA_tkc_soviet_unity
+            allowed = { always = no }
+            allowed_civil_war = { always = yes }
+            removal_cost = -1
+            modifier = {
+                research_speed_factor = 0.05
+                industrial_capacity_factory = 0.05
+            }
+        }
+        # Decision: Evacuate the Left Opposition (twin of The Red Army in Exile)
+        FRA_tkc_red_guard_in_exile = {
+            picture = FRA_tkc_red_guard_in_exile
+            allowed = { always = no }
+            allowed_civil_war = { always = yes }
+            removal_cost = -1
+            modifier = {
+                army_org_factor = 0.03                # +3% division organisation
+                army_defence_factor = 0.03            # +3% division defence
+                experience_gain_army_factor = 0.10    # +10% army experience gain
+            }
+        }
     }
 }

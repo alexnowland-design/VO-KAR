@@ -4216,6 +4216,1010 @@ focus_tree = {
         }
     }
 
+    ############################################################
+    #  TROTSKYIST CENTRE BRANCH (x 16-33, y 1-9): the political
+    #  tree of the Trotskyist Commune. Same layout and bonuses as
+    #  the Bukharinist centre (FRA_bk_*), only visible with the
+    #  flag FRA_trotskyist_communism.
+    #  Effects: common/scripted_effects/FRA_tk_centre_effects.txt
+    #  Events:  events/FRA_tk_centre_events.txt (FRA_tkc.*)
+    #  Decisions: common/decisions/FRA_tk_decisions.txt
+    ############################################################
+    focus = {
+        id = FRA_tk_internationalist_workers_party
+        icon = GFX_FRA_tk_internationalist_workers_party
+        x = 21
+        y = 1
+        cost = 2
+        # AI order (Trotskyist): step 1 of 22
+        ai_will_do = {
+            factor = 100
+        }
+        prerequisite = { focus = FRA_left_commune_endures }
+        mutually_exclusive = { focus = FRA_tk_la_commune }
+
+        allow_branch = {
+            has_country_flag = FRA_trotskyist_communism
+        }
+
+        search_filters = { FOCUS_FILTER_POLITICAL }
+
+        completion_reward = {
+            # The Political Bureau of the Internationalist Workers' Party
+            # leads France as a collective leadership
+            create_country_leader = {
+                name = "Political Bureau of the POI"
+                picture = "gfx/leaders/SOV/portrait_SOV_supreme_soviet.dds"
+                desc = ""
+                expire = "1965.1.1"
+                ideology = leninism
+                traits = { strong_party_discipline }
+            }
+            custom_effect_tooltip = FRA_tk_internationalist_workers_party_tt
+        }
+    }
+
+    focus = {
+        id = FRA_tk_la_commune
+        icon = GFX_FRA_tk_la_commune
+        x = 23
+        y = 1
+        cost = 2
+        # AI order (Trotskyist): step 1 of 22
+        ai_will_do = {
+            factor = 100
+        }
+        prerequisite = { focus = FRA_left_commune_endures }
+        mutually_exclusive = { focus = FRA_tk_internationalist_workers_party }
+
+        allow_branch = {
+            has_country_flag = FRA_trotskyist_communism
+        }
+
+        search_filters = { FOCUS_FILTER_POLITICAL }
+
+        completion_reward = {
+            add_country_leader_trait = born_agitator
+            add_political_power = 50
+        }
+    }
+
+    focus = {
+        id = FRA_tk_unite_the_bolshevik_leninists
+        icon = GFX_FRA_tk_unite_the_bolshevik_leninists
+        x = 22
+        y = 2
+        cost = 4.29
+        # AI order (Trotskyist): step 2 of 22
+        ai_will_do = {
+            factor = 100
+            modifier = { factor = 0 NOT = { OR = { has_completed_focus = FRA_tk_internationalist_workers_party has_completed_focus = FRA_tk_la_commune } } }
+        }
+        prerequisite = { focus = FRA_tk_internationalist_workers_party focus = FRA_tk_la_commune }
+
+        search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INDUSTRY }
+
+        completion_reward = {
+            # France may create and join factions again. Its own front is
+            # founded only if a Left Opposition Moscow does not already
+            # lead one (then "The World Revolution" asks to join Moscow's)
+            set_rule = { can_create_factions = yes can_join_factions = yes }
+            if = {
+                limit = {
+                    is_in_faction = no
+                    NOT = { AND = { FRA_sov_left_rules = yes SOV = { is_faction_leader = yes } } }
+                }
+                create_faction = FRA_tk_faction
+            }
+            custom_effect_tooltip = FRA_tk_unite_sov_tt
+            hidden_effect = {
+                if = {
+                    limit = {
+                        FRA_sov_left_rules = yes
+                        is_faction_leader = yes
+                        SOV = { is_in_faction = no }
+                    }
+                    SOV = { country_event = { id = FRA_tkc.20 days = 1 } }
+                }
+                else = {
+                    set_country_flag = FRA_pending_sov_tk_invite
+                }
+            }
+            custom_effect_tooltip = FRA_tk_unite_advisors_tt
+            hidden_effect = {
+                recruit_character = FRA_tk_alfred_rosmer
+                recruit_character = FRA_tk_marceau_pivert
+                recruit_character = FRA_tk_daniel_guerin
+                recruit_character = FRA_tk_henri_molinier
+            }
+        }
+    }
+
+    focus = {
+        id = FRA_tk_tout_est_possible
+        icon = GFX_FRA_tk_tout_est_possible
+        x = 22
+        y = 3
+        cost = 5
+        # AI order (Trotskyist): step 16 of 22
+        ai_will_do = {
+            factor = 100
+            modifier = { factor = 0 NOT = { has_completed_focus = FRA_tr_army_deep_battle } }
+        }
+        prerequisite = { focus = FRA_tk_unite_the_bolshevik_leninists }
+
+        allow_branch = {
+            has_country_flag = FRA_trotskyist_communism
+        }
+
+        search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_WAR_SUPPORT }
+
+        completion_reward = {
+            add_war_support = 0.05
+            add_political_power = 50
+        }
+    }
+
+    focus = {
+        id = FRA_tk_borinage_miners
+        icon = GFX_FRA_tk_borinage_miners
+        x = 16
+        y = 5
+        cost = 5
+        # AI order (Trotskyist): step 18 of 22
+        ai_will_do = {
+            factor = 100
+            modifier = { factor = 0 NOT = { has_completed_focus = FRA_tk_socialist_united_states_of_europe } }
+        }
+        prerequisite = { focus = FRA_tk_socialist_united_states_of_europe }
+
+        search_filters = { FOCUS_FILTER_ANNEXATION }
+
+        completion_reward = {
+            every_country = {
+                limit = {
+                    OR = { original_tag = BEL original_tag = HOL original_tag = LUX }
+                    exists = yes
+                    NOT = { has_war_with = ROOT }
+                    NOT = { is_subject_of = ROOT }
+                }
+                ROOT = { create_wargoal = { type = annex_everything target = PREV } }
+            }
+        }
+    }
+
+    focus = {
+        id = FRA_tk_low_countries_councils
+        icon = GFX_FRA_tk_low_countries_councils
+        x = 16
+        y = 6
+        cost = 5
+        # AI order (Trotskyist): step 19 of 22
+        ai_will_do = {
+            factor = 100
+            modifier = { factor = 0 NOT = { has_completed_focus = FRA_tk_borinage_miners } }
+        }
+        prerequisite = { focus = FRA_tk_borinage_miners }
+
+        search_filters = { FOCUS_FILTER_ANNEXATION }
+
+        completion_reward = {
+            custom_effect_tooltip = FRA_tk_low_countries_councils_tt
+            hidden_effect = {
+                every_state = {
+                    limit = {
+                        is_on_continent = europe
+                        OR = { is_core_of = BEL is_core_of = HOL is_core_of = LUX }
+                    }
+                    add_core_of = ROOT
+                }
+            }
+        }
+    }
+
+    focus = {
+        id = FRA_tk_spirit_of_zimmerwald
+        icon = GFX_FRA_tk_spirit_of_zimmerwald
+        x = 20
+        y = 5
+        cost = 5
+        # AI order (Trotskyist): step 20 of 22
+        ai_will_do = {
+            factor = 100
+            modifier = { factor = 0 NOT = { has_completed_focus = FRA_tk_low_countries_councils } }
+        }
+        prerequisite = { focus = FRA_tk_socialist_united_states_of_europe }
+
+        search_filters = { FOCUS_FILTER_ANNEXATION }
+
+        completion_reward = {
+            845 = { add_core_of = ROOT }   # Jura Mountains
+            if = {
+                limit = { country_exists = SWI NOT = { has_war_with = SWI } NOT = { SWI = { is_subject_of = ROOT } } }
+                create_wargoal = { type = annex_everything target = SWI }
+            }
+        }
+    }
+
+    focus = {
+        id = FRA_tk_socialist_united_states_of_europe
+        icon = GFX_FRA_tk_socialist_united_states_of_europe
+        x = 18
+        y = 4
+        cost = 5
+        # AI order (Trotskyist): step 17 of 22
+        ai_will_do = {
+            factor = 100
+            modifier = { factor = 0 NOT = { has_completed_focus = FRA_tk_tout_est_possible } }
+        }
+        prerequisite = { focus = FRA_tk_tout_est_possible }
+
+        allow_branch = {
+            has_country_flag = FRA_trotskyist_communism
+        }
+
+        search_filters = { FOCUS_FILTER_POLITICAL }
+
+        completion_reward = {
+            add_political_power = 50
+            custom_effect_tooltip = FRA_tk_socialist_united_states_of_europe_tt
+            # Shows the right Spain focus underneath (POUM or not)
+            mark_focus_tree_layout_dirty = yes
+        }
+    }
+
+    focus = {
+        id = FRA_tk_win_the_poum
+        icon = GFX_FRA_tk_win_the_poum
+        x = 18
+        y = 5
+        cost = 5
+        # AI order (Trotskyist): step 22 of 22
+        ai_will_do = {
+            factor = 100
+            modifier = { factor = 0 NOT = { has_completed_focus = FRA_tk_germany_key } }
+        }
+        prerequisite = { focus = FRA_tk_socialist_united_states_of_europe }
+
+        # Only on the Trotskyist road, and only the POUM version
+        allow_branch = {
+            has_country_flag = FRA_trotskyist_communism
+            has_completed_focus = FRA_tk_unite_the_bolshevik_leninists
+            FRA_spain_went_poum = yes
+        }
+        search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_ANNEXATION }
+
+        completion_reward = {
+            random_country = {
+                limit = { FRA_is_poum_spain = yes }
+                save_event_target_as = FRA_poum_spain
+            }
+            custom_effect_tooltip = FRA_tk_win_the_poum_tt
+            hidden_effect = {
+                if = {
+                    limit = { has_event_target = FRA_poum_spain }
+                    event_target:FRA_poum_spain = { country_event = { id = FRA_tkc.30 days = 1 } }
+                }
+                # POUM Spain is gone since the tree was drawn: conquer Iberia ourselves
+                else = {
+                    FRA_tk_spanish_wargoals = yes
+                    set_country_flag = FRA_iberian_conquest
+                }
+                # War goal on Portugal
+                if = {
+                    limit = { country_exists = POR NOT = { has_war_with = POR } NOT = { POR = { is_subject_of = ROOT } } }
+                    create_wargoal = { type = annex_everything target = POR }
+                }
+                FRA_remove_unplanned_offensive = yes
+            }
+        }
+    }
+
+    focus = {
+        id = FRA_tk_spanish_revolution
+        icon = GFX_FRA_tk_spanish_revolution
+        x = 18
+        y = 5
+        cost = 5
+        # AI order (Trotskyist): step 22 of 22
+        ai_will_do = {
+            factor = 100
+            modifier = { factor = 0 NOT = { has_completed_focus = FRA_tk_germany_key } }
+        }
+        prerequisite = { focus = FRA_tk_socialist_united_states_of_europe }
+
+        # Only on the Trotskyist road: no POUM Spain and no Republic at war
+        allow_branch = {
+            has_country_flag = FRA_trotskyist_communism
+            has_completed_focus = FRA_tk_unite_the_bolshevik_leninists
+            NOT = { FRA_spain_went_poum = yes }
+            NOT = { FRA_tk_spanish_republic_at_war = yes }
+        }
+
+        search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_ANNEXATION }
+
+        completion_reward = {
+            custom_effect_tooltip = FRA_tk_spanish_revolution_tt
+            hidden_effect = {
+                FRA_tk_spanish_wargoals = yes
+                FRA_remove_unplanned_offensive = yes
+                set_country_flag = FRA_iberian_conquest
+            }
+        }
+    }
+
+    focus = {
+        id = FRA_tk_barcelona_commune
+        icon = GFX_FRA_tk_barcelona_commune
+        x = 18
+        y = 5
+        cost = 5
+        # AI order (Trotskyist): step 22 of 22
+        ai_will_do = {
+            factor = 100
+            modifier = { factor = 0 NOT = { has_completed_focus = FRA_tk_germany_key } }
+        }
+        prerequisite = { focus = FRA_tk_socialist_united_states_of_europe }
+
+        # Only on the Trotskyist road: no POUM Spain, and the Republic
+        # is still at war with the Nationalists
+        allow_branch = {
+            has_country_flag = FRA_trotskyist_communism
+            has_completed_focus = FRA_tk_unite_the_bolshevik_leninists
+            NOT = { FRA_spain_went_poum = yes }
+            FRA_tk_spanish_republic_at_war = yes
+        }
+
+        search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_ANNEXATION }
+
+        completion_reward = {
+            random_country = {
+                limit = { FRA_tk_is_spanish_republic = yes }
+                save_global_event_target_as = FRA_tk_spanish_republic
+            }
+            custom_effect_tooltip = FRA_tk_barcelona_commune_tt
+            hidden_effect = {
+                if = {
+                    limit = { has_event_target = FRA_tk_spanish_republic }
+                    event_target:FRA_tk_spanish_republic = { country_event = { id = FRA_tkc.32 days = 3 } }
+                }
+                # The Spanish war ended since the tree was drawn: conquer Iberia ourselves
+                else = {
+                    FRA_tk_spanish_wargoals = yes
+                    set_country_flag = FRA_iberian_conquest
+                }
+                FRA_remove_unplanned_offensive = yes
+            }
+        }
+    }
+
+    focus = {
+        id = FRA_tk_germany_key
+        icon = GFX_FRA_tk_germany_key
+        x = 29
+        y = 4
+        cost = 5
+        # AI order (Trotskyist): step 21 of 22
+        ai_will_do = {
+            factor = 100
+            modifier = { factor = 0 NOT = { has_completed_focus = FRA_tk_spirit_of_zimmerwald } }
+        }
+        prerequisite = { focus = FRA_tk_tout_est_possible }
+
+        allow_branch = {
+            has_country_flag = FRA_trotskyist_communism
+        }
+
+        search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_POLITICAL }
+
+        completion_reward = {
+            add_ideas = FRA_bk_central_europe_armor
+        }
+    }
+
+    focus = {
+        id = FRA_tk_arm_the_german_underground
+        icon = GFX_FRA_tk_arm_the_german_underground
+        x = 29
+        y = 5
+        cost = 5
+        # AI order (Trotskyist): after the fixed opening sequence
+        ai_will_do = {
+            factor = 10
+            modifier = { factor = 0 NOT = { OR = { has_completed_focus = FRA_tk_win_the_poum has_completed_focus = FRA_tk_spanish_revolution has_completed_focus = FRA_tk_barcelona_commune } } }
+            # AI: only with 150+ factories
+            modifier = { factor = 0 num_of_factories < 150 }
+        }
+        prerequisite = { focus = FRA_tk_germany_key }
+
+        search_filters = { FOCUS_FILTER_ANNEXATION }
+
+        completion_reward = {
+            if = {
+                limit = { country_exists = GER NOT = { has_war_with = GER } NOT = { GER = { is_subject_of = ROOT } } }
+                create_wargoal = { type = annex_everything target = GER }
+            }
+            add_timed_idea = { idea = FRA_bk_war_on_germany days = 180 }
+            custom_effect_tooltip = FRA_tk_arm_the_german_underground_tt
+        }
+    }
+
+    focus = {
+        id = FRA_tk_new_italian_opposition
+        icon = GFX_FRA_tk_new_italian_opposition
+        x = 31
+        y = 5
+        cost = 5
+        # AI order (Trotskyist): after the fixed opening sequence
+        ai_will_do = {
+            factor = 10
+            modifier = { factor = 0 NOT = { OR = { has_completed_focus = FRA_tk_win_the_poum has_completed_focus = FRA_tk_spanish_revolution has_completed_focus = FRA_tk_barcelona_commune } } }
+            # AI: only if Italy is not in the Axis, or we have 120+ factories
+            modifier = { factor = 0 ITA = { is_in_faction_with = GER } num_of_factories < 120 }
+        }
+        prerequisite = { focus = FRA_tk_germany_key }
+
+        search_filters = { FOCUS_FILTER_ANNEXATION }
+
+        completion_reward = {
+            if = {
+                limit = { country_exists = ITA NOT = { has_war_with = ITA } NOT = { ITA = { is_subject_of = ROOT } } }
+                create_wargoal = { type = annex_everything target = ITA }
+            }
+            add_timed_idea = { idea = FRA_bk_war_on_italy days = 180 }
+            custom_effect_tooltip = FRA_tk_new_italian_opposition_tt
+        }
+    }
+
+    focus = {
+        id = FRA_tk_revolution_in_the_north
+        icon = GFX_FRA_tk_revolution_in_the_north
+        x = 33
+        y = 4
+        cost = 5
+        # AI order (Trotskyist): after the fixed opening sequence
+        ai_will_do = {
+            factor = 10
+            modifier = { factor = 0 NOT = { OR = { has_completed_focus = FRA_tk_win_the_poum has_completed_focus = FRA_tk_spanish_revolution has_completed_focus = FRA_tk_barcelona_commune } } }
+        }
+        prerequisite = { focus = FRA_tk_tout_est_possible }
+
+        allow_branch = {
+            has_country_flag = FRA_trotskyist_communism
+        }
+
+        search_filters = { FOCUS_FILTER_ARMY_XP }
+
+        completion_reward = {
+            add_ideas = FRA_bk_nordic_operations
+        }
+    }
+
+    focus = {
+        id = FRA_tk_red_scandinavia
+        icon = GFX_FRA_tk_red_scandinavia
+        x = 33
+        y = 5
+        cost = 5
+        # AI order (Trotskyist): after the fixed opening sequence
+        ai_will_do = {
+            factor = 10
+            modifier = { factor = 0 NOT = { OR = { has_completed_focus = FRA_tk_win_the_poum has_completed_focus = FRA_tk_spanish_revolution has_completed_focus = FRA_tk_barcelona_commune } } }
+            # AI: only with 150+ factories
+            modifier = { factor = 0 num_of_factories < 150 }
+        }
+        prerequisite = { focus = FRA_tk_revolution_in_the_north }
+
+        search_filters = { FOCUS_FILTER_ANNEXATION }
+
+        completion_reward = {
+            if = {
+                limit = { country_exists = SWE NOT = { has_war_with = SWE } NOT = { SWE = { is_subject_of = ROOT } } }
+                create_wargoal = { type = annex_everything target = SWE }
+            }
+            if = {
+                limit = { country_exists = NOR NOT = { has_war_with = NOR } NOT = { NOR = { is_subject_of = ROOT } } }
+                create_wargoal = { type = annex_everything target = NOR }
+            }
+            if = {
+                limit = { country_exists = DEN NOT = { has_war_with = DEN } NOT = { DEN = { is_subject_of = ROOT } } }
+                create_wargoal = { type = annex_everything target = DEN }
+            }
+            add_timed_idea = { idea = FRA_bk_war_on_the_north days = 180 }
+            custom_effect_tooltip = FRA_tk_red_scandinavia_tt
+        }
+    }
+
+    focus = {
+        id = FRA_tk_marxist_group
+        icon = GFX_FRA_tk_marxist_group
+        x = 16
+        y = 7
+        cost = 5
+        # AI order (Trotskyist): after the fixed opening sequence
+        ai_will_do = {
+            factor = 10
+            modifier = { factor = 0 NOT = { OR = { has_completed_focus = FRA_tk_win_the_poum has_completed_focus = FRA_tk_spanish_revolution has_completed_focus = FRA_tk_barcelona_commune } } }
+            # AI: only while already at war with Britain
+            modifier = { factor = 0 NOT = { has_war_with = ENG } }
+        }
+        prerequisite = { focus = FRA_tk_low_countries_councils }
+
+        search_filters = { FOCUS_FILTER_ANNEXATION }
+
+        completion_reward = {
+            if = {
+                limit = { country_exists = ENG NOT = { has_war_with = ENG } NOT = { ENG = { is_subject_of = ROOT } } }
+                create_wargoal = { type = annex_everything target = ENG }
+            }
+            add_timed_idea = { idea = FRA_bk_war_on_britain days = 180 }
+            custom_effect_tooltip = FRA_tk_marxist_group_tt
+        }
+    }
+
+    focus = {
+        id = FRA_tk_socialist_united_states
+        icon = GFX_FRA_tk_socialist_united_states
+        x = 21
+        y = 7
+        cost = 5
+        # AI order (Trotskyist): after the fixed opening sequence
+        ai_will_do = {
+            factor = 10
+            modifier = { factor = 0 NOT = { OR = { has_completed_focus = FRA_tk_win_the_poum has_completed_focus = FRA_tk_spanish_revolution has_completed_focus = FRA_tk_barcelona_commune } } }
+        }
+        prerequisite = { focus = FRA_tk_win_the_poum focus = FRA_tk_spanish_revolution focus = FRA_tk_barcelona_commune }
+        prerequisite = { focus = FRA_tk_low_countries_councils }
+
+        # Iberia owned or puppeted, and the Benelux owned
+        available = {
+            FRA_owns_or_puppets_iberia = yes
+            FRA_owns_benelux = yes
+        }
+
+        search_filters = { FOCUS_FILTER_POLITICAL }
+
+        completion_reward = {
+            custom_effect_tooltip = FRA_tk_socialist_united_states_tt
+        }
+    }
+
+    focus = {
+        id = FRA_tk_transitional_programme
+        icon = GFX_FRA_tk_transitional_programme
+        x = 25
+        y = 4
+        cost = 5    # 35 days
+        # AI order (Trotskyist centre): step 23
+        ai_will_do = {
+            factor = 100
+            modifier = { factor = 0 NOT = { OR = { has_completed_focus = FRA_tk_win_the_poum has_completed_focus = FRA_tk_spanish_revolution has_completed_focus = FRA_tk_barcelona_commune } } }
+        }
+        prerequisite = { focus = FRA_tk_tout_est_possible }
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        completion_reward = {
+            custom_effect_tooltip = FRA_tkc_democracy_added_tt
+            add_to_variable = { FRA_sl_stab = 0.05 }
+            add_to_variable = { FRA_sl_pp = 0.1 }
+            FRA_tkc_refresh_democracy = yes
+            custom_effect_tooltip = FRA_tk_transitional_programme_tt
+        }
+    }
+
+    focus = {
+        id = FRA_tk_soviet_democracy
+        icon = GFX_FRA_tk_soviet_democracy
+        x = 23
+        y = 5
+        cost = 5.71    # 40 days
+        # AI order (Trotskyist centre): step 25
+        ai_will_do = {
+            factor = 100
+            modifier = { factor = 0 NOT = { has_completed_focus = FRA_tk_factory_committees } }
+        }
+        prerequisite = { focus = FRA_tk_transitional_programme }
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        completion_reward = {
+            add_to_variable = { FRA_sl_drift = 0.1 }
+            FRA_tkc_refresh_democracy = yes
+            country_event = { id = FRA_tkc.1 hours = 6 }
+        }
+    }
+
+    focus = {
+        id = FRA_tk_civil_war_amnesty
+        icon = GFX_FRA_tk_civil_war_amnesty
+        x = 23
+        y = 6
+        cost = 1.43    # 10 days
+        # AI order (Trotskyist centre): step 28
+        ai_will_do = {
+            factor = 100
+            modifier = { factor = 0 NOT = { has_completed_focus = FRA_tk_russian_question } }
+        }
+        prerequisite = { focus = FRA_tk_soviet_democracy }
+        search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_MANPOWER }
+        completion_reward = {
+            add_manpower = 15000
+            custom_effect_tooltip = FRA_tkc_democracy_added_tt
+            add_to_variable = { FRA_sl_drift = 0.05 }
+            add_to_variable = { FRA_sl_weekly_stab = 0.0001 }
+            add_to_variable = { FRA_sl_pop = 0.025 }
+            FRA_tkc_refresh_democracy = yes
+        }
+    }
+
+    focus = {
+        id = FRA_tk_independent_revolutionary_art
+        icon = GFX_FRA_tk_independent_revolutionary_art
+        x = 23
+        y = 7
+        cost = 5    # 35 days
+        # AI order (Trotskyist centre): step 32
+        ai_will_do = {
+            factor = 100
+            modifier = { factor = 0 NOT = { OR = { has_completed_focus = FRA_tk_electrify_the_colonies has_completed_focus = FRA_tk_self_determination } } }
+        }
+        prerequisite = { focus = FRA_tk_civil_war_amnesty }
+        search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_STABILITY }
+        completion_reward = {
+            # A copy of the Soviet focus SOV_socialist_humanism
+            add_stability = 0.1
+            add_war_support = -0.1
+            add_research_slot = 1
+            add_breakthrough_progress = { specialization = specialization_land value = 1.0 }
+            add_breakthrough_progress = { specialization = specialization_naval value = 1.0 }
+            add_breakthrough_progress = { specialization = specialization_air value = 1.0 }
+        }
+    }
+
+    focus = {
+        id = FRA_tk_russian_question
+        icon = GFX_FRA_tk_russian_question
+        x = 25
+        y = 5
+        cost = 5    # 35 days
+        # AI order (Trotskyist centre): step 26
+        ai_will_do = {
+            factor = 100
+            modifier = { factor = 0 NOT = { has_completed_focus = FRA_tk_soviet_democracy } }
+        }
+        prerequisite = { focus = FRA_tk_transitional_programme }
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        completion_reward = {
+            custom_effect_tooltip = FRA_tk_russian_question_tt
+            hidden_effect = {
+                if = {
+                    limit = { country_exists = SOV SOV = { has_government = communism has_completed_focus = SOV_the_left_opposition } }
+                    set_country_flag = FRA_russia_outcome_left
+                }
+                else_if = {
+                    limit = { OR = { NOT = { country_exists = SOV } SOV = { NOT = { has_government = communism } } } }
+                    set_country_flag = FRA_russia_outcome_october
+                }
+                else = {
+                    set_country_flag = FRA_russia_outcome_asylum
+                }
+                mark_focus_tree_layout_dirty = yes
+                country_event = { id = FRA_tkc.2 hours = 6 }
+            }
+        }
+    }
+
+    focus = {
+        id = FRA_tk_comrades_of_the_opposition
+        icon = GFX_FRA_tk_comrades_of_the_opposition
+        x = 25
+        y = 6
+        cost = 5    # 35 days
+        # AI order (Trotskyist centre): step 27
+        ai_will_do = {
+            factor = 100
+            modifier = { factor = 0 NOT = { has_completed_focus = FRA_tk_russian_question } }
+        }
+        prerequisite = { focus = FRA_tk_russian_question }
+        mutually_exclusive = { focus = FRA_tk_asylum_for_the_opposition focus = FRA_tk_defend_october }
+        allow_branch = {
+            has_country_flag = FRA_russia_outcome_left
+        }
+        available = {
+            OR = { FRA_sov_left_rules = yes FRA_sov_left_plotting = yes }
+        }
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        completion_reward = {
+            SOV = { add_opinion_modifier = { target = ROOT modifier = FRA_bkc_comrades } }
+            add_opinion_modifier = { target = SOV modifier = FRA_bkc_comrades }
+            add_to_variable = { FRA_sl_opinion = 0.1 }
+            FRA_tkc_refresh_democracy = yes
+            # Still plotting under Stalin: Paris backs the plot once
+            if = {
+                limit = { FRA_sov_left_plotting = yes }
+                custom_effect_tooltip = FRA_tkc_fund_the_left_tt
+                hidden_effect = { FRA_tkc_fund_the_left = yes }
+            }
+        }
+    }
+
+    focus = {
+        id = FRA_tk_asylum_for_the_opposition
+        icon = GFX_FRA_tk_asylum_for_the_opposition
+        x = 25
+        y = 6
+        cost = 5    # 35 days
+        # AI order (Trotskyist centre): step 27
+        ai_will_do = {
+            factor = 100
+            modifier = { factor = 0 NOT = { has_completed_focus = FRA_tk_russian_question } }
+        }
+        prerequisite = { focus = FRA_tk_russian_question }
+        mutually_exclusive = { focus = FRA_tk_comrades_of_the_opposition focus = FRA_tk_defend_october }
+        allow_branch = {
+            has_country_flag = FRA_russia_outcome_asylum
+        }
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        completion_reward = {
+            add_political_power = 50
+            SOV = { add_opinion_modifier = { target = ROOT modifier = FRA_bkc_harbouring_dissidents } }
+            custom_effect_tooltip = FRA_tk_asylum_for_the_opposition_tt
+        }
+    }
+
+    focus = {
+        id = FRA_tk_defend_october
+        icon = GFX_FRA_tk_defend_october
+        x = 25
+        y = 6
+        cost = 5    # 35 days
+        # AI order (Trotskyist centre): step 27
+        ai_will_do = {
+            factor = 100
+            modifier = { factor = 0 NOT = { has_completed_focus = FRA_tk_russian_question } }
+        }
+        prerequisite = { focus = FRA_tk_russian_question }
+        mutually_exclusive = { focus = FRA_tk_comrades_of_the_opposition focus = FRA_tk_asylum_for_the_opposition }
+        allow_branch = {
+            has_country_flag = FRA_russia_outcome_october
+        }
+        search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_WAR_SUPPORT }
+        completion_reward = {
+            add_political_power = 75
+            add_ideas = FRA_tkc_international_in_paris
+            if = {
+                limit = { country_exists = SOV SOV = { NOT = { has_government = communism } } NOT = { has_war_with = SOV } }
+                create_wargoal = { type = topple_government target = SOV }
+            }
+            custom_effect_tooltip = FRA_tk_defend_october_tt
+        }
+    }
+
+    focus = {
+        id = FRA_tk_political_revolution
+        icon = GFX_FRA_tk_political_revolution
+        x = 25
+        y = 7
+        cost = 5.71    # 40 days
+        # AI order (Trotskyist centre): after the opening sequence
+        ai_will_do = {
+            factor = 10
+            modifier = { factor = 0 NOT = { OR = { has_completed_focus = FRA_tk_win_the_poum has_completed_focus = FRA_tk_spanish_revolution has_completed_focus = FRA_tk_barcelona_commune } } }
+        }
+        prerequisite = { focus = FRA_tk_comrades_of_the_opposition }
+        allow_branch = {
+            has_country_flag = FRA_russia_outcome_left
+        }
+        available = {
+            FRA_sov_left_rules = yes
+            NOT = { has_war_with = SOV }
+        }
+        search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_INDUSTRY }
+        completion_reward = {
+            custom_effect_tooltip = FRA_tk_political_revolution_tt
+            hidden_effect = {
+                add_ideas = FRA_tkc_soviet_unity
+                SOV = { add_ideas = FRA_tkc_soviet_unity }
+                give_guarantee = SOV
+                SOV = { give_guarantee = ROOT }
+                SOV = { add_opinion_modifier = { target = ROOT modifier = FRA_bkc_fraternity } }
+                add_opinion_modifier = { target = SOV modifier = FRA_bkc_fraternity }
+                if = {
+                    limit = { is_faction_leader = yes SOV = { is_in_faction = no } }
+                    SOV = { country_event = { id = FRA_tkc.20 days = 1 } }
+                }
+            }
+        }
+    }
+
+    focus = {
+        id = FRA_tk_world_party
+        icon = GFX_FRA_tk_world_party
+        x = 25
+        y = 8
+        cost = 5    # 35 days
+        # AI order (Trotskyist centre): step 33
+        ai_will_do = {
+            factor = 100
+            modifier = { factor = 0 NOT = { has_completed_focus = FRA_tk_independent_revolutionary_art } }
+        }
+        prerequisite = { focus = FRA_tk_russian_question }
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        completion_reward = {
+            add_to_variable = { FRA_sl_cg = -0.05 }
+            add_to_variable = { FRA_sl_rel = -0.25 }
+            FRA_tkc_refresh_democracy = yes
+            custom_effect_tooltip = FRA_tk_world_party_tt
+        }
+    }
+
+    focus = {
+        id = FRA_tk_factory_committees
+        icon = GFX_FRA_tk_factory_committees
+        x = 27
+        y = 5
+        cost = 1.43    # 10 days
+        # AI order (Trotskyist centre): step 24
+        ai_will_do = {
+            factor = 100
+            modifier = { factor = 0 NOT = { has_completed_focus = FRA_tk_transitional_programme } }
+        }
+        prerequisite = { focus = FRA_tk_transitional_programme }
+        search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_STABILITY }
+        completion_reward = {
+            add_to_variable = { FRA_sl_output = 0.05 }
+            add_to_variable = { FRA_sl_stab = 0.03 }
+            FRA_tkc_refresh_democracy = yes
+            country_event = { id = FRA_tkc.10 hours = 6 }
+        }
+    }
+
+    focus = {
+        id = FRA_tk_colonial_revolution
+        icon = GFX_FRA_tk_colonial_revolution
+        x = 27
+        y = 6
+        cost = 5    # 35 days
+        # AI order (Trotskyist centre): step 29
+        ai_will_do = {
+            factor = 100
+            modifier = { factor = 0 NOT = { has_completed_focus = FRA_tk_civil_war_amnesty } }
+        }
+        prerequisite = { focus = FRA_tk_factory_committees }
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        completion_reward = {
+            add_political_power = 50
+            custom_effect_tooltip = FRA_tk_colonial_revolution_tt
+        }
+    }
+
+    focus = {
+        id = FRA_tk_self_determination
+        icon = GFX_FRA_tk_self_determination
+        x = 27
+        y = 7
+        cost = 5.71    # 40 days
+        # AI order (Trotskyist centre): the AI keeps the empire
+        ai_will_do = { factor = 1 }
+        prerequisite = { focus = FRA_tk_colonial_revolution }
+        mutually_exclusive = { focus = FRA_tk_colonial_soviets }
+        search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_ANNEXATION }
+        completion_reward = {
+            custom_effect_tooltip = FRA_tk_self_determination_tt
+        }
+    }
+
+    focus = {
+        id = FRA_tk_colonial_soviets
+        icon = GFX_FRA_tk_colonial_soviets
+        x = 31
+        y = 7
+        cost = 5.71    # 40 days
+        # AI order (Trotskyist centre): step 30
+        ai_will_do = {
+            factor = 100
+            modifier = { factor = 0 NOT = { has_completed_focus = FRA_tk_colonial_revolution } }
+        }
+        prerequisite = { focus = FRA_tk_colonial_revolution }
+        mutually_exclusive = { focus = FRA_tk_self_determination }
+        search_filters = { FOCUS_FILTER_INDUSTRY }
+        completion_reward = {
+            # Dedicated colonial development focus: factories outside Europe allowed
+            every_owned_state = {
+                limit = { OR = { is_core_of = ALG is_core_of = TUN is_core_of = MOR } }
+                add_core_of = ROOT
+            }
+            random_owned_controlled_state = { limit = { is_core_of = ALG free_building_slots = { building = industrial_complex size > 0 include_locked = yes } } add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
+            random_owned_controlled_state = { limit = { is_core_of = ALG free_building_slots = { building = industrial_complex size > 0 include_locked = yes } } add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
+            every_owned_state = {
+                limit = { OR = { is_core_of = ALG is_core_of = TUN is_core_of = MOR } }
+                add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+            }
+        }
+    }
+
+    focus = {
+        id = FRA_tk_electrify_the_colonies
+        icon = GFX_FRA_tk_electrify_the_colonies
+        x = 31
+        y = 8
+        cost = 5    # 35 days
+        # AI order (Trotskyist centre): step 31
+        ai_will_do = {
+            factor = 100
+            modifier = { factor = 0 NOT = { has_completed_focus = FRA_tk_colonial_soviets } }
+        }
+        prerequisite = { focus = FRA_tk_colonial_soviets }
+        search_filters = { FOCUS_FILTER_INDUSTRY }
+        completion_reward = {
+            add_political_power = 50
+            custom_effect_tooltip = FRA_tk_electrify_the_colonies_tt
+        }
+    }
+
+    focus = {
+        id = FRA_tk_north_african_star
+        icon = GFX_FRA_tk_north_african_star
+        x = 27
+        y = 8
+        cost = 5    # 35 days
+        # AI order (Trotskyist centre): after the opening sequence
+        ai_will_do = {
+            factor = 10
+            modifier = { factor = 0 NOT = { OR = { has_completed_focus = FRA_tk_win_the_poum has_completed_focus = FRA_tk_spanish_revolution has_completed_focus = FRA_tk_barcelona_commune } } }
+        }
+        prerequisite = { focus = FRA_tk_self_determination }
+        search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_ANNEXATION }
+        completion_reward = {
+            custom_effect_tooltip = FRA_tk_north_african_star_tt
+            hidden_effect = { FRA_bkc_create_NAS = yes }
+        }
+    }
+
+    focus = {
+        id = FRA_tk_black_jacobins
+        icon = GFX_FRA_tk_black_jacobins
+        x = 29
+        y = 8
+        cost = 5    # 35 days
+        # AI order (Trotskyist centre): after the opening sequence
+        ai_will_do = {
+            factor = 10
+            modifier = { factor = 0 NOT = { OR = { has_completed_focus = FRA_tk_win_the_poum has_completed_focus = FRA_tk_spanish_revolution has_completed_focus = FRA_tk_barcelona_commune } } }
+        }
+        prerequisite = { focus = FRA_tk_self_determination }
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        completion_reward = {
+            custom_effect_tooltip = FRA_tk_black_jacobins_tt
+            hidden_effect = {
+                if = {
+                    limit = { country_exists = CUB CUB = { has_government = communism NOT = { has_war_with = ROOT } } }
+                    CUB = { country_event = { id = FRA_bkc.8 days = 1 } }
+                }
+                else = { FRA_bkc_create_ATS = yes }
+            }
+        }
+    }
+
+    focus = {
+        id = FRA_tk_proletarians_of_all_countries
+        icon = GFX_FRA_tk_proletarians_of_all_countries
+        x = 25
+        y = 9
+        cost = 5.71    # 40 days
+        # AI order (Trotskyist centre): step 34
+        ai_will_do = {
+            factor = 100
+            modifier = { factor = 0 NOT = { has_completed_focus = FRA_tk_world_party } }
+        }
+        prerequisite = { focus = FRA_tk_world_party }
+        prerequisite = { focus = FRA_tk_independent_revolutionary_art focus = FRA_tk_civil_war_amnesty }
+        prerequisite = { focus = FRA_tk_self_determination focus = FRA_tk_electrify_the_colonies }
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        completion_reward = {
+            add_to_variable = { FRA_sl_ppf = 0.1 }
+            FRA_tkc_refresh_democracy = yes
+            custom_effect_tooltip = FRA_tk_proletarians_of_all_countries_tt
+        }
+    }
+
 
     ############################################################
     #  CIVIL WAR BATTLE FOCUSES (left and right path)
