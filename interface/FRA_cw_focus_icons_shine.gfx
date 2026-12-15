@@ -9961,10 +9961,10 @@ spriteTypes = {
 	}
 	SpriteType = {
 		name = "GFX_FRA_bk_british_soviet_socialist_state_shine"
-		texturefile = "gfx/interface/goals/FRA_cw/avenge_waterloo.dds"
+		texturefile = "gfx/interface/goals/FRA_cw/the_army_of_africa.dds"
 		effectFile = "gfx/FX/buttonstate.lua"
 		animation = {
-			animationmaskfile = "gfx/interface/goals/FRA_cw/avenge_waterloo.dds"
+			animationmaskfile = "gfx/interface/goals/FRA_cw/the_army_of_africa.dds"
 			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
 			animationrotation = -90.0
 			animationlooping = no
@@ -9976,7 +9976,7 @@ spriteTypes = {
 			animationtexturescale = { x = 1.0 y = 1.0 }
 		}
 		animation = {
-			animationmaskfile = "gfx/interface/goals/FRA_cw/avenge_waterloo.dds"
+			animationmaskfile = "gfx/interface/goals/FRA_cw/the_army_of_africa.dds"
 			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
 			animationrotation = 90.0
 			animationlooping = no

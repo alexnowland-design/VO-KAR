@@ -1329,7 +1329,7 @@ spriteTypes = {
 	}
 	spriteType = {
 		name = "GFX_FRA_bk_british_soviet_socialist_state"
-		texturefile = "gfx/interface/goals/FRA_cw/avenge_waterloo.dds"
+		texturefile = "gfx/interface/goals/FRA_cw/the_army_of_africa.dds"
 	}
 	spriteType = {
 		name = "GFX_FRA_bk_union_of_european_sss"
