@@ -1,0 +1,155 @@
+############################################################
+#  STALINIST COMMUNE - characters
+#  File: common/characters/FRA_st_characters.txt
+#
+#  1. Party leaders for the Political Bureau decisions (Thorez,
+#     Duclos, Marty). Leader traits: common/country_leader/
+#     FRA_st_traits.txt.
+#  2. Political advisors from "Bolshevise the Party". Same number
+#     and same kind of traits as the Bukharinist and Trotskyist
+#     row 2 advisors. (Ouzoulias, Prenant, Rebiere, Guingouin,
+#     Tillon, Henaff and Guyot are already Stalinist army advisors.)
+#  3. Rescued Stalinists (Shelter the Vozhd): French copies of the
+#     vanilla Soviet characters, advisors only, as Alex asked. They
+#     are kept in reserve: Stalin can be reinstated in Moscow
+#     (counter-coup or Restore Soviet Power).
+############################################################
+characters = {
+    # 1. Party leaders
+    FRA_st_maurice_thorez = {
+        name = "Maurice Thorez"
+        portraits = {
+            civilian = {
+                large = "gfx/leaders/FRA/portrait_fra_maurice_thorez.dds"
+            }
+        }
+        country_leader = {
+            ideology = stalinism
+            traits = { }
+            expire = "1965.1.1.1"
+        }
+    }
+    FRA_st_jacques_duclos = {
+        name = "Jacques Duclos"
+        portraits = {
+            civilian = {
+                large = "gfx/leaders/FRA/portrait_fra_jacques_duclos.dds"
+                small = "gfx/leaders/FRA/small_portrait_fra_jacques_duclos.dds"
+            }
+        }
+        country_leader = {
+            ideology = stalinism
+            traits = { strong_party_discipline }
+            expire = "1965.1.1.1"
+        }
+    }
+
+    # 2. Bolshevise the Party (André Marty can also lead the party)
+    FRA_st_andre_marty = {
+        name = "André Marty"
+        country_leader = {
+            ideology = stalinism
+            traits = { FRA_st_hardliner }
+            expire = "1965.1.1.1"
+        }
+        advisor = {
+            slot = political_advisor
+            idea_token = FRA_st_andre_marty
+            allowed = { original_tag = FRA }
+            available = { has_government = communism }
+            traits = { communist_revolutionary }
+            cost = 150
+            ai_will_do = { factor = 1 }
+        }
+    }
+    FRA_st_eugen_fried = {
+        name = "Eugen Fried"
+        advisor = {
+            slot = political_advisor
+            idea_token = FRA_st_eugen_fried
+            allowed = { original_tag = FRA }
+            available = { has_government = communism }
+            traits = { silent_workhorse }
+            cost = 150
+            ai_will_do = { factor = 1 }
+        }
+    }
+    FRA_st_gaston_monmousseau = {
+        name = "Gaston Monmousseau"
+        advisor = {
+            slot = political_advisor
+            idea_token = FRA_st_gaston_monmousseau
+            allowed = { original_tag = FRA }
+            available = { has_government = communism }
+            traits = { captain_of_industry }
+            cost = 150
+            ai_will_do = { factor = 1 }
+        }
+    }
+    FRA_st_maurice_treand = {
+        name = "Maurice Tréand"
+        advisor = {
+            slot = political_advisor
+            idea_token = FRA_st_maurice_treand
+            allowed = { original_tag = FRA }
+            available = { has_government = communism }
+            traits = { prince_of_terror }
+            cost = 150
+            ai_will_do = { factor = 1 }
+        }
+    }
+
+    # 3. Rescued Stalinists (advisors only)
+    FRA_st_exile_stalin = {
+        name = "Joseph Stalin"
+        portraits = {
+            civilian = {
+                large = "GFX_portrait_SOV_iosif_stalin"
+                small = "GFX_portrait_SOV_iosif_stalin_small"
+            }
+        }
+        advisor = {
+            slot = political_advisor
+            idea_token = FRA_st_exile_stalin
+            allowed = { original_tag = FRA }
+            available = { has_government = communism }
+            traits = { political_commissar }
+            cost = 150
+            ai_will_do = { factor = 1 }
+        }
+    }
+    FRA_st_exile_molotov = {
+        name = "Vyacheslav Molotov"
+        portraits = {
+            civilian = {
+                small = "GFX_idea_SOV_vyacheslav_molotov"
+            }
+        }
+        advisor = {
+            slot = political_advisor
+            idea_token = FRA_st_exile_molotov
+            allowed = { original_tag = FRA }
+            available = { has_government = communism }
+            traits = { pc_for_foreign_affairs_molotov }
+            cost = 150
+            ai_will_do = { factor = 1 }
+        }
+    }
+    FRA_st_exile_kaganovich = {
+        name = "Lazar Kaganovich"
+        portraits = {
+            civilian = {
+                small = "GFX_idea_SOV_lazar_kaganovich"
+            }
+        }
+        advisor = {
+            slot = political_advisor
+            idea_token = FRA_st_exile_kaganovich
+            allowed = { original_tag = FRA }
+            available = { has_government = communism }
+            traits = { iron_lazar }
+            cost = 150
+            ai_will_do = { factor = 1 }
+        }
+    }
+}

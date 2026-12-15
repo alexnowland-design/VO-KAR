@@ -431,4 +431,24 @@ spriteTypes = {
 		name = "GFX_idea_FRA_tkc_red_guard_in_exile"
 		texturefile = "gfx/interface/ideas/FRA_cw/FRA_tkc_red_guard_in_exile.png"
 	}
+	spriteType = {
+		name = "GFX_idea_FRA_stc_party_line"
+		texturefile = "gfx/interface/ideas/FRA_cw/FRA_stc_party_line.png"
+	}
+	spriteType = {
+		name = "GFX_idea_FRA_stc_leading_role"
+		texturefile = "gfx/interface/ideas/FRA_cw/FRA_stc_leading_role.png"
+	}
+	spriteType = {
+		name = "GFX_idea_FRA_stc_comintern_in_paris"
+		texturefile = "gfx/interface/ideas/FRA_cw/FRA_stc_comintern_in_paris.png"
+	}
+	spriteType = {
+		name = "GFX_idea_FRA_stc_franco_soviet_pact"
+		texturefile = "gfx/interface/ideas/FRA_cw/FRA_stc_franco_soviet_pact.png"
+	}
+	spriteType = {
+		name = "GFX_idea_FRA_stc_old_guard_in_exile"
+		texturefile = "gfx/interface/ideas/FRA_cw/FRA_stc_old_guard_in_exile.png"
+	}
 }

@@ -1,0 +1,707 @@
+############################################################
+#  STALINIST COMMUNE - decisions
+#  File: common/decisions/FRA_st_decisions.txt
+#  Categories: common/decisions/categories/FRA_st_categories.txt
+#  Effects:    common/scripted_effects/FRA_st_centre_effects.txt
+#  Events:     events/FRA_st_centre_events.txt (FRA_stc.*)
+#
+#  Multiplayer rule: every decision that can start a civil war
+#  (insurrections, Popular Front refusals, the counter-coup in
+#  Russia) needs an AI target. Never a human player, at war or not.
+############################################################
+
+FRA_st_moscow_category = {
+
+    # ---------- Stalin rules Moscow ----------
+
+    # An Opposition still plots under Stalin: tell Moscow what we know
+    FRA_stc_expose_the_plot_decision = {
+        icon = generic_civil_support
+        cost = 50
+        days_re_enable = 120
+        visible = {
+            has_completed_focus = FRA_st_bolshevise_the_party
+            OR = { FRA_sov_right_plotting = yes FRA_sov_left_plotting = yes }
+        }
+        available = {
+            NOT = { has_war_with = SOV }
+        }
+        complete_effect = {
+            custom_effect_tooltip = FRA_stc_expose_the_plot_tt
+            hidden_effect = { FRA_stc_expose_the_plot = yes }
+        }
+        ai_will_do = { factor = 20 }
+    }
+
+    # Red Army instructors for the French army
+    FRA_stc_soviet_instructors = {
+        icon = generic_army_support
+        cost = 50
+        days_re_enable = 120
+        visible = { has_completed_focus = FRA_st_loyal_to_stalin }
+        available = {
+            FRA_sov_stalin_rules = yes
+            NOT = { has_war_with = SOV }
+        }
+        complete_effect = {
+            army_experience = 10
+        }
+        ai_will_do = { factor = 10 }
+    }
+
+    # Soviet rifles, paid for in political goodwill. They come out of
+    # Moscow's stockpile: nothing is created from nothing.
+    FRA_stc_buy_soviet_arms = {
+        icon = generic_industry
+        cost = 50
+        days_re_enable = 180
+        visible = { has_completed_focus = FRA_st_loyal_to_stalin }
+        available = {
+            FRA_sov_stalin_rules = yes
+            NOT = { has_war_with = SOV }
+            SOV = { has_equipment = { infantry_equipment > 1499 } }
+        }
+        complete_effect = {
+            custom_effect_tooltip = FRA_stc_buy_soviet_arms_tt
+            hidden_effect = {
+                SOV = { add_equipment_to_stockpile = { type = infantry_equipment amount = -1500 } }
+                add_equipment_to_stockpile = { type = infantry_equipment amount = 1500 }
+            }
+        }
+        ai_will_do = { factor = 10 }
+    }
+
+    # The NKVD gets a station in Paris (starts the NKVD events)
+    FRA_stc_open_nkvd_station = {
+        icon = generic_operation
+        cost = 25
+        fire_only_once = yes
+        visible = { has_completed_focus = FRA_st_loyal_to_stalin }
+        available = {
+            FRA_sov_stalin_rules = yes
+            NOT = { has_war_with = SOV }
+        }
+        complete_effect = {
+            set_country_flag = FRA_st_nkvd_station
+            SOV = { add_opinion_modifier = { target = ROOT modifier = FRA_bkc_comrades } }
+            custom_effect_tooltip = FRA_stc_open_nkvd_station_tt
+            hidden_effect = {
+                country_event = { id = FRA_stc.60 days = 30 random_days = 60 }
+                country_event = { id = FRA_stc.61 days = 150 random_days = 90 }
+            }
+        }
+        ai_will_do = { factor = 10 }
+    }
+
+    # ---------- Stalin overthrown: Shelter the Vozhd ----------
+
+    # The Soviet civil war: arms for Stalin's camp
+    FRA_stc_aid_stalins_camp = {
+        icon = generic_industry
+        cost = 50
+        days_re_enable = 90
+        visible = {
+            has_completed_focus = FRA_st_bolshevise_the_party
+            has_global_flag = SOV_soviet_civil_war
+            NOT = { has_global_flag = SOV_soviet_civil_war_over }
+            any_country = { original_tag = SOV has_cosmetic_tag = stalinist_soviet_union }
+        }
+        available = {
+            has_equipment = { infantry_equipment > 1999 }
+        }
+        complete_effect = {
+            custom_effect_tooltip = FRA_stc_aid_stalins_camp_tt
+            hidden_effect = {
+                FRA_stc_find_stalins_camp = yes
+                if = {
+                    limit = { has_event_target = FRA_st_stalins_camp }
+                    add_equipment_to_stockpile = { type = infantry_equipment amount = -2000 }
+                    event_target:FRA_st_stalins_camp = { add_equipment_to_stockpile = { type = infantry_equipment amount = 2000 } }
+                }
+            }
+        }
+        ai_will_do = { factor = 20 }
+    }
+
+    FRA_stc_bring_stalin_to_paris = {
+        icon = generic_civil_support
+        cost = 25
+        fire_only_once = yes
+        visible = {
+            has_completed_focus = FRA_st_shelter_the_vozhd
+            NOT = { has_country_flag = FRA_rescued_stalin }
+        }
+        available = {
+            any_country = {
+                has_character = SOV_iosif_stalin
+                SOV_iosif_stalin = {
+                    is_country_leader = no
+                    NOT = { has_character_flag = SOV_character_purged_flag }
+                }
+                NOT = { has_war_with = ROOT }
+            }
+        }
+        complete_effect = {
+            custom_effect_tooltip = FRA_stc_bring_stalin_to_paris_tt
+            hidden_effect = { FRA_stc_rescue_stalin = yes }
+        }
+        ai_will_do = { factor = 50 }
+    }
+
+    FRA_stc_rescue_molotov_decision = {
+        icon = generic_civil_support
+        cost = 25
+        fire_only_once = yes
+        visible = {
+            has_completed_focus = FRA_st_shelter_the_vozhd
+            NOT = { has_country_flag = FRA_rescued_molotov }
+        }
+        available = {
+            any_country = {
+                has_character = SOV_vyacheslav_molotov
+                SOV_vyacheslav_molotov = {
+                    is_country_leader = no
+                    NOT = { has_character_flag = SOV_character_purged_flag }
+                }
+                NOT = { has_war_with = ROOT }
+            }
+        }
+        complete_effect = {
+            custom_effect_tooltip = FRA_stc_rescue_molotov_tt
+            hidden_effect = { FRA_stc_rescue_molotov = yes }
+        }
+        ai_will_do = { factor = 50 }
+    }
+
+    FRA_stc_rescue_kaganovich_decision = {
+        icon = generic_civil_support
+        cost = 25
+        fire_only_once = yes
+        visible = {
+            has_completed_focus = FRA_st_shelter_the_vozhd
+            NOT = { has_country_flag = FRA_rescued_kaganovich }
+        }
+        available = {
+            any_country = {
+                has_character = SOV_lazar_kaganovich
+                SOV_lazar_kaganovich = {
+                    is_country_leader = no
+                    NOT = { has_character_flag = SOV_character_purged_flag }
+                }
+                NOT = { has_war_with = ROOT }
+            }
+        }
+        complete_effect = {
+            custom_effect_tooltip = FRA_stc_rescue_kaganovich_tt
+            hidden_effect = { FRA_stc_rescue_kaganovich = yes }
+        }
+        ai_will_do = { factor = 50 }
+    }
+
+    # Bodyguards and safe houses for the exiles (against Moscow's agents)
+    FRA_stc_guard_the_exiles = {
+        icon = generic_civil_support
+        cost = 25
+        days_re_enable = 180
+        visible = {
+            has_country_flag = FRA_st_has_exiles
+            NOT = { FRA_sov_stalin_rules = yes }
+        }
+        available = {
+            NOT = { has_country_flag = FRA_st_exiles_guarded }
+        }
+        complete_effect = {
+            custom_effect_tooltip = FRA_stc_guard_the_exiles_tt
+            set_country_flag = { flag = FRA_st_exiles_guarded days = 180 value = 1 }
+        }
+        ai_will_do = { factor = 20 }
+    }
+
+    # Stalin's camp is losing the Soviet civil war: bring its people to France
+    FRA_stc_evacuate_stalins_camp = {
+        icon = generic_civil_support
+        cost = 25
+        fire_only_once = yes
+        visible = {
+            has_completed_focus = FRA_st_bolshevise_the_party
+            has_global_flag = SOV_soviet_civil_war
+            any_country = { original_tag = SOV has_cosmetic_tag = stalinist_soviet_union }
+        }
+        available = {
+            any_country = {
+                original_tag = SOV
+                has_cosmetic_tag = stalinist_soviet_union
+                surrender_progress > 0.8
+            }
+        }
+        complete_effect = {
+            custom_effect_tooltip = FRA_stc_evacuate_stalins_camp_tt
+            set_country_flag = FRA_stc_evacuated
+            add_ideas = FRA_stc_old_guard_in_exile
+            hidden_effect = { FRA_stc_evacuate_stalins_camp = yes }
+        }
+        ai_will_do = { factor = 100 }
+    }
+
+    # Money and cadres for the Stalinist underground in Russia
+    FRA_stc_fund_stalinist_underground = {
+        icon = generic_political_rally
+        cost = 50
+        days_re_enable = 120
+        visible = {
+            has_completed_focus = FRA_st_shelter_the_vozhd
+            NOT = { has_country_flag = FRA_st_counter_coup_called }
+        }
+        available = {
+            OR = { FRA_sov_right_rules = yes FRA_sov_left_rules = yes }
+            NOT = { has_war_with = SOV }
+        }
+        complete_effect = {
+            custom_effect_tooltip = FRA_stc_fund_stalinist_underground_tt
+            add_to_variable = { FRA_st_underground = 10 }
+            clamp_variable = { var = FRA_st_underground min = 0 max = 100 }
+            SOV = { add_stability = -0.02 }
+        }
+        ai_will_do = { factor = 10 }
+    }
+
+    # The counter-coup: Stalin's men rise against the Opposition.
+    # AI Soviet Union only, never a human player.
+    FRA_stc_call_counter_coup = {
+        icon = generic_prepare_civil_war
+        custom_cost_trigger = {
+            political_power > 99
+            command_power > 24
+        }
+        custom_cost_text = FRA_tkc_cost_100pp_25cp
+        fire_only_once = yes
+        visible = {
+            has_completed_focus = FRA_st_shelter_the_vozhd
+            NOT = { has_country_flag = FRA_st_counter_coup_called }
+        }
+        available = {
+            custom_trigger_tooltip = {
+                tooltip = FRA_stc_underground_50_tt
+                check_variable = { FRA_st_underground > 49 }
+            }
+            has_character = FRA_st_exile_stalin
+            OR = { FRA_sov_right_rules = yes FRA_sov_left_rules = yes }
+            SOV = {
+                is_ai = yes
+                has_civil_war = no
+            }
+            NOT = { has_war_with = SOV }
+        }
+        complete_effect = {
+            add_political_power = -100
+            add_command_power = -25
+            custom_effect_tooltip = FRA_stc_call_counter_coup_tt
+            hidden_effect = { FRA_stc_stalinist_counter_coup = yes }
+        }
+        ai_will_do = { factor = 10 }
+    }
+
+    # ---------- Moscow not communist: Restore Soviet Power ----------
+
+    FRA_stc_support_russian_underground = {
+        icon = generic_political_rally
+        cost = 50
+        days_re_enable = 180
+        visible = { has_completed_focus = FRA_st_restore_soviet_power }
+        available = {
+            country_exists = SOV
+            SOV = { NOT = { has_government = communism } }
+        }
+        complete_effect = {
+            SOV = { add_popularity = { ideology = communism popularity = 0.03 } }
+        }
+        ai_will_do = { factor = 10 }
+    }
+
+    FRA_stc_reinstate_the_ussr = {
+        icon = generic_form_nation
+        cost = 50
+        fire_only_once = yes
+        visible = { has_completed_focus = FRA_st_restore_soviet_power }
+        available = {
+            OR = {
+                AND = {
+                    country_exists = SOV
+                    SOV = { is_subject_of = ROOT }
+                }
+                AND = {
+                    NOT = { country_exists = SOV }
+                    controls_state = 219
+                }
+            }
+        }
+        complete_effect = {
+            custom_effect_tooltip = FRA_stc_reinstate_the_ussr_tt
+            hidden_effect = { FRA_stc_restore_ussr = yes }
+        }
+        ai_will_do = { factor = 100 }
+    }
+}
+
+############################################################
+#  THE POLITICAL BUREAU: the Cadres Commission and the leadership
+############################################################
+FRA_st_politburo_category = {
+
+    FRA_stc_verify_the_cadres = {
+        icon = generic_political_discourse
+        cost = 50
+        days_re_enable = 180
+        visible = { has_completed_focus = FRA_st_cadres_commission }
+        complete_effect = {
+            add_stability = 0.03
+        }
+        ai_will_do = { factor = 5 }
+    }
+
+    FRA_stc_expose_the_doriotists = {
+        icon = generic_political_discourse
+        cost = 25
+        days_re_enable = 180
+        visible = { has_completed_focus = FRA_st_cadres_commission }
+        available = {
+            custom_trigger_tooltip = {
+                tooltip = FRA_stc_fascism_3_tt
+                fascism > 0.03
+            }
+        }
+        complete_effect = {
+            add_popularity = { ideology = fascism popularity = -0.03 }
+        }
+        ai_will_do = { factor = 5 }
+    }
+
+    # The leadership: a Central Committee vote, not an election.
+    # One change a year, each costs 10% stability.
+    FRA_stc_promote_marty = {
+        icon = generic_political_discourse
+        cost = 100
+        visible = {
+            has_completed_focus = FRA_st_bolshevise_the_party
+            NOT = { has_country_flag = FRA_st_marty_leads }
+        }
+        available = {
+            has_government = communism
+            has_character = FRA_st_andre_marty
+            NOT = { has_country_flag = FRA_st_leader_changed }
+        }
+        complete_effect = {
+            add_stability = -0.10
+            set_country_flag = { flag = FRA_st_leader_changed days = 365 value = 1 }
+            clr_country_flag = FRA_st_duclos_leads
+            set_country_flag = FRA_st_marty_leads
+            promote_character = FRA_st_andre_marty
+        }
+        ai_will_do = { factor = 0 }
+    }
+
+    FRA_stc_promote_duclos = {
+        icon = generic_political_discourse
+        cost = 100
+        visible = {
+            has_completed_focus = FRA_st_bolshevise_the_party
+            NOT = { has_country_flag = FRA_st_duclos_leads }
+        }
+        available = {
+            has_government = communism
+            NOT = { has_country_flag = FRA_st_leader_changed }
+        }
+        complete_effect = {
+            add_stability = -0.10
+            set_country_flag = { flag = FRA_st_leader_changed days = 365 value = 1 }
+            clr_country_flag = FRA_st_marty_leads
+            set_country_flag = FRA_st_duclos_leads
+            if = {
+                limit = { NOT = { has_character = FRA_st_jacques_duclos } }
+                recruit_character = FRA_st_jacques_duclos
+            }
+            promote_character = FRA_st_jacques_duclos
+        }
+        ai_will_do = { factor = 0 }
+    }
+
+    FRA_stc_restore_thorez = {
+        icon = generic_political_discourse
+        cost = 100
+        visible = {
+            has_completed_focus = FRA_st_bolshevise_the_party
+            OR = {
+                has_country_flag = FRA_st_marty_leads
+                has_country_flag = FRA_st_duclos_leads
+            }
+        }
+        available = {
+            has_government = communism
+            NOT = { has_country_flag = FRA_st_leader_changed }
+        }
+        complete_effect = {
+            add_stability = -0.10
+            set_country_flag = { flag = FRA_st_leader_changed days = 365 value = 1 }
+            clr_country_flag = FRA_st_marty_leads
+            clr_country_flag = FRA_st_duclos_leads
+            if = {
+                limit = { NOT = { has_character = FRA_st_maurice_thorez } }
+                recruit_character = FRA_st_maurice_thorez
+            }
+            promote_character = FRA_st_maurice_thorez
+            if = {
+                limit = { has_completed_focus = FRA_st_son_of_the_people }
+                add_country_leader_trait = FRA_st_son_of_the_people
+            }
+        }
+        ai_will_do = { factor = 0 }
+    }
+}
+
+############################################################
+#  THE COMINTERN: sections abroad, Popular Fronts, insurrections.
+#  Popular Fronts and insurrections only target AI countries.
+############################################################
+FRA_st_comintern_category = {
+
+    # Found a section in a non-communist country in Europe, or in a
+    # colony of a European power
+    FRA_stc_found_section = {
+        icon = generic_political_rally
+        cost = 50
+        visible = { has_completed_focus = FRA_st_seventh_congress_line }
+        target_trigger = {
+            FROM = {
+                exists = yes
+                NOT = { tag = ROOT }
+                NOT = { has_government = communism }
+                NOT = { has_country_flag = FRA_st_section }
+                NOT = { is_subject_of = ROOT }
+                NOT = { OR = { original_tag = FRA original_tag = FCM original_tag = FNS original_tag = FRR original_tag = FAC original_tag = FCA } }
+                OR = {
+                    capital_scope = { is_on_continent = europe }
+                    AND = {
+                        is_subject = yes
+                        OVERLORD = { capital_scope = { is_on_continent = europe } }
+                    }
+                }
+            }
+        }
+        complete_effect = {
+            FROM = {
+                add_popularity = { ideology = communism popularity = 0.05 }
+                set_country_flag = FRA_st_section
+                hidden_effect = {
+                    set_country_flag = { flag = FRA_st_section_recent days = 90 value = 1 }
+                    country_event = { id = FRA_stc.40 days = 1 }
+                }
+            }
+        }
+        ai_will_do = { factor = 3 }
+    }
+
+    # Build the section up (cannot be declined)
+    FRA_stc_build_section = {
+        icon = generic_political_rally
+        cost = 25
+        visible = { has_completed_focus = FRA_st_seventh_congress_line }
+        target_trigger = {
+            FROM = {
+                exists = yes
+                has_country_flag = FRA_st_section
+                NOT = { has_government = communism }
+                NOT = { has_country_flag = FRA_st_section_recent }
+            }
+        }
+        complete_effect = {
+            FROM = {
+                add_popularity = { ideology = communism popularity = 0.025 }
+                set_country_flag = { flag = FRA_st_section_recent days = 90 value = 1 }
+            }
+        }
+        ai_will_do = { factor = 2 }
+    }
+
+    # A Popular Front: the target may accept a communist government
+    # without a civil war. If it refuses, the section rises (civil
+    # war) and France gets a war goal. AI countries only.
+    FRA_stc_popular_front = {
+        icon = generic_political_discourse
+        cost = 150
+        visible = { has_completed_focus = FRA_st_seventh_congress_line }
+        target_trigger = {
+            FROM = {
+                exists = yes
+                is_ai = yes
+                has_country_flag = FRA_st_section
+                NOT = { has_country_flag = FRA_st_popular_front_offered }
+                NOT = { has_country_flag = FRA_st_insurrection_called }
+                NOT = { has_government = communism }
+                NOT = { is_subject_of = ROOT }
+                NOT = { tag = ROOT }
+            }
+        }
+        available = {
+            NOT = { has_country_flag = FRA_st_popular_front_pending }
+            FROM = {
+                is_ai = yes
+                has_war = no
+                has_civil_war = no
+                custom_trigger_tooltip = {
+                    tooltip = FRA_stc_communism_50_tt
+                    communism > 0.5
+                }
+            }
+        }
+        complete_effect = {
+            set_country_flag = { flag = FRA_st_popular_front_pending days = 30 value = 1 }
+            custom_effect_tooltip = FRA_stc_popular_front_tt
+            hidden_effect = {
+                FROM = {
+                    set_country_flag = FRA_st_popular_front_offered
+                    country_event = { id = FRA_stc.45 days = 1 }
+                }
+            }
+        }
+        ai_will_do = { factor = 5 }
+    }
+
+    # Call the section out: a communist civil war in the target.
+    # AI countries only, never a human player, at war or not.
+    FRA_stc_call_insurrection = {
+        icon = generic_prepare_civil_war
+        custom_cost_trigger = {
+            political_power > 99
+            command_power > 24
+        }
+        custom_cost_text = FRA_tkc_cost_100pp_25cp
+        visible = { has_completed_focus = FRA_st_comintern_western_capital }
+        target_trigger = {
+            FROM = {
+                exists = yes
+                is_ai = yes
+                has_country_flag = FRA_st_section
+                NOT = { has_country_flag = FRA_st_insurrection_called }
+                NOT = { has_government = communism }
+                has_civil_war = no
+                NOT = { is_subject_of = ROOT }
+                NOT = { tag = ROOT }
+            }
+        }
+        available = {
+            FROM = {
+                is_ai = yes
+                custom_trigger_tooltip = {
+                    tooltip = FRA_tkc_communism_35_tt
+                    communism > 0.35
+                }
+            }
+        }
+        complete_effect = {
+            add_political_power = -100
+            add_command_power = -25
+            custom_effect_tooltip = FRA_stc_call_insurrection_tt
+            hidden_effect = { FROM = { FRA_stc_call_insurrection = yes } }
+        }
+        ai_will_do = { factor = 5 }
+    }
+
+    # Germany only, with a lower bar: the KPD was the largest
+    # communist party in Europe before 1933
+    FRA_stc_call_german_insurrection = {
+        icon = generic_prepare_civil_war
+        custom_cost_trigger = {
+            political_power > 99
+            command_power > 24
+        }
+        custom_cost_text = FRA_tkc_cost_100pp_25cp
+        fire_only_once = yes
+        visible = {
+            has_completed_focus = FRA_st_red_front
+            country_exists = GER
+            GER = {
+                NOT = { has_country_flag = FRA_st_insurrection_called }
+                NOT = { has_government = communism }
+                NOT = { is_subject_of = ROOT }
+            }
+        }
+        available = {
+            GER = {
+                is_ai = yes
+                has_civil_war = no
+                has_country_flag = FRA_st_section
+                custom_trigger_tooltip = {
+                    tooltip = FRA_tkc_communism_25_tt
+                    communism > 0.25
+                }
+            }
+        }
+        complete_effect = {
+            add_political_power = -100
+            add_command_power = -25
+            custom_effect_tooltip = FRA_stc_call_insurrection_tt
+            hidden_effect = { GER = { FRA_stc_call_insurrection = yes } }
+        }
+        ai_will_do = { factor = 10 }
+    }
+}
+
+# The Brigades of Albacete: once Spain's war is over, the Republic is
+# offered the Iberian union; the rest of Iberia is liberated by force
+# (the Iberian decisions are in FRA_civil_war_decisions.txt)
+FRA_iberia_category = {
+
+    FRA_stc_offer_iberian_union = {
+        icon = generic_political_discourse
+        cost = 25
+        fire_only_once = yes
+        visible = {
+            has_completed_focus = FRA_st_brigades_of_albacete
+            any_country = { has_country_flag = FRA_st_brigades_host }
+        }
+        available = {
+            NOT = { FRA_tk_spanish_republic_at_war = yes }
+            any_country = {
+                has_country_flag = FRA_st_brigades_host
+                NOT = { has_war_with = ROOT }
+                NOT = { is_subject_of = ROOT }
+            }
+        }
+        complete_effect = {
+            custom_effect_tooltip = FRA_stc_offer_iberian_union_tt
+            hidden_effect = {
+                random_country = {
+                    limit = { has_country_flag = FRA_st_brigades_host NOT = { is_subject_of = ROOT } }
+                    country_event = { id = FRA_stc.35 days = 1 }
+                }
+            }
+        }
+        ai_will_do = { factor = 10 }
+    }
+
+    FRA_stc_finish_iberian_liberation = {
+        icon = generic_territorial_claim
+        cost = 25
+        fire_only_once = yes
+        visible = {
+            has_completed_focus = FRA_st_brigades_of_albacete
+        }
+        available = {
+            NOT = { FRA_tk_spanish_republic_at_war = yes }
+            any_country = {
+                OR = { FRA_is_spanish_faction = yes original_tag = POR }
+                NOT = { is_subject_of = ROOT }
+                NOT = { has_war_with = ROOT }
+                NOT = { has_country_flag = FRA_st_brigades_host }
+            }
+        }
+        complete_effect = {
+            custom_effect_tooltip = FRA_st_iberian_peoples_republic_tt
+            hidden_effect = {
+                FRA_stc_spanish_wargoals = yes
+                set_country_flag = FRA_iberian_conquest
+            }
+        }
+        ai_will_do = { factor = 10 }
+    }
+}

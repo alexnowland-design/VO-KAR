@@ -1780,5 +1780,51 @@ ideas = {
                 experience_gain_army_factor = 0.10    # +10% army experience gain
             }
         }
+        # Stalinist Commune: The Constitution of 1936, option b
+        # (twin of Free Factions)
+        FRA_stc_leading_role = {
+            picture = FRA_stc_leading_role
+            allowed = { always = no }
+            removal_cost = -1
+            modifier = {
+                drift_defence_factor = 0.05
+                max_command_power = 20
+                command_power_gain_mult = 0.10
+            }
+        }
+        # Restore Soviet Power (twin of The Comintern in Paris)
+        FRA_stc_comintern_in_paris = {
+            picture = FRA_stc_comintern_in_paris
+            allowed = { always = no }
+            removal_cost = -1
+            modifier = {
+                political_power_gain = 0.1
+                drift_defence_factor = 0.1
+                subversive_activites_upkeep = -0.1
+            }
+        }
+        # The Franco-Soviet Pact (twin of Franco-Soviet Fraternity)
+        FRA_stc_franco_soviet_pact = {
+            picture = FRA_stc_franco_soviet_pact
+            allowed = { always = no }
+            allowed_civil_war = { always = yes }
+            removal_cost = -1
+            modifier = {
+                research_speed_factor = 0.05
+                industrial_capacity_factory = 0.05
+            }
+        }
+        # Decision: Evacuate Stalin's Camp (twin of The Red Army in Exile)
+        FRA_stc_old_guard_in_exile = {
+            picture = FRA_stc_old_guard_in_exile
+            allowed = { always = no }
+            allowed_civil_war = { always = yes }
+            removal_cost = -1
+            modifier = {
+                army_org_factor = 0.03                # +3% division organisation
+                army_defence_factor = 0.03            # +3% division defence
+                experience_gain_army_factor = 0.10    # +10% army experience gain
+            }
+        }
     }
 }

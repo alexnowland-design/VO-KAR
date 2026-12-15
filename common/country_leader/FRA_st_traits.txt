@@ -1,0 +1,25 @@
+############################################################
+#  STALINIST COMMUNE - leader traits
+#  File: common/country_leader/FRA_st_traits.txt
+#  FRA_st_son_of_the_people: Thorez's cult (focus "Son of the
+#    People"); same weight as the Bukharinist and Trotskyist row 1
+#    traits (+10% political power and one smaller bonus/malus pair).
+#  FRA_st_hardliner: Andre Marty as party leader.
+############################################################
+leader_traits = {
+
+    FRA_st_son_of_the_people = {
+        random = no
+        political_power_factor = 0.1
+        stability_factor = 0.05
+        communism_drift = 0.05
+        consumer_goods_factor = 0.03
+    }
+
+    FRA_st_hardliner = {
+        random = no
+        war_support_factor = 0.05
+        experience_gain_army_factor = 0.1
+        stability_factor = -0.05
+    }
+}

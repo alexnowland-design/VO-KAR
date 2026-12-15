@@ -79,9 +79,13 @@ FRA_iberia_category = {
             has_completed_focus = FRA_bk_stabilize_spanish_situation
             has_completed_focus = FRA_bk_red_helvetia
             has_completed_focus = FRA_tk_spanish_revolution
+            has_completed_focus = FRA_st_iberian_peoples_republic
             has_completed_focus = FRA_tk_win_the_poum
+            has_completed_focus = FRA_st_crush_the_poum
             has_completed_focus = FRA_tk_barcelona_commune
+            has_completed_focus = FRA_st_brigades_of_albacete
             has_completed_focus = FRA_tk_spirit_of_zimmerwald
+            has_completed_focus = FRA_st_nicoles_geneva
         }
     }
 }
@@ -98,10 +102,15 @@ FRA_europe_category = {
             has_completed_focus = FRA_bk_union_of_european_sss
             has_completed_focus = FRA_bk_la_revolution_du_nord
             has_completed_focus = FRA_tk_arm_the_german_underground
+            has_completed_focus = FRA_st_red_front
             has_completed_focus = FRA_tk_new_italian_opposition
+            has_completed_focus = FRA_st_ercolis_italy
             has_completed_focus = FRA_tk_marxist_group
+            has_completed_focus = FRA_st_pollitts_britain
             has_completed_focus = FRA_tk_socialist_united_states
+            has_completed_focus = FRA_st_cominform
             has_completed_focus = FRA_tk_red_scandinavia
+            has_completed_focus = FRA_st_nordic_peoples_republics
             has_global_flag = FRA_BSS_created
         }
     }
@@ -147,7 +156,9 @@ FRA_commonwealth_category = {
         OR = {
             has_completed_focus = FRA_bk_commune_at_peace
             has_completed_focus = FRA_tk_self_determination
+            has_completed_focus = FRA_st_national_in_form
             has_completed_focus = FRA_tk_proletarians_of_all_countries
+            has_completed_focus = FRA_st_socialist_camp
         }
     }
 }
@@ -161,7 +172,9 @@ FRA_overseas_category = {
             has_completed_focus = FRA_bk_federation_of_soviet_republics
             has_completed_focus = FRA_bk_colonial_development_plan
             has_completed_focus = FRA_tk_self_determination
+            has_completed_focus = FRA_st_national_in_form
             has_completed_focus = FRA_tk_electrify_the_colonies
+            has_completed_focus = FRA_st_colonial_plan
         }
     }
 }
@@ -195,12 +208,14 @@ FRA_development_category = {
                     has_completed_focus = FRA_bk_federation_of_soviet_republics
                     has_completed_focus = FRA_bk_colonial_development_plan
                     has_completed_focus = FRA_tk_self_determination
+                    has_completed_focus = FRA_st_national_in_form
                     has_completed_focus = FRA_tk_electrify_the_colonies
+                    has_completed_focus = FRA_st_colonial_plan
                 }
             }
             AND = {
                 is_subject_of = FRA
-                FRA = { OR = { has_completed_focus = FRA_bk_federation_of_soviet_republics has_completed_focus = FRA_tk_self_determination } }
+                FRA = { OR = { has_completed_focus = FRA_bk_federation_of_soviet_republics has_completed_focus = FRA_tk_self_determination has_completed_focus = FRA_st_national_in_form } }
             }
         }
     }

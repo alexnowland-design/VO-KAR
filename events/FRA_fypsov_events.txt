@@ -6,6 +6,8 @@
 #  FRA_fypsov.4  Soviet Union: France asks to join the alliance
 #  FRA_fypsov.5  France: welcome           FRA_fypsov.6  refused
 #  In events sent by France, FROM = France.
+#  Moscow accepts only while Stalin's line rules there: a Right or
+#  Left Opposition Moscow refuses both offers (paths must align).
 ############################################################
 
 add_namespace = FRA_fypsov
@@ -30,7 +32,8 @@ country_event = {
         FROM = { add_opinion_modifier = { target = ROOT modifier = FRA_fypsov_brother_plan } }
         ai_chance = {
             base = 90
-            modifier = { factor = 0 has_completed_focus = SOV_the_right_opposition }
+            # Paths must align: a Right or Left Opposition Moscow refuses
+            modifier = { factor = 0 OR = { has_completed_focus = SOV_the_right_opposition has_completed_focus = SOV_the_left_opposition } }
         }
     }
     option = {
@@ -38,7 +41,7 @@ country_event = {
         FROM = { country_event = { id = FRA_fypsov.3 hours = 6 } }
         ai_chance = {
             base = 10
-            modifier = { factor = 100 has_completed_focus = SOV_the_right_opposition }
+            modifier = { factor = 100 OR = { has_completed_focus = SOV_the_right_opposition has_completed_focus = SOV_the_left_opposition } }
         }
     }
 }
@@ -72,12 +75,19 @@ country_event = {
         name = FRA_fypsov.4.a
         add_to_faction = FROM
         FROM = { country_event = { id = FRA_fypsov.5 hours = 6 } }
-        ai_chance = { base = 95 }
+        ai_chance = {
+            base = 95
+            # Paths must align: a Right or Left Opposition Moscow refuses
+            modifier = { factor = 0 OR = { has_completed_focus = SOV_the_right_opposition has_completed_focus = SOV_the_left_opposition } }
+        }
     }
     option = {
         name = FRA_fypsov.4.b
         FROM = { country_event = { id = FRA_fypsov.6 hours = 6 } }
-        ai_chance = { base = 5 }
+        ai_chance = {
+            base = 5
+            modifier = { factor = 100 OR = { has_completed_focus = SOV_the_right_opposition has_completed_focus = SOV_the_left_opposition } }
+        }
     }
 }
 

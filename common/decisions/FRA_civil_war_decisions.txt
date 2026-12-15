@@ -466,6 +466,7 @@ FRA_iberia_category = {
             OR = {
                 has_completed_focus = FRA_bk_establish_iberian_communism
                 AND = { has_country_flag = FRA_trotskyist_communism has_country_flag = FRA_iberian_conquest }
+                AND = { has_country_flag = FRA_stalinist_communism has_country_flag = FRA_iberian_conquest }
             }
             NOT = { has_global_flag = FRA_iberian_state_exists }
         }
@@ -488,7 +489,7 @@ FRA_iberia_category = {
         icon = generic_industry
         cost = 50
         visible = {
-            OR = { has_completed_focus = FRA_bk_red_helvetia has_completed_focus = FRA_tk_spirit_of_zimmerwald }
+            OR = { has_completed_focus = FRA_bk_red_helvetia has_completed_focus = FRA_tk_spirit_of_zimmerwald has_completed_focus = FRA_st_nicoles_geneva }
             NOT = { has_idea = FRA_bk_swiss_gold }
         }
         available = {
@@ -533,7 +534,7 @@ FRA_europe_category = {
         icon = generic_territorial_claim
         cost = 50
         visible = {
-            OR = { has_completed_focus = FRA_bk_workers_of_germany has_completed_focus = FRA_tk_arm_the_german_underground }
+            OR = { has_completed_focus = FRA_bk_workers_of_germany has_completed_focus = FRA_tk_arm_the_german_underground has_completed_focus = FRA_st_red_front }
             NOT = { has_country_flag = FRA_rhineland_cored }
         }
         available = {
@@ -555,7 +556,7 @@ FRA_europe_category = {
         icon = generic_territorial_claim
         cost = 50
         visible = {
-            OR = { has_completed_focus = FRA_bk_end_of_roman_fascism has_completed_focus = FRA_tk_new_italian_opposition }
+            OR = { has_completed_focus = FRA_bk_end_of_roman_fascism has_completed_focus = FRA_tk_new_italian_opposition has_completed_focus = FRA_st_ercolis_italy }
             NOT = { has_country_flag = FRA_italian_states_cored }
         }
         available = {
@@ -577,7 +578,7 @@ FRA_europe_category = {
         icon = generic_political_discourse
         cost = 50
         visible = {
-            OR = { has_completed_focus = FRA_bk_workers_of_germany has_completed_focus = FRA_tk_arm_the_german_underground }
+            OR = { has_completed_focus = FRA_bk_workers_of_germany has_completed_focus = FRA_tk_arm_the_german_underground has_completed_focus = FRA_st_red_front }
             NOT = { has_global_flag = FRA_GCU_created }
             NOT = { has_country_flag = FRA_european_union_formed }
         }
@@ -599,7 +600,7 @@ FRA_europe_category = {
         icon = generic_political_discourse
         cost = 50
         visible = {
-            OR = { has_completed_focus = FRA_bk_end_of_roman_fascism has_completed_focus = FRA_tk_new_italian_opposition }
+            OR = { has_completed_focus = FRA_bk_end_of_roman_fascism has_completed_focus = FRA_tk_new_italian_opposition has_completed_focus = FRA_st_ercolis_italy }
             NOT = { has_global_flag = FRA_ISS_created }
             NOT = { has_country_flag = FRA_european_union_formed }
         }
@@ -621,7 +622,7 @@ FRA_europe_category = {
         icon = generic_political_discourse
         cost = 50
         visible = {
-            OR = { has_completed_focus = FRA_bk_british_soviet_socialist_state has_completed_focus = FRA_tk_marxist_group }
+            OR = { has_completed_focus = FRA_bk_british_soviet_socialist_state has_completed_focus = FRA_tk_marxist_group has_completed_focus = FRA_st_pollitts_britain }
             NOT = { has_global_flag = FRA_BSS_created }
             NOT = { has_country_flag = FRA_european_union_formed }
         }
@@ -698,7 +699,7 @@ FRA_europe_category = {
         cost = 50
         fire_only_once = yes
         visible = {
-            OR = { has_completed_focus = FRA_bk_workers_of_germany has_completed_focus = FRA_tk_arm_the_german_underground }
+            OR = { has_completed_focus = FRA_bk_workers_of_germany has_completed_focus = FRA_tk_arm_the_german_underground has_completed_focus = FRA_st_red_front }
             country_exists = AUS
             NOT = { AUS = { is_subject_of = ROOT } }
         }
@@ -751,7 +752,7 @@ FRA_europe_category = {
         cost = 0
         days_re_enable = 30
         visible = {
-            OR = { has_completed_focus = FRA_bk_la_revolution_du_nord has_completed_focus = FRA_tk_red_scandinavia }
+            OR = { has_completed_focus = FRA_bk_la_revolution_du_nord has_completed_focus = FRA_tk_red_scandinavia has_completed_focus = FRA_st_nordic_peoples_republics }
             NOT = { has_country_flag = FRA_nordic_choice_nss }
         }
         available = {
@@ -778,7 +779,7 @@ FRA_europe_category = {
         cost = 50
         fire_only_once = yes
         visible = {
-            OR = { has_completed_focus = FRA_bk_la_revolution_du_nord has_completed_focus = FRA_tk_red_scandinavia }
+            OR = { has_completed_focus = FRA_bk_la_revolution_du_nord has_completed_focus = FRA_tk_red_scandinavia has_completed_focus = FRA_st_nordic_peoples_republics }
             NOT = { has_country_flag = FRA_nordic_choice_gcu }
             NOT = { country_exists = NSS }
         }
@@ -827,7 +828,7 @@ FRA_europe_category = {
         icon = generic_political_discourse
         cost = 100
         visible = {
-            OR = { has_completed_focus = FRA_bk_union_of_european_sss has_completed_focus = FRA_tk_socialist_united_states }
+            OR = { has_completed_focus = FRA_bk_union_of_european_sss has_completed_focus = FRA_tk_socialist_united_states has_completed_focus = FRA_st_cominform }
             NOT = { has_country_flag = FRA_western_union_formed }
             NOT = { has_country_flag = FRA_european_union_formed }
         }
@@ -868,7 +869,7 @@ FRA_europe_category = {
         icon = generic_political_discourse
         cost = 150
         visible = {
-            OR = { has_completed_focus = FRA_bk_union_of_european_sss has_completed_focus = FRA_tk_socialist_united_states }
+            OR = { has_completed_focus = FRA_bk_union_of_european_sss has_completed_focus = FRA_tk_socialist_united_states has_completed_focus = FRA_st_cominform }
             NOT = { has_country_flag = FRA_european_union_formed }
         }
         available = {
@@ -1355,7 +1356,7 @@ FRA_commonwealth_category = {
         icon = generic_foreign_policy
         cost = 75
         fire_only_once = yes
-        visible = { OR = { has_completed_focus = FRA_bk_federation_of_soviet_republics has_completed_focus = FRA_tk_self_determination } }
+        visible = { OR = { has_completed_focus = FRA_bk_federation_of_soviet_republics has_completed_focus = FRA_tk_self_determination has_completed_focus = FRA_st_national_in_form } }
         available = {
             any_subject_country = {
                 OR = { tag = NAS tag = WAS tag = EAS tag = ICS tag = IOS tag = LVS tag = ATS }
@@ -1381,7 +1382,7 @@ FRA_commonwealth_category = {
         icon = generic_political_rally
         cost = 100
         fire_only_once = yes
-        visible = { OR = { has_completed_focus = FRA_bk_socialist_commonwealth has_completed_focus = FRA_tk_proletarians_of_all_countries } }
+        visible = { OR = { has_completed_focus = FRA_bk_socialist_commonwealth has_completed_focus = FRA_tk_proletarians_of_all_countries has_completed_focus = FRA_st_socialist_camp } }
         complete_effect = {
             add_timed_idea = { idea = FRA_bkc_grand_exposition days = 365 }
         }
@@ -1397,7 +1398,7 @@ FRA_overseas_category = {
         cost = 25
         fire_only_once = yes
         visible = {
-            OR = { has_completed_focus = FRA_bk_federation_of_soviet_republics has_completed_focus = FRA_tk_self_determination }
+            OR = { has_completed_focus = FRA_bk_federation_of_soviet_republics has_completed_focus = FRA_tk_self_determination has_completed_focus = FRA_st_national_in_form }
             NOT = { country_exists = WAS }
         }
         available = {
@@ -1415,7 +1416,7 @@ FRA_overseas_category = {
         cost = 25
         fire_only_once = yes
         visible = {
-            OR = { has_completed_focus = FRA_bk_federation_of_soviet_republics has_completed_focus = FRA_tk_self_determination }
+            OR = { has_completed_focus = FRA_bk_federation_of_soviet_republics has_completed_focus = FRA_tk_self_determination has_completed_focus = FRA_st_national_in_form }
             NOT = { country_exists = EAS }
         }
         available = {
@@ -1433,7 +1434,7 @@ FRA_overseas_category = {
         cost = 25
         fire_only_once = yes
         visible = {
-            OR = { has_completed_focus = FRA_bk_federation_of_soviet_republics has_completed_focus = FRA_tk_self_determination }
+            OR = { has_completed_focus = FRA_bk_federation_of_soviet_republics has_completed_focus = FRA_tk_self_determination has_completed_focus = FRA_st_national_in_form }
             NOT = { country_exists = ICS }
         }
         available = {
@@ -1451,7 +1452,7 @@ FRA_overseas_category = {
         cost = 25
         fire_only_once = yes
         visible = {
-            OR = { has_completed_focus = FRA_bk_federation_of_soviet_republics has_completed_focus = FRA_tk_self_determination }
+            OR = { has_completed_focus = FRA_bk_federation_of_soviet_republics has_completed_focus = FRA_tk_self_determination has_completed_focus = FRA_st_national_in_form }
             NOT = { country_exists = IOS }
         }
         available = {
@@ -1469,7 +1470,7 @@ FRA_overseas_category = {
         cost = 25
         fire_only_once = yes
         visible = {
-            OR = { has_completed_focus = FRA_bk_federation_of_soviet_republics has_completed_focus = FRA_tk_self_determination }
+            OR = { has_completed_focus = FRA_bk_federation_of_soviet_republics has_completed_focus = FRA_tk_self_determination has_completed_focus = FRA_st_national_in_form }
             NOT = { country_exists = LVS }
         }
         available = {
@@ -1492,7 +1493,7 @@ FRA_overseas_category = {
         cost = 50
         fire_only_once = yes
         visible = {
-            OR = { has_completed_focus = FRA_bk_north_african_sss has_completed_focus = FRA_tk_north_african_star }
+            OR = { has_completed_focus = FRA_bk_north_african_sss has_completed_focus = FRA_tk_north_african_star has_completed_focus = FRA_st_algerian_communist_party }
             country_exists = NAS
             NAS = { is_subject_of = ROOT }
         }
@@ -1520,7 +1521,7 @@ FRA_overseas_category = {
         cost = 50
         fire_only_once = yes
         visible = {
-            OR = { has_completed_focus = FRA_bk_north_african_sss has_completed_focus = FRA_tk_north_african_star }
+            OR = { has_completed_focus = FRA_bk_north_african_sss has_completed_focus = FRA_tk_north_african_star has_completed_focus = FRA_st_algerian_communist_party }
             has_country_flag = FRA_bkc_claimed_libya
             country_exists = NAS
             NAS = { is_subject_of = ROOT }
@@ -1548,7 +1549,7 @@ FRA_overseas_category = {
         cost = 0
         days_re_enable = 30
         visible = {
-            OR = { has_completed_focus = FRA_bk_north_african_sss has_completed_focus = FRA_tk_north_african_star }
+            OR = { has_completed_focus = FRA_bk_north_african_sss has_completed_focus = FRA_tk_north_african_star has_completed_focus = FRA_st_algerian_communist_party }
             country_exists = NAS
             NAS = { is_subject_of = ROOT }
         }
@@ -1571,11 +1572,11 @@ FRA_overseas_category = {
         cost = 100
         fire_only_once = yes
         visible = {
-            OR = { has_completed_focus = FRA_bk_north_african_sss has_completed_focus = FRA_tk_north_african_star }
+            OR = { has_completed_focus = FRA_bk_north_african_sss has_completed_focus = FRA_tk_north_african_star has_completed_focus = FRA_st_algerian_communist_party }
             country_exists = NAS
         }
         available = {
-            OR = { has_completed_focus = FRA_bk_socialist_commonwealth has_completed_focus = FRA_tk_proletarians_of_all_countries }
+            OR = { has_completed_focus = FRA_bk_socialist_commonwealth has_completed_focus = FRA_tk_proletarians_of_all_countries has_completed_focus = FRA_st_socialist_camp }
             NAS = { is_subject_of = ROOT }
             NOT = { has_war_with = NAS }
         }

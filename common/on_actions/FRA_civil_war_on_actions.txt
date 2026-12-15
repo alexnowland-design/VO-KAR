@@ -283,6 +283,49 @@ on_actions = {
                 FRA = { set_autonomy = { target = ROOT autonomy_state = autonomy_dominion } }
                 FRA = { country_event = { id = FRA_tkc.42 days = 1 } }
             }
+            # Stalinist Commune: an insurrection we called (or a refused
+            # Popular Front) has won. The new state becomes an integrated
+            # puppet of France at 100% communism.
+            if = {
+                limit = {
+                    OR = {
+                        has_country_flag = FRA_st_insurgents
+                        AND = {
+                            has_country_flag = FRA_st_insurrection_called
+                            has_government = communism
+                        }
+                    }
+                    country_exists = FRA
+                    FRA = {
+                        has_country_flag = FRA_stalinist_communism
+                        has_government = communism
+                        NOT = { has_war_with = ROOT }
+                    }
+                    is_subject = no
+                }
+                set_popularities = { communism = 100 democratic = 0 neutrality = 0 fascism = 0 }
+                FRA = { set_autonomy = { target = ROOT autonomy_state = autonomy_integrated_puppet } }
+                FRA = { country_event = { id = FRA_stc.42 days = 1 } }
+            }
+            # Stalinist Commune: the counter-coup we called has won.
+            # Stalin's Soviet Union is not a puppet: it is invited into
+            # France's front if France leads one.
+            if = {
+                limit = {
+                    has_country_flag = FRA_st_stalinist_rising
+                    country_exists = FRA
+                    FRA = {
+                        has_country_flag = FRA_stalinist_communism
+                        NOT = { has_war_with = ROOT }
+                    }
+                }
+                set_country_flag = FRA_restored_stalin_ussr
+                if = {
+                    limit = { is_in_faction = no FRA = { is_faction_leader = yes } }
+                    FRA = { add_to_faction = ROOT }
+                }
+                FRA = { country_event = { id = FRA_stc.72 days = 1 } }
+            }
         }
     }
 }

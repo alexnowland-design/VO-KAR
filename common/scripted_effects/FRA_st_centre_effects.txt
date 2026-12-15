@@ -1,0 +1,283 @@
+############################################################
+#  STALINIST CENTRE BRANCH - effects
+#  File: common/scripted_effects/FRA_st_centre_effects.txt
+#  Focuses FRA_st_* in common/national_focus/FRA_focus.txt,
+#  decisions in common/decisions/FRA_st_decisions.txt,
+#  events in events/FRA_st_centre_events.txt (FRA_stc.*)
+#
+#  Rule for the whole path: civil wars (insurrections, Popular
+#  Front refusals, the counter-coup in Russia) only ever start in
+#  AI countries, never in a human player's country.
+############################################################
+
+# The Party Line: one stacking spirit, grows with every centre
+# focus. Same variables (FRA_sl_*) and values as Socialist Legality
+# and Workers' Democracy, so the three paths stay even.
+FRA_stc_refresh_party_line = {
+    if = {
+        limit = { NOT = { has_dynamic_modifier = { modifier = FRA_stc_party_line } } }
+        add_dynamic_modifier = { modifier = FRA_stc_party_line }
+    }
+}
+
+# Scope: France. Paris tells Moscow what it knows about an
+# Opposition plot (twin of FRA_tkc_fund_the_left, the other way).
+FRA_stc_expose_the_plot = {
+    SOV = {
+        if = {
+            limit = { has_variable = SOV_opposition_popular_support }
+            subtract_from_variable = { SOV_opposition_popular_support = 3 }
+            clamp_variable = { var = SOV_opposition_popular_support max = 60 min = 0 }
+        }
+        if = {
+            limit = { has_variable = SOV_left_opposition_army_support }
+            subtract_from_variable = { SOV_left_opposition_army_support = 0.05 }
+            clamp_variable = { var = SOV_left_opposition_army_support max = 0.9 min = 0.1 }
+        }
+        if = {
+            limit = { has_variable = SOV_right_opposition_army_support }
+            subtract_from_variable = { SOV_right_opposition_army_support = 0.05 }
+            clamp_variable = { var = SOV_right_opposition_army_support max = 0.9 min = 0.1 }
+        }
+    }
+}
+
+# Stalin's side of a Soviet civil war (vanilla gives it the
+# cosmetic tag stalinist_soviet_union). Saves it as
+# event_target:FRA_st_stalins_camp.
+FRA_stc_find_stalins_camp = {
+    random_country = {
+        limit = {
+            original_tag = SOV
+            has_cosmetic_tag = stalinist_soviet_union
+            has_government = communism
+        }
+        save_event_target_as = FRA_st_stalins_camp
+    }
+}
+
+# Scope: France. Runs after every rescue: Moscow's new masters
+# send agents after the exiles and protest.
+FRA_stc_after_rescue = {
+    set_country_flag = FRA_st_has_exiles
+    if = {
+        limit = { NOT = { has_country_flag = FRA_st_agents_planned } }
+        set_country_flag = FRA_st_agents_planned
+        country_event = { id = FRA_stc.50 days = 150 random_days = 120 }
+    }
+    if = {
+        limit = { country_exists = SOV NOT = { FRA_sov_stalin_rules = yes } }
+        SOV = { country_event = { id = FRA_stc.4 days = 3 } }
+    }
+}
+
+# Scope: France. Joseph Stalin comes to Paris.
+FRA_stc_rescue_stalin = {
+    set_country_flag = FRA_rescued_stalin
+    set_global_flag = FRA_stalin_in_paris
+    every_country = {
+        limit = { has_character = SOV_iosif_stalin }
+        SOV_iosif_stalin = { set_character_flag = FRA_rescued_to_paris }
+        retire_character = SOV_iosif_stalin
+    }
+    recruit_character = FRA_st_exile_stalin
+    FRA_stc_after_rescue = yes
+}
+
+# Scope: France. Vyacheslav Molotov comes to Paris.
+FRA_stc_rescue_molotov = {
+    set_country_flag = FRA_rescued_molotov
+    every_country = {
+        limit = { has_character = SOV_vyacheslav_molotov }
+        SOV_vyacheslav_molotov = { set_character_flag = FRA_rescued_to_paris }
+        retire_character = SOV_vyacheslav_molotov
+    }
+    recruit_character = FRA_st_exile_molotov
+    FRA_stc_after_rescue = yes
+}
+
+# Scope: France. Lazar Kaganovich comes to Paris.
+FRA_stc_rescue_kaganovich = {
+    set_country_flag = FRA_rescued_kaganovich
+    every_country = {
+        limit = { has_character = SOV_lazar_kaganovich }
+        SOV_lazar_kaganovich = { set_character_flag = FRA_rescued_to_paris }
+        retire_character = SOV_lazar_kaganovich
+    }
+    recruit_character = FRA_st_exile_kaganovich
+    FRA_stc_after_rescue = yes
+}
+
+# Scope: France. Stalin's camp is losing the Soviet civil war:
+# its leaders and its Stalinist generals come to France.
+FRA_stc_evacuate_stalins_camp = {
+    if = {
+        limit = {
+            NOT = { has_country_flag = FRA_rescued_stalin }
+            any_country = { has_character = SOV_iosif_stalin SOV_iosif_stalin = { NOT = { has_character_flag = SOV_character_purged_flag } } }
+        }
+        FRA_stc_rescue_stalin = yes
+    }
+    if = {
+        limit = {
+            NOT = { has_country_flag = FRA_rescued_molotov }
+            any_country = { has_character = SOV_vyacheslav_molotov SOV_vyacheslav_molotov = { NOT = { has_character_flag = SOV_character_purged_flag } } }
+        }
+        FRA_stc_rescue_molotov = yes
+    }
+    if = {
+        limit = {
+            NOT = { has_country_flag = FRA_rescued_kaganovich }
+            any_country = { has_character = SOV_lazar_kaganovich SOV_lazar_kaganovich = { NOT = { has_character_flag = SOV_character_purged_flag } } }
+        }
+        FRA_stc_rescue_kaganovich = yes
+    }
+    FRA_stc_find_stalins_camp = yes
+    if = {
+        limit = { has_event_target = FRA_st_stalins_camp }
+        event_target:FRA_st_stalins_camp = {
+            every_army_leader = {
+                limit = {
+                    has_trait = trait_SOV_stalinist
+                    is_country_leader = no
+                }
+                set_nationality = FRA
+            }
+        }
+    }
+}
+
+# Scope: France. Stalin's character in Paris goes home: retires
+# from France (used when he takes power in Moscow again).
+FRA_stc_send_stalin_home = {
+    if = {
+        limit = { has_character = FRA_st_exile_stalin }
+        retire_character = FRA_st_exile_stalin
+    }
+    clr_global_flag = FRA_stalin_in_paris
+}
+
+# Scope: a Soviet Union. Stalin (or his heirs) lead it again.
+FRA_stc_stalin_takes_power = {
+    if = {
+        limit = { FRA = { has_character = FRA_st_exile_stalin } }
+        create_country_leader = {
+            name = "Joseph Stalin"
+            picture = "GFX_portrait_SOV_iosif_stalin"
+            desc = ""
+            expire = "1965.1.1"
+            ideology = stalinism
+            traits = { stalin_heart_of_steel }
+        }
+        FRA = { FRA_stc_send_stalin_home = yes }
+    }
+    else_if = {
+        limit = {
+            has_character = SOV_iosif_stalin
+            SOV_iosif_stalin = { NOT = { has_character_flag = SOV_character_purged_flag } NOT = { has_character_flag = FRA_rescued_to_paris } }
+        }
+        promote_character = SOV_iosif_stalin
+    }
+    else = {
+        create_country_leader = {
+            name = "Central Committee of the VKP(b)"
+            picture = "gfx/leaders/SOV/portrait_SOV_supreme_soviet.dds"
+            desc = ""
+            expire = "1965.1.1"
+            ideology = stalinism
+            traits = { strong_party_discipline }
+        }
+    }
+}
+
+# Scope: France. Restore Soviet Power: reinstate the Soviet Union
+# under Stalin's line. A dominion of France, the same as on the
+# other two paths.
+FRA_stc_restore_ussr = {
+    if = {
+        limit = { NOT = { country_exists = SOV } }
+        every_owned_state = {
+            limit = { is_core_of = SOV }
+            SOV = { transfer_state = PREV }
+        }
+        if = {
+            limit = { country_exists = SOV }
+            set_autonomy = { target = SOV autonomy_state = autonomy_dominion }
+        }
+    }
+    if = {
+        limit = { country_exists = SOV }
+        SOV = {
+            set_politics = { ruling_party = communism elections_allowed = no }
+            set_popularities = { communism = 100 democratic = 0 neutrality = 0 fascism = 0 }
+            drop_cosmetic_tag = yes
+            set_country_flag = FRA_restored_stalin_ussr
+            FRA_stc_stalin_takes_power = yes
+        }
+        set_global_flag = FRA_ussr_restored
+    }
+}
+
+# Scope: France. Shelter the Vozhd: the Stalinist underground rises
+# against an Opposition Moscow. AI Soviet Union only.
+FRA_stc_stalinist_counter_coup = {
+    set_country_flag = FRA_st_counter_coup_called
+    SOV = {
+        save_global_event_target_as = FRA_st_counter_coup_old
+        start_civil_war = {
+            ideology = communism
+            size = 0.45
+            set_country_flag = FRA_st_stalinist_rising
+            set_cosmetic_tag = stalinist_soviet_union
+            set_popularities = { communism = 100 democratic = 0 neutrality = 0 fascism = 0 }
+            FRA_stc_stalin_takes_power = yes
+            save_global_event_target_as = FRA_st_counter_coup_new
+            FRA = { country_event = { id = FRA_stc.71 days = 1 } }
+        }
+    }
+}
+
+# Scope: France. War goals on every Spanish faction that is not ours
+# and on Portugal. The Republic we sent the Brigades to is spared
+# while it stays our friend (it is offered the Iberian union instead).
+FRA_stc_spanish_wargoals = {
+    every_country = {
+        limit = {
+            OR = { FRA_is_spanish_faction = yes original_tag = POR }
+            exists = yes
+            NOT = { has_war_with = ROOT }
+            NOT = { is_subject_of = ROOT }
+            NOT = { has_country_flag = FRA_st_brigades_host }
+        }
+        ROOT = { create_wargoal = { type = annex_everything target = PREV } }
+    }
+}
+
+# Scope: the target country, ROOT = France. Calls the section out:
+# a communist civil war starts, sized by the communist share.
+FRA_stc_call_insurrection = {
+    set_country_flag = FRA_st_insurrection_called
+    save_global_event_target_as = FRA_st_insurrection_old
+    start_civil_war = {
+        ideology = communism
+        size = party_popularity@communism
+        set_country_flag = FRA_st_insurgents
+        set_popularities = { communism = 100 democratic = 0 neutrality = 0 fascism = 0 }
+        save_global_event_target_as = FRA_st_insurrection_new
+        FRA = { country_event = { id = FRA_stc.41 days = 1 } }
+    }
+}
+
+# Scope: the target country (it accepted a Popular Front),
+# FROM/ROOT chain not used: France is named by its tag.
+# A communist government without a civil war. Not a puppet.
+FRA_stc_popular_front_government = {
+    set_country_flag = FRA_st_popular_front_won
+    set_politics = { ruling_party = communism elections_allowed = no }
+    add_opinion_modifier = { target = FRA modifier = FRA_bkc_fraternity }
+    FRA = { add_opinion_modifier = { target = PREV modifier = FRA_bkc_fraternity } }
+    if = {
+        limit = { is_in_faction = no FRA = { is_faction_leader = yes } }
+        FRA = { add_to_faction = PREV }
+    }
+}

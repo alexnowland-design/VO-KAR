@@ -1,0 +1,746 @@
+############################################################
+#  STALINIST CENTRE BRANCH - events
+#  File: events/FRA_st_centre_events.txt
+#  FRA_stc.1   France: the Constitution of 1936
+#  FRA_stc.2   France: Moscow, Capital of the Revolution (briefing)
+#  FRA_stc.3   France: Son of the People (Thorez's book)
+#  FRA_stc.4   Soviet Union: France shelters a Stalinist
+#  FRA_stc.6   France: the Doriot trial
+#  FRA_stc.7   France: the Marty Affair
+#  FRA_stc.10  France: the CGT congress (Transmission Belts)
+#  FRA_stc.20  Soviet Union: France invites Stalin's Moscow into its front
+#  FRA_stc.21  France: Moscow joins / declines
+#  FRA_stc.32  Spanish Republic: the International Brigades
+#  FRA_stc.33  France: the Republic welcomes the Brigades
+#  FRA_stc.34  France: the Republic refuses the Brigades
+#  FRA_stc.35  Spanish Republic: join the Iberian People's Republic?
+#  FRA_stc.36  France: the Republic answers
+#  FRA_stc.40  Target country: a Comintern section is founded
+#  FRA_stc.41  France: the insurrection has begun
+#  FRA_stc.42  France: the insurrection has won
+#  FRA_stc.45  Target country: a Popular Front government? (AI only)
+#  FRA_stc.46  France: the Popular Front answer
+#  FRA_stc.50  France: agents from Moscow (hidden, picks the outcome)
+#  FRA_stc.51  France: an attempt on an exile is foiled
+#  FRA_stc.52  France: an exile is murdered
+#  FRA_stc.60  France: the Miller Affair (NKVD station)
+#  FRA_stc.61  France: the Bulletin group (NKVD station)
+#  FRA_stc.71  France: the Stalinist counter-coup has begun
+#  FRA_stc.72  France: Stalin is back in the Kremlin
+############################################################
+
+add_namespace = FRA_stc
+
+# The Constitution of 1936
+country_event = {
+    id = FRA_stc.1
+    title = FRA_stc.1.t
+    desc = FRA_stc.1.desc
+    picture = GFX_report_event_generic_parliament
+    is_triggered_only = yes
+
+    # Universal suffrage, one list: the Bloc of Workers and Peasants
+    option = {
+        name = FRA_stc.1.a
+        add_stability = 0.05
+        ai_chance = {
+            base = 50
+            modifier = { factor = 0.1 has_completed_focus = FRA_st_comintern_choice }
+        }
+    }
+    # Write the leading role of the Party into the constitution
+    option = {
+        name = FRA_stc.1.b
+        add_political_power = 100
+        add_ideas = FRA_stc_leading_role
+        if = {
+            limit = { has_completed_focus = FRA_st_comintern_choice }
+            custom_effect_tooltip = FRA_stc.1.b_tt
+            add_political_power = 50
+        }
+        ai_chance = {
+            base = 50
+            modifier = { factor = 10 has_completed_focus = FRA_st_comintern_choice }
+        }
+    }
+}
+
+# Moscow, Capital of the Revolution (briefing)
+country_event = {
+    id = FRA_stc.2
+    title = FRA_stc.2.t
+    desc = {
+        text = FRA_stc.2.desc_loyal
+        trigger = { has_country_flag = FRA_st_moscow_loyal }
+    }
+    desc = {
+        text = FRA_stc.2.desc_shelter
+        trigger = { has_country_flag = FRA_st_moscow_shelter }
+    }
+    desc = {
+        text = FRA_stc.2.desc_restore
+        trigger = { has_country_flag = FRA_st_moscow_restore }
+    }
+    picture = GFX_report_event_generic_read_write
+    is_triggered_only = yes
+    option = { name = FRA_stc.2.a }
+}
+
+# Son of the People (flavour)
+country_event = {
+    id = FRA_stc.3
+    title = FRA_stc.3.t
+    desc = FRA_stc.3.desc
+    picture = GFX_report_event_generic_read_write
+    is_triggered_only = yes
+    option = { name = FRA_stc.3.a }
+}
+
+# To the Soviet Union (FROM = France): France shelters a Stalinist
+country_event = {
+    id = FRA_stc.4
+    title = FRA_stc.4.t
+    desc = FRA_stc.4.desc
+    picture = GFX_report_event_generic_read_write
+    is_triggered_only = yes
+
+    option = {
+        name = FRA_stc.4.a
+        add_opinion_modifier = { target = FROM modifier = FRA_bkc_protest }
+        FROM = { add_opinion_modifier = { target = ROOT modifier = FRA_bkc_protest } }
+        ai_chance = { base = 50 }
+    }
+    option = {
+        name = FRA_stc.4.b
+        FROM = { country_event = { id = FRA_bkc.5 days = 2 } }
+        ai_chance = { base = 40 }
+    }
+    option = {
+        name = FRA_stc.4.c
+        ai_chance = { base = 10 }
+    }
+}
+
+# The Doriot trial (after The Cadres Commission)
+country_event = {
+    id = FRA_stc.6
+    title = FRA_stc.6.t
+    desc = FRA_stc.6.desc
+    picture = GFX_report_event_soviet_purge_trial
+    is_triggered_only = yes
+
+    # A public trial of the PPF's leaders
+    option = {
+        name = FRA_stc.6.a
+        add_popularity = { ideology = fascism popularity = -0.05 }
+        add_stability = -0.02
+        ai_chance = { base = 60 }
+    }
+    # Strip them of their citizenship and expel them
+    option = {
+        name = FRA_stc.6.b
+        add_popularity = { ideology = fascism popularity = -0.02 }
+        add_political_power = 25
+        ai_chance = { base = 40 }
+    }
+}
+
+# The Marty Affair: two years after "Bolshevise the Party"
+country_event = {
+    id = FRA_stc.7
+    title = FRA_stc.7.t
+    desc = FRA_stc.7.desc
+    picture = GFX_report_event_generic_communist_congress
+    is_triggered_only = yes
+    trigger = {
+        has_government = communism
+        has_country_flag = FRA_stalinist_communism
+        has_character = FRA_st_andre_marty
+        NOT = { has_country_flag = FRA_st_marty_leads }
+    }
+
+    # The Central Committee stands by the leadership: Marty is expelled
+    option = {
+        name = FRA_stc.7.a
+        add_stability = 0.03
+        add_political_power = -25
+        retire_character = FRA_st_andre_marty
+        ai_chance = { base = 80 }
+    }
+    # Marty takes the party
+    option = {
+        name = FRA_stc.7.b
+        add_stability = -0.05
+        add_war_support = 0.05
+        clr_country_flag = FRA_st_duclos_leads
+        set_country_flag = FRA_st_marty_leads
+        set_country_flag = { flag = FRA_st_leader_changed days = 365 value = 1 }
+        promote_character = FRA_st_andre_marty
+        ai_chance = { base = 20 }
+    }
+}
+
+# The CGT congress (Transmission Belts)
+country_event = {
+    id = FRA_stc.10
+    title = FRA_stc.10.t
+    desc = FRA_stc.10.desc
+    picture = GFX_report_event_generic_communist_congress
+    is_triggered_only = yes
+
+    # The unions carry the Plan into every workshop
+    option = {
+        name = FRA_stc.10.a
+        add_political_power = 50
+        ai_chance = { base = 50 }
+    }
+    # The unions keep a voice of their own, inside the line
+    option = {
+        name = FRA_stc.10.b
+        add_stability = 0.03
+        ai_chance = { base = 50 }
+    }
+}
+
+# To the Soviet Union (FROM = France): join France's front
+country_event = {
+    id = FRA_stc.20
+    title = FRA_stc.20.t
+    desc = FRA_stc.20.desc
+    picture = GFX_report_event_generic_sign_treaty1
+    is_triggered_only = yes
+
+    option = {
+        name = FRA_stc.20.a
+        FROM = { add_to_faction = ROOT }
+        FROM = { country_event = { id = FRA_stc.21 days = 1 } }
+        ai_chance = {
+            base = 90
+            # Paths must align: only Stalin's line joins
+            modifier = { factor = 0 NOT = { FRA_sov_stalin_rules = yes } }
+        }
+    }
+    option = {
+        name = FRA_stc.20.b
+        FROM = { country_event = { id = FRA_stc.21 days = 1 } }
+        ai_chance = { base = 10 }
+    }
+}
+
+# To France (FROM = Soviet Union): the answer
+country_event = {
+    id = FRA_stc.21
+    title = FRA_stc.21.t
+    desc = {
+        text = FRA_stc.21.desc_yes
+        trigger = { is_in_faction_with = SOV }
+    }
+    desc = {
+        text = FRA_stc.21.desc_no
+        trigger = { NOT = { is_in_faction_with = SOV } }
+    }
+    picture = GFX_report_event_generic_sign_treaty1
+    is_triggered_only = yes
+    option = { name = FRA_stc.21.a }
+}
+
+# To the Spanish Republic (FROM = France): the International Brigades
+country_event = {
+    id = FRA_stc.32
+    title = FRA_stc.32.t
+    desc = FRA_stc.32.desc
+    picture = GFX_report_event_spain_civil_war_volunteers_01
+    is_triggered_only = yes
+
+    immediate = {
+        hidden_effect = {
+            # French rifles for the Republic, whatever its answer
+            add_equipment_to_stockpile = { type = infantry_equipment amount = 2000 }
+            FROM = { add_equipment_to_stockpile = { type = infantry_equipment amount = -2000 } }
+        }
+    }
+
+    # Welcome the Brigades
+    option = {
+        name = FRA_stc.32.a
+        add_political_power = 50
+        custom_effect_tooltip = FRA_stc.32.a_tt
+        hidden_effect = {
+            set_country_flag = FRA_st_brigades_host
+            add_manpower = 10000
+            division_template = {
+                name = "Brigada Internacional"
+                regiments = {
+                    infantry = { x = 0 y = 0 }
+                    infantry = { x = 0 y = 1 }
+                    infantry = { x = 0 y = 2 }
+                    infantry = { x = 1 y = 0 }
+                    infantry = { x = 1 y = 1 }
+                    infantry = { x = 1 y = 2 }
+                }
+            }
+            create_unit = { division = "name = \"XI Brigada Internacional\" division_template = \"Brigada Internacional\" start_experience_factor = 0.3" owner = ROOT }
+            create_unit = { division = "name = \"XII Brigada Internacional\" division_template = \"Brigada Internacional\" start_experience_factor = 0.3" owner = ROOT }
+            create_unit = { division = "name = \"XIV Brigada Internacional\" division_template = \"Brigada Internacional\" start_experience_factor = 0.3" owner = ROOT }
+        }
+        FROM = { country_event = { id = FRA_stc.33 days = 1 } }
+        ai_chance = { base = 80 }
+    }
+    # Spain will fight its own war
+    option = {
+        name = FRA_stc.32.b
+        FROM = { country_event = { id = FRA_stc.34 days = 1 } }
+        ai_chance = { base = 20 }
+    }
+}
+
+# To France (FROM = the Republic): the Brigades are welcome
+country_event = {
+    id = FRA_stc.33
+    title = FRA_stc.33.t
+    desc = FRA_stc.33.desc
+    picture = GFX_report_event_spain_civil_war_soldiers
+    is_triggered_only = yes
+
+    # War goals on the Republic's enemies
+    option = {
+        name = FRA_stc.33.a
+        custom_effect_tooltip = FRA_stc.33.a_tt
+        hidden_effect = {
+            every_country = {
+                limit = {
+                    FRA_is_spanish_faction = yes
+                    has_war_with = FROM
+                    NOT = { has_war_with = ROOT }
+                    NOT = { is_subject_of = ROOT }
+                }
+                ROOT = { create_wargoal = { type = annex_everything target = PREV } }
+            }
+        }
+    }
+}
+
+# To France (FROM = the Republic): the Brigades are refused
+country_event = {
+    id = FRA_stc.34
+    title = FRA_stc.34.t
+    desc = FRA_stc.34.desc
+    picture = GFX_report_event_spr_spanish_civil_war
+    is_triggered_only = yes
+
+    # Iberia will be liberated without the Republic's leave
+    option = {
+        name = FRA_stc.34.a
+        custom_effect_tooltip = FRA_st_iberian_peoples_republic_tt
+        hidden_effect = {
+            FRA_stc_spanish_wargoals = yes
+            set_country_flag = FRA_iberian_conquest
+        }
+    }
+}
+
+# To the Spanish Republic (FROM = France): join the Iberian People's Republic
+country_event = {
+    id = FRA_stc.35
+    title = FRA_stc.35.t
+    desc = FRA_stc.35.desc
+    picture = GFX_report_event_spain_civil_war_soldiers
+    is_triggered_only = yes
+
+    # Yes: a people's republic under the Commune
+    option = {
+        name = FRA_stc.35.a
+        custom_effect_tooltip = FRA_stc.35.a_tt
+        hidden_effect = {
+            set_politics = { ruling_party = communism elections_allowed = no }
+            set_popularities = { communism = 100 democratic = 0 neutrality = 0 fascism = 0 }
+            FROM = { puppet = ROOT }
+            if = {
+                limit = { FROM = { is_faction_leader = yes } is_in_faction = no }
+                FROM = { add_to_faction = ROOT }
+            }
+        }
+        FROM = { country_event = { id = FRA_stc.36 days = 1 } }
+        ai_chance = {
+            base = 70
+            modifier = { factor = 0 has_war_with = FROM }
+        }
+    }
+    # No: Spain stays its own master
+    option = {
+        name = FRA_stc.35.b
+        set_country_flag = FRA_st_union_refused
+        clr_country_flag = FRA_st_brigades_host
+        FROM = { country_event = { id = FRA_stc.36 days = 1 } }
+        ai_chance = { base = 30 }
+    }
+}
+
+# To France (FROM = the Republic): the answer
+country_event = {
+    id = FRA_stc.36
+    title = FRA_stc.36.t
+    desc = {
+        text = FRA_stc.36.desc_yes
+        trigger = { NOT = { FROM = { has_country_flag = FRA_st_union_refused } } }
+    }
+    desc = {
+        text = FRA_stc.36.desc_no
+        trigger = { FROM = { has_country_flag = FRA_st_union_refused } }
+    }
+    picture = GFX_report_event_spain_civil_war_soldiers
+    is_triggered_only = yes
+
+    option = {
+        name = FRA_stc.36.a
+        trigger = { NOT = { FROM = { has_country_flag = FRA_st_union_refused } } }
+        set_country_flag = FRA_iberian_conquest
+    }
+    # Refused: a war goal on the Republic, and on the rest of Iberia
+    option = {
+        name = FRA_stc.36.b
+        trigger = { FROM = { has_country_flag = FRA_st_union_refused } }
+        custom_effect_tooltip = FRA_st_iberian_peoples_republic_tt
+        hidden_effect = {
+            FRA_stc_spanish_wargoals = yes
+            set_country_flag = FRA_iberian_conquest
+        }
+    }
+}
+
+# To the target (FROM = France): a Comintern section.
+# Notice only: the effect is applied by the decision.
+country_event = {
+    id = FRA_stc.40
+    title = FRA_stc.40.t
+    desc = FRA_stc.40.desc
+    picture = GFX_report_event_generic_rally
+    is_triggered_only = yes
+    option = { name = FRA_stc.40.a }
+}
+
+# To France: the insurrection has begun.
+# event_target:FRA_st_insurrection_new = the rebels,
+# event_target:FRA_st_insurrection_old = the government they rose against.
+country_event = {
+    id = FRA_stc.41
+    title = FRA_stc.41.t
+    desc = FRA_stc.41.desc
+    picture = GFX_report_event_generic_riot
+    is_triggered_only = yes
+    trigger = {
+        has_event_target = FRA_st_insurrection_new
+        has_event_target = FRA_st_insurrection_old
+    }
+
+    # Join the war on the side of the insurgents
+    option = {
+        name = FRA_stc.41.a
+        trigger = {
+            event_target:FRA_st_insurrection_old = { NOT = { has_war_with = ROOT } }
+        }
+        add_to_war = {
+            targeted_alliance = event_target:FRA_st_insurrection_new
+            enemy = event_target:FRA_st_insurrection_old
+            hostility_reason = asked_to_join
+        }
+        ai_chance = { base = 50 }
+    }
+    # Arms, not armies: 3,000 rifles
+    option = {
+        name = FRA_stc.41.b
+        custom_effect_tooltip = FRA_stc.41.b_tt
+        hidden_effect = {
+            add_equipment_to_stockpile = { type = infantry_equipment amount = -3000 }
+            event_target:FRA_st_insurrection_new = { add_equipment_to_stockpile = { type = infantry_equipment amount = 3000 } }
+        }
+        ai_chance = { base = 50 }
+    }
+}
+
+# To France: the insurrection has won (from on_civil_war_end)
+country_event = {
+    id = FRA_stc.42
+    title = FRA_stc.42.t
+    desc = FRA_stc.42.desc
+    picture = GFX_report_event_communists_cheer
+    is_triggered_only = yes
+    option = { name = FRA_stc.42.a }
+}
+
+# To the target (FROM = France): a Popular Front government?
+# Only ever sent to AI countries (decision FRA_stc_popular_front).
+country_event = {
+    id = FRA_stc.45
+    title = FRA_stc.45.t
+    desc = FRA_stc.45.desc
+    picture = GFX_report_event_generic_parliament
+    is_triggered_only = yes
+
+    # Accept: a communist government without a civil war
+    option = {
+        name = FRA_stc.45.a
+        custom_effect_tooltip = FRA_stc.45.a_tt
+        hidden_effect = { FRA_stc_popular_front_government = yes }
+        FROM = { country_event = { id = FRA_stc.46 days = 1 } }
+        ai_chance = {
+            base = 40
+            modifier = { factor = 2 communism > 0.65 }
+            modifier = { factor = 0.5 is_in_faction = yes }
+        }
+    }
+    # Refuse: the section rises, and France gets a war goal
+    option = {
+        name = FRA_stc.45.b
+        set_country_flag = FRA_st_popular_front_refused
+        custom_effect_tooltip = FRA_stc.45.b_tt
+        hidden_effect = {
+            FROM = { create_wargoal = { type = topple_government target = ROOT } }
+            if = {
+                limit = { is_ai = yes has_civil_war = no }
+                FRA_stc_call_insurrection = yes
+            }
+        }
+        FROM = { country_event = { id = FRA_stc.46 days = 1 } }
+        ai_chance = { base = 60 }
+    }
+}
+
+# To France (FROM = the target): the Popular Front answer
+country_event = {
+    id = FRA_stc.46
+    title = FRA_stc.46.t
+    desc = {
+        text = FRA_stc.46.desc_yes
+        trigger = { NOT = { FROM = { has_country_flag = FRA_st_popular_front_refused } } }
+    }
+    desc = {
+        text = FRA_stc.46.desc_no
+        trigger = { FROM = { has_country_flag = FRA_st_popular_front_refused } }
+    }
+    picture = GFX_report_event_generic_parliament
+    is_triggered_only = yes
+    option = { name = FRA_stc.46.a }
+}
+
+# Agents from Moscow (hidden): while an Opposition rules Moscow, an
+# attempt on a Stalinist exile every eight to sixteen months. Guards
+# (decision Guard the Exiles) cut the risk from 50% to 15%.
+country_event = {
+    id = FRA_stc.50
+    hidden = yes
+    is_triggered_only = yes
+    immediate = {
+        if = {
+            limit = {
+                NOT = { FRA_sov_stalin_rules = yes }
+                country_exists = SOV
+                SOV = { has_government = communism }
+                OR = {
+                    has_character = FRA_st_exile_stalin
+                    has_character = FRA_st_exile_molotov
+                    has_character = FRA_st_exile_kaganovich
+                }
+            }
+            if = {
+                limit = { NOT = { has_country_flag = FRA_st_exiles_guarded } }
+                random_list = {
+                    50 = { country_event = { id = FRA_stc.52 } }
+                    50 = { country_event = { id = FRA_stc.51 } }
+                }
+            }
+            else = {
+                random_list = {
+                    15 = { country_event = { id = FRA_stc.52 } }
+                    85 = { country_event = { id = FRA_stc.51 } }
+                }
+            }
+        }
+        if = {
+            limit = {
+                OR = {
+                    has_character = FRA_st_exile_stalin
+                    has_character = FRA_st_exile_molotov
+                    has_character = FRA_st_exile_kaganovich
+                }
+            }
+            country_event = { id = FRA_stc.50 days = 240 random_days = 240 }
+        }
+    }
+}
+
+# An attempt is foiled
+country_event = {
+    id = FRA_stc.51
+    title = FRA_stc.51.t
+    desc = FRA_stc.51.desc
+    picture = GFX_report_event_generic_read_write
+    is_triggered_only = yes
+    option = {
+        name = FRA_stc.51.a
+        add_war_support = 0.02
+        SOV = { add_opinion_modifier = { target = ROOT modifier = FRA_bkc_protest } }
+        add_opinion_modifier = { target = SOV modifier = FRA_bkc_protest }
+    }
+}
+
+# An exile is murdered
+country_event = {
+    id = FRA_stc.52
+    title = FRA_stc.52.t
+    desc = {
+        text = FRA_stc.52.desc_stalin
+        trigger = { has_country_flag = FRA_st_killed_stalin }
+    }
+    desc = {
+        text = FRA_stc.52.desc_molotov
+        trigger = { has_country_flag = FRA_st_killed_molotov }
+    }
+    desc = {
+        text = FRA_stc.52.desc_kaganovich
+        trigger = { has_country_flag = FRA_st_killed_kaganovich }
+    }
+    picture = GFX_report_event_soviet_purge_politicians
+    is_triggered_only = yes
+    immediate = {
+        hidden_effect = {
+            random_list = {
+                10 = {
+                    modifier = { factor = 0 NOT = { has_character = FRA_st_exile_stalin } }
+                    set_country_flag = FRA_st_killed_stalin
+                    retire_character = FRA_st_exile_stalin
+                    clr_global_flag = FRA_stalin_in_paris
+                }
+                10 = {
+                    modifier = { factor = 0 NOT = { has_character = FRA_st_exile_molotov } }
+                    set_country_flag = FRA_st_killed_molotov
+                    retire_character = FRA_st_exile_molotov
+                }
+                10 = {
+                    modifier = { factor = 0 NOT = { has_character = FRA_st_exile_kaganovich } }
+                    set_country_flag = FRA_st_killed_kaganovich
+                    retire_character = FRA_st_exile_kaganovich
+                }
+            }
+        }
+    }
+    option = {
+        name = FRA_stc.52.a
+        add_war_support = 0.03
+        add_stability = -0.02
+        SOV = { add_opinion_modifier = { target = ROOT modifier = FRA_bkc_protest } }
+        add_opinion_modifier = { target = SOV modifier = FRA_bkc_protest }
+    }
+}
+
+# The Miller Affair: the NKVD wants a White general in Paris
+country_event = {
+    id = FRA_stc.60
+    title = FRA_stc.60.t
+    desc = FRA_stc.60.desc
+    picture = GFX_report_event_generic_read_write
+    is_triggered_only = yes
+    trigger = {
+        FRA_sov_stalin_rules = yes
+        has_country_flag = FRA_st_nkvd_station
+    }
+
+    # Look the other way
+    option = {
+        name = FRA_stc.60.a
+        add_stability = -0.02
+        SOV = { add_opinion_modifier = { target = ROOT modifier = FRA_bkc_comrades } }
+        ai_chance = { base = 60 }
+    }
+    # Not on French soil
+    option = {
+        name = FRA_stc.60.b
+        add_political_power = 25
+        SOV = { add_opinion_modifier = { target = ROOT modifier = FRA_bkc_protest } }
+        ai_chance = { base = 40 }
+    }
+}
+
+# The Bulletin group: the NKVD asks for a free hand against the
+# Trotskyists who print the Bulletin of the Opposition in Paris
+country_event = {
+    id = FRA_stc.61
+    title = FRA_stc.61.t
+    desc = FRA_stc.61.desc
+    picture = GFX_report_event_generic_read_write
+    is_triggered_only = yes
+    trigger = {
+        FRA_sov_stalin_rules = yes
+        has_country_flag = FRA_st_nkvd_station
+    }
+
+    # Give the NKVD a free hand
+    option = {
+        name = FRA_stc.61.a
+        add_stability = -0.02
+        SOV = { add_opinion_modifier = { target = ROOT modifier = FRA_bkc_comrades } }
+        ai_chance = { base = 40 }
+    }
+    # Expel them from France: our police, our rules
+    option = {
+        name = FRA_stc.61.b
+        add_political_power = -25
+        ai_chance = { base = 50 }
+    }
+    # Leave them alone
+    option = {
+        name = FRA_stc.61.c
+        add_political_power = 25
+        SOV = { add_opinion_modifier = { target = ROOT modifier = FRA_bkc_protest } }
+        ai_chance = { base = 10 }
+    }
+}
+
+# To France: the Stalinist counter-coup has begun.
+# event_target:FRA_st_counter_coup_new = Stalin's side,
+# event_target:FRA_st_counter_coup_old = the Opposition government.
+country_event = {
+    id = FRA_stc.71
+    title = FRA_stc.71.t
+    desc = FRA_stc.71.desc
+    picture = GFX_report_event_generic_riot
+    is_triggered_only = yes
+    trigger = {
+        has_event_target = FRA_st_counter_coup_new
+        has_event_target = FRA_st_counter_coup_old
+    }
+
+    # Join the war on Stalin's side
+    option = {
+        name = FRA_stc.71.a
+        trigger = {
+            event_target:FRA_st_counter_coup_old = { NOT = { has_war_with = ROOT } }
+        }
+        add_to_war = {
+            targeted_alliance = event_target:FRA_st_counter_coup_new
+            enemy = event_target:FRA_st_counter_coup_old
+            hostility_reason = asked_to_join
+        }
+        ai_chance = { base = 50 }
+    }
+    # Arms, not armies: 3,000 rifles
+    option = {
+        name = FRA_stc.71.b
+        custom_effect_tooltip = FRA_stc.41.b_tt
+        hidden_effect = {
+            add_equipment_to_stockpile = { type = infantry_equipment amount = -3000 }
+            event_target:FRA_st_counter_coup_new = { add_equipment_to_stockpile = { type = infantry_equipment amount = 3000 } }
+        }
+        ai_chance = { base = 50 }
+    }
+}
+
+# To France: Stalin is back in the Kremlin (from on_civil_war_end)
+country_event = {
+    id = FRA_stc.72
+    title = FRA_stc.72.t
+    desc = FRA_stc.72.desc
+    picture = GFX_report_event_communists_cheer
+    is_triggered_only = yes
+    option = { name = FRA_stc.72.a }
+}

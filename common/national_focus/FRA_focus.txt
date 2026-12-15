@@ -5150,7 +5150,7 @@ focus_tree = {
         search_filters = { FOCUS_FILTER_INDUSTRY }
         completion_reward = {
             add_political_power = 50
-            custom_effect_tooltip = FRA_tk_electrify_the_colonies_tt
+            custom_effect_tooltip = FRA_bk_colonial_development_plan_tt
         }
     }
 
@@ -5217,6 +5217,1000 @@ focus_tree = {
             add_to_variable = { FRA_sl_ppf = 0.1 }
             FRA_tkc_refresh_democracy = yes
             custom_effect_tooltip = FRA_tk_proletarians_of_all_countries_tt
+        }
+    }
+
+    ############################################################
+    #  STALINIST CENTRE BRANCH (x 16-33, y 1-9): the political
+    #  tree of the Stalinist Commune (Thorez). Same layout and
+    #  bonuses as the Bukharinist and Trotskyist centres, only
+    #  visible with the flag FRA_stalinist_communism.
+    #  Effects: common/scripted_effects/FRA_st_centre_effects.txt
+    #  Events:  events/FRA_st_centre_events.txt (FRA_stc.*)
+    #  Decisions: common/decisions/FRA_st_decisions.txt
+    ############################################################
+    focus = {
+        id = FRA_st_comintern_choice
+        icon = GFX_FRA_st_comintern_choice
+        x = 21
+        y = 1
+        cost = 2
+        # AI order (Stalinist): step 1 of 22
+        ai_will_do = {
+            factor = 100
+        }
+        prerequisite = { focus = FRA_left_commune_endures }
+        mutually_exclusive = { focus = FRA_st_son_of_the_people }
+
+        allow_branch = {
+            has_country_flag = FRA_stalinist_communism
+        }
+
+        search_filters = { FOCUS_FILTER_POLITICAL }
+
+        completion_reward = {
+            # The Comintern's man in Paris ("Clement") puts Jacques Duclos
+            # at the head of the party in place of Thorez
+            recruit_character = FRA_st_jacques_duclos
+            promote_character = FRA_st_jacques_duclos
+            set_country_flag = FRA_st_duclos_leads
+        }
+    }
+
+    focus = {
+        id = FRA_st_son_of_the_people
+        icon = GFX_FRA_st_son_of_the_people
+        x = 23
+        y = 1
+        cost = 2
+        # AI order (Stalinist): step 1 of 22
+        ai_will_do = {
+            factor = 100
+        }
+        prerequisite = { focus = FRA_left_commune_endures }
+        mutually_exclusive = { focus = FRA_st_comintern_choice }
+
+        allow_branch = {
+            has_country_flag = FRA_stalinist_communism
+        }
+
+        search_filters = { FOCUS_FILTER_POLITICAL }
+
+        completion_reward = {
+            add_country_leader_trait = FRA_st_son_of_the_people
+            add_political_power = 50
+            country_event = { id = FRA_stc.3 days = 7 }
+        }
+    }
+
+    focus = {
+        id = FRA_st_bolshevise_the_party
+        icon = GFX_FRA_st_bolshevise_the_party
+        x = 22
+        y = 2
+        cost = 4.29
+        # AI order (Stalinist): step 2 of 22
+        ai_will_do = {
+            factor = 100
+            modifier = { factor = 0 NOT = { OR = { has_completed_focus = FRA_st_comintern_choice has_completed_focus = FRA_st_son_of_the_people } } }
+        }
+        prerequisite = { focus = FRA_st_comintern_choice focus = FRA_st_son_of_the_people }
+
+        search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INDUSTRY }
+
+        completion_reward = {
+            # France may create and join factions again. If Stalin leads an
+            # alliance, we ask to join it now (the economy focus
+            # "Mobilisation Reserves" then only asks again if he refused).
+            # Otherwise France founds the Comintern's own front.
+            set_rule = { can_create_factions = yes can_join_factions = yes }
+            custom_effect_tooltip = FRA_st_bolshevise_sov_tt
+            hidden_effect = {
+                if = {
+                    limit = {
+                        is_in_faction = no
+                        FRA_sov_stalin_rules = yes
+                        SOV = { is_faction_leader = yes NOT = { has_war_with = ROOT } }
+                    }
+                    SOV = { country_event = { id = FRA_fypsov.4 days = 1 } }
+                }
+                else_if = {
+                    limit = { is_in_faction = no }
+                    create_faction = FRA_st_faction
+                    if = {
+                        limit = {
+                            FRA_sov_stalin_rules = yes
+                            SOV = { is_in_faction = no NOT = { has_war_with = ROOT } }
+                        }
+                        SOV = { country_event = { id = FRA_stc.20 days = 1 } }
+                    }
+                }
+            }
+            custom_effect_tooltip = FRA_st_bolshevise_advisors_tt
+            hidden_effect = {
+                recruit_character = FRA_st_eugen_fried
+                recruit_character = FRA_st_andre_marty
+                recruit_character = FRA_st_maurice_treand
+                recruit_character = FRA_st_gaston_monmousseau
+            }
+            # Two years on, Marty challenges Thorez (The Marty Affair)
+            hidden_effect = { country_event = { id = FRA_stc.7 days = 730 random_days = 180 } }
+        }
+    }
+
+    focus = {
+        id = FRA_st_free_strong_happy_france
+        icon = GFX_FRA_st_free_strong_happy_france
+        x = 22
+        y = 3
+        cost = 5
+        # AI order (Stalinist): step 16 of 22
+        ai_will_do = {
+            factor = 100
+            modifier = { factor = 0 NOT = { has_completed_focus = FRA_st_army_deep_battle } }
+        }
+        prerequisite = { focus = FRA_st_bolshevise_the_party }
+
+        allow_branch = {
+            has_country_flag = FRA_stalinist_communism
+        }
+
+        search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_WAR_SUPPORT }
+
+        completion_reward = {
+            add_war_support = 0.05
+            add_political_power = 50
+        }
+    }
+
+    focus = {
+        id = FRA_st_seraing_strikes
+        icon = GFX_FRA_st_seraing_strikes
+        x = 16
+        y = 5
+        cost = 5
+        # AI order (Stalinist): step 18 of 22
+        ai_will_do = {
+            factor = 100
+            modifier = { factor = 0 NOT = { has_completed_focus = FRA_st_peoples_democracies } }
+        }
+        prerequisite = { focus = FRA_st_peoples_democracies }
+
+        search_filters = { FOCUS_FILTER_ANNEXATION }
+
+        completion_reward = {
+            every_country = {
+                limit = {
+                    OR = { original_tag = BEL original_tag = HOL original_tag = LUX }
+                    exists = yes
+                    NOT = { has_war_with = ROOT }
+                    NOT = { is_subject_of = ROOT }
+                }
+                ROOT = { create_wargoal = { type = annex_everything target = PREV } }
+            }
+        }
+    }
+
+    focus = {
+        id = FRA_st_benelux_peoples_republics
+        icon = GFX_FRA_st_benelux_peoples_republics
+        x = 16
+        y = 6
+        cost = 5
+        # AI order (Stalinist): step 19 of 22
+        ai_will_do = {
+            factor = 100
+            modifier = { factor = 0 NOT = { has_completed_focus = FRA_st_seraing_strikes } }
+        }
+        prerequisite = { focus = FRA_st_seraing_strikes }
+
+        search_filters = { FOCUS_FILTER_ANNEXATION }
+
+        completion_reward = {
+            custom_effect_tooltip = FRA_st_benelux_peoples_republics_tt
+            hidden_effect = {
+                every_state = {
+                    limit = {
+                        is_on_continent = europe
+                        OR = { is_core_of = BEL is_core_of = HOL is_core_of = LUX }
+                    }
+                    add_core_of = ROOT
+                }
+            }
+        }
+    }
+
+    focus = {
+        id = FRA_st_nicoles_geneva
+        icon = GFX_FRA_st_nicoles_geneva
+        x = 20
+        y = 5
+        cost = 5
+        # AI order (Stalinist): step 20 of 22
+        ai_will_do = {
+            factor = 100
+            modifier = { factor = 0 NOT = { has_completed_focus = FRA_st_benelux_peoples_republics } }
+        }
+        prerequisite = { focus = FRA_st_peoples_democracies }
+
+        search_filters = { FOCUS_FILTER_ANNEXATION }
+
+        completion_reward = {
+            845 = { add_core_of = ROOT }   # Jura Mountains
+            if = {
+                limit = { country_exists = SWI NOT = { has_war_with = SWI } NOT = { SWI = { is_subject_of = ROOT } } }
+                create_wargoal = { type = annex_everything target = SWI }
+            }
+        }
+    }
+
+    focus = {
+        id = FRA_st_peoples_democracies
+        icon = GFX_FRA_st_peoples_democracies
+        x = 18
+        y = 4
+        cost = 5
+        # AI order (Stalinist): step 17 of 22
+        ai_will_do = {
+            factor = 100
+            modifier = { factor = 0 NOT = { has_completed_focus = FRA_st_free_strong_happy_france } }
+        }
+        prerequisite = { focus = FRA_st_free_strong_happy_france }
+
+        allow_branch = {
+            has_country_flag = FRA_stalinist_communism
+        }
+
+        search_filters = { FOCUS_FILTER_POLITICAL }
+
+        completion_reward = {
+            add_political_power = 50
+            custom_effect_tooltip = FRA_st_peoples_democracies_tt
+            # Shows the right Spain focus underneath
+            mark_focus_tree_layout_dirty = yes
+        }
+    }
+
+    focus = {
+        id = FRA_st_crush_the_poum
+        icon = GFX_FRA_st_crush_the_poum
+        x = 18
+        y = 5
+        cost = 5
+        # AI order (Stalinist): step 22 of 22
+        ai_will_do = {
+            factor = 100
+            modifier = { factor = 0 NOT = { has_completed_focus = FRA_st_free_thaelmann } }
+        }
+        prerequisite = { focus = FRA_st_peoples_democracies }
+
+        # Only on the Stalinist road, and only if POUM Spain exists
+        allow_branch = {
+            has_country_flag = FRA_stalinist_communism
+            has_completed_focus = FRA_st_bolshevise_the_party
+            FRA_spain_went_poum = yes
+        }
+        search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_ANNEXATION }
+
+        completion_reward = {
+            # Nin's POUM is an enemy of the Comintern: war goals on every Spain and Portugal
+            custom_effect_tooltip = FRA_st_crush_the_poum_tt
+            hidden_effect = {
+                FRA_stc_spanish_wargoals = yes
+                FRA_remove_unplanned_offensive = yes
+                set_country_flag = FRA_iberian_conquest
+            }
+        }
+    }
+
+    focus = {
+        id = FRA_st_iberian_peoples_republic
+        icon = GFX_FRA_st_iberian_peoples_republic
+        x = 18
+        y = 5
+        cost = 5
+        # AI order (Stalinist): step 22 of 22
+        ai_will_do = {
+            factor = 100
+            modifier = { factor = 0 NOT = { has_completed_focus = FRA_st_free_thaelmann } }
+        }
+        prerequisite = { focus = FRA_st_peoples_democracies }
+
+        # Only on the Stalinist road: no POUM Spain and no Republic at war
+        allow_branch = {
+            has_country_flag = FRA_stalinist_communism
+            has_completed_focus = FRA_st_bolshevise_the_party
+            NOT = { FRA_spain_went_poum = yes }
+            NOT = { FRA_tk_spanish_republic_at_war = yes }
+        }
+
+        search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_ANNEXATION }
+
+        completion_reward = {
+            custom_effect_tooltip = FRA_st_iberian_peoples_republic_tt
+            hidden_effect = {
+                FRA_stc_spanish_wargoals = yes
+                FRA_remove_unplanned_offensive = yes
+                set_country_flag = FRA_iberian_conquest
+            }
+        }
+    }
+
+    focus = {
+        id = FRA_st_brigades_of_albacete
+        icon = GFX_FRA_st_brigades_of_albacete
+        x = 18
+        y = 5
+        cost = 5
+        # AI order (Stalinist): step 22 of 22
+        ai_will_do = {
+            factor = 100
+            modifier = { factor = 0 NOT = { has_completed_focus = FRA_st_free_thaelmann } }
+        }
+        prerequisite = { focus = FRA_st_peoples_democracies }
+
+        # Only on the Stalinist road: no POUM Spain, and the Republic
+        # is still at war with the Nationalists
+        allow_branch = {
+            has_country_flag = FRA_stalinist_communism
+            has_completed_focus = FRA_st_bolshevise_the_party
+            NOT = { FRA_spain_went_poum = yes }
+            FRA_tk_spanish_republic_at_war = yes
+        }
+
+        search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_ANNEXATION }
+
+        completion_reward = {
+            random_country = {
+                limit = { FRA_tk_is_spanish_republic = yes }
+                save_global_event_target_as = FRA_st_spanish_republic
+            }
+            custom_effect_tooltip = FRA_st_brigades_of_albacete_tt
+            hidden_effect = {
+                if = {
+                    limit = { has_event_target = FRA_st_spanish_republic }
+                    event_target:FRA_st_spanish_republic = { country_event = { id = FRA_stc.32 days = 3 } }
+                }
+                # The Spanish war ended since the tree was drawn: liberate Iberia ourselves
+                else = {
+                    FRA_stc_spanish_wargoals = yes
+                    set_country_flag = FRA_iberian_conquest
+                }
+                FRA_remove_unplanned_offensive = yes
+            }
+        }
+    }
+
+    focus = {
+        id = FRA_st_free_thaelmann
+        icon = GFX_FRA_st_free_thaelmann
+        x = 29
+        y = 4
+        cost = 5
+        # AI order (Stalinist): step 21 of 22
+        ai_will_do = {
+            factor = 100
+            modifier = { factor = 0 NOT = { has_completed_focus = FRA_st_nicoles_geneva } }
+        }
+        prerequisite = { focus = FRA_st_free_strong_happy_france }
+
+        allow_branch = {
+            has_country_flag = FRA_stalinist_communism
+        }
+
+        search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_POLITICAL }
+
+        completion_reward = {
+            add_ideas = FRA_bk_central_europe_armor
+        }
+    }
+
+    focus = {
+        id = FRA_st_red_front
+        icon = GFX_FRA_st_red_front
+        x = 29
+        y = 5
+        cost = 5
+        # AI order (Stalinist): after the fixed opening sequence
+        ai_will_do = {
+            factor = 10
+            modifier = { factor = 0 NOT = { OR = { has_completed_focus = FRA_st_crush_the_poum has_completed_focus = FRA_st_iberian_peoples_republic has_completed_focus = FRA_st_brigades_of_albacete } } }
+            # AI: only with 150+ factories
+            modifier = { factor = 0 num_of_factories < 150 }
+        }
+        prerequisite = { focus = FRA_st_free_thaelmann }
+
+        search_filters = { FOCUS_FILTER_ANNEXATION }
+
+        completion_reward = {
+            if = {
+                limit = { country_exists = GER NOT = { has_war_with = GER } NOT = { GER = { is_subject_of = ROOT } } }
+                create_wargoal = { type = annex_everything target = GER }
+            }
+            add_timed_idea = { idea = FRA_bk_war_on_germany days = 180 }
+            custom_effect_tooltip = FRA_st_red_front_tt
+        }
+    }
+
+    focus = {
+        id = FRA_st_ercolis_italy
+        icon = GFX_FRA_st_ercolis_italy
+        x = 31
+        y = 5
+        cost = 5
+        # AI order (Stalinist): after the fixed opening sequence
+        ai_will_do = {
+            factor = 10
+            modifier = { factor = 0 NOT = { OR = { has_completed_focus = FRA_st_crush_the_poum has_completed_focus = FRA_st_iberian_peoples_republic has_completed_focus = FRA_st_brigades_of_albacete } } }
+            # AI: only if Italy is not in the Axis, or we have 120+ factories
+            modifier = { factor = 0 ITA = { is_in_faction_with = GER } num_of_factories < 120 }
+        }
+        prerequisite = { focus = FRA_st_free_thaelmann }
+
+        search_filters = { FOCUS_FILTER_ANNEXATION }
+
+        completion_reward = {
+            if = {
+                limit = { country_exists = ITA NOT = { has_war_with = ITA } NOT = { ITA = { is_subject_of = ROOT } } }
+                create_wargoal = { type = annex_everything target = ITA }
+            }
+            add_timed_idea = { idea = FRA_bk_war_on_italy days = 180 }
+            custom_effect_tooltip = FRA_st_ercolis_italy_tt
+        }
+    }
+
+    focus = {
+        id = FRA_st_fronts_of_the_north
+        icon = GFX_FRA_st_fronts_of_the_north
+        x = 33
+        y = 4
+        cost = 5
+        # AI order (Stalinist): after the fixed opening sequence
+        ai_will_do = {
+            factor = 10
+            modifier = { factor = 0 NOT = { OR = { has_completed_focus = FRA_st_crush_the_poum has_completed_focus = FRA_st_iberian_peoples_republic has_completed_focus = FRA_st_brigades_of_albacete } } }
+        }
+        prerequisite = { focus = FRA_st_free_strong_happy_france }
+
+        allow_branch = {
+            has_country_flag = FRA_stalinist_communism
+        }
+
+        search_filters = { FOCUS_FILTER_ARMY_XP }
+
+        completion_reward = {
+            add_ideas = FRA_bk_nordic_operations
+        }
+    }
+
+    focus = {
+        id = FRA_st_nordic_peoples_republics
+        icon = GFX_FRA_st_nordic_peoples_republics
+        x = 33
+        y = 5
+        cost = 5
+        # AI order (Stalinist): after the fixed opening sequence
+        ai_will_do = {
+            factor = 10
+            modifier = { factor = 0 NOT = { OR = { has_completed_focus = FRA_st_crush_the_poum has_completed_focus = FRA_st_iberian_peoples_republic has_completed_focus = FRA_st_brigades_of_albacete } } }
+            # AI: only with 150+ factories
+            modifier = { factor = 0 num_of_factories < 150 }
+        }
+        prerequisite = { focus = FRA_st_fronts_of_the_north }
+
+        search_filters = { FOCUS_FILTER_ANNEXATION }
+
+        completion_reward = {
+            if = {
+                limit = { country_exists = SWE NOT = { has_war_with = SWE } NOT = { SWE = { is_subject_of = ROOT } } }
+                create_wargoal = { type = annex_everything target = SWE }
+            }
+            if = {
+                limit = { country_exists = NOR NOT = { has_war_with = NOR } NOT = { NOR = { is_subject_of = ROOT } } }
+                create_wargoal = { type = annex_everything target = NOR }
+            }
+            if = {
+                limit = { country_exists = DEN NOT = { has_war_with = DEN } NOT = { DEN = { is_subject_of = ROOT } } }
+                create_wargoal = { type = annex_everything target = DEN }
+            }
+            add_timed_idea = { idea = FRA_bk_war_on_the_north days = 180 }
+            custom_effect_tooltip = FRA_st_nordic_peoples_republics_tt
+        }
+    }
+
+    focus = {
+        id = FRA_st_pollitts_britain
+        icon = GFX_FRA_st_pollitts_britain
+        x = 16
+        y = 7
+        cost = 5
+        # AI order (Stalinist): after the fixed opening sequence
+        ai_will_do = {
+            factor = 10
+            modifier = { factor = 0 NOT = { OR = { has_completed_focus = FRA_st_crush_the_poum has_completed_focus = FRA_st_iberian_peoples_republic has_completed_focus = FRA_st_brigades_of_albacete } } }
+            # AI: only while already at war with Britain
+            modifier = { factor = 0 NOT = { has_war_with = ENG } }
+        }
+        prerequisite = { focus = FRA_st_benelux_peoples_republics }
+
+        search_filters = { FOCUS_FILTER_ANNEXATION }
+
+        completion_reward = {
+            if = {
+                limit = { country_exists = ENG NOT = { has_war_with = ENG } NOT = { ENG = { is_subject_of = ROOT } } }
+                create_wargoal = { type = annex_everything target = ENG }
+            }
+            add_timed_idea = { idea = FRA_bk_war_on_britain days = 180 }
+            custom_effect_tooltip = FRA_st_pollitts_britain_tt
+        }
+    }
+
+    focus = {
+        id = FRA_st_cominform
+        icon = GFX_FRA_st_cominform
+        x = 21
+        y = 7
+        cost = 5
+        # AI order (Stalinist): after the fixed opening sequence
+        ai_will_do = {
+            factor = 10
+            modifier = { factor = 0 NOT = { OR = { has_completed_focus = FRA_st_crush_the_poum has_completed_focus = FRA_st_iberian_peoples_republic has_completed_focus = FRA_st_brigades_of_albacete } } }
+        }
+        prerequisite = { focus = FRA_st_crush_the_poum focus = FRA_st_iberian_peoples_republic focus = FRA_st_brigades_of_albacete }
+        prerequisite = { focus = FRA_st_benelux_peoples_republics }
+
+        # Iberia owned or puppeted, and the Benelux owned
+        available = {
+            FRA_owns_or_puppets_iberia = yes
+            FRA_owns_benelux = yes
+        }
+
+        search_filters = { FOCUS_FILTER_POLITICAL }
+
+        completion_reward = {
+            custom_effect_tooltip = FRA_st_cominform_tt
+        }
+    }
+
+    focus = {
+        id = FRA_st_seventh_congress_line
+        icon = GFX_FRA_st_seventh_congress_line
+        x = 25
+        y = 4
+        cost = 5    # 35 days
+        # AI order (Stalinist centre): step 23
+        ai_will_do = {
+            factor = 100
+            modifier = { factor = 0 NOT = { OR = { has_completed_focus = FRA_st_crush_the_poum has_completed_focus = FRA_st_iberian_peoples_republic has_completed_focus = FRA_st_brigades_of_albacete } } }
+        }
+        prerequisite = { focus = FRA_st_free_strong_happy_france }
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        completion_reward = {
+            custom_effect_tooltip = FRA_stc_party_line_added_tt
+            add_to_variable = { FRA_sl_stab = 0.05 }
+            add_to_variable = { FRA_sl_pp = 0.1 }
+            FRA_stc_refresh_party_line = yes
+            custom_effect_tooltip = FRA_st_seventh_congress_line_tt
+        }
+    }
+
+    focus = {
+        id = FRA_st_constitution_of_1936
+        icon = GFX_FRA_st_constitution_of_1936
+        x = 23
+        y = 5
+        cost = 5.71    # 40 days
+        # AI order (Stalinist centre): step 25
+        ai_will_do = {
+            factor = 100
+            modifier = { factor = 0 NOT = { has_completed_focus = FRA_st_transmission_belts } }
+        }
+        prerequisite = { focus = FRA_st_seventh_congress_line }
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        completion_reward = {
+            add_to_variable = { FRA_sl_drift = 0.1 }
+            FRA_stc_refresh_party_line = yes
+            country_event = { id = FRA_stc.1 hours = 6 }
+        }
+    }
+
+    focus = {
+        id = FRA_st_cadres_commission
+        icon = GFX_FRA_st_cadres_commission
+        x = 23
+        y = 6
+        cost = 1.43    # 10 days
+        # AI order (Stalinist centre): step 28
+        ai_will_do = {
+            factor = 100
+            modifier = { factor = 0 NOT = { has_completed_focus = FRA_st_moscow_capital } }
+        }
+        prerequisite = { focus = FRA_st_constitution_of_1936 }
+        search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_MANPOWER }
+        completion_reward = {
+            # Vetting instead of an amnesty: stability in place of manpower
+            add_stability = 0.05
+            custom_effect_tooltip = FRA_stc_party_line_added_tt
+            add_to_variable = { FRA_sl_drift = 0.05 }
+            add_to_variable = { FRA_sl_weekly_stab = 0.0001 }
+            add_to_variable = { FRA_sl_pop = 0.025 }
+            FRA_stc_refresh_party_line = yes
+            custom_effect_tooltip = FRA_st_cadres_commission_tt
+            hidden_effect = { country_event = { id = FRA_stc.6 days = 30 random_days = 30 } }
+        }
+    }
+
+    focus = {
+        id = FRA_st_socialist_realism
+        icon = GFX_FRA_st_socialist_realism
+        x = 23
+        y = 7
+        cost = 5    # 35 days
+        # AI order (Stalinist centre): step 32
+        ai_will_do = {
+            factor = 100
+            modifier = { factor = 0 NOT = { OR = { has_completed_focus = FRA_st_colonial_plan has_completed_focus = FRA_st_national_in_form } } }
+        }
+        prerequisite = { focus = FRA_st_cadres_commission }
+        search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_STABILITY }
+        completion_reward = {
+            # A copy of the Soviet focus SOV_socialist_humanism
+            add_stability = 0.1
+            add_war_support = -0.1
+            add_research_slot = 1
+            add_breakthrough_progress = { specialization = specialization_land value = 1.0 }
+            add_breakthrough_progress = { specialization = specialization_naval value = 1.0 }
+            add_breakthrough_progress = { specialization = specialization_air value = 1.0 }
+        }
+    }
+
+    focus = {
+        id = FRA_st_moscow_capital
+        icon = GFX_FRA_st_moscow_capital
+        x = 25
+        y = 5
+        cost = 5    # 35 days
+        # AI order (Stalinist centre): step 26
+        ai_will_do = {
+            factor = 100
+            modifier = { factor = 0 NOT = { has_completed_focus = FRA_st_constitution_of_1936 } }
+        }
+        prerequisite = { focus = FRA_st_seventh_congress_line }
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        completion_reward = {
+            custom_effect_tooltip = FRA_st_moscow_capital_tt
+            hidden_effect = {
+                if = {
+                    limit = { FRA_sov_stalin_rules = yes }
+                    set_country_flag = FRA_st_moscow_loyal
+                }
+                else_if = {
+                    limit = { OR = { NOT = { country_exists = SOV } SOV = { NOT = { has_government = communism } } } }
+                    set_country_flag = FRA_st_moscow_restore
+                }
+                else = {
+                    set_country_flag = FRA_st_moscow_shelter
+                }
+                mark_focus_tree_layout_dirty = yes
+                country_event = { id = FRA_stc.2 hours = 6 }
+            }
+        }
+    }
+
+    focus = {
+        id = FRA_st_loyal_to_stalin
+        icon = GFX_FRA_st_loyal_to_stalin
+        x = 25
+        y = 6
+        cost = 5    # 35 days
+        # AI order (Stalinist centre): step 27
+        ai_will_do = {
+            factor = 100
+            modifier = { factor = 0 NOT = { has_completed_focus = FRA_st_moscow_capital } }
+        }
+        prerequisite = { focus = FRA_st_moscow_capital }
+        mutually_exclusive = { focus = FRA_st_shelter_the_vozhd focus = FRA_st_restore_soviet_power }
+        allow_branch = {
+            has_country_flag = FRA_st_moscow_loyal
+        }
+        available = {
+            FRA_sov_stalin_rules = yes
+        }
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        completion_reward = {
+            SOV = { add_opinion_modifier = { target = ROOT modifier = FRA_bkc_comrades } }
+            add_opinion_modifier = { target = SOV modifier = FRA_bkc_comrades }
+            add_to_variable = { FRA_sl_opinion = 0.1 }
+            FRA_stc_refresh_party_line = yes
+            # An Opposition still plots under Stalin: Paris exposes it once
+            if = {
+                limit = { OR = { FRA_sov_right_plotting = yes FRA_sov_left_plotting = yes } }
+                custom_effect_tooltip = FRA_stc_expose_the_plot_tt
+                hidden_effect = { FRA_stc_expose_the_plot = yes }
+            }
+        }
+    }
+
+    focus = {
+        id = FRA_st_shelter_the_vozhd
+        icon = GFX_FRA_st_shelter_the_vozhd
+        x = 25
+        y = 6
+        cost = 5    # 35 days
+        # AI order (Stalinist centre): step 27
+        ai_will_do = {
+            factor = 100
+            modifier = { factor = 0 NOT = { has_completed_focus = FRA_st_moscow_capital } }
+        }
+        prerequisite = { focus = FRA_st_moscow_capital }
+        mutually_exclusive = { focus = FRA_st_loyal_to_stalin focus = FRA_st_restore_soviet_power }
+        allow_branch = {
+            has_country_flag = FRA_st_moscow_shelter
+        }
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        completion_reward = {
+            add_political_power = 50
+            if = {
+                limit = { country_exists = SOV }
+                SOV = { add_opinion_modifier = { target = ROOT modifier = FRA_bkc_harbouring_dissidents } }
+            }
+            custom_effect_tooltip = FRA_st_shelter_the_vozhd_tt
+        }
+    }
+
+    focus = {
+        id = FRA_st_restore_soviet_power
+        icon = GFX_FRA_st_restore_soviet_power
+        x = 25
+        y = 6
+        cost = 5    # 35 days
+        # AI order (Stalinist centre): step 27
+        ai_will_do = {
+            factor = 100
+            modifier = { factor = 0 NOT = { has_completed_focus = FRA_st_moscow_capital } }
+        }
+        prerequisite = { focus = FRA_st_moscow_capital }
+        mutually_exclusive = { focus = FRA_st_loyal_to_stalin focus = FRA_st_shelter_the_vozhd }
+        allow_branch = {
+            has_country_flag = FRA_st_moscow_restore
+        }
+        search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_WAR_SUPPORT }
+        completion_reward = {
+            add_political_power = 75
+            add_ideas = FRA_stc_comintern_in_paris
+            if = {
+                limit = { country_exists = SOV SOV = { NOT = { has_government = communism } } NOT = { has_war_with = SOV } }
+                create_wargoal = { type = topple_government target = SOV }
+            }
+            custom_effect_tooltip = FRA_st_restore_soviet_power_tt
+        }
+    }
+
+    focus = {
+        id = FRA_st_franco_soviet_pact
+        icon = GFX_FRA_st_franco_soviet_pact
+        x = 25
+        y = 7
+        cost = 5.71    # 40 days
+        # AI order (Stalinist centre): after the opening sequence
+        ai_will_do = {
+            factor = 10
+            modifier = { factor = 0 NOT = { OR = { has_completed_focus = FRA_st_crush_the_poum has_completed_focus = FRA_st_iberian_peoples_republic has_completed_focus = FRA_st_brigades_of_albacete } } }
+        }
+        prerequisite = { focus = FRA_st_loyal_to_stalin }
+        allow_branch = {
+            has_country_flag = FRA_st_moscow_loyal
+        }
+        available = {
+            FRA_sov_stalin_rules = yes
+            NOT = { has_war_with = SOV }
+        }
+        search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_INDUSTRY }
+        completion_reward = {
+            custom_effect_tooltip = FRA_st_franco_soviet_pact_tt
+            hidden_effect = {
+                add_ideas = FRA_stc_franco_soviet_pact
+                SOV = { add_ideas = FRA_stc_franco_soviet_pact }
+                give_guarantee = SOV
+                SOV = { give_guarantee = ROOT }
+                SOV = { add_opinion_modifier = { target = ROOT modifier = FRA_bkc_fraternity } }
+                add_opinion_modifier = { target = SOV modifier = FRA_bkc_fraternity }
+                if = {
+                    limit = { is_faction_leader = yes SOV = { is_in_faction = no } }
+                    SOV = { country_event = { id = FRA_stc.20 days = 1 } }
+                }
+            }
+        }
+    }
+
+    focus = {
+        id = FRA_st_comintern_western_capital
+        icon = GFX_FRA_st_comintern_western_capital
+        x = 25
+        y = 8
+        cost = 5    # 35 days
+        # AI order (Stalinist centre): step 33
+        ai_will_do = {
+            factor = 100
+            modifier = { factor = 0 NOT = { has_completed_focus = FRA_st_socialist_realism } }
+        }
+        prerequisite = { focus = FRA_st_moscow_capital }
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        completion_reward = {
+            add_to_variable = { FRA_sl_cg = -0.05 }
+            add_to_variable = { FRA_sl_rel = -0.25 }
+            FRA_stc_refresh_party_line = yes
+            custom_effect_tooltip = FRA_st_comintern_western_capital_tt
+        }
+    }
+
+    focus = {
+        id = FRA_st_transmission_belts
+        icon = GFX_FRA_st_transmission_belts
+        x = 27
+        y = 5
+        cost = 1.43    # 10 days
+        # AI order (Stalinist centre): step 24
+        ai_will_do = {
+            factor = 100
+            modifier = { factor = 0 NOT = { has_completed_focus = FRA_st_seventh_congress_line } }
+        }
+        prerequisite = { focus = FRA_st_seventh_congress_line }
+        search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_STABILITY }
+        completion_reward = {
+            add_to_variable = { FRA_sl_output = 0.05 }
+            add_to_variable = { FRA_sl_stab = 0.03 }
+            FRA_stc_refresh_party_line = yes
+            country_event = { id = FRA_stc.10 hours = 6 }
+        }
+    }
+
+    focus = {
+        id = FRA_st_nation_in_formation
+        icon = GFX_FRA_st_nation_in_formation
+        x = 27
+        y = 6
+        cost = 5    # 35 days
+        # AI order (Stalinist centre): step 29
+        ai_will_do = {
+            factor = 100
+            modifier = { factor = 0 NOT = { has_completed_focus = FRA_st_cadres_commission } }
+        }
+        prerequisite = { focus = FRA_st_transmission_belts }
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        completion_reward = {
+            add_political_power = 50
+            custom_effect_tooltip = FRA_st_nation_in_formation_tt
+        }
+    }
+
+    focus = {
+        id = FRA_st_national_in_form
+        icon = GFX_FRA_st_national_in_form
+        x = 27
+        y = 7
+        cost = 5.71    # 40 days
+        # AI order (Stalinist centre): the AI keeps the empire
+        ai_will_do = { factor = 1 }
+        prerequisite = { focus = FRA_st_nation_in_formation }
+        mutually_exclusive = { focus = FRA_st_five_year_plans_overseas }
+        search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_ANNEXATION }
+        completion_reward = {
+            custom_effect_tooltip = FRA_st_national_in_form_tt
+        }
+    }
+
+    focus = {
+        id = FRA_st_five_year_plans_overseas
+        icon = GFX_FRA_st_five_year_plans_overseas
+        x = 31
+        y = 7
+        cost = 5.71    # 40 days
+        # AI order (Stalinist centre): step 30
+        ai_will_do = {
+            factor = 100
+            modifier = { factor = 0 NOT = { has_completed_focus = FRA_st_nation_in_formation } }
+        }
+        prerequisite = { focus = FRA_st_nation_in_formation }
+        mutually_exclusive = { focus = FRA_st_national_in_form }
+        search_filters = { FOCUS_FILTER_INDUSTRY }
+        completion_reward = {
+            # Dedicated colonial development focus: factories outside Europe allowed
+            every_owned_state = {
+                limit = { OR = { is_core_of = ALG is_core_of = TUN is_core_of = MOR } }
+                add_core_of = ROOT
+            }
+            random_owned_controlled_state = { limit = { is_core_of = ALG free_building_slots = { building = industrial_complex size > 0 include_locked = yes } } add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
+            random_owned_controlled_state = { limit = { is_core_of = ALG free_building_slots = { building = industrial_complex size > 0 include_locked = yes } } add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
+            every_owned_state = {
+                limit = { OR = { is_core_of = ALG is_core_of = TUN is_core_of = MOR } }
+                add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+            }
+        }
+    }
+
+    focus = {
+        id = FRA_st_colonial_plan
+        icon = GFX_FRA_st_colonial_plan
+        x = 31
+        y = 8
+        cost = 5    # 35 days
+        # AI order (Stalinist centre): step 31
+        ai_will_do = {
+            factor = 100
+            modifier = { factor = 0 NOT = { has_completed_focus = FRA_st_five_year_plans_overseas } }
+        }
+        prerequisite = { focus = FRA_st_five_year_plans_overseas }
+        search_filters = { FOCUS_FILTER_INDUSTRY }
+        completion_reward = {
+            add_political_power = 50
+            custom_effect_tooltip = FRA_bk_colonial_development_plan_tt
+        }
+    }
+
+    focus = {
+        id = FRA_st_algerian_communist_party
+        icon = GFX_FRA_st_algerian_communist_party
+        x = 27
+        y = 8
+        cost = 5    # 35 days
+        # AI order (Stalinist centre): after the opening sequence
+        ai_will_do = {
+            factor = 10
+            modifier = { factor = 0 NOT = { OR = { has_completed_focus = FRA_st_crush_the_poum has_completed_focus = FRA_st_iberian_peoples_republic has_completed_focus = FRA_st_brigades_of_albacete } } }
+        }
+        prerequisite = { focus = FRA_st_national_in_form }
+        search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_ANNEXATION }
+        completion_reward = {
+            custom_effect_tooltip = FRA_st_algerian_communist_party_tt
+            hidden_effect = { FRA_bkc_create_NAS = yes }
+        }
+    }
+
+    focus = {
+        id = FRA_st_caribbean_bureau
+        icon = GFX_FRA_st_caribbean_bureau
+        x = 29
+        y = 8
+        cost = 5    # 35 days
+        # AI order (Stalinist centre): after the opening sequence
+        ai_will_do = {
+            factor = 10
+            modifier = { factor = 0 NOT = { OR = { has_completed_focus = FRA_st_crush_the_poum has_completed_focus = FRA_st_iberian_peoples_republic has_completed_focus = FRA_st_brigades_of_albacete } } }
+        }
+        prerequisite = { focus = FRA_st_national_in_form }
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        completion_reward = {
+            custom_effect_tooltip = FRA_st_caribbean_bureau_tt
+            hidden_effect = {
+                if = {
+                    limit = { country_exists = CUB CUB = { has_government = communism NOT = { has_war_with = ROOT } } }
+                    CUB = { country_event = { id = FRA_bkc.8 days = 1 } }
+                }
+                else = { FRA_bkc_create_ATS = yes }
+            }
+        }
+    }
+
+    focus = {
+        id = FRA_st_socialist_camp
+        icon = GFX_FRA_st_socialist_camp
+        x = 25
+        y = 9
+        cost = 5.71    # 40 days
+        # AI order (Stalinist centre): step 34
+        ai_will_do = {
+            factor = 100
+            modifier = { factor = 0 NOT = { has_completed_focus = FRA_st_comintern_western_capital } }
+        }
+        prerequisite = { focus = FRA_st_comintern_western_capital }
+        prerequisite = { focus = FRA_st_socialist_realism focus = FRA_st_cadres_commission }
+        prerequisite = { focus = FRA_st_national_in_form focus = FRA_st_colonial_plan }
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        completion_reward = {
+            add_to_variable = { FRA_sl_ppf = 0.1 }
+            FRA_stc_refresh_party_line = yes
+            custom_effect_tooltip = FRA_st_socialist_camp_tt
         }
     }
 

@@ -1,0 +1,41 @@
+############################################################
+#  STALINIST COMMUNE - decision categories
+#  File: common/decisions/categories/FRA_st_categories.txt
+#  Decisions: common/decisions/FRA_st_decisions.txt
+############################################################
+
+# The Moscow Line: Stalin's Moscow, his exiles, Soviet power
+FRA_st_moscow_category = {
+    icon = generic_political_actions
+    allowed = { original_tag = FRA }
+    visible = {
+        has_country_flag = FRA_stalinist_communism
+        OR = {
+            has_completed_focus = FRA_st_bolshevise_the_party
+            has_country_flag = FRA_st_has_exiles
+        }
+    }
+}
+
+# The Comintern: sections abroad, Popular Fronts and insurrections
+FRA_st_comintern_category = {
+    icon = generic_political_actions
+    allowed = { original_tag = FRA }
+    visible = {
+        has_country_flag = FRA_stalinist_communism
+        OR = {
+            has_completed_focus = FRA_st_seventh_congress_line
+            has_completed_focus = FRA_st_red_front
+        }
+    }
+}
+
+# The Political Bureau: the Cadres Commission and the leadership
+FRA_st_politburo_category = {
+    icon = generic_political_actions
+    allowed = { original_tag = FRA }
+    visible = {
+        has_country_flag = FRA_stalinist_communism
+        has_completed_focus = FRA_st_bolshevise_the_party
+    }
+}
