@@ -4861,7 +4861,7 @@ focus_tree = {
     }
 
     ############################################################
-    #  ARMY BRANCH - STALINIST (x 31-41, y 0-4)
+    #  ARMY BRANCH - STALINIST (x 36-46, y 0-4)
     #  Same layout and effects as the Bukharinist army branch,
     #  with this path's names, advisors and stacking spirit
     #  "Workers' and Peasants' Red Army of France" (FRA_st_army).
@@ -4869,7 +4869,7 @@ focus_tree = {
     focus = {
         id = FRA_st_army_root
         icon = GFX_FRA_st_army_root
-        x = 36
+        x = 41
         y = 0
         cost = 5.72
 
@@ -4897,7 +4897,7 @@ focus_tree = {
     focus = {
         id = FRA_st_army_programme
         icon = GFX_FRA_st_army_programme
-        x = 32
+        x = 37
         y = 1
         cost = 5.72
         prerequisite = { focus = FRA_st_army_root }
@@ -4916,7 +4916,7 @@ focus_tree = {
     focus = {
         id = FRA_st_army_deep_battle
         icon = GFX_FRA_st_army_deep_battle
-        x = 35
+        x = 40
         y = 1
         cost = 5.72
         prerequisite = { focus = FRA_st_army_root }
@@ -4932,7 +4932,7 @@ focus_tree = {
     focus = {
         id = FRA_st_army_grand_battleplan
         icon = GFX_FRA_st_army_grand_battleplan
-        x = 37
+        x = 42
         y = 1
         cost = 5.72
         prerequisite = { focus = FRA_st_army_root }
@@ -4949,7 +4949,7 @@ focus_tree = {
     focus = {
         id = FRA_st_army_naval
         icon = GFX_FRA_st_army_naval
-        x = 40
+        x = 45
         y = 1
         cost = 5.72
         prerequisite = { focus = FRA_st_army_root }
@@ -5000,7 +5000,7 @@ focus_tree = {
     focus = {
         id = FRA_st_army_reform
         icon = GFX_FRA_st_army_reform
-        x = 31
+        x = 36
         y = 2
         cost = 5.72
         prerequisite = { focus = FRA_st_army_programme }
@@ -5019,7 +5019,7 @@ focus_tree = {
     focus = {
         id = FRA_st_army_centralize
         icon = GFX_FRA_st_army_centralize
-        x = 33
+        x = 38
         y = 2
         cost = 5.72
         prerequisite = { focus = FRA_st_army_programme }
@@ -5039,7 +5039,7 @@ focus_tree = {
     focus = {
         id = FRA_st_army_zeal
         icon = GFX_FRA_st_army_zeal
-        x = 35
+        x = 40
         y = 2
         cost = 5.72
         prerequisite = { focus = FRA_st_army_deep_battle focus = FRA_st_army_grand_battleplan }
@@ -5059,7 +5059,7 @@ focus_tree = {
     focus = {
         id = FRA_st_army_science
         icon = GFX_FRA_st_army_science
-        x = 37
+        x = 42
         y = 2
         cost = 5.72
         prerequisite = { focus = FRA_st_army_deep_battle focus = FRA_st_army_grand_battleplan }
@@ -5088,7 +5088,7 @@ focus_tree = {
     focus = {
         id = FRA_st_army_air_sea
         icon = GFX_FRA_st_army_air_sea
-        x = 40
+        x = 45
         y = 2
         cost = 5.72
         prerequisite = { focus = FRA_st_army_naval }
@@ -5108,7 +5108,7 @@ focus_tree = {
     focus = {
         id = FRA_st_army_youth
         icon = GFX_FRA_st_army_youth
-        x = 31
+        x = 36
         y = 3
         cost = 5.72
         prerequisite = { focus = FRA_st_army_reform }
@@ -5127,7 +5127,7 @@ focus_tree = {
     focus = {
         id = FRA_st_army_commissars
         icon = GFX_FRA_st_army_commissars
-        x = 33
+        x = 38
         y = 3
         cost = 5.72
         prerequisite = { focus = FRA_st_army_centralize }
@@ -5145,7 +5145,7 @@ focus_tree = {
     focus = {
         id = FRA_st_army_cadres
         icon = GFX_FRA_st_army_cadres
-        x = 35
+        x = 40
         y = 3
         cost = 5.72
         prerequisite = { focus = FRA_st_army_zeal }
@@ -5163,7 +5163,7 @@ focus_tree = {
     focus = {
         id = FRA_st_army_char
         icon = GFX_FRA_st_army_char
-        x = 37
+        x = 42
         y = 3
         cost = 5.72
         prerequisite = { focus = FRA_st_army_science }
@@ -5178,7 +5178,7 @@ focus_tree = {
     focus = {
         id = FRA_st_army_arl
         icon = GFX_FRA_st_army_arl
-        x = 39
+        x = 44
         y = 3
         cost = 5.72
         prerequisite = { focus = FRA_st_army_science }
@@ -5199,7 +5199,7 @@ focus_tree = {
     focus = {
         id = FRA_st_army_navy_final
         icon = GFX_FRA_st_army_navy_final
-        x = 41
+        x = 46
         y = 3
         cost = 5.72
         prerequisite = { focus = FRA_st_army_air_sea }
@@ -5219,7 +5219,7 @@ focus_tree = {
     focus = {
         id = FRA_st_army_final
         icon = GFX_FRA_st_army_final
-        x = 35
+        x = 40
         y = 4
         cost = 5.72
         prerequisite = { focus = FRA_st_army_youth focus = FRA_st_army_commissars }
@@ -5239,7 +5239,7 @@ focus_tree = {
     }
 
     ############################################################
-    #  ARMY BRANCH - TROTSKYIST (x 31-41, y 0-4)
+    #  ARMY BRANCH - TROTSKYIST (x 36-46, y 0-4)
     #  Same layout and effects as the Bukharinist army branch,
     #  with this path's names, advisors and stacking spirit
     #  "Red Guard of the Permanent Revolution" (FRA_tr_army).
@@ -5247,7 +5247,7 @@ focus_tree = {
     focus = {
         id = FRA_tr_army_root
         icon = GFX_FRA_tr_army_root
-        x = 36
+        x = 41
         y = 0
         cost = 5.72
 
@@ -5275,7 +5275,7 @@ focus_tree = {
     focus = {
         id = FRA_tr_army_programme
         icon = GFX_FRA_tr_army_programme
-        x = 32
+        x = 37
         y = 1
         cost = 5.72
         prerequisite = { focus = FRA_tr_army_root }
@@ -5294,7 +5294,7 @@ focus_tree = {
     focus = {
         id = FRA_tr_army_deep_battle
         icon = GFX_FRA_tr_army_deep_battle
-        x = 35
+        x = 40
         y = 1
         cost = 5.72
         prerequisite = { focus = FRA_tr_army_root }
@@ -5310,7 +5310,7 @@ focus_tree = {
     focus = {
         id = FRA_tr_army_grand_battleplan
         icon = GFX_FRA_tr_army_grand_battleplan
-        x = 37
+        x = 42
         y = 1
         cost = 5.72
         prerequisite = { focus = FRA_tr_army_root }
@@ -5327,7 +5327,7 @@ focus_tree = {
     focus = {
         id = FRA_tr_army_naval
         icon = GFX_FRA_tr_army_naval
-        x = 40
+        x = 45
         y = 1
         cost = 5.72
         prerequisite = { focus = FRA_tr_army_root }
@@ -5378,7 +5378,7 @@ focus_tree = {
     focus = {
         id = FRA_tr_army_reform
         icon = GFX_FRA_tr_army_reform
-        x = 31
+        x = 36
         y = 2
         cost = 5.72
         prerequisite = { focus = FRA_tr_army_programme }
@@ -5397,7 +5397,7 @@ focus_tree = {
     focus = {
         id = FRA_tr_army_centralize
         icon = GFX_FRA_tr_army_centralize
-        x = 33
+        x = 38
         y = 2
         cost = 5.72
         prerequisite = { focus = FRA_tr_army_programme }
@@ -5417,7 +5417,7 @@ focus_tree = {
     focus = {
         id = FRA_tr_army_zeal
         icon = GFX_FRA_tr_army_zeal
-        x = 35
+        x = 40
         y = 2
         cost = 5.72
         prerequisite = { focus = FRA_tr_army_deep_battle focus = FRA_tr_army_grand_battleplan }
@@ -5437,7 +5437,7 @@ focus_tree = {
     focus = {
         id = FRA_tr_army_science
         icon = GFX_FRA_tr_army_science
-        x = 37
+        x = 42
         y = 2
         cost = 5.72
         prerequisite = { focus = FRA_tr_army_deep_battle focus = FRA_tr_army_grand_battleplan }
@@ -5466,7 +5466,7 @@ focus_tree = {
     focus = {
         id = FRA_tr_army_air_sea
         icon = GFX_FRA_tr_army_air_sea
-        x = 40
+        x = 45
         y = 2
         cost = 5.72
         prerequisite = { focus = FRA_tr_army_naval }
@@ -5486,7 +5486,7 @@ focus_tree = {
     focus = {
         id = FRA_tr_army_youth
         icon = GFX_FRA_tr_army_youth
-        x = 31
+        x = 36
         y = 3
         cost = 5.72
         prerequisite = { focus = FRA_tr_army_reform }
@@ -5505,7 +5505,7 @@ focus_tree = {
     focus = {
         id = FRA_tr_army_commissars
         icon = GFX_FRA_tr_army_commissars
-        x = 33
+        x = 38
         y = 3
         cost = 5.72
         prerequisite = { focus = FRA_tr_army_centralize }
@@ -5523,7 +5523,7 @@ focus_tree = {
     focus = {
         id = FRA_tr_army_cadres
         icon = GFX_FRA_tr_army_cadres
-        x = 35
+        x = 40
         y = 3
         cost = 5.72
         prerequisite = { focus = FRA_tr_army_zeal }
@@ -5541,7 +5541,7 @@ focus_tree = {
     focus = {
         id = FRA_tr_army_char
         icon = GFX_FRA_tr_army_char
-        x = 37
+        x = 42
         y = 3
         cost = 5.72
         prerequisite = { focus = FRA_tr_army_science }
@@ -5556,7 +5556,7 @@ focus_tree = {
     focus = {
         id = FRA_tr_army_arl
         icon = GFX_FRA_tr_army_arl
-        x = 39
+        x = 44
         y = 3
         cost = 5.72
         prerequisite = { focus = FRA_tr_army_science }
@@ -5577,7 +5577,7 @@ focus_tree = {
     focus = {
         id = FRA_tr_army_navy_final
         icon = GFX_FRA_tr_army_navy_final
-        x = 41
+        x = 46
         y = 3
         cost = 5.72
         prerequisite = { focus = FRA_tr_army_air_sea }
@@ -5597,7 +5597,7 @@ focus_tree = {
     focus = {
         id = FRA_tr_army_final
         icon = GFX_FRA_tr_army_final
-        x = 35
+        x = 40
         y = 4
         cost = 5.72
         prerequisite = { focus = FRA_tr_army_youth focus = FRA_tr_army_commissars }
