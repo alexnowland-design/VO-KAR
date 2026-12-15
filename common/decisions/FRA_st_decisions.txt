@@ -14,6 +14,31 @@ FRA_st_moscow_category = {
 
     # ---------- Stalin rules Moscow ----------
 
+    # Spheres of influence with Stalin's Soviet Union: the same deal
+    # and the same lines as the Bukharinist one (FRA_spheres_*).
+    # Moscow always accepts if we are in its alliance.
+    FRA_stc_spheres_propose = {
+        icon = generic_political_discourse
+        cost = 25
+        visible = {
+            has_completed_focus = FRA_st_bolshevise_the_party
+            NOT = { has_global_flag = FRA_spheres_agreed }
+        }
+        available = {
+            FRA_sov_stalin_rules = yes
+            NOT = { has_war_with = SOV }
+            custom_trigger_tooltip = {
+                tooltip = FRA_spheres_not_refused_tt
+                NOT = { has_country_flag = FRA_spheres_refused }
+            }
+        }
+        complete_effect = {
+            custom_effect_tooltip = FRA_spheres_list_tt
+            hidden_effect = { SOV = { country_event = { id = FRA_spheres.1 } } }
+        }
+        ai_will_do = { factor = 10 }
+    }
+
     # An Opposition still plots under Stalin: tell Moscow what we know
     FRA_stc_expose_the_plot_decision = {
         icon = generic_civil_support

@@ -1640,7 +1640,8 @@ FRA_supreme_soviet_category = {
 
 ############################################################
 #  SPHERES OF INFLUENCE (France and the Right Opposition's
-#  Soviet Union). Both sides see this category once agreed.
+#  Soviet Union, or a Stalinist France and Stalin's Soviet
+#  Union). Both sides see this category once agreed.
 #  Triggers: common/scripted_triggers/FRA_spheres_triggers.txt
 ############################################################
 FRA_spheres_category = {
@@ -1656,7 +1657,14 @@ FRA_spheres_category = {
             OR = { tag = FRA tag = SOV }
         }
         available = {
-            FRA_sov_right_rules = yes
+            # Bukharinist deal: the Right rules. Stalinist deal: Stalin rules.
+            OR = {
+                FRA_sov_right_rules = yes
+                AND = {
+                    FRA = { has_country_flag = FRA_stalinist_communism }
+                    FRA_sov_stalin_rules = yes
+                }
+            }
             country_exists = FRA
             NOT = { FRA = { has_war_with = SOV } }
             custom_trigger_tooltip = {

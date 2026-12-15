@@ -2563,6 +2563,8 @@
  FRA_st_comintern_category_desc:0 "Sections abroad, popular fronts and, when the hour comes, insurrections. Popular fronts and insurrections can only target countries run by the computer."
  FRA_st_politburo_category:0 "The Political Bureau"
  FRA_st_politburo_category_desc:0 "The Cadres Commission vets the party. The Central Committee chooses who leads it: Thorez, Duclos or Marty."
+ FRA_stc_spheres_propose:0 "Propose Spheres of Influence"
+ FRA_stc_spheres_propose_desc:0 "Moscow guides the East, Paris the West, and the two capitals never meet as rivals. Let us agree the line with Comrade Stalin now."
  FRA_stc_expose_the_plot_decision:0 "Expose the Opposition's Plot"
  FRA_stc_expose_the_plot_decision_desc:0 "Our comrades hear things in Paris that Moscow should know."
  FRA_stc_expose_the_plot_tt:0 "The Opposition plotting against Stalin loses §R3§! popular support and §R5%§! support in the Red Army.\n"
