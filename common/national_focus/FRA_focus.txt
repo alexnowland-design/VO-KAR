@@ -3754,7 +3754,7 @@ focus_tree = {
         prerequisite = { focus = FRA_bk_stabilize_spanish_situation focus = FRA_bk_establish_iberian_communism }
         prerequisite = { focus = FRA_bk_benelux_revolutionary_committee }
 
-        # Iberia owned or puppeted, and the Benelux owned
+        # Iberia owned or controlled (by us or a puppet), and the Benelux owned or controlled
         available = {
             FRA_owns_or_puppets_iberia = yes
             FRA_owns_benelux = yes
@@ -4771,7 +4771,7 @@ focus_tree = {
         prerequisite = { focus = FRA_tk_win_the_poum focus = FRA_tk_spanish_revolution focus = FRA_tk_barcelona_commune }
         prerequisite = { focus = FRA_tk_low_countries_councils }
 
-        # Iberia owned or puppeted, and the Benelux owned
+        # Iberia owned or controlled (by us or a puppet), and the Benelux owned or controlled
         available = {
             FRA_owns_or_puppets_iberia = yes
             FRA_owns_benelux = yes
@@ -5759,7 +5759,7 @@ focus_tree = {
         prerequisite = { focus = FRA_st_crush_the_poum focus = FRA_st_iberian_peoples_republic focus = FRA_st_brigades_of_albacete }
         prerequisite = { focus = FRA_st_benelux_peoples_republics }
 
-        # Iberia owned or puppeted, and the Benelux owned
+        # Iberia owned or controlled (by us or a puppet), and the Benelux owned or controlled
         available = {
             FRA_owns_or_puppets_iberia = yes
             FRA_owns_benelux = yes

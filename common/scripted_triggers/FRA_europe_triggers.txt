@@ -3,7 +3,7 @@
 #  File: common/scripted_triggers/FRA_europe_triggers.txt
 ############################################################
 
-# A state is "ours" if France or one of its puppets owns it
+# A state is "ours" if France or one of its puppets owns OR controls it (occupation counts)
 # Every mainland Spanish and Portuguese core state (Gibraltar, state 118, is never required)
 FRA_owns_or_puppets_iberia = {
     custom_trigger_tooltip = {
@@ -14,13 +14,15 @@ FRA_owns_or_puppets_iberia = {
                 NOT = { is_on_continent = europe }
                 NOT = { OR = { is_core_of = SPR is_core_of = POR } }
                 is_owned_by = ROOT
+                is_controlled_by = ROOT
                 owner = { is_subject_of = ROOT }
+                controller = { is_subject_of = ROOT }
             }
         }
     }
 }
 
-# Every Belgian, Dutch and Luxembourgish core state in Europe
+# Every Belgian, Dutch and Luxembourgish core state in Europe, owned or controlled by France
 FRA_owns_benelux = {
     custom_trigger_tooltip = {
         tooltip = FRA_owns_benelux_tt
@@ -29,12 +31,13 @@ FRA_owns_benelux = {
                 NOT = { is_on_continent = europe }
                 NOT = { OR = { is_core_of = BEL is_core_of = HOL is_core_of = LUX } }
                 is_owned_by = ROOT
+                is_controlled_by = ROOT
             }
         }
     }
 }
 
-# Every German core state, owned by France or a puppet
+# Every German core state, owned or controlled by France or a puppet
 FRA_owns_or_puppets_germany = {
     custom_trigger_tooltip = {
         tooltip = FRA_owns_or_puppets_germany_tt
@@ -43,7 +46,9 @@ FRA_owns_or_puppets_germany = {
                 NOT = { is_on_continent = europe }
                 NOT = { is_core_of = GER }
                 is_owned_by = ROOT
+                is_controlled_by = ROOT
                 owner = { is_subject_of = ROOT }
+                controller = { is_subject_of = ROOT }
                 # Not needed: the German lands inside modern Poland and Russia
                 state = 5
                 state = 763
@@ -56,7 +61,7 @@ FRA_owns_or_puppets_germany = {
     }
 }
 
-# Every Italian core state in Europe, owned by France or a puppet
+# Every Italian core state in Europe, owned or controlled by France or a puppet
 FRA_owns_or_puppets_italy = {
     custom_trigger_tooltip = {
         tooltip = FRA_owns_or_puppets_italy_tt
@@ -65,7 +70,9 @@ FRA_owns_or_puppets_italy = {
                 NOT = { is_on_continent = europe }
                 NOT = { is_core_of = ITA }
                 is_owned_by = ROOT
+                is_controlled_by = ROOT
                 owner = { is_subject_of = ROOT }
+                controller = { is_subject_of = ROOT }
                 # Not needed: Zara, Istria and Litorale (Yugoslav lands)
                 state = 163
                 state = 852
