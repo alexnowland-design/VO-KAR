@@ -145,3 +145,13 @@ music = {
 		}
 	}
 }
+
+# Superevents: one minute of silence (played by scoped_play_song, never picked at random)
+music = {
+	song = "FRA_se_silence"
+	chance = {
+		modifier = {
+			factor = 0
+		}
+	}
+}
