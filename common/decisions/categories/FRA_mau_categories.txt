@@ -57,6 +57,7 @@ FRA_mau_frontiers_category = {
                 country_exists = FCA
                 has_completed_focus = FRA_mau_integral_nationalism
             }
+            has_war_with = ITA
         }
     }
 }

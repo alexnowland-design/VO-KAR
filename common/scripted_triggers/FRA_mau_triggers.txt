@@ -96,3 +96,16 @@ FRA_mau_maurras_was_head = {
         }
     }
 }
+
+# Savoy (735) is Italian, or Corsica (1) is Italian or independent
+# (focus The Savoy and Corsica Question)
+FRA_mau_savoy_or_corsica_lost = {
+    custom_trigger_tooltip = {
+        tooltip = FRA_mau_savoy_or_corsica_lost_tt
+        OR = {
+            735 = { is_owned_by = ITA }
+            1 = { is_owned_by = ITA }
+            AND = { country_exists = COR 1 = { is_owned_by = COR } }
+        }
+    }
+}

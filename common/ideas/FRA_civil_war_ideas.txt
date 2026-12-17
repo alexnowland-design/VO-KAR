@@ -1858,7 +1858,7 @@ ideas = {
             }
         }
         # War plans: +10% attack and defence for 180 days against a
-        # country a Maurras focus or event gave us a war goal against
+        # major power a Maurras focus or event gave us a war goal against
         # (effect FRA_mau_war_plans_against)
         FRA_mau_war_plans_BEL = {
             picture = FRA_mau_war_plans
@@ -1996,6 +1996,16 @@ ideas = {
             removal_cost = -1
             targeted_modifier = {
                 tag = FCA
+                attack_bonus_against = 0.10
+                defense_bonus_against = 0.10
+            }
+        }
+        FRA_mau_war_plans_SWI = {
+            picture = FRA_mau_war_plans
+            allowed = { always = no }
+            removal_cost = -1
+            targeted_modifier = {
+                tag = SWI
                 attack_bonus_against = 0.10
                 defense_bonus_against = 0.10
             }

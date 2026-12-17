@@ -278,14 +278,9 @@ country_event = {
             }
         }
         else = {
+            # Maurras is already gone: we choose the regent
             set_country_flag = FRA_mau_regency
-            create_country_leader = {
-                name = "The Council of Regency"
-                picture = "gfx/leaders/FRA/Portrait_France_Generic_1.dds"
-                expire = "1965.1.1"
-                ideology = autocratic_monarchy
-                traits = { }
-            }
+            country_event = { id = FRA_mau.34 }
         }
     }
 }
@@ -735,4 +730,132 @@ country_event = {
     picture = GFX_report_event_generic_sign_treaty2
     is_triggered_only = yes
     option = { name = FRA_mau.67.a }
+}
+
+# The Heir to the Throne on the regency road: crown a King at last,
+# or keep the regency
+country_event = {
+    id = FRA_mau.38
+    title = FRA_mau.38.t
+    desc = FRA_mau.38.desc
+    picture = GFX_report_event_generic_parliament
+    is_triggered_only = yes
+    # The Count of Paris
+    option = {
+        name = FRA_mau.38.a
+        set_country_flag = FRA_mau_has_king
+        set_country_flag = FRA_mau_king_henri
+        create_country_leader = {
+            name = "Henri VI"
+            picture = "gfx/leaders/FRA/portrait_fra_henry_count_of_paris.dds"
+            expire = "1999.6.19"
+            ideology = autocratic_monarchy
+            traits = { count_of_paris }
+        }
+        custom_effect_tooltip = FRA_mau_legit_plus15_tt
+        hidden_effect = { add_to_variable = { FRA_mau_legit = 15 } FRA_mau_refresh_restoration = yes }
+        ai_chance = { base = 40 }
+    }
+    # The Duke of Anjou
+    option = {
+        name = FRA_mau.38.b
+        set_country_flag = FRA_mau_has_king
+        set_country_flag = FRA_mau_king_jaime
+        create_country_leader = {
+            name = "Henri VI"
+            picture = "gfx/leaders/FRA/portrait_fra_infante_jaime.dds"
+            expire = "1975.3.20"
+            ideology = autocratic_monarchy
+            traits = { FRA_mau_exiled_king }
+        }
+        custom_effect_tooltip = FRA_mau_legit_plus15_tt
+        hidden_effect = { add_to_variable = { FRA_mau_legit = 15 } FRA_mau_refresh_restoration = yes }
+        ai_chance = { base = 30 }
+    }
+    # The regency endures
+    option = {
+        name = FRA_mau.38.c
+        add_political_power = 100
+        add_stability = 0.05
+        ai_chance = { base = 30 }
+    }
+}
+
+# ---------- Savoy and Corsica ----------
+
+# To Italy or to independent Corsica (FROM = France): give back
+# Savoy and/or Corsica?
+country_event = {
+    id = FRA_mau.68
+    title = FRA_mau.68.t
+    desc = {
+        text = FRA_mau.68.desc_ita
+        trigger = { tag = ITA }
+    }
+    desc = {
+        text = FRA_mau.68.desc_cor
+        trigger = { NOT = { tag = ITA } }
+    }
+    picture = GFX_report_event_generic_sign_treaty2
+    is_triggered_only = yes
+    # Give them back
+    option = {
+        name = FRA_mau.68.a
+        set_country_flag = FRA_mau_gave_back
+        FROM = { country_event = { id = FRA_mau.69 days = 1 } }
+        if = {
+            limit = { tag = COR }
+            FROM = { annex_country = { target = ROOT transfer_troops = yes } }
+            FROM = { FRA_corsica_strip_core = yes }
+        }
+        else = {
+            if = { limit = { 735 = { is_owned_by = ROOT } } FROM = { transfer_state = 735 } }
+            if = {
+                limit = { 1 = { is_owned_by = ROOT } }
+                FROM = { transfer_state = 1 }
+                FROM = { FRA_corsica_strip_core = yes }
+            }
+        }
+        ai_chance = {
+            base = 30
+            modifier = { factor = 3 tag = COR }
+            modifier = { factor = 0.3 is_major = yes }
+            modifier = { factor = 2 strength_ratio = { tag = FROM ratio < 0.5 } }
+        }
+    }
+    # Refuse: France gets a war goal
+    option = {
+        name = FRA_mau.68.b
+        custom_effect_tooltip = FRA_mau.68.b_tt
+        hidden_effect = {
+            if = {
+                limit = { tag = COR }
+                FROM = { create_wargoal = { type = annex_everything target = ROOT } }
+            }
+            else = {
+                if = { limit = { 735 = { is_owned_by = ROOT } } FROM = { create_wargoal = { type = take_state_focus target = ROOT generator = { 735 } } } }
+                if = { limit = { 1 = { is_owned_by = ROOT } } FROM = { create_wargoal = { type = take_state_focus target = ROOT generator = { 1 } } } }
+            }
+            FRA_mau_war_plans_against = yes
+        }
+        FROM = { country_event = { id = FRA_mau.69 days = 1 } }
+        ai_chance = { base = 70 }
+    }
+}
+
+# To France: the answer about Savoy and Corsica
+country_event = {
+    id = FRA_mau.69
+    title = FRA_mau.69.t
+    desc = {
+        text = FRA_mau.69.desc_yes
+        trigger = { FROM = { has_country_flag = FRA_mau_gave_back } }
+    }
+    desc = {
+        text = FRA_mau.69.desc_no
+        trigger = { FROM = { NOT = { has_country_flag = FRA_mau_gave_back } } }
+    }
+    picture = GFX_report_event_generic_sign_treaty2
+    is_triggered_only = yes
+    option = { name = FRA_mau.69.a }
 }

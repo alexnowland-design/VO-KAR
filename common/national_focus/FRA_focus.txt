@@ -9564,9 +9564,9 @@ focus_tree = {
         completion_reward = {
             custom_effect_tooltip = FRA_mau_natural_frontiers_tt
             hidden_effect = {
-                if = { limit = { country_exists = BEL BEL = { NOT = { is_subject_of = ROOT } } } create_wargoal = { type = annex_everything target = BEL } add_timed_idea = { idea = FRA_mau_war_plans_BEL days = 180 } }
-                if = { limit = { country_exists = LUX LUX = { NOT = { is_subject_of = ROOT } } } create_wargoal = { type = annex_everything target = LUX } add_timed_idea = { idea = FRA_mau_war_plans_LUX days = 180 } }
-                if = { limit = { country_exists = HOL HOL = { NOT = { is_subject_of = ROOT } } } create_wargoal = { type = annex_everything target = HOL } add_timed_idea = { idea = FRA_mau_war_plans_HOL days = 180 } }
+                if = { limit = { country_exists = BEL BEL = { NOT = { is_subject_of = ROOT } } } create_wargoal = { type = annex_everything target = BEL } BEL = { FRA_mau_war_plans_against = yes } }
+                if = { limit = { country_exists = LUX LUX = { NOT = { is_subject_of = ROOT } } } create_wargoal = { type = annex_everything target = LUX } LUX = { FRA_mau_war_plans_against = yes } }
+                if = { limit = { country_exists = HOL HOL = { NOT = { is_subject_of = ROOT } } } create_wargoal = { type = annex_everything target = HOL } HOL = { FRA_mau_war_plans_against = yes } }
             }
             add_state_claim = 34
             add_state_claim = 8
@@ -9628,7 +9628,7 @@ focus_tree = {
                 limit = { FRA_mau_italy_with_germany = yes }
                 custom_effect_tooltip = FRA_mau_rome_heel_tt
                 hidden_effect = { create_wargoal = { type = topple_government target = ITA } }
-                add_timed_idea = { idea = FRA_mau_war_plans_ITA days = 180 }
+                ITA = { FRA_mau_war_plans_against = yes }
                 set_country_flag = FRA_mau_rome_war
             }
             else = {
@@ -10139,7 +10139,7 @@ focus_tree = {
         completion_reward = {
             if = { limit = { has_country_flag = FRA_mau_king_jean NOT = { has_country_flag = FRA_mau_jean_dead } } country_event = { id = FRA_mau.30 } }
             else_if = { limit = { has_country_flag = FRA_mau_king_alphonse NOT = { has_country_flag = FRA_mau_alphonse_dead } } country_event = { id = FRA_mau.32 } }
-            else_if = { limit = { FRA_mau_maurras_was_head = yes } country_event = { id = FRA_mau.34 } }
+            else_if = { limit = { FRA_mau_maurras_was_head = yes } country_event = { id = FRA_mau.38 } }
             else = { country_event = { id = FRA_mau.37 } }
         }
     }
@@ -10190,7 +10190,7 @@ focus_tree = {
             add_state_claim = 50
             add_state_claim = 978
             if = { limit = { NOT = { has_war_with = GER } } create_wargoal = { type = annex_everything target = GER } }
-            add_timed_idea = { idea = FRA_mau_war_plans_GER days = 180 }
+            if = { limit = { country_exists = GER } GER = { FRA_mau_war_plans_against = yes } }
         }
     }
 
@@ -10342,6 +10342,60 @@ focus_tree = {
             add_political_power = 50
             set_country_flag = FRA_mau_indochina_kings
             custom_effect_tooltip = FRA_mau_unlock_indochina_tt
+        }
+    }
+
+    # The Jura: Franche-Comte looks across the mountains. Core on the Jura Mountains (845), war goal on Switzerland
+    focus = {
+        id = FRA_mau_jura_frontier
+        icon = GFX_FRA_mau_jura_frontier
+        x = 14
+        y = 6
+        cost = 5
+        ai_will_do = {
+            factor = 3
+            modifier = { factor = 0 has_war = yes }
+        }
+        prerequisite = { focus = FRA_mau_natural_frontiers }
+        available = {
+            FRA_mau_emergency_over = yes
+            country_exists = SWI
+        }
+
+        search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_ANNEXATION }
+
+        completion_reward = {
+            845 = { add_core_of = ROOT }
+            if = { limit = { NOT = { has_war_with = SWI } SWI = { NOT = { is_subject_of = ROOT } } } create_wargoal = { type = annex_everything target = SWI } SWI = { FRA_mau_war_plans_against = yes } }
+        }
+    }
+
+    # Savoy (735), handed to Italy for the paramilitaries, and Corsica (1), independent or Italian: demand them back
+    focus = {
+        id = FRA_mau_savoy_and_corsica
+        icon = GFX_FRA_mau_savoy_and_corsica
+        x = 20
+        y = 6
+        cost = 5
+        ai_will_do = {
+            factor = 20
+        }
+        prerequisite = { focus = FRA_mau_roman_question }
+        available = {
+            FRA_mau_emergency_over = yes
+            FRA_mau_savoy_or_corsica_lost = yes
+        }
+
+        search_filters = { FOCUS_FILTER_POLITICAL }
+
+        completion_reward = {
+            735 = { add_claim_by = ROOT }
+            1 = { add_claim_by = ROOT }
+            custom_effect_tooltip = FRA_mau_savoy_and_corsica_tt
+            hidden_effect = {
+                if = { limit = { OR = { 735 = { is_owned_by = ITA } 1 = { is_owned_by = ITA } } } ITA = { country_event = { id = FRA_mau.68 days = 1 } } }
+                if = { limit = { country_exists = COR 1 = { is_owned_by = COR } } COR = { country_event = { id = FRA_mau.68 days = 1 } } }
+            }
         }
     }
 

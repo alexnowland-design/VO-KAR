@@ -241,30 +241,34 @@ FRA_mau_westphalia_fix = {
 }
 
 # ---------- War plans ----------
-# Scope: the country France just got a war goal against. France gets
-# +10% attack and defence against it for 180 days (one timed spirit
-# per country, common/ideas/FRA_civil_war_ideas.txt).
+# Scope: the country France just got a war goal against. If it is a
+# major power, France gets +10% attack and defence against it for
+# 180 days (one timed spirit per country, FRA_civil_war_ideas.txt).
 FRA_mau_war_plans_against = {
-    if = { limit = { tag = BEL } FRA = { add_timed_idea = { idea = FRA_mau_war_plans_BEL days = 180 } } }
-    if = { limit = { tag = LUX } FRA = { add_timed_idea = { idea = FRA_mau_war_plans_LUX days = 180 } } }
-    if = { limit = { tag = HOL } FRA = { add_timed_idea = { idea = FRA_mau_war_plans_HOL days = 180 } } }
-    if = { limit = { tag = ITA } FRA = { add_timed_idea = { idea = FRA_mau_war_plans_ITA days = 180 } } }
-    if = { limit = { tag = GER } FRA = { add_timed_idea = { idea = FRA_mau_war_plans_GER days = 180 } } }
-    if = { limit = { tag = SPR } FRA = { add_timed_idea = { idea = FRA_mau_war_plans_SPR days = 180 } } }
-    if = { limit = { tag = SPD } FRA = { add_timed_idea = { idea = FRA_mau_war_plans_SPD days = 180 } } }
-    if = { limit = { tag = SPA } FRA = { add_timed_idea = { idea = FRA_mau_war_plans_SPA days = 180 } } }
-    if = { limit = { tag = SPC } FRA = { add_timed_idea = { idea = FRA_mau_war_plans_SPC days = 180 } } }
-    if = { limit = { tag = POR } FRA = { add_timed_idea = { idea = FRA_mau_war_plans_POR days = 180 } } }
-    if = { limit = { tag = AUS } FRA = { add_timed_idea = { idea = FRA_mau_war_plans_AUS days = 180 } } }
-    if = { limit = { tag = HUN } FRA = { add_timed_idea = { idea = FRA_mau_war_plans_HUN days = 180 } } }
-    if = { limit = { tag = BAY } FRA = { add_timed_idea = { idea = FRA_mau_war_plans_BAY days = 180 } } }
-    if = { limit = { tag = FCA } FRA = { add_timed_idea = { idea = FRA_mau_war_plans_FCA days = 180 } } }
+    if = {
+        limit = { is_major = yes }
+        if = { limit = { tag = BEL } FRA = { add_timed_idea = { idea = FRA_mau_war_plans_BEL days = 180 } } }
+        if = { limit = { tag = LUX } FRA = { add_timed_idea = { idea = FRA_mau_war_plans_LUX days = 180 } } }
+        if = { limit = { tag = HOL } FRA = { add_timed_idea = { idea = FRA_mau_war_plans_HOL days = 180 } } }
+        if = { limit = { tag = ITA } FRA = { add_timed_idea = { idea = FRA_mau_war_plans_ITA days = 180 } } }
+        if = { limit = { tag = GER } FRA = { add_timed_idea = { idea = FRA_mau_war_plans_GER days = 180 } } }
+        if = { limit = { tag = SPR } FRA = { add_timed_idea = { idea = FRA_mau_war_plans_SPR days = 180 } } }
+        if = { limit = { tag = SPD } FRA = { add_timed_idea = { idea = FRA_mau_war_plans_SPD days = 180 } } }
+        if = { limit = { tag = SPA } FRA = { add_timed_idea = { idea = FRA_mau_war_plans_SPA days = 180 } } }
+        if = { limit = { tag = SPC } FRA = { add_timed_idea = { idea = FRA_mau_war_plans_SPC days = 180 } } }
+        if = { limit = { tag = POR } FRA = { add_timed_idea = { idea = FRA_mau_war_plans_POR days = 180 } } }
+        if = { limit = { tag = AUS } FRA = { add_timed_idea = { idea = FRA_mau_war_plans_AUS days = 180 } } }
+        if = { limit = { tag = HUN } FRA = { add_timed_idea = { idea = FRA_mau_war_plans_HUN days = 180 } } }
+        if = { limit = { tag = BAY } FRA = { add_timed_idea = { idea = FRA_mau_war_plans_BAY days = 180 } } }
+        if = { limit = { tag = FCA } FRA = { add_timed_idea = { idea = FRA_mau_war_plans_FCA days = 180 } } }
+        if = { limit = { tag = SWI } FRA = { add_timed_idea = { idea = FRA_mau_war_plans_SWI days = 180 } } }
+    }
 }
 
 # ---------- After the Most Christian Kingdom ----------
 # Maurras leaves (FRA_mau.35 retires / FRA_mau.36 dies). He leaves
-# the Royal Council; if he was the head of state, a Council of
-# Regency rules until the heir focus names the next regent.
+# the Royal Council. If he was head of state, the player picks the
+# next regent at once (FRA_mau.34), whether he retired or died.
 FRA_mau_maurras_leaves = {
     set_country_flag = FRA_mau_maurras_gone
     if = {
@@ -273,12 +277,6 @@ FRA_mau_maurras_leaves = {
     }
     if = {
         limit = { FRA_mau_maurras_was_head = yes }
-        create_country_leader = {
-            name = "The Council of Regency"
-            picture = "gfx/leaders/FRA/Portrait_France_Generic_1.dds"
-            expire = "1965.1.1"
-            ideology = autocratic_monarchy
-            traits = { }
-        }
+        country_event = { id = FRA_mau.34 }
     }
 }

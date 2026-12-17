@@ -1851,4 +1851,12 @@ spriteTypes = {
 		name = "GFX_FRA_mau_roi_tres_chretien"
 		texturefile = "gfx/interface/goals/FRA_cw/revive_the_national_bloc.dds"
 	}
+	spriteType = {
+		name = "GFX_FRA_mau_jura_frontier"
+		texturefile = "gfx/interface/goals/FRA_cw/tackle_the_vulnerable_fronts.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_mau_savoy_and_corsica"
+		texturefile = "gfx/interface/goals/FRA_cw/reclaim_spanish_africa.dds"
+	}
 }
