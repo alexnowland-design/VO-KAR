@@ -978,3 +978,260 @@ FRA_mau_empire_category = {
     }
 
 }
+
+############################################################
+#  The Spanish Question (Alex's additions): core the old Crown
+#  of Aragon when France holds it, and the Accion Espanola puppet
+############################################################
+FRA_mau_spain_category = {
+
+    # Catalonia (165), Valencia (167), Balearics (177), Eastern Aragon (794):
+    # France cores every one of them it controls. Can be taken again
+    # when more of them are occupied.
+    FRA_mau_core_crown_of_aragon = {
+        icon = generic_territorial_claim
+        cost = 50
+        visible = {
+            any_controlled_state = {
+                FRA_mau_is_aragon_core_target = yes
+                NOT = { is_core_of = ROOT }
+            }
+        }
+        available = {
+            custom_trigger_tooltip = {
+                tooltip = FRA_mau_holds_aragon_tt
+                any_controlled_state = {
+                    FRA_mau_is_aragon_core_target = yes
+                    NOT = { is_core_of = ROOT }
+                }
+            }
+        }
+        complete_effect = {
+            custom_effect_tooltip = FRA_mau_core_crown_of_aragon_tt
+            hidden_effect = {
+                every_controlled_state = {
+                    limit = {
+                        FRA_mau_is_aragon_core_target = yes
+                        NOT = { is_core_of = ROOT }
+                    }
+                    add_core_of = ROOT
+                }
+            }
+        }
+        ai_will_do = { factor = 20 }
+    }
+
+    # Accion Espanola (AES): a Spanish kingdom under French protection,
+    # led by Eugenio Vegas Latapie. Made from the Spanish states France
+    # owns or occupies that are not French cores (Madrid needed).
+    FRA_mau_create_accion_espanola = {
+        icon = generic_form_nation
+        cost = 50
+        fire_only_once = yes
+        visible = {
+            NOT = { country_exists = AES }
+            NOT = { has_completed_focus = FRA_mau_franco_spanish_kingdom }
+        }
+        available = {
+            NOT = { country_exists = AES }
+            custom_trigger_tooltip = {
+                tooltip = FRA_mau_holds_madrid_tt
+                41 = { is_controlled_by = ROOT }
+            }
+        }
+        complete_effect = {
+            custom_effect_tooltip = FRA_mau_create_accion_espanola_tt
+            hidden_effect = {
+                every_state = {
+                    limit = {
+                        FRA_mau_is_spanish_state = yes
+                        OR = { is_owned_by = ROOT is_controlled_by = ROOT }
+                        NOT = { is_core_of = ROOT }
+                    }
+                    add_core_of = AES
+                }
+                release_puppet_on_controlled = AES
+                AES = {
+                    set_politics = { ruling_party = neutrality elections_allowed = no }
+                    set_popularities = { neutrality = 70 fascism = 20 democratic = 5 communism = 5 }
+                    create_country_leader = {
+                        name = "Eugenio Vegas Latapie"
+                        picture = "gfx/leaders/Europe/Portrait_Europe_Generic_2.dds"
+                        expire = "1985.1.1"
+                        ideology = autocratic_monarchy
+                        traits = { }
+                    }
+                    add_opinion_modifier = { target = ROOT modifier = FRA_mau_latin_brother }
+                }
+                country_event = { id = FRA_mau.71 hours = 6 }
+            }
+        }
+        ai_will_do = { factor = 10 }
+    }
+}
+
+############################################################
+#  The Viceroyalties (Alex's additions, Alphonse road): after
+#  Plus Ultra, the Franco-Spanish crown asks the old Spanish
+#  America to come back as its subjects (FRA_mau.72 / .73).
+#  Refusal gives a puppet war goal. Targets in a faction can
+#  only refuse.
+############################################################
+FRA_mau_indies_category = {
+
+    FRA_mau_viceroyalty_new_spain = {
+        icon = generic_form_nation
+        cost = 100
+        fire_only_once = yes
+        visible = { has_completed_focus = FRA_mau_plus_ultra }
+        available = {
+            custom_trigger_tooltip = {
+                tooltip = FRA_mau_viceroyalty_new_spain_target_tt
+                any_country = {
+                    FRA_mau_viceroyalty_target = yes
+                    OR = {
+                        original_tag = MEX
+                        original_tag = GUA
+                        original_tag = HON
+                        original_tag = ELS
+                        original_tag = NIC
+                        original_tag = COS
+                    }
+                }
+            }
+        }
+        complete_effect = {
+            custom_effect_tooltip = FRA_mau_viceroyalty_new_spain_tt
+            hidden_effect = {
+                every_country = {
+                    limit = {
+                        FRA_mau_viceroyalty_target = yes
+                        OR = {
+                            original_tag = MEX
+                            original_tag = GUA
+                            original_tag = HON
+                            original_tag = ELS
+                            original_tag = NIC
+                            original_tag = COS
+                        }
+                    }
+                    country_event = { id = FRA_mau.72 days = 1 }
+                }
+            }
+        }
+        ai_will_do = { factor = 3 }
+    }
+
+    FRA_mau_viceroyalty_new_granada = {
+        icon = generic_form_nation
+        cost = 100
+        fire_only_once = yes
+        visible = { has_completed_focus = FRA_mau_plus_ultra }
+        available = {
+            custom_trigger_tooltip = {
+                tooltip = FRA_mau_viceroyalty_new_granada_target_tt
+                any_country = {
+                    FRA_mau_viceroyalty_target = yes
+                    OR = {
+                        original_tag = COL
+                        original_tag = VEN
+                        original_tag = ECU
+                        original_tag = PAN
+                    }
+                }
+            }
+        }
+        complete_effect = {
+            custom_effect_tooltip = FRA_mau_viceroyalty_new_granada_tt
+            hidden_effect = {
+                every_country = {
+                    limit = {
+                        FRA_mau_viceroyalty_target = yes
+                        OR = {
+                            original_tag = COL
+                            original_tag = VEN
+                            original_tag = ECU
+                            original_tag = PAN
+                        }
+                    }
+                    country_event = { id = FRA_mau.72 days = 1 }
+                }
+            }
+        }
+        ai_will_do = { factor = 3 }
+    }
+
+    FRA_mau_viceroyalty_peru = {
+        icon = generic_form_nation
+        cost = 100
+        fire_only_once = yes
+        visible = { has_completed_focus = FRA_mau_plus_ultra }
+        available = {
+            custom_trigger_tooltip = {
+                tooltip = FRA_mau_viceroyalty_peru_target_tt
+                any_country = {
+                    FRA_mau_viceroyalty_target = yes
+                    OR = {
+                        original_tag = PRU
+                        original_tag = BOL
+                        original_tag = CHL
+                    }
+                }
+            }
+        }
+        complete_effect = {
+            custom_effect_tooltip = FRA_mau_viceroyalty_peru_tt
+            hidden_effect = {
+                every_country = {
+                    limit = {
+                        FRA_mau_viceroyalty_target = yes
+                        OR = {
+                            original_tag = PRU
+                            original_tag = BOL
+                            original_tag = CHL
+                        }
+                    }
+                    country_event = { id = FRA_mau.72 days = 1 }
+                }
+            }
+        }
+        ai_will_do = { factor = 3 }
+    }
+
+    FRA_mau_viceroyalty_rio_de_la_plata = {
+        icon = generic_form_nation
+        cost = 100
+        fire_only_once = yes
+        visible = { has_completed_focus = FRA_mau_plus_ultra }
+        available = {
+            custom_trigger_tooltip = {
+                tooltip = FRA_mau_viceroyalty_rio_de_la_plata_target_tt
+                any_country = {
+                    FRA_mau_viceroyalty_target = yes
+                    OR = {
+                        original_tag = ARG
+                        original_tag = PAR
+                        original_tag = URG
+                    }
+                }
+            }
+        }
+        complete_effect = {
+            custom_effect_tooltip = FRA_mau_viceroyalty_rio_de_la_plata_tt
+            hidden_effect = {
+                every_country = {
+                    limit = {
+                        FRA_mau_viceroyalty_target = yes
+                        OR = {
+                            original_tag = ARG
+                            original_tag = PAR
+                            original_tag = URG
+                        }
+                    }
+                    country_event = { id = FRA_mau.72 days = 1 }
+                }
+            }
+        }
+        ai_will_do = { factor = 3 }
+    }
+}

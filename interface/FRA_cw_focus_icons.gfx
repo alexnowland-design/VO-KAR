@@ -1859,4 +1859,52 @@ spriteTypes = {
 		name = "GFX_FRA_mau_savoy_and_corsica"
 		texturefile = "gfx/interface/goals/FRA_cw/reclaim_spanish_africa.dds"
 	}
+	spriteType = {
+		name = "GFX_FRA_mau_franco_spanish_kingdom"
+		texturefile = "gfx/interface/goals/FRA_cw/two_countries_two_crowns.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_mau_council_of_the_indies"
+		texturefile = "gfx/interface/goals/FRA_cw/the_will_to_empire.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_mau_rock_of_gibraltar"
+		texturefile = "gfx/interface/goals/FRA_cw/embrace_the_spanish_destiny.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_mau_spanish_antilles"
+		texturefile = "gfx/interface/goals/FRA_cw/reassert_american_dominance.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_mau_spanish_east_indies"
+		texturefile = "gfx/interface/goals/FRA_cw/recover_the_east_indies.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_mau_plus_ultra"
+		texturefile = "gfx/interface/goals/FRA_cw/a_great_spain.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_mau_house_of_france"
+		texturefile = "gfx/interface/goals/FRA_cw/the_first_citizen_of_the_state.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_mau_courrier_royal"
+		texturefile = "gfx/interface/goals/FRA_cw/france_leads.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_mau_restored_provinces"
+		texturefile = "gfx/interface/goals/FRA_cw/metropolitan_france.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_mau_family_vote"
+		texturefile = "gfx/interface/goals/FRA_cw/allow_free_elections.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_mau_royal_charter_of_labour"
+		texturefile = "gfx/interface/goals/FRA_cw/mandatory_work_service.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_mau_popular_monarchy"
+		texturefile = "gfx/interface/goals/FRA_cw/expand_the_citizenship.dds"
+	}
 }

@@ -1,0 +1,7 @@
+# Country file: graphics style and map colour (red green blue, 0-255)
+# Accion Espanola (AES): the Spanish kingdom made by Maurras's France.
+# Same colour as the Kingdom of France (cosmetic tag FRA_Kingdom_of_France)
+graphical_culture = southamerican_gfx
+graphical_culture_2d = southamerican_2d
+
+color = rgb { 16 28 96 }

@@ -1,0 +1,29 @@
+# History file: the starting setup of the country.
+# AES does not exist at game start. Maurras's France releases it as a
+# puppet from the Spanish states it holds (decision
+# FRA_mau_create_accion_espanola in common/decisions/FRA_mau_decisions.txt).
+capital = 41
+
+set_research_slots = 3
+set_stability = 0.6
+set_war_support = 0.4
+
+set_politics = {
+    ruling_party = neutrality
+    elections_allowed = no
+}
+set_popularities = {
+    neutrality = 70
+    fascism = 20
+    democratic = 5
+    communism = 5
+}
+
+create_country_leader = {
+    name = "Eugenio Vegas Latapie"
+    picture = "gfx/leaders/Europe/Portrait_Europe_Generic_2.dds"
+    desc = ""
+    expire = "1985.1.1"
+    ideology = autocratic_monarchy
+    traits = { }
+}

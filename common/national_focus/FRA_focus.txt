@@ -9960,6 +9960,8 @@ focus_tree = {
                 traits = { FRA_mau_exiled_king }
             }
             recruit_character = FRA_mau_maurras_adviser
+            set_country_flag = FRA_mau_branch_jean
+            mark_focus_tree_layout_dirty = yes
             country_event = { id = FRA_mau.21 hours = 6 }
         }
     }
@@ -10008,6 +10010,8 @@ focus_tree = {
                 }
             }
             recruit_character = FRA_mau_maurras_adviser
+            set_country_flag = FRA_mau_branch_alphonse
+            mark_focus_tree_layout_dirty = yes
             custom_effect_tooltip = FRA_mau_unlock_unite_crowns_tt
             country_event = { id = FRA_mau.22 hours = 6 }
         }
@@ -10126,7 +10130,7 @@ focus_tree = {
         ai_will_do = {
             factor = 30
         }
-        prerequisite = { focus = FRA_mau_roi_tres_chretien }
+        prerequisite = { focus = FRA_mau_roi_tres_chretien focus = FRA_mau_franco_spanish_kingdom focus = FRA_mau_house_of_france }
         available = {
             custom_trigger_tooltip = {
                 tooltip = FRA_mau_maurras_gone_tt
@@ -10399,7 +10403,7 @@ focus_tree = {
         }
     }
 
-    # The kingdom restored. Maurras retires or dies; this unlocks the heir focus
+    # The kingdom restored (regency road; the Alphonse and Jean III roads show their own capstone here). Maurras retires or dies; this unlocks the heir focus
     focus = {
         id = FRA_mau_roi_tres_chretien
         icon = GFX_FRA_mau_roi_tres_chretien
@@ -10412,6 +10416,11 @@ focus_tree = {
         prerequisite = { focus = FRA_mau_royal_council }
         prerequisite = { focus = FRA_mau_latin_union focus = FRA_mau_tradition_heredity }
         prerequisite = { focus = FRA_mau_treaties_of_westphalia focus = FRA_mau_danubian_crown focus = FRA_mau_empire_of_kings }
+
+        allow_branch = {
+            NOT = { has_country_flag = FRA_mau_branch_alphonse }
+            NOT = { has_country_flag = FRA_mau_branch_jean }
+        }
 
         search_filters = { FOCUS_FILTER_POLITICAL }
 
@@ -10433,6 +10442,458 @@ focus_tree = {
                     50 = { country_event = { id = FRA_mau.35 hours = 12 } }
                     50 = { country_event = { id = FRA_mau.36 hours = 12 } }
                 }
+            }
+        }
+    }
+
+    # Alphonse road, in place of The Most Christian Kingdom: one King, one kingdom. France annexes its Spanish subject(s) and gets cores on all of Spain
+    focus = {
+        id = FRA_mau_franco_spanish_kingdom
+        icon = GFX_FRA_mau_franco_spanish_kingdom
+        x = 28
+        y = 9
+        cost = 5.71
+        ai_will_do = {
+            factor = 50
+        }
+        prerequisite = { focus = FRA_mau_royal_council }
+        prerequisite = { focus = FRA_mau_latin_union focus = FRA_mau_tradition_heredity }
+        prerequisite = { focus = FRA_mau_treaties_of_westphalia focus = FRA_mau_danubian_crown focus = FRA_mau_empire_of_kings }
+
+        allow_branch = {
+            has_country_flag = FRA_mau_branch_alphonse
+        }
+        available = {
+            custom_trigger_tooltip = {
+                tooltip = FRA_mau_spain_in_hand_tt
+                OR = {
+                    any_country = { is_subject_of = ROOT FRA_mau_is_spanish_crown = yes }
+                    41 = { is_owned_and_controlled_by = ROOT }
+                }
+            }
+        }
+
+        search_filters = { FOCUS_FILTER_POLITICAL }
+
+        completion_reward = {
+            custom_effect_tooltip = FRA_mau_franco_spanish_kingdom_line_tt
+            hidden_effect = {
+                add_to_variable = { FRA_mi_ppf = 0.05 }
+                add_to_variable = { FRA_mi_cg = -0.05 }
+                FRA_mau_refresh_integral = yes
+            }
+            custom_effect_tooltip = FRA_mau_legit_plus25_tt
+            hidden_effect = {
+                add_to_variable = { FRA_mau_legit = 25 }
+                FRA_mau_refresh_restoration = yes
+            }
+            custom_effect_tooltip = FRA_mau_franco_spanish_kingdom_tt
+            hidden_effect = {
+                every_country = {
+                    limit = { is_subject_of = ROOT FRA_mau_is_spanish_crown = yes }
+                    ROOT = { annex_country = { target = PREV transfer_troops = yes } }
+                }
+                every_state = {
+                    limit = { FRA_mau_is_spanish_state = yes }
+                    add_core_of = ROOT
+                }
+                set_cosmetic_tag = FRA_Franco_Spanish_Kingdom
+            }
+            country_event = { id = FRA_mau.70 hours = 6 }
+            custom_effect_tooltip = FRA_mau_maurras_leaves_tt
+            hidden_effect = {
+                random_list = {
+                    50 = { country_event = { id = FRA_mau.35 hours = 12 } }
+                    50 = { country_event = { id = FRA_mau.36 hours = 12 } }
+                }
+            }
+        }
+    }
+
+    # The Consejo de Indias sits again, in Seville. Two dockyards for Seville (a core mainland state)
+    focus = {
+        id = FRA_mau_council_of_the_indies
+        icon = GFX_FRA_mau_council_of_the_indies
+        x = 24
+        y = 10
+        cost = 5
+        ai_will_do = {
+            factor = 20
+        }
+        prerequisite = { focus = FRA_mau_franco_spanish_kingdom }
+
+        allow_branch = {
+            has_country_flag = FRA_mau_branch_alphonse
+        }
+
+        search_filters = { FOCUS_FILTER_POLITICAL }
+
+        completion_reward = {
+            navy_experience = 50
+            if = {
+                limit = { 169 = { is_owned_and_controlled_by = ROOT is_core_of = ROOT } }
+                169 = {
+                    add_extra_state_shared_building_slots = 2
+                    add_building_construction = { type = dockyard level = 2 instant_build = yes }
+                }
+            }
+        }
+    }
+
+    # Gibraltar (118), British since Utrecht (1713): core, war goal on its owner
+    focus = {
+        id = FRA_mau_rock_of_gibraltar
+        icon = GFX_FRA_mau_rock_of_gibraltar
+        x = 22
+        y = 11
+        cost = 5
+        ai_will_do = {
+            factor = 2
+            modifier = { factor = 0 has_war = yes }
+        }
+        prerequisite = { focus = FRA_mau_council_of_the_indies }
+
+        allow_branch = {
+            has_country_flag = FRA_mau_branch_alphonse
+        }
+
+        search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_ANNEXATION }
+
+        completion_reward = {
+            118 = {
+                add_core_of = ROOT
+                if = {
+                    limit = { NOT = { is_owned_by = ROOT } owner = { NOT = { is_subject_of = ROOT } } }
+                    owner = {
+                        if = {
+                            limit = { NOT = { has_war_with = ROOT } }
+                            ROOT = { create_wargoal = { type = take_state_focus target = PREV generator = { 118 } } }
+                        }
+                        FRA_mau_war_plans_against = yes
+                    }
+                }
+            }
+        }
+    }
+
+    # Cuba (315) and Puerto Rico (686), lost in 1898, and Santo Domingo (319): claims, war goals on their owners
+    focus = {
+        id = FRA_mau_spanish_antilles
+        icon = GFX_FRA_mau_spanish_antilles
+        x = 24
+        y = 11
+        cost = 5
+        ai_will_do = {
+            factor = 2
+            modifier = { factor = 0 has_war = yes }
+        }
+        prerequisite = { focus = FRA_mau_council_of_the_indies }
+
+        allow_branch = {
+            has_country_flag = FRA_mau_branch_alphonse
+        }
+
+        search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_ANNEXATION }
+
+        completion_reward = {
+            315 = {
+                add_claim_by = ROOT
+                if = {
+                    limit = { NOT = { is_owned_by = ROOT } owner = { NOT = { is_subject_of = ROOT } } }
+                    owner = {
+                        if = {
+                            limit = { NOT = { has_war_with = ROOT } }
+                            ROOT = { create_wargoal = { type = take_state_focus target = PREV generator = { 315 } } }
+                        }
+                        FRA_mau_war_plans_against = yes
+                    }
+                }
+            }
+            686 = {
+                add_claim_by = ROOT
+                if = {
+                    limit = { NOT = { is_owned_by = ROOT } owner = { NOT = { is_subject_of = ROOT } } }
+                    owner = {
+                        if = {
+                            limit = { NOT = { has_war_with = ROOT } }
+                            ROOT = { create_wargoal = { type = take_state_focus target = PREV generator = { 686 } } }
+                        }
+                        FRA_mau_war_plans_against = yes
+                    }
+                }
+            }
+            319 = {
+                add_claim_by = ROOT
+                if = {
+                    limit = { NOT = { is_owned_by = ROOT } owner = { NOT = { is_subject_of = ROOT } } }
+                    owner = {
+                        if = {
+                            limit = { NOT = { has_war_with = ROOT } }
+                            ROOT = { create_wargoal = { type = take_state_focus target = PREV generator = { 319 } } }
+                        }
+                        FRA_mau_war_plans_against = yes
+                    }
+                }
+            }
+        }
+    }
+
+    # The Philippines (327 623 625 626 627 628 1026) and Guam (638), lost in 1898: claims, war goals on their owners
+    focus = {
+        id = FRA_mau_spanish_east_indies
+        icon = GFX_FRA_mau_spanish_east_indies
+        x = 26
+        y = 11
+        cost = 5
+        ai_will_do = {
+            factor = 2
+            modifier = { factor = 0 has_war = yes }
+        }
+        prerequisite = { focus = FRA_mau_council_of_the_indies }
+
+        allow_branch = {
+            has_country_flag = FRA_mau_branch_alphonse
+        }
+
+        search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_ANNEXATION }
+
+        completion_reward = {
+            every_state = {
+                limit = { OR = { state = 623 state = 625 state = 626 state = 627 state = 628 state = 1026 } }
+                add_claim_by = ROOT
+            }
+            327 = {
+                add_claim_by = ROOT
+                if = {
+                    limit = { NOT = { is_owned_by = ROOT } owner = { NOT = { is_subject_of = ROOT } } }
+                    owner = {
+                        if = {
+                            limit = { NOT = { has_war_with = ROOT } }
+                            ROOT = { create_wargoal = { type = take_state_focus target = PREV generator = { 327 623 625 626 627 628 1026 } } }
+                        }
+                        FRA_mau_war_plans_against = yes
+                    }
+                }
+            }
+            638 = {
+                add_claim_by = ROOT
+                if = {
+                    limit = { NOT = { is_owned_by = ROOT } owner = { NOT = { is_subject_of = ROOT } } }
+                    owner = {
+                        if = {
+                            limit = { NOT = { has_war_with = ROOT } }
+                            ROOT = { create_wargoal = { type = take_state_focus target = PREV generator = { 638 } } }
+                        }
+                        FRA_mau_war_plans_against = yes
+                    }
+                }
+            }
+        }
+    }
+
+    # "Further beyond": the motto of Charles V. Unlocks the Viceroyalty decisions (Spanish America)
+    focus = {
+        id = FRA_mau_plus_ultra
+        icon = GFX_FRA_mau_plus_ultra
+        x = 24
+        y = 12
+        cost = 5
+        ai_will_do = {
+            factor = 10
+        }
+        prerequisite = { focus = FRA_mau_spanish_antilles focus = FRA_mau_spanish_east_indies focus = FRA_mau_rock_of_gibraltar }
+
+        allow_branch = {
+            has_country_flag = FRA_mau_branch_alphonse
+        }
+
+        search_filters = { FOCUS_FILTER_POLITICAL }
+
+        completion_reward = {
+            navy_experience = 25
+            add_political_power = 100
+            custom_effect_tooltip = FRA_mau_unlock_viceroyalties_tt
+        }
+    }
+
+    # Jean III road, in place of The Most Christian Kingdom: the House of France above every party (the 1937 break with the Action Francaise)
+    focus = {
+        id = FRA_mau_house_of_france
+        icon = GFX_FRA_mau_house_of_france
+        x = 28
+        y = 9
+        cost = 5.71
+        ai_will_do = {
+            factor = 50
+        }
+        prerequisite = { focus = FRA_mau_royal_council }
+        prerequisite = { focus = FRA_mau_latin_union focus = FRA_mau_tradition_heredity }
+        prerequisite = { focus = FRA_mau_treaties_of_westphalia focus = FRA_mau_danubian_crown focus = FRA_mau_empire_of_kings }
+
+        allow_branch = {
+            has_country_flag = FRA_mau_branch_jean
+        }
+
+        search_filters = { FOCUS_FILTER_POLITICAL }
+
+        completion_reward = {
+            custom_effect_tooltip = FRA_mau_house_of_france_line_tt
+            hidden_effect = {
+                add_to_variable = { FRA_mi_ppf = 0.05 }
+                add_to_variable = { FRA_mi_cg = -0.05 }
+                FRA_mau_refresh_integral = yes
+            }
+            custom_effect_tooltip = FRA_mau_legit_plus25_tt
+            hidden_effect = {
+                add_to_variable = { FRA_mau_legit = 25 }
+                FRA_mau_refresh_restoration = yes
+            }
+            country_event = { id = FRA_mau.74 hours = 6 }
+            custom_effect_tooltip = FRA_mau_maurras_leaves_tt
+            hidden_effect = {
+                random_list = {
+                    50 = { country_event = { id = FRA_mau.35 hours = 12 } }
+                    50 = { country_event = { id = FRA_mau.36 hours = 12 } }
+                }
+            }
+        }
+    }
+
+    # Le Courrier royal, the Count of Paris's paper (1934): the monarchy speaks to the workers
+    focus = {
+        id = FRA_mau_courrier_royal
+        icon = GFX_FRA_mau_courrier_royal
+        x = 30
+        y = 10
+        cost = 5
+        ai_will_do = {
+            factor = 20
+        }
+        prerequisite = { focus = FRA_mau_house_of_france }
+
+        allow_branch = {
+            has_country_flag = FRA_mau_branch_jean
+        }
+
+        search_filters = { FOCUS_FILTER_POLITICAL }
+
+        completion_reward = {
+            add_political_power = 100
+            add_popularity = { ideology = neutrality popularity = 0.05 }
+        }
+    }
+
+    # The old provinces with their own estates: Maurras's "decentralisation"
+    focus = {
+        id = FRA_mau_restored_provinces
+        icon = GFX_FRA_mau_restored_provinces
+        x = 32
+        y = 10
+        cost = 5
+        ai_will_do = {
+            factor = 20
+        }
+        prerequisite = { focus = FRA_mau_house_of_france }
+
+        allow_branch = {
+            has_country_flag = FRA_mau_branch_jean
+        }
+
+        search_filters = { FOCUS_FILTER_POLITICAL }
+
+        completion_reward = {
+            custom_effect_tooltip = FRA_mau_restored_provinces_line_tt
+            hidden_effect = {
+                add_to_variable = { FRA_mi_stab = 0.03 }
+                FRA_mau_refresh_integral = yes
+            }
+        }
+    }
+
+    # The vote familial: the father of a family votes for his children
+    focus = {
+        id = FRA_mau_family_vote
+        icon = GFX_FRA_mau_family_vote
+        x = 30
+        y = 11
+        cost = 5
+        ai_will_do = {
+            factor = 20
+        }
+        prerequisite = { focus = FRA_mau_courrier_royal }
+
+        allow_branch = {
+            has_country_flag = FRA_mau_branch_jean
+        }
+
+        search_filters = { FOCUS_FILTER_POLITICAL }
+
+        completion_reward = {
+            custom_effect_tooltip = FRA_mau_family_vote_line_tt
+            hidden_effect = {
+                add_to_variable = { FRA_mi_pop = 0.025 }
+                FRA_mau_refresh_integral = yes
+            }
+        }
+    }
+
+    # La Tour du Pin's corporations under the King's charter
+    focus = {
+        id = FRA_mau_royal_charter_of_labour
+        icon = GFX_FRA_mau_royal_charter_of_labour
+        x = 32
+        y = 11
+        cost = 5
+        ai_will_do = {
+            factor = 20
+        }
+        prerequisite = { focus = FRA_mau_restored_provinces }
+
+        allow_branch = {
+            has_country_flag = FRA_mau_branch_jean
+        }
+
+        search_filters = { FOCUS_FILTER_POLITICAL }
+
+        completion_reward = {
+            custom_effect_tooltip = FRA_mau_royal_charter_of_labour_line_tt
+            hidden_effect = {
+                add_to_variable = { FRA_mi_cg = -0.03 }
+                FRA_mau_refresh_integral = yes
+            }
+        }
+    }
+
+    # The Count of Paris's "monarchie populaire": the King of all the French
+    focus = {
+        id = FRA_mau_popular_monarchy
+        icon = GFX_FRA_mau_popular_monarchy
+        x = 31
+        y = 12
+        cost = 5
+        ai_will_do = {
+            factor = 20
+        }
+        prerequisite = { focus = FRA_mau_family_vote }
+        prerequisite = { focus = FRA_mau_royal_charter_of_labour }
+
+        allow_branch = {
+            has_country_flag = FRA_mau_branch_jean
+        }
+
+        search_filters = { FOCUS_FILTER_POLITICAL }
+
+        completion_reward = {
+            custom_effect_tooltip = FRA_mau_legit_plus10_tt
+            hidden_effect = {
+                add_to_variable = { FRA_mau_legit = 10 }
+                FRA_mau_refresh_restoration = yes
+            }
+            add_war_support = 0.05
+            custom_effect_tooltip = FRA_mau_popular_monarchy_line_tt
+            hidden_effect = {
+                add_to_variable = { FRA_mi_drift = 0.05 }
+                FRA_mau_refresh_integral = yes
             }
         }
     }

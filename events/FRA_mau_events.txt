@@ -859,3 +859,82 @@ country_event = {
     is_triggered_only = yes
     option = { name = FRA_mau.69.a }
 }
+
+# ---------- Alex's additions: the Spanish crown and Jean III ----------
+
+# The Franco-Spanish Kingdom (focus FRA_mau_franco_spanish_kingdom)
+country_event = {
+    id = FRA_mau.70
+    title = FRA_mau.70.t
+    desc = FRA_mau.70.desc
+    picture = GFX_news_event_french_parade
+    is_triggered_only = yes
+    option = { name = FRA_mau.70.a }
+}
+
+# Accion Espanola takes power in Madrid (decision FRA_mau_create_accion_espanola)
+country_event = {
+    id = FRA_mau.71
+    title = FRA_mau.71.t
+    desc = FRA_mau.71.desc
+    picture = GFX_report_event_generic_sign_treaty2
+    is_triggered_only = yes
+    option = { name = FRA_mau.71.a }
+}
+
+# To a country of Spanish America (FROM = France): the Viceroyalty
+country_event = {
+    id = FRA_mau.72
+    title = FRA_mau.72.t
+    desc = FRA_mau.72.desc
+    picture = GFX_report_event_generic_sign_treaty2
+    is_triggered_only = yes
+    immediate = { hidden_effect = { set_country_flag = FRA_mau_indies_asked } }
+    option = {
+        name = FRA_mau.72.a
+        trigger = { is_in_faction = no }
+        set_country_flag = FRA_mau_indies_accepted
+        FROM = { puppet = ROOT }
+        FROM = { country_event = { id = FRA_mau.73 days = 1 } }
+        ai_chance = {
+            base = 15
+            modifier = { factor = 3 has_opinion = { target = FROM value > 49 } }
+            modifier = { factor = 2 has_government = neutrality }
+            modifier = { factor = 0.2 is_major = yes }
+        }
+    }
+    option = {
+        name = FRA_mau.72.b
+        FROM = { create_wargoal = { type = puppet_wargoal_focus target = ROOT } }
+        FRA_mau_war_plans_against = yes
+        FROM = { country_event = { id = FRA_mau.73 days = 1 } }
+        ai_chance = { base = 85 }
+    }
+}
+
+# To France: the answer from Spanish America
+country_event = {
+    id = FRA_mau.73
+    title = FRA_mau.73.t
+    desc = {
+        text = FRA_mau.73.desc_yes
+        trigger = { FROM = { has_country_flag = FRA_mau_indies_accepted } }
+    }
+    desc = {
+        text = FRA_mau.73.desc_no
+        trigger = { FROM = { NOT = { has_country_flag = FRA_mau_indies_accepted } } }
+    }
+    picture = GFX_report_event_generic_sign_treaty2
+    is_triggered_only = yes
+    option = { name = FRA_mau.73.a }
+}
+
+# The House of France above the parties (focus FRA_mau_house_of_france)
+country_event = {
+    id = FRA_mau.74
+    title = FRA_mau.74.t
+    desc = FRA_mau.74.desc
+    picture = GFX_report_event_generic_rally_3
+    is_triggered_only = yes
+    option = { name = FRA_mau.74.a }
+}

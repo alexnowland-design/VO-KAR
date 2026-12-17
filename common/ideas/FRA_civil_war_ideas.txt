@@ -2010,5 +2010,25 @@ ideas = {
                 defense_bonus_against = 0.10
             }
         }
+        FRA_mau_war_plans_ENG = {
+            picture = FRA_mau_war_plans
+            allowed = { always = no }
+            removal_cost = -1
+            targeted_modifier = {
+                tag = ENG
+                attack_bonus_against = 0.10
+                defense_bonus_against = 0.10
+            }
+        }
+        FRA_mau_war_plans_USA = {
+            picture = FRA_mau_war_plans
+            allowed = { always = no }
+            removal_cost = -1
+            targeted_modifier = {
+                tag = USA
+                attack_bonus_against = 0.10
+                defense_bonus_against = 0.10
+            }
+        }
     }
 }

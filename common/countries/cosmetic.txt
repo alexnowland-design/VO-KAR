@@ -2059,6 +2059,18 @@ FRA_Kingdom_of_France = {
 	color_ui = rgb { 16 28 96 }
 }
 
+# Maurras path, Alphonse road: the Franco-Spanish Kingdom (same colour)
+FRA_Franco_Spanish_Kingdom = {
+	color = rgb { 16 28 96 }
+	color_ui = rgb { 16 28 96 }
+}
+
+# Accion Espanola (AES), Maurras's Spanish puppet: Kingdom of France colour
+AES = {
+	color = rgb { 16 28 96 }
+	color_ui = rgb { 16 28 96 }
+}
+
 GCU = {
 	color = rgb { 140 20 20 }
 	color_ui = rgb { 140 20 20 }

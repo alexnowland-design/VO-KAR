@@ -262,6 +262,8 @@ FRA_mau_war_plans_against = {
         if = { limit = { tag = BAY } FRA = { add_timed_idea = { idea = FRA_mau_war_plans_BAY days = 180 } } }
         if = { limit = { tag = FCA } FRA = { add_timed_idea = { idea = FRA_mau_war_plans_FCA days = 180 } } }
         if = { limit = { tag = SWI } FRA = { add_timed_idea = { idea = FRA_mau_war_plans_SWI days = 180 } } }
+        if = { limit = { tag = ENG } FRA = { add_timed_idea = { idea = FRA_mau_war_plans_ENG days = 180 } } }
+        if = { limit = { tag = USA } FRA = { add_timed_idea = { idea = FRA_mau_war_plans_USA days = 180 } } }
     }
 }
 

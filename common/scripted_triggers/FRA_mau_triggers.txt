@@ -109,3 +109,59 @@ FRA_mau_savoy_or_corsica_lost = {
         }
     }
 }
+
+# Country scope: a Spanish country that can share the crown with France
+# (the Spanish civil war factions, or the Accion Espanola kingdom, AES)
+FRA_mau_is_spanish_crown = {
+    OR = {
+        FRA_is_spanish_faction = yes
+        original_tag = AES
+    }
+}
+
+# State scope: one of the 19 states of Spain (mainland, Balearics, Canaries)
+FRA_mau_is_spanish_state = {
+    OR = {
+        state = 41
+        state = 165
+        state = 166
+        state = 167
+        state = 168
+        state = 169
+        state = 170
+        state = 171
+        state = 172
+        state = 173
+        state = 174
+        state = 175
+        state = 176
+        state = 177
+        state = 178
+        state = 791
+        state = 792
+        state = 793
+        state = 794
+    }
+}
+
+# State scope: one of the four states of the old Crown of Aragon that
+# France may core when it holds them: Catalonia (165), Valencia (167),
+# the Balearic Islands (177) and Eastern Aragon (794)
+FRA_mau_is_aragon_core_target = {
+    OR = {
+        state = 165
+        state = 167
+        state = 177
+        state = 794
+    }
+}
+
+# Country scope (ROOT = France): a country of the old Spanish America
+# that the Viceroyalty decisions can still ask to come back
+FRA_mau_viceroyalty_target = {
+    exists = yes
+    is_subject = no
+    NOT = { tag = ROOT }
+    NOT = { has_war_with = ROOT }
+    NOT = { has_country_flag = FRA_mau_indies_asked }
+}

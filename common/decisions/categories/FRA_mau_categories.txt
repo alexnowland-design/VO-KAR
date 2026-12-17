@@ -81,3 +81,28 @@ FRA_mau_empire_category = {
         has_completed_focus = FRA_mau_empire_of_kings
     }
 }
+
+# The Spanish Question: the Crown of Aragon cores and the Accion
+# Espanola puppet, once France holds part of Spain
+FRA_mau_spain_category = {
+    icon = generic_foreign_policy
+    allowed = { original_tag = FRA }
+    visible = {
+        has_country_flag = FRA_monarchist_path
+        OR = {
+            has_completed_focus = FRA_mau_coup_de_force
+            has_completed_focus = FRA_mau_lieutenant_general
+        }
+        any_controlled_state = { FRA_mau_is_spanish_state = yes }
+    }
+}
+
+# The Viceroyalties: Spanish America (Alphonse road, after Plus Ultra)
+FRA_mau_indies_category = {
+    icon = generic_foreign_policy
+    allowed = { original_tag = FRA }
+    visible = {
+        has_country_flag = FRA_monarchist_path
+        has_completed_focus = FRA_mau_plus_ultra
+    }
+}
