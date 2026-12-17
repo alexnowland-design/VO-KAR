@@ -1857,5 +1857,148 @@ ideas = {
                 research_speed_factor = -0.05                        # -5% research speed
             }
         }
+        # War plans: +10% attack and defence for 180 days against a
+        # country a Maurras focus or event gave us a war goal against
+        # (effect FRA_mau_war_plans_against)
+        FRA_mau_war_plans_BEL = {
+            picture = FRA_mau_war_plans
+            allowed = { always = no }
+            removal_cost = -1
+            targeted_modifier = {
+                tag = BEL
+                attack_bonus_against = 0.10
+                defense_bonus_against = 0.10
+            }
+        }
+        FRA_mau_war_plans_LUX = {
+            picture = FRA_mau_war_plans
+            allowed = { always = no }
+            removal_cost = -1
+            targeted_modifier = {
+                tag = LUX
+                attack_bonus_against = 0.10
+                defense_bonus_against = 0.10
+            }
+        }
+        FRA_mau_war_plans_HOL = {
+            picture = FRA_mau_war_plans
+            allowed = { always = no }
+            removal_cost = -1
+            targeted_modifier = {
+                tag = HOL
+                attack_bonus_against = 0.10
+                defense_bonus_against = 0.10
+            }
+        }
+        FRA_mau_war_plans_ITA = {
+            picture = FRA_mau_war_plans
+            allowed = { always = no }
+            removal_cost = -1
+            targeted_modifier = {
+                tag = ITA
+                attack_bonus_against = 0.10
+                defense_bonus_against = 0.10
+            }
+        }
+        FRA_mau_war_plans_GER = {
+            picture = FRA_mau_war_plans
+            allowed = { always = no }
+            removal_cost = -1
+            targeted_modifier = {
+                tag = GER
+                attack_bonus_against = 0.10
+                defense_bonus_against = 0.10
+            }
+        }
+        FRA_mau_war_plans_SPR = {
+            picture = FRA_mau_war_plans
+            allowed = { always = no }
+            removal_cost = -1
+            targeted_modifier = {
+                tag = SPR
+                attack_bonus_against = 0.10
+                defense_bonus_against = 0.10
+            }
+        }
+        FRA_mau_war_plans_SPD = {
+            picture = FRA_mau_war_plans
+            allowed = { always = no }
+            removal_cost = -1
+            targeted_modifier = {
+                tag = SPD
+                attack_bonus_against = 0.10
+                defense_bonus_against = 0.10
+            }
+        }
+        FRA_mau_war_plans_SPA = {
+            picture = FRA_mau_war_plans
+            allowed = { always = no }
+            removal_cost = -1
+            targeted_modifier = {
+                tag = SPA
+                attack_bonus_against = 0.10
+                defense_bonus_against = 0.10
+            }
+        }
+        FRA_mau_war_plans_SPC = {
+            picture = FRA_mau_war_plans
+            allowed = { always = no }
+            removal_cost = -1
+            targeted_modifier = {
+                tag = SPC
+                attack_bonus_against = 0.10
+                defense_bonus_against = 0.10
+            }
+        }
+        FRA_mau_war_plans_POR = {
+            picture = FRA_mau_war_plans
+            allowed = { always = no }
+            removal_cost = -1
+            targeted_modifier = {
+                tag = POR
+                attack_bonus_against = 0.10
+                defense_bonus_against = 0.10
+            }
+        }
+        FRA_mau_war_plans_AUS = {
+            picture = FRA_mau_war_plans
+            allowed = { always = no }
+            removal_cost = -1
+            targeted_modifier = {
+                tag = AUS
+                attack_bonus_against = 0.10
+                defense_bonus_against = 0.10
+            }
+        }
+        FRA_mau_war_plans_HUN = {
+            picture = FRA_mau_war_plans
+            allowed = { always = no }
+            removal_cost = -1
+            targeted_modifier = {
+                tag = HUN
+                attack_bonus_against = 0.10
+                defense_bonus_against = 0.10
+            }
+        }
+        FRA_mau_war_plans_BAY = {
+            picture = FRA_mau_war_plans
+            allowed = { always = no }
+            removal_cost = -1
+            targeted_modifier = {
+                tag = BAY
+                attack_bonus_against = 0.10
+                defense_bonus_against = 0.10
+            }
+        }
+        FRA_mau_war_plans_FCA = {
+            picture = FRA_mau_war_plans
+            allowed = { always = no }
+            removal_cost = -1
+            targeted_modifier = {
+                tag = FCA
+                attack_bonus_against = 0.10
+                defense_bonus_against = 0.10
+            }
+        }
     }
 }

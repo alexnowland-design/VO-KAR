@@ -84,3 +84,15 @@ FRA_mau_is_restoration_target = {
 # This country holds (owns or controls) at least one core state of
 # the given German land. Used by the Westphalia releases, see
 # FRA_mau_decisions.txt (written out per tag there).
+
+# Maurras is (or was, until he left) the head of state: no King on
+# the throne, or the King died and the Council kept the crown in trust
+FRA_mau_maurras_was_head = {
+    OR = {
+        NOT = { has_country_flag = FRA_mau_has_king }
+        AND = {
+            has_country_flag = FRA_mau_jean_dead
+            has_country_flag = FRA_mau_heir_regency
+        }
+    }
+}

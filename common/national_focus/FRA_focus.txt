@@ -9564,12 +9564,13 @@ focus_tree = {
         completion_reward = {
             custom_effect_tooltip = FRA_mau_natural_frontiers_tt
             hidden_effect = {
-                if = { limit = { country_exists = BEL BEL = { NOT = { is_subject_of = ROOT } } } create_wargoal = { type = annex_everything target = BEL } }
-                if = { limit = { country_exists = LUX LUX = { NOT = { is_subject_of = ROOT } } } create_wargoal = { type = annex_everything target = LUX } }
-                if = { limit = { country_exists = HOL HOL = { NOT = { is_subject_of = ROOT } } } create_wargoal = { type = annex_everything target = HOL } }
+                if = { limit = { country_exists = BEL BEL = { NOT = { is_subject_of = ROOT } } } create_wargoal = { type = annex_everything target = BEL } add_timed_idea = { idea = FRA_mau_war_plans_BEL days = 180 } }
+                if = { limit = { country_exists = LUX LUX = { NOT = { is_subject_of = ROOT } } } create_wargoal = { type = annex_everything target = LUX } add_timed_idea = { idea = FRA_mau_war_plans_LUX days = 180 } }
+                if = { limit = { country_exists = HOL HOL = { NOT = { is_subject_of = ROOT } } } create_wargoal = { type = annex_everything target = HOL } add_timed_idea = { idea = FRA_mau_war_plans_HOL days = 180 } }
             }
             add_state_claim = 34
             add_state_claim = 8
+            add_state_claim = 980
             set_country_flag = FRA_mau_northern_war
         }
     }
@@ -9627,6 +9628,7 @@ focus_tree = {
                 limit = { FRA_mau_italy_with_germany = yes }
                 custom_effect_tooltip = FRA_mau_rome_heel_tt
                 hidden_effect = { create_wargoal = { type = topple_government target = ITA } }
+                add_timed_idea = { idea = FRA_mau_war_plans_ITA days = 180 }
                 set_country_flag = FRA_mau_rome_war
             }
             else = {
@@ -9677,6 +9679,9 @@ focus_tree = {
             factor = 20
         }
         prerequisite = { focus = FRA_mau_spanish_crown focus = FRA_mau_roman_question }
+        available = {
+            FRA_mau_emergency_over = yes
+        }
 
         search_filters = { FOCUS_FILTER_POLITICAL }
 
@@ -10111,24 +10116,31 @@ focus_tree = {
         }
     }
 
-    # The succession: Count of Paris, the Spanish Bourbons, or Maurras's heir
+    # After Maurras: the succession of the King, or of the regency
     focus = {
         id = FRA_mau_heir_to_the_throne
         icon = GFX_FRA_mau_heir_to_the_throne
         x = 28
-        y = 7
+        y = 10
         cost = 5
         ai_will_do = {
             factor = 30
         }
-        prerequisite = { focus = FRA_mau_royal_council }
+        prerequisite = { focus = FRA_mau_roi_tres_chretien }
+        available = {
+            custom_trigger_tooltip = {
+                tooltip = FRA_mau_maurras_gone_tt
+                has_country_flag = FRA_mau_maurras_gone
+            }
+        }
 
         search_filters = { FOCUS_FILTER_POLITICAL }
 
         completion_reward = {
-            if = { limit = { has_country_flag = FRA_mau_king_jean } country_event = { id = FRA_mau.30 } }
-            else_if = { limit = { has_country_flag = FRA_mau_king_alphonse } country_event = { id = FRA_mau.32 } }
-            else = { country_event = { id = FRA_mau.34 } }
+            if = { limit = { has_country_flag = FRA_mau_king_jean NOT = { has_country_flag = FRA_mau_jean_dead } } country_event = { id = FRA_mau.30 } }
+            else_if = { limit = { has_country_flag = FRA_mau_king_alphonse NOT = { has_country_flag = FRA_mau_alphonse_dead } } country_event = { id = FRA_mau.32 } }
+            else_if = { limit = { FRA_mau_maurras_was_head = yes } country_event = { id = FRA_mau.34 } }
+            else = { country_event = { id = FRA_mau.37 } }
         }
     }
 
@@ -10178,6 +10190,7 @@ focus_tree = {
             add_state_claim = 50
             add_state_claim = 978
             if = { limit = { NOT = { has_war_with = GER } } create_wargoal = { type = annex_everything target = GER } }
+            add_timed_idea = { idea = FRA_mau_war_plans_GER days = 180 }
         }
     }
 
@@ -10332,7 +10345,7 @@ focus_tree = {
         }
     }
 
-    # The kingdom restored (named "The Kingdom Restored" on the regency road)
+    # The kingdom restored. Maurras retires or dies; this unlocks the heir focus
     focus = {
         id = FRA_mau_roi_tres_chretien
         icon = GFX_FRA_mau_roi_tres_chretien
@@ -10342,7 +10355,7 @@ focus_tree = {
         ai_will_do = {
             factor = 50
         }
-        prerequisite = { focus = FRA_mau_heir_to_the_throne }
+        prerequisite = { focus = FRA_mau_royal_council }
         prerequisite = { focus = FRA_mau_latin_union focus = FRA_mau_tradition_heredity }
         prerequisite = { focus = FRA_mau_treaties_of_westphalia focus = FRA_mau_danubian_crown focus = FRA_mau_empire_of_kings }
 
@@ -10359,6 +10372,13 @@ focus_tree = {
             hidden_effect = {
                 add_to_variable = { FRA_mau_legit = 25 }
                 FRA_mau_refresh_restoration = yes
+            }
+            custom_effect_tooltip = FRA_mau_maurras_leaves_tt
+            hidden_effect = {
+                random_list = {
+                    50 = { country_event = { id = FRA_mau.35 hours = 12 } }
+                    50 = { country_event = { id = FRA_mau.36 hours = 12 } }
+                }
             }
         }
     }

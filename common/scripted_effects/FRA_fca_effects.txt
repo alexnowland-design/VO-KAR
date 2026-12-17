@@ -7,7 +7,8 @@
 #  capitulated to the right: FNS, or France on the Path of
 #  the Right. Not when it capitulates to FCM or left France.
 #  The colonies (every FRR state outside Europe) secede and
-#  form FCA. FCA gets no cores. All FRR generals join FCA.
+#  form FCA. FCA gets cores on Algeria only (459, 460, 513).
+#  All FRR generals join FCA.
 ############################################################
 
 FRA_create_FCA = {
@@ -33,6 +34,11 @@ FRA_create_FCA = {
                 traits = { }
             }
             add_ideas = FCA_colonial_administration
+            # Cores on Algeria (France keeps its own cores there too)
+            every_state = {
+                limit = { OR = { state = 459 state = 460 state = 513 } }
+                add_core_of = FCA
+            }
             # A small, poor colonial army: 3 under-equipped 6-battalion
             # infantry divisions in the capital and 1 in 4 other states
             division_template = {

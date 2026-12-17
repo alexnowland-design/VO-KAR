@@ -475,4 +475,8 @@ spriteTypes = {
 		name = "GFX_idea_FRA_mau_exodus_of_scholars"
 		texturefile = "gfx/interface/ideas/FRA_cw/FRA_mau_exodus_of_scholars.png"
 	}
+	spriteType = {
+		name = "GFX_idea_FRA_mau_war_plans"
+		texturefile = "gfx/interface/ideas/FRA_cw/FRA_mau_war_plans.png"
+	}
 }

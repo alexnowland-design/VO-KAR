@@ -78,7 +78,7 @@ characters = {
             slot = political_advisor
             idea_token = FRA_mau_maurras_adviser
             allowed = { original_tag = FRA }
-            available = { OR = { has_country_flag = FRA_mau_has_king has_country_flag = FRA_mau_marshal_regent } }
+            available = { has_country_flag = FRA_mau_has_king NOT = { has_country_flag = FRA_mau_maurras_gone } }
             traits = { monarchist_media_mogul }
             cost = 150
             ai_will_do = { factor = 1 }

@@ -49,6 +49,15 @@ country_event = {
         # Maurras branch: 30 days later the clash with the United Front
         # opens the National Emergency (events/FRA_mau_events.txt)
         country_event = { id = FRA_mau.40 days = 30 }
+        # Maurras ends the deal with Berlin at once, on both sides
+        if = {
+            limit = { has_idea = FRA_cw_german_concessions }
+            remove_ideas = FRA_cw_german_concessions
+        }
+        if = {
+            limit = { country_exists = GER GER = { has_idea = FRA_cw_french_concessions } }
+            GER = { remove_ideas = FRA_cw_french_concessions }
+        }
         mark_focus_tree_layout_dirty = yes
     }
 

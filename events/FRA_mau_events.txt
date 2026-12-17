@@ -266,7 +266,8 @@ country_event = {
                 traits = { count_of_paris }
             }
         }
-        else = {
+        else_if = {
+            limit = { NOT = { has_country_flag = FRA_mau_maurras_gone } }
             set_country_flag = FRA_mau_regency
             create_country_leader = {
                 name = "Charles Maurras"
@@ -274,6 +275,16 @@ country_event = {
                 expire = "1952.11.16"
                 ideology = autocratic_monarchy
                 traits = { FRA_mau_regent_for_life }
+            }
+        }
+        else = {
+            set_country_flag = FRA_mau_regency
+            create_country_leader = {
+                name = "The Council of Regency"
+                picture = "gfx/leaders/FRA/Portrait_France_Generic_1.dds"
+                expire = "1965.1.1"
+                ideology = autocratic_monarchy
+                traits = { }
             }
         }
     }
@@ -364,7 +375,6 @@ country_event = {
             ideology = autocratic_monarchy
             traits = { great_war_hero }
         }
-        recruit_character = FRA_mau_maurras_adviser
         ai_chance = { base = 40 }
     }
     # Leon Daudet, the oldest comrade
@@ -477,6 +487,15 @@ country_event = {
     }
     option = {
         name = FRA_mau.50.b
+        # Spain and Portugal may not refuse without consequences
+        if = {
+            limit = { OR = { FRA_is_spanish_faction = yes original_tag = POR } }
+            custom_effect_tooltip = FRA_mau.50.b_tt
+            hidden_effect = {
+                FROM = { create_wargoal = { type = puppet_wargoal_focus target = ROOT } }
+                FRA_mau_war_plans_against = yes
+            }
+        }
         FROM = { country_event = { id = FRA_mau.51 days = 1 } }
         ai_chance = { base = 50 }
     }
@@ -492,7 +511,11 @@ country_event = {
     }
     desc = {
         text = FRA_mau.51.desc_no
-        trigger = { FROM = { NOT = { has_country_flag = FRA_mau_joined_pacte } } }
+        trigger = { FROM = { NOT = { has_country_flag = FRA_mau_joined_pacte } NOT = { FRA_is_spanish_faction = yes } NOT = { original_tag = POR } } }
+    }
+    desc = {
+        text = FRA_mau.51.desc_wargoal
+        trigger = { FROM = { NOT = { has_country_flag = FRA_mau_joined_pacte } OR = { FRA_is_spanish_faction = yes original_tag = POR } } }
     }
     picture = GFX_report_event_generic_sign_treaty1
     is_triggered_only = yes
@@ -571,6 +594,7 @@ country_event = {
     option = {
         name = FRA_mau.62.b
         FROM = { create_wargoal = { type = puppet_wargoal_focus target = ROOT } }
+        FRA_mau_war_plans_against = yes
         FROM = { country_event = { id = FRA_mau.63 days = 1 } }
         ai_chance = { base = 60 }
     }
@@ -611,4 +635,104 @@ country_event = {
     picture = GFX_news_event_soldiers_marching
     is_triggered_only = yes
     option = { name = FRA_mau.65.a }
+}
+
+# ---------- After the Most Christian Kingdom ----------
+
+# Maurras retires (fired by The Most Christian Kingdom, 50%)
+country_event = {
+    id = FRA_mau.35
+    title = FRA_mau.35.t
+    desc = FRA_mau.35.desc
+    picture = GFX_report_event_generic_read_write
+    is_triggered_only = yes
+    option = {
+        name = FRA_mau.35.a
+        add_political_power = 100
+        FRA_mau_maurras_leaves = yes
+        custom_effect_tooltip = FRA_mau_unlock_heir_tt
+    }
+}
+
+# Maurras dies (fired by The Most Christian Kingdom, 50%)
+country_event = {
+    id = FRA_mau.36
+    title = FRA_mau.36.t
+    desc = FRA_mau.36.desc
+    picture = GFX_report_event_generic_read_write
+    is_triggered_only = yes
+    option = {
+        name = FRA_mau.36.a
+        add_stability = 0.05
+        FRA_mau_maurras_leaves = yes
+        custom_effect_tooltip = FRA_mau_unlock_heir_tt
+    }
+}
+
+# The Heir to the Throne when the King of the restoration has
+# already died: the new King names his own heir
+country_event = {
+    id = FRA_mau.37
+    title = FRA_mau.37.t
+    desc = FRA_mau.37.desc
+    picture = GFX_news_event_french_parade
+    is_triggered_only = yes
+    option = {
+        name = FRA_mau.37.a
+        add_stability = 0.05
+        custom_effect_tooltip = FRA_mau_legit_plus10_tt
+        hidden_effect = { add_to_variable = { FRA_mau_legit = 10 } FRA_mau_refresh_restoration = yes }
+    }
+}
+
+# ---------- The Colonial Administration ----------
+
+# To FCA (FROM = France): rejoin France?
+country_event = {
+    id = FRA_mau.66
+    title = FRA_mau.66.t
+    desc = FRA_mau.66.desc
+    picture = GFX_report_event_generic_sign_treaty2
+    is_triggered_only = yes
+    # Rejoin: France takes back the colonies
+    option = {
+        name = FRA_mau.66.a
+        set_country_flag = FRA_mau_fca_rejoined
+        FROM = { set_country_flag = FRA_mau_fca_back }
+        FROM = { country_event = { id = FRA_mau.67 days = 1 } }
+        FROM = { annex_country = { target = ROOT transfer_troops = yes } }
+        ai_chance = {
+            base = 30
+            modifier = { factor = 3 strength_ratio = { tag = FROM ratio < 0.3 } }
+            modifier = { factor = 0.5 is_in_faction = yes }
+        }
+    }
+    # Refuse: France gets a war goal
+    option = {
+        name = FRA_mau.66.b
+        custom_effect_tooltip = FRA_mau.66.b_tt
+        hidden_effect = {
+            FROM = { create_wargoal = { type = annex_everything target = ROOT } }
+            FRA_mau_war_plans_against = yes
+        }
+        FROM = { country_event = { id = FRA_mau.67 days = 1 } }
+        ai_chance = { base = 70 }
+    }
+}
+
+# To France: the Colonial Administration's answer
+country_event = {
+    id = FRA_mau.67
+    title = FRA_mau.67.t
+    desc = {
+        text = FRA_mau.67.desc_yes
+        trigger = { has_country_flag = FRA_mau_fca_back }
+    }
+    desc = {
+        text = FRA_mau.67.desc_no
+        trigger = { NOT = { has_country_flag = FRA_mau_fca_back } }
+    }
+    picture = GFX_report_event_generic_sign_treaty2
+    is_triggered_only = yes
+    option = { name = FRA_mau.67.a }
 }

@@ -155,9 +155,17 @@ FRA_mau_restore_monarchy = {
         limit = { original_tag = POR }
         create_country_leader = { name = "Duarte II" picture = "gfx/leaders/FRA/Portrait_France_Generic_1.dds" expire = "1976.12.24" ideology = autocratic_monarchy traits = { } }
     }
+    # Otto von Habsburg takes the first Habsburg crown offered. The
+    # second goes to Archduke Albrecht, the candidate of the Hungarian
+    # "free electors", so Otto never reigns in two countries.
+    else_if = {
+        limit = { OR = { original_tag = AUS original_tag = HUN } NOT = { has_global_flag = FRA_mau_otto_crowned } }
+        set_global_flag = FRA_mau_otto_crowned
+        create_country_leader = { name = "Otto von Habsburg" picture = "gfx/leaders/FRA/Portrait_France_Generic_1.dds" expire = "2011.7.4" ideology = autocratic_monarchy traits = { } }
+    }
     else_if = {
         limit = { OR = { original_tag = AUS original_tag = HUN } }
-        create_country_leader = { name = "Otto von Habsburg" picture = "gfx/leaders/FRA/Portrait_France_Generic_1.dds" expire = "2011.7.4" ideology = autocratic_monarchy traits = { } }
+        create_country_leader = { name = "Archduke Albrecht" picture = "gfx/leaders/FRA/Portrait_France_Generic_2.dds" expire = "1955.7.23" ideology = autocratic_monarchy traits = { } }
     }
     else_if = {
         limit = { original_tag = BAY }
@@ -175,13 +183,15 @@ FRA_mau_restore_monarchy = {
     }
 }
 
-# Scope: the target that refused. France gets a war goal; if the
-# government is not already non-aligned, the royalists rise
-# (AI targets only: the decision never targets a player).
+# Scope: the target that refused. France gets a war goal (and its
+# war plans bonus); if the government is not already non-aligned and
+# at least 50% of the country is non-aligned (royalist), the royalists
+# rise (AI targets only: the decision never targets a player).
 FRA_mau_royalist_rising = {
     FRA = { create_wargoal = { type = topple_government target = PREV } }
+    FRA_mau_war_plans_against = yes
     if = {
-        limit = { is_ai = yes has_civil_war = no NOT = { has_government = neutrality } }
+        limit = { is_ai = yes has_civil_war = no NOT = { has_government = neutrality } neutrality > 0.49 }
         set_country_flag = FRA_mau_rising_called
         start_civil_war = {
             ideology = neutrality
@@ -227,5 +237,48 @@ FRA_mau_westphalia_fix = {
             owner = { is_subject_of = ROOT }
         }
         transfer_state_to = ROOT
+    }
+}
+
+# ---------- War plans ----------
+# Scope: the country France just got a war goal against. France gets
+# +10% attack and defence against it for 180 days (one timed spirit
+# per country, common/ideas/FRA_civil_war_ideas.txt).
+FRA_mau_war_plans_against = {
+    if = { limit = { tag = BEL } FRA = { add_timed_idea = { idea = FRA_mau_war_plans_BEL days = 180 } } }
+    if = { limit = { tag = LUX } FRA = { add_timed_idea = { idea = FRA_mau_war_plans_LUX days = 180 } } }
+    if = { limit = { tag = HOL } FRA = { add_timed_idea = { idea = FRA_mau_war_plans_HOL days = 180 } } }
+    if = { limit = { tag = ITA } FRA = { add_timed_idea = { idea = FRA_mau_war_plans_ITA days = 180 } } }
+    if = { limit = { tag = GER } FRA = { add_timed_idea = { idea = FRA_mau_war_plans_GER days = 180 } } }
+    if = { limit = { tag = SPR } FRA = { add_timed_idea = { idea = FRA_mau_war_plans_SPR days = 180 } } }
+    if = { limit = { tag = SPD } FRA = { add_timed_idea = { idea = FRA_mau_war_plans_SPD days = 180 } } }
+    if = { limit = { tag = SPA } FRA = { add_timed_idea = { idea = FRA_mau_war_plans_SPA days = 180 } } }
+    if = { limit = { tag = SPC } FRA = { add_timed_idea = { idea = FRA_mau_war_plans_SPC days = 180 } } }
+    if = { limit = { tag = POR } FRA = { add_timed_idea = { idea = FRA_mau_war_plans_POR days = 180 } } }
+    if = { limit = { tag = AUS } FRA = { add_timed_idea = { idea = FRA_mau_war_plans_AUS days = 180 } } }
+    if = { limit = { tag = HUN } FRA = { add_timed_idea = { idea = FRA_mau_war_plans_HUN days = 180 } } }
+    if = { limit = { tag = BAY } FRA = { add_timed_idea = { idea = FRA_mau_war_plans_BAY days = 180 } } }
+    if = { limit = { tag = FCA } FRA = { add_timed_idea = { idea = FRA_mau_war_plans_FCA days = 180 } } }
+}
+
+# ---------- After the Most Christian Kingdom ----------
+# Maurras leaves (FRA_mau.35 retires / FRA_mau.36 dies). He leaves
+# the Royal Council; if he was the head of state, a Council of
+# Regency rules until the heir focus names the next regent.
+FRA_mau_maurras_leaves = {
+    set_country_flag = FRA_mau_maurras_gone
+    if = {
+        limit = { has_character = FRA_mau_maurras_adviser }
+        retire_character = FRA_mau_maurras_adviser
+    }
+    if = {
+        limit = { FRA_mau_maurras_was_head = yes }
+        create_country_leader = {
+            name = "The Council of Regency"
+            picture = "gfx/leaders/FRA/Portrait_France_Generic_1.dds"
+            expire = "1965.1.1"
+            ideology = autocratic_monarchy
+            traits = { }
+        }
     }
 }

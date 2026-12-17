@@ -53,6 +53,10 @@ FRA_mau_frontiers_category = {
         OR = {
             has_country_flag = FRA_mau_northern_war
             has_country_flag = FRA_mau_westphalia
+            AND = {
+                country_exists = FCA
+                has_completed_focus = FRA_mau_integral_nationalism
+            }
         }
     }
 }

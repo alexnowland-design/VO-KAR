@@ -240,8 +240,8 @@ FRA_mau_crowns_category = {
                 has_war = no
                 has_civil_war = no
                 custom_trigger_tooltip = {
-                    tooltip = FRA_mau_royalists_30_tt
-                    OR = { neutrality > 0.3 fascism > 0.3 has_government = neutrality }
+                    tooltip = FRA_mau_royalists_50_tt
+                    OR = { neutrality > 0.49 has_government = neutrality }
                 }
             }
         }
@@ -394,28 +394,15 @@ FRA_mau_frontiers_category = {
         complete_effect = {
             custom_effect_tooltip = FRA_mau_northern_settlement_tt
             hidden_effect = {
+                # Wallonia, the Ardennes and Luxembourg become French cores.
+                # The rest of the Low Countries stays French-ruled: no puppets.
                 every_state = {
                     limit = {
-                        OR = { state = 34 state = 8 }
+                        OR = { state = 34 state = 980 state = 8 }
                         OR = { is_owned_by = ROOT is_controlled_by = ROOT }
                     }
                     if = { limit = { NOT = { is_owned_by = ROOT } } transfer_state_to = ROOT }
                     add_core_of = ROOT
-                }
-                if = {
-                    limit = {
-                        NOT = { country_exists = BEL }
-                        any_state = { OR = { state = 6 state = 977 } is_owned_by = ROOT }
-                    }
-                    release_puppet = BEL
-                    every_state = { limit = { state = 34 NOT = { is_owned_by = ROOT } } transfer_state_to = ROOT }
-                }
-                if = {
-                    limit = {
-                        NOT = { country_exists = HOL }
-                        any_state = { is_core_of = HOL is_on_continent = europe is_owned_by = ROOT }
-                    }
-                    release_puppet = HOL
                 }
             }
         }
@@ -447,6 +434,27 @@ FRA_mau_frontiers_category = {
         ai_will_do = { factor = 20 }
     }
 
+    # The Colonial Administration (FCA) must come back: rejoin France,
+    # or France gets a war goal (event FRA_mau.66 to FCA, FRA_mau.67 back)
+    FRA_mau_pressure_fca = {
+        icon = generic_territorial_claim
+        cost = 75
+        fire_only_once = yes
+        visible = { country_exists = FCA }
+        available = {
+            FRA_mau_emergency_over = yes
+            FCA = {
+                is_subject = no
+                NOT = { has_war_with = ROOT }
+            }
+        }
+        complete_effect = {
+            custom_effect_tooltip = FRA_mau_pressure_fca_tt
+            hidden_effect = { FCA = { country_event = { id = FRA_mau.66 days = 1 } } }
+        }
+        ai_will_do = { factor = 20 }
+    }
+
 }
 
 FRA_mau_westphalia_category = {
@@ -460,16 +468,13 @@ FRA_mau_westphalia_category = {
             NOT = { country_exists = BAY }
             custom_trigger_tooltip = {
                 tooltip = FRA_mau_holds_BAY_tt
-                any_state = {
-                    is_core_of = BAY
-                    OR = { is_owned_by = ROOT is_controlled_by = ROOT }
-                }
+                any_owned_state = { is_core_of = BAY }
             }
         }
         complete_effect = {
             custom_effect_tooltip = FRA_mau_release_BAY_tt
             hidden_effect = {
-                release_puppet_on_controlled = BAY
+                release_puppet = BAY
                 FRA_mau_westphalia_fix = yes
                 BAY = {
                     set_politics = { ruling_party = neutrality elections_allowed = no }
@@ -497,16 +502,13 @@ FRA_mau_westphalia_category = {
             NOT = { country_exists = WUR }
             custom_trigger_tooltip = {
                 tooltip = FRA_mau_holds_WUR_tt
-                any_state = {
-                    is_core_of = WUR
-                    OR = { is_owned_by = ROOT is_controlled_by = ROOT }
-                }
+                any_owned_state = { is_core_of = WUR }
             }
         }
         complete_effect = {
             custom_effect_tooltip = FRA_mau_release_WUR_tt
             hidden_effect = {
-                release_puppet_on_controlled = WUR
+                release_puppet = WUR
                 FRA_mau_westphalia_fix = yes
                 WUR = {
                     set_politics = { ruling_party = neutrality elections_allowed = no }
@@ -534,16 +536,13 @@ FRA_mau_westphalia_category = {
             NOT = { country_exists = SAX }
             custom_trigger_tooltip = {
                 tooltip = FRA_mau_holds_SAX_tt
-                any_state = {
-                    is_core_of = SAX
-                    OR = { is_owned_by = ROOT is_controlled_by = ROOT }
-                }
+                any_owned_state = { is_core_of = SAX }
             }
         }
         complete_effect = {
             custom_effect_tooltip = FRA_mau_release_SAX_tt
             hidden_effect = {
-                release_puppet_on_controlled = SAX
+                release_puppet = SAX
                 FRA_mau_westphalia_fix = yes
                 SAX = {
                     set_politics = { ruling_party = neutrality elections_allowed = no }
@@ -571,16 +570,13 @@ FRA_mau_westphalia_category = {
             NOT = { country_exists = HAN }
             custom_trigger_tooltip = {
                 tooltip = FRA_mau_holds_HAN_tt
-                any_state = {
-                    is_core_of = HAN
-                    OR = { is_owned_by = ROOT is_controlled_by = ROOT }
-                }
+                any_owned_state = { is_core_of = HAN }
             }
         }
         complete_effect = {
             custom_effect_tooltip = FRA_mau_release_HAN_tt
             hidden_effect = {
-                release_puppet_on_controlled = HAN
+                release_puppet = HAN
                 FRA_mau_westphalia_fix = yes
                 HAN = {
                     set_politics = { ruling_party = neutrality elections_allowed = no }
@@ -608,16 +604,13 @@ FRA_mau_westphalia_category = {
             NOT = { country_exists = HES }
             custom_trigger_tooltip = {
                 tooltip = FRA_mau_holds_HES_tt
-                any_state = {
-                    is_core_of = HES
-                    OR = { is_owned_by = ROOT is_controlled_by = ROOT }
-                }
+                any_owned_state = { is_core_of = HES }
             }
         }
         complete_effect = {
             custom_effect_tooltip = FRA_mau_release_HES_tt
             hidden_effect = {
-                release_puppet_on_controlled = HES
+                release_puppet = HES
                 FRA_mau_westphalia_fix = yes
                 HES = {
                     set_politics = { ruling_party = neutrality elections_allowed = no }
@@ -645,16 +638,13 @@ FRA_mau_westphalia_category = {
             NOT = { country_exists = MEK }
             custom_trigger_tooltip = {
                 tooltip = FRA_mau_holds_MEK_tt
-                any_state = {
-                    is_core_of = MEK
-                    OR = { is_owned_by = ROOT is_controlled_by = ROOT }
-                }
+                any_owned_state = { is_core_of = MEK }
             }
         }
         complete_effect = {
             custom_effect_tooltip = FRA_mau_release_MEK_tt
             hidden_effect = {
-                release_puppet_on_controlled = MEK
+                release_puppet = MEK
                 FRA_mau_westphalia_fix = yes
                 MEK = {
                     set_politics = { ruling_party = neutrality elections_allowed = no }
@@ -682,16 +672,13 @@ FRA_mau_westphalia_category = {
             NOT = { country_exists = THU }
             custom_trigger_tooltip = {
                 tooltip = FRA_mau_holds_THU_tt
-                any_state = {
-                    is_core_of = THU
-                    OR = { is_owned_by = ROOT is_controlled_by = ROOT }
-                }
+                any_owned_state = { is_core_of = THU }
             }
         }
         complete_effect = {
             custom_effect_tooltip = FRA_mau_release_THU_tt
             hidden_effect = {
-                release_puppet_on_controlled = THU
+                release_puppet = THU
                 FRA_mau_westphalia_fix = yes
                 THU = {
                     set_politics = { ruling_party = neutrality elections_allowed = no }
@@ -719,16 +706,13 @@ FRA_mau_westphalia_category = {
             NOT = { country_exists = SHL }
             custom_trigger_tooltip = {
                 tooltip = FRA_mau_holds_SHL_tt
-                any_state = {
-                    is_core_of = SHL
-                    OR = { is_owned_by = ROOT is_controlled_by = ROOT }
-                }
+                any_owned_state = { is_core_of = SHL }
             }
         }
         complete_effect = {
             custom_effect_tooltip = FRA_mau_release_SHL_tt
             hidden_effect = {
-                release_puppet_on_controlled = SHL
+                release_puppet = SHL
                 FRA_mau_westphalia_fix = yes
                 SHL = {
                     set_politics = { ruling_party = neutrality elections_allowed = no }
@@ -756,20 +740,17 @@ FRA_mau_westphalia_category = {
             NOT = { country_exists = PRE }
             custom_trigger_tooltip = {
                 tooltip = FRA_mau_holds_PRE_tt
-                any_state = {
-                    is_core_of = PRE
-                    OR = { is_owned_by = ROOT is_controlled_by = ROOT }
-                }
+                any_owned_state = { is_core_of = PRE }
             }
             custom_trigger_tooltip = {
                 tooltip = FRA_mau_prussia_last_tt
-                NOT = { any_state = { OR = { is_core_of = HAN is_core_of = HES is_core_of = SHL } OR = { is_owned_by = ROOT is_controlled_by = ROOT } } }
+                NOT = { any_owned_state = { OR = { is_core_of = HAN is_core_of = HES is_core_of = SHL } } }
             }
         }
         complete_effect = {
             custom_effect_tooltip = FRA_mau_release_PRE_tt
             hidden_effect = {
-                release_puppet_on_controlled = PRE
+                release_puppet = PRE
                 # Prussia keeps only what is left: Hanover, Hesse, Schleswig-Holstein
                 # and the Rhineland are not Prussia's to keep
                 every_state = {
