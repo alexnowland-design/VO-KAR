@@ -21,7 +21,7 @@ set_popularities = {
 
 create_country_leader = {
     name = "Eugenio Vegas Latapie"
-    picture = "gfx/leaders/Europe/Portrait_Europe_Generic_2.dds"
+    picture = "gfx/leaders/AES/Portrait_AES_Eugenio_Vegas_Latapie.dds"
     desc = ""
     expire = "1985.1.1"
     ideology = autocratic_monarchy

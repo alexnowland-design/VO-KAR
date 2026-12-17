@@ -1,0 +1,38 @@
+############################################################
+#  AFGHANISTAN - blank focus tree (VO-KAR)
+#  File: common/national_focus/afghanistan.txt
+#  Replaces the vanilla file of the same name, so the vanilla
+#  Afghan focuses (and the events they send to other countries)
+#  are gone. Keeps the vanilla tree id, so anything that names
+#  afghanistan_tree still finds it.
+#  One placeholder focus, hidden and never available: a focus
+#  tree must contain at least one focus.
+############################################################
+
+focus_tree = {
+	id = afghanistan_tree
+
+	country = {
+		factor = 0
+		modifier = {
+			add = 10
+			tag = AFG
+		}
+	}
+
+	default = no
+	reset_on_civilwar = no
+
+	continuous_focus_position = { x = 50 y = 1200 }
+
+	focus = {
+		id = AFG_blank_placeholder
+		x = 0
+		y = 0
+		cost = 10
+		allow_branch = { always = no }
+		available = { always = no }
+		ai_will_do = { factor = 0 }
+		completion_reward = { }
+	}
+}

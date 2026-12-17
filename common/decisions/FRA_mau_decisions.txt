@@ -1056,7 +1056,7 @@ FRA_mau_spain_category = {
                     set_popularities = { neutrality = 70 fascism = 20 democratic = 5 communism = 5 }
                     create_country_leader = {
                         name = "Eugenio Vegas Latapie"
-                        picture = "gfx/leaders/Europe/Portrait_Europe_Generic_2.dds"
+                        picture = "gfx/leaders/AES/Portrait_AES_Eugenio_Vegas_Latapie.dds"
                         expire = "1985.1.1"
                         ideology = autocratic_monarchy
                         traits = { }

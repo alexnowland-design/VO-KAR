@@ -1,7 +1,7 @@
 ############################################################
 #  FRENCH COLONIAL ADMINISTRATION - news event
 #  File: events/FRA_fca_events.txt
-#  Fired by FRA_create_FCA to every human player.
+#  Fired by FRA_create_FCA to France and the National State (FRA, FNS).
 ############################################################
 
 add_namespace = FRA_fca

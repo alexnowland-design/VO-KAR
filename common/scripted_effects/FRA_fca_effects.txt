@@ -66,9 +66,9 @@ FRA_create_FCA = {
                 set_capital = { state = 459 }
             }
         }
-        # Tell the world
+        # Tell France and the National State only (FRA, FNS)
         every_country = {
-            limit = { is_ai = no }
+            limit = { OR = { tag = FRA tag = FNS } }
             country_event = { id = FRA_fca.1 }
         }
     }
