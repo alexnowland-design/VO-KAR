@@ -46,6 +46,9 @@ country_event = {
             traits = { }
         }
         set_country_flag = FRA_monarchist_path
+        # Maurras branch: 30 days later the clash with the United Front
+        # opens the National Emergency (events/FRA_mau_events.txt)
+        country_event = { id = FRA_mau.40 days = 30 }
         mark_focus_tree_layout_dirty = yes
     }
 

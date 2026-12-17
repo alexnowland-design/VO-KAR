@@ -326,6 +326,39 @@ on_actions = {
                 }
                 FRA = { country_event = { id = FRA_stc.72 days = 1 } }
             }
+            # Maurras: the United Front's coup has been crushed. The
+            # National Emergency ends and the war goal focuses unlock.
+            if = {
+                limit = {
+                    original_tag = FRA
+                    has_country_flag = FRA_mau_coup_launched
+                    NOT = { has_country_flag = FRA_mau_front_rebels }
+                    FROM = { has_country_flag = FRA_mau_front_rebels }
+                }
+                FRA_mau_lift_emergency = yes
+                country_event = { id = FRA_mau.44 days = 1 }
+            }
+            # Maurras: a royalist rising we called has won abroad. The
+            # crown returns and the kingdom joins the Pacte if it can.
+            if = {
+                limit = {
+                    NOT = { original_tag = FRA }
+                    OR = {
+                        has_country_flag = FRA_mau_royalists
+                        AND = {
+                            has_country_flag = FRA_mau_rising_called
+                            has_government = neutrality
+                        }
+                    }
+                    country_exists = FRA
+                    FRA = {
+                        has_country_flag = FRA_monarchist_path
+                        NOT = { has_war_with = ROOT }
+                    }
+                }
+                FRA_mau_restore_monarchy = yes
+                FRA = { country_event = { id = FRA_mau.65 days = 1 } }
+            }
         }
     }
 }

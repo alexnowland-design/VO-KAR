@@ -1,0 +1,85 @@
+############################################################
+#  MAURRAS (MONARCHIST) POLITICAL BRANCH - leader and advisor traits
+#  File: common/country_leader/FRA_mau_traits.txt
+#  Leader traits: focuses Lieutenant General of the Kingdom,
+#    Vive Jean III, Alphonse of the Two Crowns, The Regent Remains.
+#  Advisor traits: the Action francaise advisors in
+#    common/characters/FRA_mau_characters.txt.
+#  Same weight as the Stalinist and Trotskyist leader traits.
+############################################################
+leader_traits = {
+
+    # Maurras as Lieutenant General of the Kingdom
+    FRA_mau_lieutenant_general = {
+        random = no
+        political_power_factor = 0.1
+        stability_factor = 0.05
+        drift_defence_factor = 0.05
+    }
+
+    # Jean III, back from exile
+    FRA_mau_exiled_king = {
+        random = no
+        stability_factor = 0.05
+        war_support_factor = 0.05
+    }
+
+    # Alphonse I / Henri VI, King of France and of Spain
+    FRA_mau_king_of_two_crowns = {
+        random = no
+        stability_factor = 0.05
+        opinion_gain_monthly_factor = 0.1
+    }
+
+    # Maurras stays regent for life
+    FRA_mau_regent_for_life = {
+        random = no
+        political_power_factor = 0.1
+    }
+
+    # ---------- Advisor traits ----------
+
+    # Maurice Pujo, chief of the Camelots du Roi
+    FRA_mau_camelot_chief = {
+        sprite = 13
+        random = no
+        stability_factor = 0.05
+        drift_defence_factor = 0.1
+        ai_will_do = { factor = 1 }
+    }
+
+    # Leon Daudet, the pamphleteer of L'Action francaise
+    FRA_mau_polemicist = {
+        sprite = 13
+        random = no
+        war_support_factor = 0.1
+        ai_will_do = { factor = 1 }
+    }
+
+    # Raphael Alibert, Keeper of the Seals
+    FRA_mau_keeper_of_the_seals = {
+        sprite = 13
+        random = no
+        political_power_factor = 0.1
+        ai_will_do = { factor = 1 }
+    }
+
+    # Henri Massis, Minister of Cults
+    FRA_mau_minister_of_cults = {
+        sprite = 13
+        random = no
+        stability_factor = 0.05
+        neutrality_drift = 0.05
+        ai_will_do = { factor = 1 }
+    }
+
+    # Xavier Vallat, Commissioner for Jewish Questions
+    FRA_mau_anti_france_commissioner = {
+        sprite = 13
+        random = no
+        stability_factor = 0.07
+        war_support_factor = 0.03
+        research_speed_factor = -0.02
+        ai_will_do = { factor = 1 }
+    }
+}

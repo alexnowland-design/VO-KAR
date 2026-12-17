@@ -1,0 +1,979 @@
+############################################################
+#  MAURRAS (MONARCHIST) POLITICAL BRANCH - decisions
+#  File: common/decisions/FRA_mau_decisions.txt
+#  Categories: common/decisions/categories/FRA_mau_categories.txt
+#  Effects:    common/scripted_effects/FRA_mau_effects.txt
+#  Events:     events/FRA_mau_events.txt (FRA_mau.*)
+#
+#  Multiplayer rule: every decision that can start a civil war
+#  abroad (restoration offers) needs an AI target. Never a human
+#  player. Every decision that can lead to war waits for the end
+#  of the National Emergency.
+############################################################
+
+FRA_mau_emergency_category = {
+
+    FRA_mau_united_front_mission = {
+        icon = generic_prepare_civil_war
+        allowed = { original_tag = FRA }
+        activation = { has_country_flag = FRA_mau_emergency_active }
+        available = {
+            custom_trigger_tooltip = {
+                tooltip = FRA_mau_plot_broken_tt
+                check_variable = { FRA_mau_plot < 1 }
+            }
+        }
+        is_good = no
+        selectable_mission = no
+        fire_only_once = yes
+        days_mission_timeout = 365
+        complete_effect = {
+            country_event = { id = FRA_mau.41 }
+        }
+        timeout_effect = {
+            country_event = { id = FRA_mau.42 }
+        }
+    }
+
+    FRA_mau_arrest_bucard = {
+        icon = generic_prepare_civil_war
+        cost = 75
+        fire_only_once = yes
+        visible = { has_country_flag = FRA_mau_emergency_active }
+        complete_effect = {
+            custom_effect_tooltip = FRA_mau_plot_minus25_tt
+            hidden_effect = {
+                subtract_from_variable = { FRA_mau_plot = 25 }
+                FRA_mau_soften_emergency = yes
+            }
+            add_popularity = { ideology = fascism popularity = -0.05 }
+            country_event = { id = FRA_mau.43 hours = 6 }
+        }
+        ai_will_do = { factor = 20 }
+    }
+
+    FRA_mau_expel_abetz = {
+        icon = generic_foreign_policy
+        cost = 50
+        fire_only_once = yes
+        visible = { has_country_flag = FRA_mau_emergency_active }
+        complete_effect = {
+            custom_effect_tooltip = FRA_mau_plot_minus20_tt
+            hidden_effect = {
+                subtract_from_variable = { FRA_mau_plot = 20 }
+                FRA_mau_soften_emergency = yes
+            }
+            hidden_effect = { if = { limit = { country_exists = GER } GER = { add_opinion_modifier = { target = ROOT modifier = FRA_mau_expelled_agents } } } }
+        }
+        ai_will_do = { factor = 20 }
+    }
+
+    FRA_mau_raid_cagoule_arsenals = {
+        icon = generic_operation
+        cost = 50
+        fire_only_once = yes
+        visible = { has_country_flag = FRA_mau_emergency_active }
+        complete_effect = {
+            custom_effect_tooltip = FRA_mau_plot_minus20_tt
+            hidden_effect = {
+                subtract_from_variable = { FRA_mau_plot = 20 }
+                FRA_mau_soften_emergency = yes
+            }
+            add_equipment_to_stockpile = { type = infantry_equipment amount = 2000 producer = FRA }
+        }
+        ai_will_do = { factor = 20 }
+    }
+
+    FRA_mau_purge_officer_corps = {
+        icon = generic_army_support
+        cost = 50
+        fire_only_once = yes
+        visible = { has_country_flag = FRA_mau_emergency_active }
+        available = { has_army_experience > 24 }
+        complete_effect = {
+            custom_effect_tooltip = FRA_mau_plot_minus20_tt
+            hidden_effect = {
+                subtract_from_variable = { FRA_mau_plot = 20 }
+                FRA_mau_soften_emergency = yes
+            }
+            army_experience = -25
+        }
+        ai_will_do = { factor = 20 }
+    }
+
+    FRA_mau_camelots_in_the_streets = {
+        icon = generic_political_rally
+        cost = 25
+        fire_only_once = yes
+        visible = { has_country_flag = FRA_mau_emergency_active }
+        complete_effect = {
+            custom_effect_tooltip = FRA_mau_plot_minus15_tt
+            hidden_effect = {
+                subtract_from_variable = { FRA_mau_plot = 15 }
+                FRA_mau_soften_emergency = yes
+            }
+            add_war_support = -0.02
+        }
+        ai_will_do = { factor = 20 }
+    }
+
+    FRA_mau_bishops_speak = {
+        icon = generic_civil_support
+        cost = 50
+        fire_only_once = yes
+        visible = { has_country_flag = FRA_mau_emergency_active }
+        complete_effect = {
+            custom_effect_tooltip = FRA_mau_plot_minus15_tt
+            hidden_effect = {
+                subtract_from_variable = { FRA_mau_plot = 15 }
+                FRA_mau_soften_emergency = yes
+            }
+            hidden_effect = { add_to_variable = { FRA_mau_legit = 5 } FRA_mau_refresh_restoration = yes }
+            custom_effect_tooltip = FRA_mau_legit_plus5_tt
+        }
+        ai_will_do = { factor = 20 }
+    }
+
+    FRA_mau_offer_ministries = {
+        icon = generic_political_discourse
+        cost = 100
+        fire_only_once = yes
+        visible = { has_country_flag = FRA_mau_emergency_active }
+        complete_effect = {
+            custom_effect_tooltip = FRA_mau_plot_minus30_tt
+            hidden_effect = {
+                subtract_from_variable = { FRA_mau_plot = 30 }
+                FRA_mau_soften_emergency = yes
+            }
+            add_popularity = { ideology = fascism popularity = 0.05 }
+        }
+        ai_will_do = { factor = 20 }
+    }
+
+}
+
+FRA_mau_council_category = {
+
+    FRA_mau_royalist_rally = {
+        icon = generic_political_rally
+        cost = 50
+        days_re_enable = 90
+        visible = { has_completed_focus = FRA_mau_a_bas_la_gueuse }
+        available = { check_variable = { FRA_mau_legit < 100 } }
+        complete_effect = {
+            custom_effect_tooltip = FRA_mau_legit_plus5_tt
+            hidden_effect = { add_to_variable = { FRA_mau_legit = 5 } FRA_mau_refresh_restoration = yes }
+        }
+        ai_will_do = { factor = 5 modifier = { factor = 3 check_variable = { FRA_mau_legit < 50 } } }
+    }
+
+    FRA_mau_purge_the_prefects = {
+        icon = generic_political_discourse
+        cost = 75
+        fire_only_once = yes
+        visible = { has_completed_focus = FRA_mau_a_bas_la_gueuse }
+        complete_effect = {
+            add_stability = 0.03
+            add_popularity = { ideology = democratic popularity = -0.05 }
+            custom_effect_tooltip = FRA_mau_legit_plus5_tt
+            hidden_effect = { add_to_variable = { FRA_mau_legit = 5 } FRA_mau_refresh_restoration = yes }
+        }
+        ai_will_do = { factor = 5 }
+    }
+
+    FRA_mau_censor_the_press = {
+        icon = generic_political_discourse
+        cost = 50
+        fire_only_once = yes
+        visible = { has_completed_focus = FRA_mau_a_bas_la_gueuse }
+        complete_effect = {
+            add_war_support = 0.03
+            add_popularity = { ideology = democratic popularity = -0.03 }
+            add_popularity = { ideology = communism popularity = -0.03 }
+        }
+        ai_will_do = { factor = 5 }
+    }
+
+}
+
+FRA_mau_antifrance_category = {
+
+    FRA_mau_publish_masonic_lists = {
+        icon = generic_political_discourse
+        cost = 25
+        fire_only_once = yes
+        visible = { has_completed_focus = FRA_mau_dissolve_the_lodges }
+        complete_effect = {
+            add_stability = 0.02
+            country_event = { id = FRA_mau.11 hours = 6 }
+        }
+        ai_will_do = { factor = 3 }
+    }
+
+    FRA_mau_denaturalisation_review = {
+        icon = generic_political_discourse
+        cost = 50
+        days_re_enable = 180
+        visible = { has_completed_focus = FRA_mau_denaturalisation_commission }
+        complete_effect = {
+            add_stability = 0.02
+            add_manpower = -5000
+        }
+        ai_will_do = { factor = 1 }
+    }
+
+}
+
+FRA_mau_crowns_category = {
+
+    FRA_mau_restoration_offer = {
+        icon = generic_political_discourse
+        cost = 150
+        visible = { has_country_flag = FRA_mau_concert_open }
+        target_trigger = {
+            FROM = { FRA_mau_is_restoration_target = yes }
+        }
+        available = {
+            FRA_mau_emergency_over = yes
+            NOT = { has_country_flag = FRA_mau_offer_pending }
+            FROM = {
+                has_war = no
+                has_civil_war = no
+                custom_trigger_tooltip = {
+                    tooltip = FRA_mau_royalists_30_tt
+                    OR = { neutrality > 0.3 fascism > 0.3 has_government = neutrality }
+                }
+            }
+        }
+        complete_effect = {
+            set_country_flag = { flag = FRA_mau_offer_pending days = 30 value = 1 }
+            custom_effect_tooltip = FRA_mau_restoration_offer_tt
+            hidden_effect = {
+                FROM = {
+                    set_country_flag = FRA_mau_restoration_offered
+                    country_event = { id = FRA_mau.60 days = 1 }
+                }
+            }
+        }
+        ai_will_do = { factor = 5 }
+    }
+
+    FRA_mau_unite_the_crowns = {
+        icon = generic_form_nation
+        cost = 100
+        visible = { has_country_flag = FRA_mau_king_alphonse }
+        target_trigger = {
+            FROM = {
+                exists = yes
+                is_ai = yes
+                FRA_is_spanish_faction = yes
+                NOT = { is_subject_of = ROOT }
+                NOT = { has_country_flag = FRA_mau_crowns_offered }
+            }
+        }
+        available = {
+            FRA_mau_emergency_over = yes
+            FROM = {
+                has_war = no
+                has_civil_war = no
+                OR = { has_government = neutrality has_country_flag = FRA_mau_restored }
+            }
+        }
+        complete_effect = {
+            custom_effect_tooltip = FRA_mau_unite_the_crowns_tt
+            hidden_effect = {
+                FROM = {
+                    set_country_flag = FRA_mau_crowns_offered
+                    country_event = { id = FRA_mau.62 days = 1 }
+                }
+            }
+        }
+        ai_will_do = { factor = 5 }
+    }
+
+    FRA_mau_invite_to_the_pacte = {
+        icon = generic_foreign_policy
+        cost = 50
+        visible = { has_completed_focus = FRA_mau_pacte_de_versailles is_faction_leader = yes }
+        target_trigger = {
+            FROM = {
+                exists = yes
+                is_ai = yes
+                is_in_faction = no
+                is_subject = no
+                NOT = { has_country_flag = FRA_mau_pacte_invited }
+                OR = {
+                    FRA_is_spanish_faction = yes
+                    original_tag = POR
+                    original_tag = ITA
+                    has_country_flag = FRA_mau_restored
+                }
+            }
+        }
+        available = {
+            FROM = { NOT = { has_war_with = ROOT } NOT = { has_government = communism } }
+        }
+        complete_effect = {
+            hidden_effect = { FROM = { set_country_flag = FRA_mau_pacte_invited country_event = { id = FRA_mau.50 days = 1 } } }
+            custom_effect_tooltip = FRA_mau_invite_tt
+        }
+        ai_will_do = { factor = 5 }
+    }
+
+    FRA_mau_fund_german_royalists = {
+        icon = generic_operation
+        cost = 50
+        days_re_enable = 120
+        visible = { has_country_flag = FRA_mau_german_royalists country_exists = GER }
+        available = {
+            GER = { is_ai = yes NOT = { has_government = neutrality } }
+        }
+        complete_effect = {
+            custom_effect_tooltip = FRA_mau_fund_german_royalists_tt
+            hidden_effect = {
+                GER = {
+                    add_stability = -0.02
+                    add_popularity = { ideology = neutrality popularity = 0.03 }
+                }
+            }
+        }
+        ai_will_do = { factor = 2 }
+    }
+
+    FRA_mau_king_dismisses_mussolini = {
+        icon = generic_political_discourse
+        cost = 50
+        fire_only_once = yes
+        visible = { has_country_flag = FRA_mau_rome_war country_exists = ITA }
+        available = {
+            has_war_with = ITA
+            ITA = {
+                OR = {
+                    has_capitulated = yes
+                    surrender_progress > 0.5
+                }
+            }
+        }
+        complete_effect = {
+            custom_effect_tooltip = FRA_mau_king_dismisses_mussolini_tt
+            hidden_effect = {
+                ITA = {
+                    set_politics = { ruling_party = neutrality elections_allowed = no }
+                    create_country_leader = {
+                        name = "Vittorio Emanuele III"
+                        picture = "gfx/leaders/ITA/portrait_ITA_vittorio_emanuele_III.dds"
+                        expire = "1947.12.28"
+                        ideology = autocratic_monarchy
+                        traits = { }
+                    }
+                    set_country_flag = FRA_mau_restored
+                }
+                white_peace = { tag = ITA }
+                country_event = { id = FRA_mau.64 }
+            }
+        }
+        ai_will_do = { factor = 20 }
+    }
+
+}
+
+FRA_mau_frontiers_category = {
+
+    FRA_mau_northern_settlement = {
+        icon = generic_territorial_claim
+        cost = 50
+        fire_only_once = yes
+        visible = { has_country_flag = FRA_mau_northern_war }
+        available = {
+            custom_trigger_tooltip = {
+                tooltip = FRA_mau_holds_wallonia_tt
+                34 = { OR = { is_owned_by = ROOT is_controlled_by = ROOT } }
+            }
+            NOT = { has_war_with = BEL }
+        }
+        complete_effect = {
+            custom_effect_tooltip = FRA_mau_northern_settlement_tt
+            hidden_effect = {
+                every_state = {
+                    limit = {
+                        OR = { state = 34 state = 8 }
+                        OR = { is_owned_by = ROOT is_controlled_by = ROOT }
+                    }
+                    if = { limit = { NOT = { is_owned_by = ROOT } } transfer_state_to = ROOT }
+                    add_core_of = ROOT
+                }
+                if = {
+                    limit = {
+                        NOT = { country_exists = BEL }
+                        any_state = { OR = { state = 6 state = 977 } is_owned_by = ROOT }
+                    }
+                    release_puppet = BEL
+                    every_state = { limit = { state = 34 NOT = { is_owned_by = ROOT } } transfer_state_to = ROOT }
+                }
+                if = {
+                    limit = {
+                        NOT = { country_exists = HOL }
+                        any_state = { is_core_of = HOL is_on_continent = europe is_owned_by = ROOT }
+                    }
+                    release_puppet = HOL
+                }
+            }
+        }
+        ai_will_do = { factor = 20 }
+    }
+
+    FRA_mau_occupy_rhineland = {
+        icon = generic_territorial_claim
+        cost = 50
+        fire_only_once = yes
+        visible = { has_country_flag = FRA_mau_westphalia }
+        available = {
+            custom_trigger_tooltip = {
+                tooltip = FRA_mau_holds_rhineland_tt
+                42 = { OR = { is_owned_by = ROOT is_controlled_by = ROOT } }
+                51 = { OR = { is_owned_by = ROOT is_controlled_by = ROOT } }
+            }
+        }
+        complete_effect = {
+            custom_effect_tooltip = FRA_mau_occupy_rhineland_tt
+            hidden_effect = {
+                every_state = {
+                    limit = { OR = { state = 42 state = 51 } NOT = { is_owned_by = ROOT } }
+                    transfer_state_to = ROOT
+                }
+                set_country_flag = FRA_mau_rhine_occupied
+            }
+        }
+        ai_will_do = { factor = 20 }
+    }
+
+}
+
+FRA_mau_westphalia_category = {
+
+    FRA_mau_release_BAY = {
+        icon = generic_form_nation
+        cost = 25
+        fire_only_once = yes
+        visible = { has_country_flag = FRA_mau_westphalia NOT = { country_exists = BAY } }
+        available = {
+            NOT = { country_exists = BAY }
+            custom_trigger_tooltip = {
+                tooltip = FRA_mau_holds_BAY_tt
+                any_state = {
+                    is_core_of = BAY
+                    OR = { is_owned_by = ROOT is_controlled_by = ROOT }
+                }
+            }
+        }
+        complete_effect = {
+            custom_effect_tooltip = FRA_mau_release_BAY_tt
+            hidden_effect = {
+                release_puppet_on_controlled = BAY
+                FRA_mau_westphalia_fix = yes
+                BAY = {
+                    set_politics = { ruling_party = neutrality elections_allowed = no }
+                    set_popularities = { neutrality = 70 democratic = 15 fascism = 10 communism = 5 }
+                    create_country_leader = {
+                        name = "Rupprecht"
+                        picture = "gfx/leaders/BAY/portrait_BAY_rupprecht_of_bavaria.dds"
+                        expire = "1955.8.2"
+                        ideology = autocratic_monarchy
+                        traits = { }
+                    }
+                    set_cosmetic_tag = FRA_mau_BAY
+                }
+            }
+        }
+        ai_will_do = { factor = 20 }
+    }
+
+    FRA_mau_release_WUR = {
+        icon = generic_form_nation
+        cost = 25
+        fire_only_once = yes
+        visible = { has_country_flag = FRA_mau_westphalia NOT = { country_exists = WUR } }
+        available = {
+            NOT = { country_exists = WUR }
+            custom_trigger_tooltip = {
+                tooltip = FRA_mau_holds_WUR_tt
+                any_state = {
+                    is_core_of = WUR
+                    OR = { is_owned_by = ROOT is_controlled_by = ROOT }
+                }
+            }
+        }
+        complete_effect = {
+            custom_effect_tooltip = FRA_mau_release_WUR_tt
+            hidden_effect = {
+                release_puppet_on_controlled = WUR
+                FRA_mau_westphalia_fix = yes
+                WUR = {
+                    set_politics = { ruling_party = neutrality elections_allowed = no }
+                    set_popularities = { neutrality = 70 democratic = 15 fascism = 10 communism = 5 }
+                    create_country_leader = {
+                        name = "Philipp Albrecht"
+                        picture = "gfx/leaders/WUR/portrait_WUR_philipp_albrecht.dds"
+                        expire = "1975.4.17"
+                        ideology = autocratic_monarchy
+                        traits = { }
+                    }
+                    set_cosmetic_tag = FRA_mau_WUR
+                }
+            }
+        }
+        ai_will_do = { factor = 20 }
+    }
+
+    FRA_mau_release_SAX = {
+        icon = generic_form_nation
+        cost = 25
+        fire_only_once = yes
+        visible = { has_country_flag = FRA_mau_westphalia NOT = { country_exists = SAX } }
+        available = {
+            NOT = { country_exists = SAX }
+            custom_trigger_tooltip = {
+                tooltip = FRA_mau_holds_SAX_tt
+                any_state = {
+                    is_core_of = SAX
+                    OR = { is_owned_by = ROOT is_controlled_by = ROOT }
+                }
+            }
+        }
+        complete_effect = {
+            custom_effect_tooltip = FRA_mau_release_SAX_tt
+            hidden_effect = {
+                release_puppet_on_controlled = SAX
+                FRA_mau_westphalia_fix = yes
+                SAX = {
+                    set_politics = { ruling_party = neutrality elections_allowed = no }
+                    set_popularities = { neutrality = 70 democratic = 15 fascism = 10 communism = 5 }
+                    create_country_leader = {
+                        name = "Friedrich Christian"
+                        picture = "gfx/leaders/SAX/portrait_SAX_george_of_saxony.dds"
+                        expire = "1968.8.9"
+                        ideology = autocratic_monarchy
+                        traits = { }
+                    }
+                    set_cosmetic_tag = FRA_mau_SAX
+                }
+            }
+        }
+        ai_will_do = { factor = 20 }
+    }
+
+    FRA_mau_release_HAN = {
+        icon = generic_form_nation
+        cost = 25
+        fire_only_once = yes
+        visible = { has_country_flag = FRA_mau_westphalia NOT = { country_exists = HAN } }
+        available = {
+            NOT = { country_exists = HAN }
+            custom_trigger_tooltip = {
+                tooltip = FRA_mau_holds_HAN_tt
+                any_state = {
+                    is_core_of = HAN
+                    OR = { is_owned_by = ROOT is_controlled_by = ROOT }
+                }
+            }
+        }
+        complete_effect = {
+            custom_effect_tooltip = FRA_mau_release_HAN_tt
+            hidden_effect = {
+                release_puppet_on_controlled = HAN
+                FRA_mau_westphalia_fix = yes
+                HAN = {
+                    set_politics = { ruling_party = neutrality elections_allowed = no }
+                    set_popularities = { neutrality = 70 democratic = 15 fascism = 10 communism = 5 }
+                    create_country_leader = {
+                        name = "Ernst August"
+                        picture = "gfx/leaders/HAN/portrait_HAN_ernest_august.dds"
+                        expire = "1953.1.30"
+                        ideology = autocratic_monarchy
+                        traits = { }
+                    }
+                    set_cosmetic_tag = FRA_mau_HAN
+                }
+            }
+        }
+        ai_will_do = { factor = 20 }
+    }
+
+    FRA_mau_release_HES = {
+        icon = generic_form_nation
+        cost = 25
+        fire_only_once = yes
+        visible = { has_country_flag = FRA_mau_westphalia NOT = { country_exists = HES } }
+        available = {
+            NOT = { country_exists = HES }
+            custom_trigger_tooltip = {
+                tooltip = FRA_mau_holds_HES_tt
+                any_state = {
+                    is_core_of = HES
+                    OR = { is_owned_by = ROOT is_controlled_by = ROOT }
+                }
+            }
+        }
+        complete_effect = {
+            custom_effect_tooltip = FRA_mau_release_HES_tt
+            hidden_effect = {
+                release_puppet_on_controlled = HES
+                FRA_mau_westphalia_fix = yes
+                HES = {
+                    set_politics = { ruling_party = neutrality elections_allowed = no }
+                    set_popularities = { neutrality = 70 democratic = 15 fascism = 10 communism = 5 }
+                    create_country_leader = {
+                        name = "Ludwig"
+                        picture = "gfx/leaders/HES/portrait_HES_philip_of_hesse.dds"
+                        expire = "1968.5.30"
+                        ideology = autocratic_monarchy
+                        traits = { }
+                    }
+                    set_cosmetic_tag = FRA_mau_HES
+                }
+            }
+        }
+        ai_will_do = { factor = 20 }
+    }
+
+    FRA_mau_release_MEK = {
+        icon = generic_form_nation
+        cost = 25
+        fire_only_once = yes
+        visible = { has_country_flag = FRA_mau_westphalia NOT = { country_exists = MEK } }
+        available = {
+            NOT = { country_exists = MEK }
+            custom_trigger_tooltip = {
+                tooltip = FRA_mau_holds_MEK_tt
+                any_state = {
+                    is_core_of = MEK
+                    OR = { is_owned_by = ROOT is_controlled_by = ROOT }
+                }
+            }
+        }
+        complete_effect = {
+            custom_effect_tooltip = FRA_mau_release_MEK_tt
+            hidden_effect = {
+                release_puppet_on_controlled = MEK
+                FRA_mau_westphalia_fix = yes
+                MEK = {
+                    set_politics = { ruling_party = neutrality elections_allowed = no }
+                    set_popularities = { neutrality = 70 democratic = 15 fascism = 10 communism = 5 }
+                    create_country_leader = {
+                        name = "Christian Ludwig"
+                        picture = "gfx/leaders/MEK/portrait_MEK_christian_louis.dds"
+                        expire = "1996.7.18"
+                        ideology = autocratic_monarchy
+                        traits = { }
+                    }
+                    set_cosmetic_tag = FRA_mau_MEK
+                }
+            }
+        }
+        ai_will_do = { factor = 20 }
+    }
+
+    FRA_mau_release_THU = {
+        icon = generic_form_nation
+        cost = 25
+        fire_only_once = yes
+        visible = { has_country_flag = FRA_mau_westphalia NOT = { country_exists = THU } }
+        available = {
+            NOT = { country_exists = THU }
+            custom_trigger_tooltip = {
+                tooltip = FRA_mau_holds_THU_tt
+                any_state = {
+                    is_core_of = THU
+                    OR = { is_owned_by = ROOT is_controlled_by = ROOT }
+                }
+            }
+        }
+        complete_effect = {
+            custom_effect_tooltip = FRA_mau_release_THU_tt
+            hidden_effect = {
+                release_puppet_on_controlled = THU
+                FRA_mau_westphalia_fix = yes
+                THU = {
+                    set_politics = { ruling_party = neutrality elections_allowed = no }
+                    set_popularities = { neutrality = 70 democratic = 15 fascism = 10 communism = 5 }
+                    create_country_leader = {
+                        name = "Karl August"
+                        picture = "gfx/leaders/leader_unknown.dds"
+                        expire = "1988.10.14"
+                        ideology = autocratic_monarchy
+                        traits = { }
+                    }
+                    set_cosmetic_tag = FRA_mau_THU
+                }
+            }
+        }
+        ai_will_do = { factor = 20 }
+    }
+
+    FRA_mau_release_SHL = {
+        icon = generic_form_nation
+        cost = 25
+        fire_only_once = yes
+        visible = { has_country_flag = FRA_mau_westphalia NOT = { country_exists = SHL } }
+        available = {
+            NOT = { country_exists = SHL }
+            custom_trigger_tooltip = {
+                tooltip = FRA_mau_holds_SHL_tt
+                any_state = {
+                    is_core_of = SHL
+                    OR = { is_owned_by = ROOT is_controlled_by = ROOT }
+                }
+            }
+        }
+        complete_effect = {
+            custom_effect_tooltip = FRA_mau_release_SHL_tt
+            hidden_effect = {
+                release_puppet_on_controlled = SHL
+                FRA_mau_westphalia_fix = yes
+                SHL = {
+                    set_politics = { ruling_party = neutrality elections_allowed = no }
+                    set_popularities = { neutrality = 70 democratic = 15 fascism = 10 communism = 5 }
+                    create_country_leader = {
+                        name = "Wilhelm Friedrich"
+                        picture = "gfx/leaders/leader_unknown.dds"
+                        expire = "1965.2.10"
+                        ideology = autocratic_monarchy
+                        traits = { }
+                    }
+                    set_cosmetic_tag = FRA_mau_SHL
+                }
+            }
+        }
+        ai_will_do = { factor = 20 }
+    }
+
+    FRA_mau_release_PRE = {
+        icon = generic_form_nation
+        cost = 25
+        fire_only_once = yes
+        visible = { has_country_flag = FRA_mau_westphalia NOT = { country_exists = PRE } }
+        available = {
+            NOT = { country_exists = PRE }
+            custom_trigger_tooltip = {
+                tooltip = FRA_mau_holds_PRE_tt
+                any_state = {
+                    is_core_of = PRE
+                    OR = { is_owned_by = ROOT is_controlled_by = ROOT }
+                }
+            }
+            custom_trigger_tooltip = {
+                tooltip = FRA_mau_prussia_last_tt
+                NOT = { any_state = { OR = { is_core_of = HAN is_core_of = HES is_core_of = SHL } OR = { is_owned_by = ROOT is_controlled_by = ROOT } } }
+            }
+        }
+        complete_effect = {
+            custom_effect_tooltip = FRA_mau_release_PRE_tt
+            hidden_effect = {
+                release_puppet_on_controlled = PRE
+                # Prussia keeps only what is left: Hanover, Hesse, Schleswig-Holstein
+                # and the Rhineland are not Prussia's to keep
+                every_state = {
+                    limit = {
+                        is_owned_by = PRE
+                        OR = { is_core_of = HAN is_core_of = HES is_core_of = SHL is_core_of = RHI }
+                    }
+                    transfer_state_to = ROOT
+                }
+                FRA_mau_westphalia_fix = yes
+                PRE = {
+                    set_politics = { ruling_party = neutrality elections_allowed = no }
+                    set_popularities = { neutrality = 70 democratic = 15 fascism = 10 communism = 5 }
+                    create_country_leader = {
+                        name = "Eitel Friedrich"
+                        picture = "gfx/leaders/PRE/portrait_PRE_eitel_friedrich.dds"
+                        expire = "1942.12.8"
+                        ideology = autocratic_monarchy
+                        traits = { }
+                    }
+                    set_cosmetic_tag = FRA_mau_PRE
+                }
+            }
+        }
+        ai_will_do = { factor = 20 }
+    }
+
+}
+
+FRA_mau_empire_category = {
+
+    FRA_mau_protectorate_MOR = {
+        icon = generic_form_nation
+        cost = 50
+        fire_only_once = yes
+        visible = { has_country_flag = FRA_mau_maghreb_kings NOT = { country_exists = MOR } }
+        available = {
+            NOT = { country_exists = MOR }
+            has_war = no
+            custom_trigger_tooltip = {
+                tooltip = FRA_mau_owns_MOR_tt
+                any_owned_state = { is_core_of = MOR }
+            }
+        }
+        complete_effect = {
+            custom_effect_tooltip = FRA_mau_protectorate_MOR_tt
+            hidden_effect = {
+                release_puppet = MOR
+                MOR = {
+                    set_politics = { ruling_party = neutrality elections_allowed = no }
+                    set_popularities = { neutrality = 80 democratic = 10 communism = 10 }
+                    create_country_leader = {
+                        name = "Mohammed V"
+                        picture = "gfx/leaders/leader_unknown.dds"
+                        expire = "1961.2.26"
+                        ideology = autocratic_monarchy
+                        traits = { }
+                    }
+                    set_cosmetic_tag = FRA_mau_MOR
+                    add_opinion_modifier = { target = ROOT modifier = FRA_mau_latin_brother }
+                }
+            }
+        }
+        ai_will_do = { factor = 5 }
+    }
+
+    FRA_mau_protectorate_TUN = {
+        icon = generic_form_nation
+        cost = 50
+        fire_only_once = yes
+        visible = { has_country_flag = FRA_mau_maghreb_kings NOT = { country_exists = TUN } }
+        available = {
+            NOT = { country_exists = TUN }
+            has_war = no
+            custom_trigger_tooltip = {
+                tooltip = FRA_mau_owns_TUN_tt
+                any_owned_state = { is_core_of = TUN }
+            }
+        }
+        complete_effect = {
+            custom_effect_tooltip = FRA_mau_protectorate_TUN_tt
+            hidden_effect = {
+                release_puppet = TUN
+                TUN = {
+                    set_politics = { ruling_party = neutrality elections_allowed = no }
+                    set_popularities = { neutrality = 80 democratic = 10 communism = 10 }
+                    create_country_leader = {
+                        name = "Ahmad II"
+                        picture = "gfx/leaders/leader_unknown.dds"
+                        expire = "1942.6.19"
+                        ideology = autocratic_monarchy
+                        traits = { }
+                    }
+                    set_cosmetic_tag = FRA_mau_TUN
+                    add_opinion_modifier = { target = ROOT modifier = FRA_mau_latin_brother }
+                }
+            }
+        }
+        ai_will_do = { factor = 5 }
+    }
+
+    FRA_mau_protectorate_VIN = {
+        icon = generic_form_nation
+        cost = 50
+        fire_only_once = yes
+        visible = { has_country_flag = FRA_mau_indochina_kings NOT = { country_exists = VIN } }
+        available = {
+            NOT = { country_exists = VIN }
+            has_war = no
+            custom_trigger_tooltip = {
+                tooltip = FRA_mau_owns_VIN_tt
+                any_owned_state = { is_core_of = VIN }
+            }
+        }
+        complete_effect = {
+            custom_effect_tooltip = FRA_mau_protectorate_VIN_tt
+            hidden_effect = {
+                release_puppet = VIN
+                VIN = {
+                    set_politics = { ruling_party = neutrality elections_allowed = no }
+                    set_popularities = { neutrality = 80 democratic = 10 communism = 10 }
+                    create_country_leader = {
+                        name = "Bao Dai"
+                        picture = "gfx/leaders/VIN/portrait_VIN_emperor_bao_dai.dds"
+                        expire = "1997.7.30"
+                        ideology = autocratic_monarchy
+                        traits = { }
+                    }
+                    set_cosmetic_tag = FRA_mau_VIN
+                    add_opinion_modifier = { target = ROOT modifier = FRA_mau_latin_brother }
+                }
+            }
+        }
+        ai_will_do = { factor = 5 }
+    }
+
+    FRA_mau_protectorate_CAM = {
+        icon = generic_form_nation
+        cost = 50
+        fire_only_once = yes
+        visible = { has_country_flag = FRA_mau_indochina_kings NOT = { country_exists = CAM } }
+        available = {
+            NOT = { country_exists = CAM }
+            has_war = no
+            custom_trigger_tooltip = {
+                tooltip = FRA_mau_owns_CAM_tt
+                any_owned_state = { is_core_of = CAM }
+            }
+        }
+        complete_effect = {
+            custom_effect_tooltip = FRA_mau_protectorate_CAM_tt
+            hidden_effect = {
+                release_puppet = CAM
+                CAM = {
+                    set_politics = { ruling_party = neutrality elections_allowed = no }
+                    set_popularities = { neutrality = 80 democratic = 10 communism = 10 }
+                    create_country_leader = {
+                        name = "Sisowath Monivong"
+                        picture = "gfx/leaders/CAM/portrait_CAM_norodom_sihanouk.dds"
+                        expire = "1941.4.24"
+                        ideology = autocratic_monarchy
+                        traits = { }
+                    }
+                    set_cosmetic_tag = FRA_mau_CAM
+                    add_opinion_modifier = { target = ROOT modifier = FRA_mau_latin_brother }
+                }
+            }
+        }
+        ai_will_do = { factor = 5 }
+    }
+
+    FRA_mau_protectorate_LAO = {
+        icon = generic_form_nation
+        cost = 50
+        fire_only_once = yes
+        visible = { has_country_flag = FRA_mau_indochina_kings NOT = { country_exists = LAO } }
+        available = {
+            NOT = { country_exists = LAO }
+            has_war = no
+            custom_trigger_tooltip = {
+                tooltip = FRA_mau_owns_LAO_tt
+                any_owned_state = { is_core_of = LAO }
+            }
+        }
+        complete_effect = {
+            custom_effect_tooltip = FRA_mau_protectorate_LAO_tt
+            hidden_effect = {
+                release_puppet = LAO
+                LAO = {
+                    set_politics = { ruling_party = neutrality elections_allowed = no }
+                    set_popularities = { neutrality = 80 democratic = 10 communism = 10 }
+                    create_country_leader = {
+                        name = "Sisavang Vong"
+                        picture = "gfx/leaders/LAO/portrait_LAO_sisavang_vong.dds"
+                        expire = "1959.10.29"
+                        ideology = autocratic_monarchy
+                        traits = { }
+                    }
+                    set_cosmetic_tag = FRA_mau_LAO
+                    add_opinion_modifier = { target = ROOT modifier = FRA_mau_latin_brother }
+                }
+            }
+        }
+        ai_will_do = { factor = 5 }
+    }
+
+}

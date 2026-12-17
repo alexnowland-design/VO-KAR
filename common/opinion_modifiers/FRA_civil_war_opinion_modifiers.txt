@@ -65,4 +65,22 @@ opinion_modifiers = {
         trade = yes
         value = 30
     }
+
+    # ---------- Maurras political branch ----------
+    # A crown restored with French help / a member of the Pacte
+    FRA_mau_latin_brother = {
+        value = 30
+    }
+    # Persecution of Freemasons, Jews and Protestants
+    FRA_mau_persecution = {
+        value = -10
+    }
+    # The Natural Frontiers: France claims the Low Countries
+    FRA_mau_utrecht = {
+        value = -30
+    }
+    # Expel Abetz: German agents thrown out of Paris
+    FRA_mau_expelled_agents = {
+        value = -20
+    }
 }

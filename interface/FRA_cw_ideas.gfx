@@ -451,4 +451,28 @@ spriteTypes = {
 		name = "GFX_idea_FRA_stc_old_guard_in_exile"
 		texturefile = "gfx/interface/ideas/FRA_cw/FRA_stc_old_guard_in_exile.png"
 	}
+	spriteType = {
+		name = "GFX_idea_FRA_mau_integral"
+		texturefile = "gfx/interface/ideas/FRA_cw/FRA_mau_integral.png"
+	}
+	spriteType = {
+		name = "GFX_idea_FRA_mau_restoration"
+		texturefile = "gfx/interface/ideas/FRA_cw/FRA_mau_restoration.png"
+	}
+	spriteType = {
+		name = "GFX_idea_FRA_mau_emergency"
+		texturefile = "gfx/interface/ideas/FRA_cw/FRA_mau_emergency.png"
+	}
+	spriteType = {
+		name = "GFX_idea_FRA_mau_latin_union_spirit"
+		texturefile = "gfx/interface/ideas/FRA_cw/FRA_mau_latin_union_spirit.png"
+	}
+	spriteType = {
+		name = "GFX_idea_FRA_mau_coronation"
+		texturefile = "gfx/interface/ideas/FRA_cw/FRA_mau_coronation.png"
+	}
+	spriteType = {
+		name = "GFX_idea_FRA_mau_exodus_of_scholars"
+		texturefile = "gfx/interface/ideas/FRA_cw/FRA_mau_exodus_of_scholars.png"
+	}
 }

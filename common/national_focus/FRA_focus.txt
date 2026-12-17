@@ -9387,9 +9387,10 @@ focus_tree = {
     #  "The National State Endures" (same spot as "The Commune
     #  Endures") can be taken after winning the civil war and
     #  fires the monarchist / fascist choice (FRA_rightsel.1).
-    #  Below it: the MONARCHIST political branch (interim), copied
-    #  from the base game tree with new ids (FRA_mon_...). Vanilla
-    #  names, descriptions, icons, ideas and events.
+    #  Below it: the MAURRAS (monarchist) political branch, "The
+    #  King's Peace" (FRA_mau_..., x 16-34, y 1-9). Effects, triggers,
+    #  decisions and events: FRA_mau_* files. The war goal focuses
+    #  wait for the end of the National Emergency.
     ############################################################
 
     focus = {
@@ -9419,1191 +9420,946 @@ focus_tree = {
         }
     }
 
+    # Maurras, "Si le coup de force est possible" (1910): the Camelots du Roi take the ministries
     focus = {
-        id = FRA_mon_the_council_of_rambouillet
-        x = 28
+        id = FRA_mau_coup_de_force
+        icon = GFX_FRA_mau_coup_de_force
+        x = 27
         y = 1
-        icon = GFX_goal_generic_major_alliance
-
-        prerequisite = { focus = FRA_rs_national_state_endures }
-        # Only on the monarchist road
-        allow_branch = { has_country_flag = FRA_monarchist_path }
-        cost = 10
-
+        cost = 2
         ai_will_do = {
-            factor = 1
+            factor = 100
+        }
+        prerequisite = { focus = FRA_rs_national_state_endures }
+
+        allow_branch = {
+            has_country_flag = FRA_monarchist_path
         }
 
-        available = {
-            is_subject = no
-        }
-        
-        bypass = {
-
-        }
-
-        cancel_if_invalid = yes
-        continue_if_invalid = no
-        available_if_capitulated = no
         search_filters = { FOCUS_FILTER_POLITICAL }
-        completion_reward = {
-            add_popularity = {
-                ideology = neutrality
-                popularity = 0.1
-            }
 
+        completion_reward = {
+            add_stability = 0.05
+            recruit_character = FRA_mau_maurice_pujo
+            country_event = { id = FRA_mau.1 hours = 6 }
         }
     }
+
+    # Maurras rules as regent until the King returns
     focus = {
-        id = FRA_mon_revise_the_constitution
+        id = FRA_mau_lieutenant_general
+        icon = GFX_FRA_mau_lieutenant_general
+        x = 29
+        y = 1
+        cost = 2
+        ai_will_do = {
+            factor = 100
+        }
+        prerequisite = { focus = FRA_rs_national_state_endures }
+
+        allow_branch = {
+            has_country_flag = FRA_monarchist_path
+        }
+
+        search_filters = { FOCUS_FILTER_POLITICAL }
+
+        completion_reward = {
+            add_country_leader_trait = FRA_mau_lieutenant_general
+            add_political_power = 50
+        }
+    }
+
+    # "La Gueuse" (the slut): the royalists' name for the Republic. The constitutional laws of 1875 are abrogated
+    focus = {
+        id = FRA_mau_a_bas_la_gueuse
+        icon = GFX_FRA_mau_a_bas_la_gueuse
         x = 28
         y = 2
-        icon = GFX_focus_generic_treaty
-        
-        prerequisite = {
-            focus = FRA_mon_the_council_of_rambouillet
-        }
-        cost = 10
-
+        cost = 4.29
         ai_will_do = {
-            factor = 1
+            factor = 100
         }
+        prerequisite = { focus = FRA_mau_coup_de_force }
+        prerequisite = { focus = FRA_mau_lieutenant_general }
 
-        available = {
-            is_subject = no
-        }
-        
-        bypass = {
+        search_filters = { FOCUS_FILTER_POLITICAL }
 
-        }
-
-        cancel_if_invalid = yes
-        continue_if_invalid = no
-        available_if_capitulated = no
-        search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY}
         completion_reward = {
-            add_timed_idea = { idea = FRA_constitutional_revision days = 365 }
+            add_popularity = { ideology = democratic popularity = -0.05 }
+            custom_effect_tooltip = FRA_mau_legit_starts_tt
+            hidden_effect = {
+                set_variable = { FRA_mau_legit = 20 }
+                FRA_mau_refresh_restoration = yes
+            }
+            custom_effect_tooltip = FRA_mau_unlock_council_tt
+            country_event = { id = FRA_mau.2 hours = 6 }
         }
     }
+
+    # Maurras's doctrine. Adds the stacking spirit and opens the five columns
     focus = {
-        id = FRA_mon_repeal_the_law_of_exile
+        id = FRA_mau_integral_nationalism
+        icon = GFX_FRA_mau_integral_nationalism
         x = 28
         y = 3
-        icon = GFX_focus_renounce_the_treaty_of_trianon
-        
-        prerequisite = {
-            focus = FRA_mon_revise_the_constitution
-        }
-        cost = 10
-
+        cost = 5
         ai_will_do = {
-            factor = 1
+            factor = 100
         }
+        prerequisite = { focus = FRA_mau_a_bas_la_gueuse }
 
-        available = {
-            not = { has_idea = FRA_constitutional_revision }
-            is_subject = no
-        }
-        
-        bypass = {
+        search_filters = { FOCUS_FILTER_POLITICAL }
 
-        }
-
-        cancel_if_invalid = yes
-        continue_if_invalid = no
-        available_if_capitulated = no
-        search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
         completion_reward = {
-            add_political_power = 120
-            remove_ideas = { FRA_disjointed_government }
+            add_war_support = 0.05
+            add_political_power = 50
+            custom_effect_tooltip = FRA_mau_integral_nationalism_line_tt
+            hidden_effect = {
+                add_to_variable = { FRA_mi_stab = 0.03 }
+                add_to_variable = { FRA_mi_drift = 0.05 }
+                FRA_mau_refresh_integral = yes
+            }
         }
     }
+
+    # "France alone": no ideological bloc, only the national interest
     focus = {
-        id = FRA_mon_orleanist_restoration
-        x = 25
+        id = FRA_mau_la_france_seule
+        icon = GFX_FRA_mau_la_france_seule
+        x = 18
         y = 4
-        icon = GFX_focus_focus_fra_orleans_restoration
-        
-        prerequisite = {
-            focus = FRA_mon_repeal_the_law_of_exile
-        }
-        mutually_exclusive = { 
-            focus = FRA_mon_the_legitimate_heir
-            focus = FRA_mon_proclaim_the_third_empire
-        }
-        cost = 10
-
+        cost = 5
         ai_will_do = {
-            factor = 1
+            factor = 30
         }
+        prerequisite = { focus = FRA_mau_integral_nationalism }
 
+        search_filters = { FOCUS_FILTER_POLITICAL }
+
+        completion_reward = {
+            add_political_power = 50
+            custom_effect_tooltip = FRA_mau_unlock_crowns_tt
+            set_country_flag = FRA_mau_concert_open
+        }
+    }
+
+    # French patriotism and the old northern border: war goals on Belgium, Luxembourg and the Netherlands
+    focus = {
+        id = FRA_mau_natural_frontiers
+        icon = GFX_FRA_mau_natural_frontiers
+        x = 16
+        y = 5
+        cost = 5
+        ai_will_do = {
+            factor = 5
+            modifier = { factor = 0 has_war = yes }
+        }
+        prerequisite = { focus = FRA_mau_la_france_seule }
         available = {
-            is_subject = no
-        }
-        
-        bypass = {
-            
+            FRA_mau_emergency_over = yes
         }
 
-        cancel_if_invalid = yes
-        continue_if_invalid = no
-        available_if_capitulated = no
+        search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_ANNEXATION }
+
+        completion_reward = {
+            custom_effect_tooltip = FRA_mau_natural_frontiers_tt
+            hidden_effect = {
+                if = { limit = { country_exists = BEL BEL = { NOT = { is_subject_of = ROOT } } } create_wargoal = { type = annex_everything target = BEL } }
+                if = { limit = { country_exists = LUX LUX = { NOT = { is_subject_of = ROOT } } } create_wargoal = { type = annex_everything target = LUX } }
+                if = { limit = { country_exists = HOL HOL = { NOT = { is_subject_of = ROOT } } } create_wargoal = { type = annex_everything target = HOL } }
+            }
+            add_state_claim = 34
+            add_state_claim = 8
+            set_country_flag = FRA_mau_northern_war
+        }
+    }
+
+    # Maurras backed Franco and wanted the Spanish crown restored
+    focus = {
+        id = FRA_mau_spanish_crown
+        icon = GFX_FRA_mau_spanish_crown
+        x = 18
+        y = 5
+        cost = 5
+        ai_will_do = {
+            factor = 30
+        }
+        prerequisite = { focus = FRA_mau_la_france_seule }
+
+        search_filters = { FOCUS_FILTER_POLITICAL }
+
+        completion_reward = {
+            custom_effect_tooltip = FRA_mau_spanish_crown_tt
+            hidden_effect = {
+                every_country = {
+                    limit = { FRA_is_spanish_faction = yes OR = { has_government = fascism has_government = neutrality } }
+                    add_opinion_modifier = { target = ROOT modifier = FRA_mau_latin_brother }
+                    ROOT = { add_opinion_modifier = { target = PREV modifier = FRA_mau_latin_brother } }
+                    if = { limit = { has_civil_war = yes } add_equipment_to_stockpile = { type = infantry_equipment amount = 3000 producer = FRA } }
+                }
+            }
+            set_country_flag = FRA_mau_target_spain
+        }
+    }
+
+    # A Latin sister, or a traitor to the Latin peoples: depends on whether Italy has sided with Germany when the focus ends
+    focus = {
+        id = FRA_mau_roman_question
+        icon = GFX_FRA_mau_roman_question
+        x = 20
+        y = 5
+        cost = 5
+        ai_will_do = {
+            factor = 20
+        }
+        prerequisite = { focus = FRA_mau_la_france_seule }
+        available = {
+            OR = {
+                NOT = { FRA_mau_italy_with_germany = yes }
+                FRA_mau_emergency_over = yes
+            }
+        }
+
+        search_filters = { FOCUS_FILTER_POLITICAL }
 
         completion_reward = {
             if = {
-                limit = {
-                    date < 1940.8.25
-                }
-                create_country_leader = {
-                    name = "Jean III"
-                    desc = "POLITICS_ÉDOUARD_DALADIER_DESC"
-                    picture = GFX_portrait_fra_jean_duke_of_guise
-                    expire = "1965.1.1"
-                    ideology = moderatism
-                    traits = {
-                        duke_of_orleans
-                    }
-                }
+                limit = { FRA_mau_italy_with_germany = yes }
+                custom_effect_tooltip = FRA_mau_rome_heel_tt
+                hidden_effect = { create_wargoal = { type = topple_government target = ITA } }
+                set_country_flag = FRA_mau_rome_war
             }
             else = {
-                create_country_leader = {
-                    name = "Henri VI"
-                    desc = "POLITICS_ÉDOUARD_DALADIER_DESC"
-                    picture = GFX_portrait_fra_henry_count_of_paris
-                    expire = "1965.1.1"
-                    ideology = moderatism
-                    traits = {
-                        count_of_paris
+                custom_effect_tooltip = FRA_mau_rome_sister_tt
+                hidden_effect = {
+                    if = {
+                        limit = { country_exists = ITA }
+                        ITA = { add_opinion_modifier = { target = ROOT modifier = FRA_mau_latin_brother } }
+                        add_opinion_modifier = { target = ITA modifier = FRA_mau_latin_brother }
+                        diplomatic_relation = { country = ITA relation = non_aggression_pact active = yes }
                     }
                 }
+                set_country_flag = FRA_mau_rome_sister
             }
-            set_party_name = {
-                ideology = neutrality
-                long_name = FRA_orleanist_party_long
-                name = FRA_orleanist_party
-            }
-            set_politics = { ruling_party = neutrality }
-            custom_effect_tooltip = generic_skip_one_line_tt
-            set_cosmetic_tag = FRA_ORLEANS
-            hidden_effect = {
-                news_event = { id = lar_news.8 days = 3 random_days = 5 }
-            }
-            custom_effect_tooltip = generic_skip_one_line_tt
-            custom_effect_tooltip = available_political_advisor
-            show_ideas_tooltip = charles_maurras
         }
     }
+
+    # The Integralismo Lusitano, Maurrassian, wanted King Duarte Nuno on the throne of Portugal
     focus = {
-        id = FRA_mon_guarantee_the_constitution
+        id = FRA_mau_lusitanian_integralism
+        icon = GFX_FRA_mau_lusitanian_integralism
+        x = 16
+        y = 6
+        cost = 5
+        ai_will_do = {
+            factor = 20
+        }
+        prerequisite = { focus = FRA_mau_spanish_crown }
+
+        search_filters = { FOCUS_FILTER_POLITICAL }
+
+        completion_reward = {
+            set_country_flag = FRA_mau_target_portugal
+            custom_effect_tooltip = FRA_mau_unlock_portugal_tt
+            if = { limit = { country_exists = POR } POR = { add_opinion_modifier = { target = ROOT modifier = FRA_mau_latin_brother } } }
+            add_political_power = 50
+        }
+    }
+
+    # Our own faction, signed at Versailles: France leads, Latin monarchies follow
+    focus = {
+        id = FRA_mau_pacte_de_versailles
+        icon = GFX_FRA_mau_pacte_de_versailles
+        x = 18
+        y = 6
+        cost = 5
+        ai_will_do = {
+            factor = 20
+        }
+        prerequisite = { focus = FRA_mau_spanish_crown focus = FRA_mau_roman_question }
+
+        search_filters = { FOCUS_FILTER_POLITICAL }
+
+        completion_reward = {
+            set_rule = { can_create_factions = yes can_join_factions = yes }
+            if = { limit = { is_in_faction = no } create_faction = FRA_mau_faction }
+            custom_effect_tooltip = FRA_mau_pacte_de_versailles_line_tt
+            hidden_effect = {
+                add_to_variable = { FRA_mi_opinion = 0.1 }
+                add_to_variable = { FRA_mi_rel = -0.25 }
+                FRA_mau_refresh_integral = yes
+            }
+            custom_effect_tooltip = FRA_mau_pacte_tt
+            hidden_effect = { FRA_mau_pacte_invitations = yes }
+        }
+    }
+
+    # Spain and Portugal owned, controlled, puppeted or in the Pacte
+    focus = {
+        id = FRA_mau_latin_union
+        icon = GFX_FRA_mau_latin_union
+        x = 17
+        y = 7
+        cost = 5
+        ai_will_do = {
+            factor = 20
+        }
+        prerequisite = { focus = FRA_mau_lusitanian_integralism }
+        prerequisite = { focus = FRA_mau_pacte_de_versailles }
+        available = {
+            FRA_mau_latin_secured = yes
+        }
+
+        search_filters = { FOCUS_FILTER_POLITICAL }
+
+        completion_reward = {
+            custom_effect_tooltip = FRA_mau_latin_union_line_tt
+            hidden_effect = {
+                add_to_variable = { FRA_mi_output = 0.05 }
+                FRA_mau_refresh_integral = yes
+            }
+            add_ideas = FRA_mau_latin_union_spirit
+        }
+    }
+
+    # Maurras: Jews, Protestants, Freemasons and "meteques" form the Anti-France
+    focus = {
+        id = FRA_mau_four_confederate_states
+        icon = GFX_FRA_mau_four_confederate_states
+        x = 23
+        y = 4
+        cost = 5
+        ai_will_do = {
+            factor = 30
+        }
+        prerequisite = { focus = FRA_mau_integral_nationalism }
+
+        search_filters = { FOCUS_FILTER_POLITICAL }
+
+        completion_reward = {
+            add_political_power = 50
+            custom_effect_tooltip = FRA_mau_unlock_antifrance_tt
+        }
+    }
+
+    # Vichy law of 13 August 1940: the Grand Orient and the Grande Loge dissolved
+    focus = {
+        id = FRA_mau_dissolve_the_lodges
+        icon = GFX_FRA_mau_dissolve_the_lodges
+        x = 22
+        y = 5
+        cost = 5
+        ai_will_do = {
+            factor = 20
+        }
+        prerequisite = { focus = FRA_mau_four_confederate_states }
+
+        search_filters = { FOCUS_FILTER_POLITICAL }
+
+        completion_reward = {
+            add_stability = 0.05
+            add_popularity = { ideology = democratic popularity = -0.03 }
+            hidden_effect = { every_country = { limit = { has_government = democratic NOT = { tag = ROOT } } add_opinion_modifier = { target = ROOT modifier = FRA_mau_persecution } } }
+            custom_effect_tooltip = FRA_mau_democracies_angry_tt
+            country_event = { id = FRA_mau.10 hours = 6 }
+        }
+    }
+
+    # Maurras's "antisemitisme d'Etat"; Alibert's Statut des Juifs of 3 October 1940
+    focus = {
+        id = FRA_mau_state_antisemitism
+        icon = GFX_FRA_mau_state_antisemitism
         x = 24
         y = 5
-        icon = GFX_goal_generic_military_sphere
-        
-        prerequisite = {
-            focus = FRA_mon_orleanist_restoration
-        }
-        cost = 10
-
-        ai_will_do = {
-            factor = 1
-        }
-
-        available = {
-            is_subject = no
-        }
-        
-        bypass = {
-
-        }
-
-        cancel_if_invalid = yes
-        continue_if_invalid = no
-        available_if_capitulated = no
-        search_filters = { FOCUS_FILTER_STABILITY }
-        completion_reward = {
-            add_stability = 0.1
-        }
-    }
-    focus = {
-        id = FRA_mon_the_first_citizen_of_the_state
-        x = 26
-        y = 5
-        icon = GFX_focus_generic_military_mission
-        
-        prerequisite = {
-            focus = FRA_mon_orleanist_restoration
-        }
-        cost = 10
-
-        ai_will_do = {
-            factor = 1
-        }
-
-        available = {
-            is_subject = no
-        }
-        
-        bypass = {
-
-        }
-
-        cancel_if_invalid = yes
-        continue_if_invalid = no
-        available_if_capitulated = no
-
-        completion_reward = {
-            add_country_leader_trait = constitutional_monarch
-        }
-    }
-    focus = {
-        id = FRA_mon_counter_action
-        x = 25
-        y = 6
-        icon = GFX_goal_tfv_saf_anti_colonialist_crusade
-        
-        prerequisite = {
-            focus = FRA_mon_guarantee_the_constitution
-            focus = FRA_mon_the_first_citizen_of_the_state
-        }
         cost = 5
-
         ai_will_do = {
-            factor = 1
+            factor = 20
         }
+        prerequisite = { focus = FRA_mau_four_confederate_states }
 
-        available = {
-            is_subject = no
-        }
-        
-        bypass = {
-
-        }
-
-        cancel_if_invalid = yes
-        continue_if_invalid = no
-        available_if_capitulated = no
+        search_filters = { FOCUS_FILTER_POLITICAL }
 
         completion_reward = {
-            add_timed_idea = { idea = FRA_counter_action_xd days = 730 }
+            add_stability = 0.05
+            hidden_effect = { every_country = { limit = { has_government = democratic NOT = { tag = ROOT } } add_opinion_modifier = { target = ROOT modifier = FRA_mau_persecution } } }
+            custom_effect_tooltip = FRA_mau_democracies_angry_tt
+            country_event = { id = FRA_mau.12 hours = 6 }
         }
     }
+
+    # Law of 22 July 1940: every naturalisation since 1927 is reviewed
     focus = {
-        id = FRA_mon_no_further_humiliations
+        id = FRA_mau_denaturalisation_commission
+        icon = GFX_FRA_mau_denaturalisation_commission
+        x = 22
+        y = 6
+        cost = 5
+        ai_will_do = {
+            factor = 20
+        }
+        prerequisite = { focus = FRA_mau_dissolve_the_lodges }
+
+        search_filters = { FOCUS_FILTER_POLITICAL }
+
+        completion_reward = {
+            add_stability = 0.03
+            add_manpower = -10000
+            custom_effect_tooltip = FRA_mau_unlock_review_tt
+        }
+    }
+
+    # Pius XI condemned the AF in 1926; Pius XII lifted the ban in July 1939
+    focus = {
+        id = FRA_mau_rome_lifts_the_ban
+        icon = GFX_FRA_mau_rome_lifts_the_ban
+        x = 24
+        y = 6
+        cost = 5
+        ai_will_do = {
+            factor = 20
+        }
+        prerequisite = { focus = FRA_mau_state_antisemitism }
+
+        search_filters = { FOCUS_FILTER_POLITICAL }
+
+        completion_reward = {
+            custom_effect_tooltip = FRA_mau_legit_plus15_tt
+            hidden_effect = {
+                add_to_variable = { FRA_mau_legit = 15 }
+                FRA_mau_refresh_restoration = yes
+            }
+            country_event = { id = FRA_mau.15 hours = 6 }
+        }
+    }
+
+    # Deloncle's Cagoule and Darnand: royal militia, or prison?
+    focus = {
+        id = FRA_mau_cagoule_question
+        icon = GFX_FRA_mau_cagoule_question
+        x = 22
+        y = 7
+        cost = 5
+        ai_will_do = {
+            factor = 20
+        }
+        prerequisite = { focus = FRA_mau_denaturalisation_commission }
+
+        search_filters = { FOCUS_FILTER_POLITICAL }
+
+        completion_reward = {
+            country_event = { id = FRA_mau.16 }
+        }
+    }
+
+    # France, eldest daughter of the Church: concordat, religious orders, Catholic schools
+    focus = {
+        id = FRA_mau_eldest_daughter
+        icon = GFX_FRA_mau_eldest_daughter
+        x = 24
+        y = 7
+        cost = 5
+        ai_will_do = {
+            factor = 20
+        }
+        prerequisite = { focus = FRA_mau_rome_lifts_the_ban }
+
+        search_filters = { FOCUS_FILTER_POLITICAL }
+
+        completion_reward = {
+            custom_effect_tooltip = FRA_mau_eldest_daughter_line_tt
+            hidden_effect = {
+                add_to_variable = { FRA_mi_stab = 0.05 }
+                FRA_mau_refresh_integral = yes
+            }
+            add_popularity = { ideology = neutrality popularity = 0.05 }
+        }
+    }
+
+    # "Traditional, hereditary, anti-parliamentary and decentralised": the monarchy of the Enquete
+    focus = {
+        id = FRA_mau_tradition_heredity
+        icon = GFX_FRA_mau_tradition_heredity
         x = 23
         y = 8
-        icon = GFX_focus_generic_support_the_left_right
-        
-        prerequisite = { focus = FRA_mon_counter_action }
-        cost = 10
-
-        ai_will_do = {
-            factor = 1
-        }
-
-        available = {
-            OR = {
-                GER = {
-                    has_government = fascism
-                }
-                ITA = {
-                    has_government = fascism
-                }
-            }
-            is_subject = no
-        }
-        
-        bypass = {
-
-        }
-
-        cancel_if_invalid = yes
-        continue_if_invalid = no
-        available_if_capitulated = no
-
-        completion_reward = {
-            set_rule = { can_create_factions = yes }
-            create_faction_from_template = {
-                template = faction_template_anti_fascist
-                name = FRA_orleanist_faction
-                icon = GFX_faction_logo_generic_12
-            }
-            if = {
-                limit = {
-                    GER = { has_government = fascism }
-                }
-                create_wargoal = {
-                    type = topple_government
-                    target = GER
-                    expire = 0
-                }
-            }
-            if = {
-                limit = {
-                    ITA = { has_government = fascism }
-                }
-                create_wargoal = {
-                    type = topple_government
-                    target = ITA
-                    expire = 0
-                }
-            }
-        }
-    }
-    focus = {
-        id = FRA_mon_slum_clearing
-        x = 26
-        y = 8
-        icon = GFX_goal_generic_construction
-        
-        prerequisite = { focus = FRA_mon_counter_action }
         cost = 5
-
         ai_will_do = {
-            factor = 1
+            factor = 20
         }
+        prerequisite = { focus = FRA_mau_cagoule_question }
+        prerequisite = { focus = FRA_mau_eldest_daughter }
 
-        available = {
-            
-        }
-        
-        bypass = {
-
-        }
-
-        cancel_if_invalid = yes
-        continue_if_invalid = no
-        available_if_capitulated = no
+        search_filters = { FOCUS_FILTER_POLITICAL }
 
         completion_reward = {
-            every_owned_state = {
-                limit = { 
-                    is_core_of = ROOT 
-                    is_fully_controlled_by = ROOT
-                    set_temp_variable = { state_num_factory = industrial_complex_level }
-                    add_to_temp_variable = { state_num_factory = arms_factory_level }
-                    add_to_temp_variable = { state_num_factory = building_level@dockyard }
-                    check_variable = { state_num_factory > 7 }
-                }
-                add_extra_state_shared_building_slots = 3
+            custom_effect_tooltip = FRA_mau_tradition_heredity_line_tt
+            hidden_effect = {
+                add_to_variable = { FRA_mi_ppf = 0.05 }
+                add_to_variable = { FRA_mi_drift = 0.05 }
+                FRA_mau_refresh_integral = yes
             }
+            add_political_power = 50
         }
     }
+
+    # The law of 1886 exiled the heads of the royal houses. It goes
     focus = {
-        id = FRA_mon_public_welfare
-        x = 25
-        y = 7
-        icon = GFX_goal_generic_consumer_goods
-        
-        prerequisite = { focus = FRA_mon_counter_action }
-        cost = 10
-
-        ai_will_do = {
-            factor = 1
-        }
-
-        available = {
-            
-        }
-        
-        bypass = {
-
-        }
-
-        cancel_if_invalid = yes
-        continue_if_invalid = no
-        available_if_capitulated = no
-        search_filters = { FOCUS_FILTER_STABILITY }
-        completion_reward = {
-            add_stability = 0.1
-        }
-    }
-    focus = {
-        id = FRA_mon_the_legitimate_heir
+        id = FRA_mau_law_of_exile
+        icon = GFX_FRA_mau_law_of_exile
         x = 28
         y = 4
-        icon = GFX_focus_rom_royal_dictatorship
-        
-        prerequisite = {
-            focus = FRA_mon_repeal_the_law_of_exile
+        cost = 5
+        ai_will_do = {
+            factor = 50
         }
-        mutually_exclusive = {
-            focus = FRA_mon_orleanist_restoration
-            focus = FRA_mon_proclaim_the_third_empire
-        }
-        cost = 10
+        prerequisite = { focus = FRA_mau_integral_nationalism }
 
+        search_filters = { FOCUS_FILTER_POLITICAL }
+
+        completion_reward = {
+            custom_effect_tooltip = FRA_mau_legit_plus10_tt
+            hidden_effect = {
+                add_to_variable = { FRA_mau_legit = 10 }
+                FRA_mau_refresh_restoration = yes
+            }
+            country_event = { id = FRA_mau.20 hours = 6 }
+        }
+    }
+
+    # The Orleans road: Jean, Duke of Guise, as Jean III
+    focus = {
+        id = FRA_mau_vive_jean_iii
+        icon = GFX_FRA_mau_vive_jean_iii
+        x = 26
+        y = 5
+        cost = 5
+        ai_will_do = {
+            factor = 100
+        }
+        prerequisite = { focus = FRA_mau_law_of_exile }
+        mutually_exclusive = { focus = FRA_mau_alphonse_two_crowns focus = FRA_mau_regent_remains }
+        available = {
+            FRA_mau_legit_50 = yes
+        }
+
+        search_filters = { FOCUS_FILTER_POLITICAL }
+
+        completion_reward = {
+            add_stability = 0.10
+            set_country_flag = FRA_mau_king_jean
+            set_country_flag = FRA_mau_has_king
+            create_country_leader = {
+                name = "Jean III"
+                picture = "gfx/leaders/FRA/portrait_fra_jean_duke_of_guise.dds"
+                expire = "1965.1.1"
+                ideology = autocratic_monarchy
+                traits = { FRA_mau_exiled_king }
+            }
+            recruit_character = FRA_mau_maurras_adviser
+            country_event = { id = FRA_mau.21 hours = 6 }
+        }
+    }
+
+    # The Bourbon road of the Blancs d'Espagne: Alfonso XIII as Alphonse I (from 29 Sep 1936), Jaime as Henri VI after Feb 1941
+    focus = {
+        id = FRA_mau_alphonse_two_crowns
+        icon = GFX_FRA_mau_alphonse_two_crowns
+        x = 28
+        y = 5
+        cost = 5
         ai_will_do = {
             factor = 1
         }
-
+        prerequisite = { focus = FRA_mau_law_of_exile }
+        mutually_exclusive = { focus = FRA_mau_vive_jean_iii focus = FRA_mau_regent_remains }
         available = {
-            is_subject = no
-        }
-        
-        bypass = {
-
+            FRA_mau_legit_50 = yes
+            date > 1936.9.29
         }
 
-        cancel_if_invalid = yes
-        continue_if_invalid = no
-        available_if_capitulated = no
+        search_filters = { FOCUS_FILTER_POLITICAL }
 
         completion_reward = {
+            add_stability = 0.05
+            set_country_flag = FRA_mau_king_alphonse
+            set_country_flag = FRA_mau_has_king
             if = {
-                limit = {
-                    date < 1941.2.21 #TODO_GABRIEL: coordinate with Drikus for death events
-                }
+                limit = { date < 1941.2.28 }
                 create_country_leader = {
                     name = "Alphonse I"
-                    desc = "POLITICS_ÉDOUARD_DALADIER_DESC"
-                    picture = GFX_portrait_SPA_alfonso_xiii
-                    expire = "1965.1.1"
-                    ideology = despotism
-                    traits = {
-                        
-                    }
+                    picture = "gfx/leaders/FRA/Portrait_France_Generic_2.dds"
+                    expire = "1941.2.28"
+                    ideology = autocratic_monarchy
+                    traits = { FRA_mau_king_of_two_crowns }
                 }
             }
             else = {
+                set_country_flag = FRA_mau_alphonse_dead
                 create_country_leader = {
-                    name = "Jacques II"
-                    desc = "POLITICS_ÉDOUARD_DALADIER_DESC"
-                    picture = GFX_portrait_fra_infante_jaime
-                    expire = "1965.1.1"
-                    ideology = despotism
-                    traits = {
-                        
-                    }
+                    name = "Henri VI"
+                    picture = "gfx/leaders/FRA/portrait_fra_infante_jaime.dds"
+                    expire = "1975.3.20"
+                    ideology = autocratic_monarchy
+                    traits = { FRA_mau_king_of_two_crowns }
                 }
             }
-            set_party_name = {
-                ideology = neutrality
-                long_name = FRA_legitimist_party_long
-                name = FRA_legitimist_party
-            }
-            set_politics = { ruling_party = neutrality }
-            hidden_effect = {
-                news_event = { id = lar_news.8 days = 3 random_days = 5 }
-            }
+            recruit_character = FRA_mau_maurras_adviser
+            custom_effect_tooltip = FRA_mau_unlock_unite_crowns_tt
+            country_event = { id = FRA_mau.22 hours = 6 }
         }
     }
+
+    # No king yet: Maurras keeps the regency for life. Royal Legitimacy is capped at 60
     focus = {
-        id = FRA_mon_secure_the_crown_of_spain
-        x = 28
+        id = FRA_mau_regent_remains
+        icon = GFX_FRA_mau_regent_remains
+        x = 30
         y = 5
-        icon = GFX_goal_generic_position_armies
-        
-        prerequisite = {
-            focus = FRA_mon_the_legitimate_heir
-        }
-        cost = 10
-
-        ai_will_do = {
-            factor = 1
-            modifier = {
-                factor = 0
-                is_subject_of = SPB
-            }
-        }
-
-        available = {
-            is_subject = no
-        }
-        
-        bypass = {
-
-        }
-
-        cancel_if_invalid = yes
-        continue_if_invalid = no
-        available_if_capitulated = no
-
-        completion_reward = {
-            if = {
-                limit = {
-                    country_exists = SPB
-                }
-                set_rule = { can_create_factions = yes }
-                create_faction = FRA_legitimist_faction
-                SPB = { country_event = generic.5 }
-            }
-            else = {
-                every_country = {
-                    limit = {
-                        original_tag = SPR
-                    }
-                    ROOT = {
-                        create_wargoal = {
-                            type = annex_everything
-                            target = PREV
-                            expire = 0
-                        }
-                    }
-                }
-            }
-        }
-    }
-    focus = {
-        id = FRA_mon_unite_the_crowns
-        x = 27
-        y = 6
-        icon = GFX_goal_generic_demand_territory
-        
-        prerequisite = {
-            focus = FRA_mon_secure_the_crown_of_spain
-        }
-        mutually_exclusive = { focus = FRA_mon_two_countries_two_crowns }
-        cost = 10
-
+        cost = 5
         ai_will_do = {
             factor = 1
         }
+        prerequisite = { focus = FRA_mau_law_of_exile }
+        mutually_exclusive = { focus = FRA_mau_vive_jean_iii focus = FRA_mau_alphonse_two_crowns }
 
-        available = {
-            if = {
-                limit = {
-                    country_exists = SPB
-                }
-                SPB = {
-                    NOT = { has_war_with = SPA }
-                    NOT = { has_war_with = SPC }
-                    NOT = { has_war_with = SPD }
-                    OR = {
-                        is_in_faction = no
-                        is_in_faction_with = ROOT
-                    }
-                    NOT = {
-                        has_war_with = ROOT
-                    }
-                }
-            }
-            else = {
-                any_controlled_state = {
-                    is_core_of = SPB
-                }
-            }
-            is_subject = no
-        }
-        
-        bypass = {
-
-        }
-
-        cancel_if_invalid = yes
-        continue_if_invalid = no
-        available_if_capitulated = no
-
-        completion_reward = {
-            if = {
-                limit = {
-                    country_exists = SPB
-                }
-                annex_country = { target = SPB transfer_troops = yes }
-            }
-            every_state = {
-                limit = {
-                    is_core_of = SPB
-                }
-                add_core_of = ROOT
-            }
-            add_stability = -0.1
-            set_cosmetic_tag = FRANCO_SPAIN
-        }
-    }
-    focus = {
-        id = FRA_mon_two_countries_two_crowns
-        x = 29
-        y = 6
-        icon = GFX_goal_tripartite_pact
-        
-        prerequisite = {
-            focus = FRA_mon_secure_the_crown_of_spain
-        }
-        mutually_exclusive = { focus = FRA_mon_unite_the_crowns }
-        cost = 10
-
-        ai_will_do = {
-            factor = 1
-        }
-
-        available = {
-            is_subject = no
-            country_exists = SPB
-            SPB = {
-                OR = {
-                    is_in_faction = no
-                    is_in_faction_with = ROOT
-                }
-                NOT = {
-                    has_war_with = ROOT
-                }
-            }
-        }
-        
-        bypass = {
-
-        }
-
-        cancel_if_invalid = yes
-        continue_if_invalid = no
-        available_if_capitulated = no
-
-        completion_reward = {
-            IF = {
-                limit = {
-                    is_in_faction = no
-                }
-                set_rule = { can_create_factions = yes }
-                create_faction_from_template = {
-                    template = faction_template_anti_communist
-                    name = FRA_legitimist_faction
-                    icon = GFX_faction_logo_generic_5 
-                }
-            }
-            IF = {
-                limit = {
-                    SPB = { is_in_faction = no }
-                }
-                add_to_faction = SPB
-            }
-            custom_effect_tooltip = generic_skip_one_line_tt
-            add_stability = 0.1
-            custom_effect_tooltip = generic_skip_one_line_tt
-            add_to_tech_sharing_group = FRA_legitimist_tech_sharing
-            SPB = { add_to_tech_sharing_group = FRA_legitimist_tech_sharing }
-        }
-    }
-    focus = {
-        id = FRA_mon_proclaim_the_third_empire
-        x = 31
-        y = 4
-        icon = GFX_focus_focus_fra_third_empire
-        
-        prerequisite = {
-            focus = FRA_mon_repeal_the_law_of_exile
-        }
-        mutually_exclusive = {
-            focus = FRA_mon_orleanist_restoration
-            focus = FRA_mon_the_legitimate_heir
-        }
-        cost = 10
-
-        ai_will_do = {
-            factor = 1
-        }
-
-        available = {
-            is_subject = no
-            OR = {
-                is_in_faction = no
-                is_faction_leader = yes
-            }
-        }
-        
-        bypass = {
-
-        }
-
-        cancel_if_invalid = yes
-        continue_if_invalid = no
-        available_if_capitulated = no
-
-        completion_reward = {
-            create_country_leader = {
-                name = "Napoléon VI"
-                desc = "POLITICS_ÉDOUARD_DALADIER_DESC"
-                picture = GFX_portraits_fra_napoleon_vi
-                expire = "1965.1.1"
-                ideology = despotism
-                traits = {
-                    
-                }
-            }
-            custom_effect_tooltip = generic_skip_one_line_tt
-            set_party_name = {
-                ideology = neutrality
-                long_name = FRA_bonepartist_party_long
-                name = FRA_bonepartist_party
-            }
-            set_politics = { ruling_party = neutrality }
-            custom_effect_tooltip = generic_skip_one_line_tt
-            if = {
-                limit = {
-                    is_in_faction = no
-                }
-                set_rule = { can_create_factions = yes }
-                create_faction_from_template = {
-                    template = faction_template_european_dominance_monarchist
-                    name = FRA_continental_system
-                }
-            }
-            custom_effect_tooltip = generic_skip_one_line_tt
-            hidden_effect = {
-                news_event = { id = lar_news.8 days = 3 random_days = 5 }
-            }
-            set_cosmetic_tag = FRA_THIRD_EMPIRE
-        }
-    }
-    focus = {
-        id = FRA_mon_avenge_waterloo #you now have ABBA stuck in your head for the rest of the day
-        x = 31
-        y = 5
-        icon = GFX_focus_attack_britain
-        
-        prerequisite = {
-            focus = FRA_mon_proclaim_the_third_empire
-        }
-        cost = 10
-
-        ai_will_do = {
-            factor = 1
-        }
-        will_lead_to_war_with = ENG
-        will_lead_to_war_with = BEL
-        will_lead_to_war_with = HOL
-        will_lead_to_war_with = LUX
-
-        available = {
-            is_subject = no
-        }
-        
-        bypass = {
-            BEL = {
-                OR = {
-                    exists = no
-                    is_subject_of = ROOT
-                }
-            }
-            HOL = {
-                OR = {
-                    exists = no
-                    is_subject_of = ROOT
-                }
-            }
-            ENG = {
-                OR = {
-                    exists = no
-                    is_subject_of = ROOT
-                }
-            }
-            LUX = {
-                OR = {
-                    exists = no
-                    is_subject_of = ROOT
-                }
-            }
-        }
-
-        cancel_if_invalid = yes
-        continue_if_invalid = no
-        available_if_capitulated = no
-
-        completion_reward = {
-            create_wargoal = {
-                target = BEL
-                type = annex_everything
-                expire = 0
-            }
-            create_wargoal = {
-                target = LUX
-                type = annex_everything
-                expire = 0
-            }
-            create_wargoal = {
-                target = HOL
-                type = annex_everything
-                expire = 0
-            }
-            create_wargoal = {
-                target = ENG
-                type = annex_everything
-                expire = 0
-            }
-        }
-    }
-    focus = {
-        id = FRA_mon_reorganize_the_dutch
-        x = 33
-        y = 6
-        icon = GFX_focus_CZE_german_puppet
-        
-        prerequisite = {
-            focus = FRA_mon_avenge_waterloo
-        }
-        cost = 10
-
-        ai_will_do = {
-            factor = 1
-        }
-
-        available = {
-            is_subject = no
-            OR = {
-                HOL = {
-                    is_subject_of = ROOT
-                }
-                any_controlled_state = {
-                    is_core_of = HOL
-                }
-            }
-        }
-        
-        bypass = {
-
-        }
-
-        cancel_if_invalid = yes
-        continue_if_invalid = no
-        available_if_capitulated = no
         search_filters = { FOCUS_FILTER_POLITICAL }
+
         completion_reward = {
-            add_relation_modifier = {
-                target = HOL
-                modifier = FRA_reorganized_departments
-            }
+            add_country_leader_trait = FRA_mau_regent_for_life
+            set_country_flag = FRA_mau_regency
+            hidden_effect = { FRA_mau_refresh_restoration = yes }
+            custom_effect_tooltip = FRA_mau_legit_cap_tt
+            country_event = { id = FRA_mau.23 hours = 6 }
         }
     }
+
+    # The coronation at Reims, with what is left of the Holy Ampulla
     focus = {
-        id = FRA_mon_retribution_for_sedan
-        x = 31
+        id = FRA_mau_sacre_de_reims
+        icon = GFX_FRA_mau_sacre_de_reims
+        x = 26
         y = 6
-        icon = GFX_focus_attack_germany
-        
-        prerequisite = {
-            focus = FRA_mon_avenge_waterloo
-        }
-        cost = 10
-        will_lead_to_war_with = GER
+        cost = 5
         ai_will_do = {
-            factor = 1
+            factor = 50
         }
+        prerequisite = { focus = FRA_mau_vive_jean_iii focus = FRA_mau_alphonse_two_crowns }
 
-        available = {
-            is_subject = no
-        }
-        
-        bypass = {
-            OR = {
-                is_in_faction_with = GER
-                has_war_with = GER
-
-            }
-        }
-
-        cancel_if_invalid = yes
-        continue_if_invalid = no
-        available_if_capitulated = no
+        search_filters = { FOCUS_FILTER_POLITICAL }
 
         completion_reward = {
-            create_wargoal = { 
-                type = annex_everything
-                target = GER
-                expire = 0
+            custom_effect_tooltip = FRA_mau_legit_plus25_tt
+            hidden_effect = {
+                add_to_variable = { FRA_mau_legit = 25 }
+                FRA_mau_refresh_restoration = yes
+            }
+            add_timed_idea = { idea = FRA_mau_coronation days = 365 }
+            country_event = { id = FRA_mau.24 hours = 6 }
+        }
+    }
+
+    # The Conseil du Roi replaces the cabinet
+    focus = {
+        id = FRA_mau_royal_council
+        icon = GFX_FRA_mau_royal_council
+        x = 28
+        y = 6
+        cost = 5
+        ai_will_do = {
+            factor = 50
+        }
+        prerequisite = { focus = FRA_mau_vive_jean_iii focus = FRA_mau_alphonse_two_crowns focus = FRA_mau_regent_remains }
+
+        search_filters = { FOCUS_FILTER_POLITICAL }
+
+        completion_reward = {
+            custom_effect_tooltip = FRA_mau_royal_council_line_tt
+            hidden_effect = {
+                add_to_variable = { FRA_mi_pp = 0.1 }
+                FRA_mau_refresh_integral = yes
+            }
+            custom_effect_tooltip = FRA_mau_royal_council_tt
+            hidden_effect = {
+                recruit_character = FRA_mau_leon_daudet
+                recruit_character = FRA_mau_raphael_alibert
+                recruit_character = FRA_mau_henri_massis
+                recruit_character = FRA_mau_xavier_vallat
             }
         }
     }
+
+    # The regency as a regime: the King in waiting, Maurras in power
     focus = {
-        id = FRA_mon_disunite_germany
-        x = 33
+        id = FRA_mau_monarchy_without_king
+        icon = GFX_FRA_mau_monarchy_without_king
+        x = 30
+        y = 6
+        cost = 5
+        ai_will_do = {
+            factor = 50
+        }
+        prerequisite = { focus = FRA_mau_regent_remains }
+
+        search_filters = { FOCUS_FILTER_POLITICAL }
+
+        completion_reward = {
+            custom_effect_tooltip = FRA_mau_monarchy_without_king_line_tt
+            hidden_effect = {
+                add_to_variable = { FRA_mi_drift = 0.05 }
+                FRA_mau_refresh_integral = yes
+            }
+            add_political_power = 75
+        }
+    }
+
+    # The succession: Count of Paris, the Spanish Bourbons, or Maurras's heir
+    focus = {
+        id = FRA_mau_heir_to_the_throne
+        icon = GFX_FRA_mau_heir_to_the_throne
+        x = 28
         y = 7
-        icon = GFX_goal_generic_occupy_states_ongoing_war
-        
-        prerequisite = {
-            focus = FRA_mon_retribution_for_sedan
-        }
-        cost = 10
-
+        cost = 5
         ai_will_do = {
-            factor = 1
+            factor = 30
         }
+        prerequisite = { focus = FRA_mau_royal_council }
 
-        available = {
-            is_subject = no
-            is_faction_leader = yes
-            any_controlled_state = { 
-                is_core_of = GER
-            }
-            GER = {
-                OR = {
-                    exists = no
-                    has_capitulated = yes
-                }
-            }
-        }
-        
-        bypass = {
-
-        }
-
-        cancel_if_invalid = yes
-        continue_if_invalid = no
-        available_if_capitulated = no
+        search_filters = { FOCUS_FILTER_POLITICAL }
 
         completion_reward = {
-            IF = {
-                limit = {
-                    is_in_faction = no
-                }
-                custom_effect_tooltip = FRA_disunite_germany_tt
-            }
-            ELSE = {
-                set_faction_name = FRA_confederation_of_the_rhine
-            }
-
-            if = {
-                limit = {
-                    51 = {
-                        is_controlled_by = ROOT
-                    }
-                }
-                transfer_state = 51
-            }
-            if = {
-                limit = {
-                    42 = {
-                        is_controlled_by = ROOT
-                    }
-                }
-                transfer_state = 42
-            }
-            if = {
-                limit = {
-                    4 = { is_owned_or_subject_trigger = yes }
-                    152 = { is_owned_or_subject_trigger = yes }
-                    153 = { is_owned_or_subject_trigger = yes }
-                    848 = { is_owned_or_subject_trigger = yes }
-                    975 = { is_owned_or_subject_trigger = yes }
-                    976 = { is_owned_or_subject_trigger = yes }
-                }
-                AUS = {
-                    transfer_state = 4
-                    transfer_state = 152
-                    transfer_state = 153
-                    transfer_state = 848
-                    transfer_state = 975
-                    transfer_state = 976  
-                }
-                puppet = AUS
-            }
-            if = { #set up Wurtemberg puppet
-                limit = {
-                    50 = {
-                        is_owned_or_subject_trigger = yes
-                    }
-                    978 = {
-                        is_owned_or_subject_trigger = yes
-                    }
-                }
-                WUR = {
-                    transfer_state = 50
-                    add_state_core = 50
-                    transfer_state = 978 #BADEN -> BADEN-WURTTEMBERG
-                    add_state_core = 978
-                }
-                puppet = WUR
-            }
-            if = { #set up Saxony puppet
-                limit = {
-                    65 = {
-                        is_owned_or_subject_trigger = yes
-                    }
-                }
-                SAX = {
-                    transfer_state = 65
-                    add_state_core = 65
-                }
-                puppet = SAX
-            }
-            if = { #set up Mecklenburg puppet
-                limit = {
-                    61 = {
-                        is_owned_or_subject_trigger = yes
-                    }
-                }
-                MEK = {
-                    transfer_state = 61
-                    add_state_core = 61
-                }
-                puppet = MEK
-            }
-            if = { #set up Schleswig-Holstein puppet
-                limit = {
-                    58 = {
-                        is_owned_or_subject_trigger = yes
-                    }
-                }
-                SHL = {
-                    transfer_state = 58
-                    add_state_core = 58
-                    transfer_state = 909 #New state of SCHLESWIG
-                    add_state_core = 909 #New state of SCHLESWIG
-                }
-                puppet = SHL
-            }
-            if = { #set up Bavaria puppet
-                limit = {
-                    52 = {
-                        is_owned_or_subject_trigger = yes
-                    }
-                    53 = {
-                        is_owned_or_subject_trigger = yes
-                    }
-                    54 = {
-                        is_owned_or_subject_trigger = yes
-                    }
-                }
-                BAY = {
-                    transfer_state = 52
-                    transfer_state = 53
-                    transfer_state = 54
-                    add_state_core = 52
-                    add_state_core = 53
-                    add_state_core = 54
-                }
-                puppet = BAY
-            }
-            if = { #set up Hanover puppet
-                limit = {
-                    59 = {
-                        is_owned_or_subject_trigger = yes
-                    }
-                    56 = {
-                        is_owned_or_subject_trigger = yes
-                    }
-                    57 = {
-                        is_owned_or_subject_trigger = yes
-                    }
-                }
-                HAN = {
-                    transfer_state = 59
-                    transfer_state = 56
-                    transfer_state = 57
-                    add_state_core = 59
-                    add_state_core = 56
-                    add_state_core = 57
-                }
-                puppet = HAN
-            }
-            if = {
-                limit = {
-                    CZE = { exists = yes }
-                    NOT = { has_war_with = CZE }
-                }
-                every_state = {
-                    limit = { 
-                        is_core_of = CZE 
-                        is_owned_or_subject_trigger = yes
-                    }
-                    CZE = { transfer_state = PREV }
-                }
-            }
-            else = {
-                every_state = {
-                    limit = { 
-                        is_core_of = CZE 
-                        is_owned_or_subject_trigger = yes
-                    }
-                    CZE = { transfer_state = PREV }
-                }
-                puppet = CZE
-            }
-            every_state = {
-                limit = { 
-                    is_core_of = GER 
-                    is_owned_or_subject_trigger = yes
-                    CONTROLLER = {
-                        NOT = {
-                            OR = {
-                                tag = BAY
-                                tag = MEK
-                                tag = SAX
-                                tag = HAN
-                                tag = SHL
-                                tag = WUR
-                                tag = CZE
-                            }
-                        }
-                    }
-                    NOT = {
-                        state = 42 #MOSELLAND
-                        state = 51
-                    }
-                }
-                PRE = {
-                    transfer_state = PREV
-                    add_state_core = PREV
-                }
-            }
-            if = {
-                limit = {
-                    country_exists = PRE
-                }
-                puppet = PRE
-            }
+            if = { limit = { has_country_flag = FRA_mau_king_jean } country_event = { id = FRA_mau.30 } }
+            else_if = { limit = { has_country_flag = FRA_mau_king_alphonse } country_event = { id = FRA_mau.32 } }
+            else = { country_event = { id = FRA_mau.34 } }
         }
     }
+
+    # Bainville, "Les consequences politiques de la paix" (1920): Germany must be broken up again
     focus = {
-        id = FRA_mon_return_to_borodino
+        id = FRA_mau_political_consequences
+        icon = GFX_FRA_mau_political_consequences
+        x = 32
+        y = 4
+        cost = 5
+        ai_will_do = {
+            factor = 20
+        }
+        prerequisite = { focus = FRA_mau_integral_nationalism }
+
+        search_filters = { FOCUS_FILTER_POLITICAL }
+
+        completion_reward = {
+            army_experience = 25
+            custom_effect_tooltip = FRA_mau_unlock_german_royalists_tt
+            set_country_flag = FRA_mau_german_royalists
+        }
+    }
+
+    # Claims on the Rhineland, Moselland and Baden; war goal on Germany. France may strike first
+    focus = {
+        id = FRA_mau_rhine_frontier
+        icon = GFX_FRA_mau_rhine_frontier
+        x = 32
+        y = 5
+        cost = 5
+        ai_will_do = {
+            factor = 5
+            modifier = { factor = 0 has_war = yes NOT = { has_war_with = GER } }
+        }
+        prerequisite = { focus = FRA_mau_political_consequences }
+        available = {
+            FRA_mau_emergency_over = yes
+            country_exists = GER
+        }
+
+        search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_ANNEXATION }
+
+        completion_reward = {
+            add_state_claim = 42
+            add_state_claim = 51
+            add_state_claim = 50
+            add_state_claim = 978
+            if = { limit = { NOT = { has_war_with = GER } } create_wargoal = { type = annex_everything target = GER } }
+        }
+    }
+
+    # Crown Prince Rupprecht in Bavaria, Otto von Habsburg in Austria
+    focus = {
+        id = FRA_mau_catholic_germany
+        icon = GFX_FRA_mau_catholic_germany
+        x = 34
+        y = 5
+        cost = 5
+        ai_will_do = {
+            factor = 20
+        }
+        prerequisite = { focus = FRA_mau_political_consequences }
+
+        search_filters = { FOCUS_FILTER_POLITICAL }
+
+        completion_reward = {
+            if = { limit = { country_exists = AUS AUS = { is_subject = no NOT = { has_war_with = ROOT } } } give_guarantee = AUS }
+            set_country_flag = FRA_mau_target_austria
+            set_country_flag = FRA_mau_target_bavaria
+            custom_effect_tooltip = FRA_mau_unlock_austria_tt
+        }
+    }
+
+    # 1648 again: the Rhineland under French occupation, the other German lands as puppet kingdoms and duchies
+    focus = {
+        id = FRA_mau_treaties_of_westphalia
+        icon = GFX_FRA_mau_treaties_of_westphalia
+        x = 32
+        y = 6
+        cost = 5
+        ai_will_do = {
+            factor = 20
+        }
+        prerequisite = { focus = FRA_mau_rhine_frontier }
+
+        search_filters = { FOCUS_FILTER_POLITICAL }
+
+        completion_reward = {
+            custom_effect_tooltip = FRA_mau_unlock_westphalia_tt
+            set_country_flag = FRA_mau_westphalia
+        }
+    }
+
+    # The Habsburgs restored: Otto in Vienna, the Crown of St Stephen in Budapest
+    focus = {
+        id = FRA_mau_danubian_crown
+        icon = GFX_FRA_mau_danubian_crown
+        x = 34
+        y = 6
+        cost = 5
+        ai_will_do = {
+            factor = 20
+        }
+        prerequisite = { focus = FRA_mau_catholic_germany }
+
+        search_filters = { FOCUS_FILTER_POLITICAL }
+
+        completion_reward = {
+            set_country_flag = FRA_mau_target_hungary
+            set_country_flag = FRA_mau_danube
+            custom_effect_tooltip = FRA_mau_unlock_danube_tt
+        }
+    }
+
+    # Lyautey's protectorate: rule through the native monarchs
+    focus = {
+        id = FRA_mau_empire_of_kings
+        icon = GFX_FRA_mau_empire_of_kings
         x = 31
         y = 7
-        icon = GFX_focus_attack_soviet
-        
-        prerequisite = {
-            focus = FRA_mon_retribution_for_sedan
-        }
-        cost = 10
-
+        cost = 5
         ai_will_do = {
-            factor = 1
+            factor = 20
         }
-        will_lead_to_war_with = SOV
-        available = {
-            is_subject = no
-        }
-        
-        bypass = {
-            has_war_with = SOV
-        }
+        prerequisite = { focus = FRA_mau_royal_council }
 
-        cancel_if_invalid = yes
-        continue_if_invalid = no
-        available_if_capitulated = no
+        search_filters = { FOCUS_FILTER_POLITICAL }
 
         completion_reward = {
-            create_wargoal = {
-                target = SOV
-                type = annex_everything
-                expire = 0
+            custom_effect_tooltip = FRA_mau_empire_of_kings_line_tt
+            hidden_effect = {
+                add_to_variable = { FRA_mi_pop = 0.025 }
+                FRA_mau_refresh_integral = yes
             }
+            custom_effect_tooltip = FRA_mau_unlock_empire_tt
         }
     }
+
+    # 7 October 1940: Algerian Jews lose the citizenship of 1870
     focus = {
-        id = FRA_mon_je_suis_la_deluge
-        x = 33
-        y = 5
-        icon = GFX_focus_fra_le_deluge
-        
-        prerequisite = { focus = FRA_mon_proclaim_the_third_empire }
-        cost = 10
-
+        id = FRA_mau_revoke_cremieux
+        icon = GFX_FRA_mau_revoke_cremieux
+        x = 29
+        y = 8
+        cost = 5
         ai_will_do = {
-            factor = 1
+            factor = 10
         }
+        prerequisite = { focus = FRA_mau_empire_of_kings }
 
-        available = {
-            is_subject = no
-        }
-        
-        bypass = {
+        search_filters = { FOCUS_FILTER_POLITICAL }
 
-        }
-
-        cancel_if_invalid = yes
-        continue_if_invalid = no
-        available_if_capitulated = no
-        search_filters = { FOCUS_FILTER_MANPOWER }
         completion_reward = {
-            add_ideas = { FRA_la_deluge }
+            add_stability = 0.03
+            hidden_effect = { every_country = { limit = { has_government = democratic NOT = { tag = ROOT } } add_opinion_modifier = { target = ROOT modifier = FRA_mau_persecution } } }
+            custom_effect_tooltip = FRA_mau_democracies_angry_tt
+            country_event = { id = FRA_mau.13 hours = 6 }
+        }
+    }
+
+    # Mohammed V and Ahmad II Bey: Morocco and Tunisia as loyal protectorates
+    focus = {
+        id = FRA_mau_sultan_and_bey
+        icon = GFX_FRA_mau_sultan_and_bey
+        x = 31
+        y = 8
+        cost = 5
+        ai_will_do = {
+            factor = 10
+        }
+        prerequisite = { focus = FRA_mau_empire_of_kings }
+
+        search_filters = { FOCUS_FILTER_POLITICAL }
+
+        completion_reward = {
+            add_political_power = 50
+            set_country_flag = FRA_mau_maghreb_kings
+            custom_effect_tooltip = FRA_mau_unlock_maghreb_tt
+        }
+    }
+
+    # Bao Dai, Monivong and Sisavang Vong as protectorate kings
+    focus = {
+        id = FRA_mau_crown_of_annam
+        icon = GFX_FRA_mau_crown_of_annam
+        x = 33
+        y = 8
+        cost = 5
+        ai_will_do = {
+            factor = 10
+        }
+        prerequisite = { focus = FRA_mau_empire_of_kings }
+
+        search_filters = { FOCUS_FILTER_POLITICAL }
+
+        completion_reward = {
+            add_political_power = 50
+            set_country_flag = FRA_mau_indochina_kings
+            custom_effect_tooltip = FRA_mau_unlock_indochina_tt
+        }
+    }
+
+    # The kingdom restored (named "The Kingdom Restored" on the regency road)
+    focus = {
+        id = FRA_mau_roi_tres_chretien
+        icon = GFX_FRA_mau_roi_tres_chretien
+        x = 28
+        y = 9
+        cost = 5.71
+        ai_will_do = {
+            factor = 50
+        }
+        prerequisite = { focus = FRA_mau_heir_to_the_throne }
+        prerequisite = { focus = FRA_mau_latin_union focus = FRA_mau_tradition_heredity }
+        prerequisite = { focus = FRA_mau_treaties_of_westphalia focus = FRA_mau_danubian_crown focus = FRA_mau_empire_of_kings }
+
+        search_filters = { FOCUS_FILTER_POLITICAL }
+
+        completion_reward = {
+            custom_effect_tooltip = FRA_mau_roi_tres_chretien_line_tt
+            hidden_effect = {
+                add_to_variable = { FRA_mi_ppf = 0.05 }
+                add_to_variable = { FRA_mi_cg = -0.05 }
+                FRA_mau_refresh_integral = yes
+            }
+            custom_effect_tooltip = FRA_mau_legit_plus25_tt
+            hidden_effect = {
+                add_to_variable = { FRA_mau_legit = 25 }
+                FRA_mau_refresh_restoration = yes
+            }
         }
     }
 

@@ -1,0 +1,231 @@
+############################################################
+#  MAURRAS (MONARCHIST) POLITICAL BRANCH - effects
+#  File: common/scripted_effects/FRA_mau_effects.txt
+#  Focuses:   common/national_focus/FRA_focus.txt (FRA_mau_*)
+#  Decisions: common/decisions/FRA_mau_decisions.txt
+#  Events:    events/FRA_mau_events.txt (FRA_mau.*)
+#  Country scope: France unless noted.
+############################################################
+
+# The stacking spirit "Integral Nationalism" (variables FRA_mi_*;
+# dynamic modifier FRA_mau_integral). Added the first time.
+FRA_mau_refresh_integral = {
+    if = {
+        limit = { NOT = { has_dynamic_modifier = { modifier = FRA_mau_integral } } }
+        add_dynamic_modifier = { modifier = FRA_mau_integral }
+    }
+}
+
+# Royal Legitimacy (FRA_mau_legit, 0 to 100; 60 at most under the
+# Regency). The dynamic modifier "The Restoration" gives +0.1%
+# stability per point (+10% at 100).
+FRA_mau_refresh_restoration = {
+    if = {
+        limit = { check_variable = { FRA_mau_legit < 0 } }
+        set_variable = { FRA_mau_legit = 0 }
+    }
+    if = {
+        limit = { check_variable = { FRA_mau_legit > 100 } }
+        set_variable = { FRA_mau_legit = 100 }
+    }
+    if = {
+        limit = {
+            has_country_flag = FRA_mau_regency
+            NOT = { has_country_flag = FRA_mau_has_king }
+            check_variable = { FRA_mau_legit > 60 }
+        }
+        set_variable = { FRA_mau_legit = 60 }
+    }
+    set_variable = { FRA_mr_stab = FRA_mau_legit }
+    multiply_variable = { FRA_mr_stab = 0.001 }
+    if = {
+        limit = { NOT = { has_dynamic_modifier = { modifier = FRA_mau_restoration } } }
+        add_dynamic_modifier = { modifier = FRA_mau_restoration }
+    }
+}
+
+# ---------- The National Emergency ----------
+
+# 30 days after Maurras takes power (event FRA_mau.40)
+FRA_mau_start_emergency = {
+    set_variable = { FRA_mau_plot = 100 }
+    set_variable = { FRA_me_stab = -0.15 }
+    set_variable = { FRA_me_pp = -0.20 }
+    set_variable = { FRA_me_ws = -0.10 }
+    add_dynamic_modifier = { modifier = FRA_mau_emergency }
+    set_country_flag = FRA_mau_emergency_active
+    activate_mission = FRA_mau_united_front_mission
+}
+
+# One purge decision done: the plot loses strength and the spirit
+# softens (each decision: +3% stability, +4% political power,
+# +2% war support back).
+FRA_mau_soften_emergency = {
+    add_to_variable = { FRA_me_stab = 0.03 }
+    add_to_variable = { FRA_me_pp = 0.04 }
+    add_to_variable = { FRA_me_ws = 0.02 }
+    if = { limit = { check_variable = { FRA_me_stab > 0 } } set_variable = { FRA_me_stab = 0 } }
+    if = { limit = { check_variable = { FRA_me_pp > 0 } } set_variable = { FRA_me_pp = 0 } }
+    if = { limit = { check_variable = { FRA_me_ws > 0 } } set_variable = { FRA_me_ws = 0 } }
+    if = { limit = { check_variable = { FRA_mau_plot < 0 } } set_variable = { FRA_mau_plot = 0 } }
+}
+
+# The emergency ends: the spirit goes, war goals unlock
+FRA_mau_lift_emergency = {
+    clr_country_flag = FRA_mau_emergency_active
+    set_country_flag = FRA_mau_emergency_over
+    if = {
+        limit = { has_dynamic_modifier = { modifier = FRA_mau_emergency } }
+        remove_dynamic_modifier = { modifier = FRA_mau_emergency }
+    }
+    add_to_variable = { FRA_mau_legit = 10 }
+    FRA_mau_refresh_restoration = yes
+}
+
+# The year ran out: the United Front (Francistes, PPF and the French
+# National Socialists) launches its coup. The rebel side takes 22%
+# to 45% of France, by how much plot strength is left.
+FRA_mau_united_front_coup = {
+    clr_country_flag = FRA_mau_emergency_active
+    set_country_flag = FRA_mau_coup_launched
+    if = {
+        limit = { has_dynamic_modifier = { modifier = FRA_mau_emergency } }
+        remove_dynamic_modifier = { modifier = FRA_mau_emergency }
+    }
+    if = {
+        limit = { fascism < 0.2 }
+        add_popularity = { ideology = fascism popularity = 0.1 }
+    }
+    # The stronger the plot left, the bigger the rebel side
+    if = {
+        limit = { check_variable = { FRA_mau_plot > 74 } }
+        start_civil_war = { ideology = fascism size = 0.45 FRA_mau_front_rebel_setup = yes }
+    }
+    else_if = {
+        limit = { check_variable = { FRA_mau_plot > 49 } }
+        start_civil_war = { ideology = fascism size = 0.38 FRA_mau_front_rebel_setup = yes }
+    }
+    else_if = {
+        limit = { check_variable = { FRA_mau_plot > 24 } }
+        start_civil_war = { ideology = fascism size = 0.30 FRA_mau_front_rebel_setup = yes }
+    }
+    else = {
+        start_civil_war = { ideology = fascism size = 0.22 FRA_mau_front_rebel_setup = yes }
+    }
+}
+
+# Scope: the United Front's side in the civil war
+FRA_mau_front_rebel_setup = {
+    set_country_flag = FRA_mau_front_rebels
+    set_cosmetic_tag = FRA_United_Front
+    # The rebel side takes the fascist branch of the tree
+    clr_country_flag = FRA_monarchist_path
+    set_country_flag = FRA_fascist_path
+    mark_focus_tree_layout_dirty = yes
+    set_politics = { ruling_party = fascism elections_allowed = no }
+    create_country_leader = {
+        name = "Marcel Bucard"
+        picture = "gfx/leaders/FRA/portrait_FRA_marcel_bucard.dds"
+        expire = "1965.1.1"
+        ideology = fascism_ideology
+        traits = { }
+    }
+}
+
+# ---------- Restorations abroad (Concert of Crowns) ----------
+
+# Scope: the country that accepts (or the royalist side that wins
+# its civil war). The crown returns; the country joins the Pacte
+# de Versailles if France leads it and it has no faction.
+FRA_mau_restore_monarchy = {
+    set_country_flag = FRA_mau_restored
+    set_politics = { ruling_party = neutrality elections_allowed = no }
+    add_popularity = { ideology = neutrality popularity = 0.2 }
+    if = {
+        limit = { FRA_is_spanish_faction = yes }
+        if = {
+            limit = { date < 1941.2.28 FRA = { NOT = { has_country_flag = FRA_mau_king_alphonse } } }
+            create_country_leader = { name = "Alfonso XIII" picture = "gfx/leaders/FRA/Portrait_France_Generic_2.dds" expire = "1941.2.28" ideology = autocratic_monarchy traits = { } }
+        }
+        else = {
+            create_country_leader = { name = "Juan III" picture = "gfx/leaders/FRA/Portrait_France_Generic_3.dds" expire = "1993.4.1" ideology = autocratic_monarchy traits = { } }
+        }
+    }
+    else_if = {
+        limit = { original_tag = POR }
+        create_country_leader = { name = "Duarte II" picture = "gfx/leaders/FRA/Portrait_France_Generic_1.dds" expire = "1976.12.24" ideology = autocratic_monarchy traits = { } }
+    }
+    else_if = {
+        limit = { OR = { original_tag = AUS original_tag = HUN } }
+        create_country_leader = { name = "Otto von Habsburg" picture = "gfx/leaders/FRA/Portrait_France_Generic_1.dds" expire = "2011.7.4" ideology = autocratic_monarchy traits = { } }
+    }
+    else_if = {
+        limit = { original_tag = BAY }
+        create_country_leader = { name = "Rupprecht" picture = "gfx/leaders/BAY/portrait_BAY_rupprecht_of_bavaria.dds" expire = "1955.8.2" ideology = autocratic_monarchy traits = { } }
+    }
+    add_opinion_modifier = { target = FRA modifier = FRA_mau_latin_brother }
+    FRA = { add_opinion_modifier = { target = PREV modifier = FRA_mau_latin_brother } }
+    if = {
+        limit = {
+            is_in_faction = no
+            is_subject = no
+            FRA = { is_faction_leader = yes has_country_flag = FRA_monarchist_path }
+        }
+        FRA = { add_to_faction = PREV }
+    }
+}
+
+# Scope: the target that refused. France gets a war goal; if the
+# government is not already non-aligned, the royalists rise
+# (AI targets only: the decision never targets a player).
+FRA_mau_royalist_rising = {
+    FRA = { create_wargoal = { type = topple_government target = PREV } }
+    if = {
+        limit = { is_ai = yes has_civil_war = no NOT = { has_government = neutrality } }
+        set_country_flag = FRA_mau_rising_called
+        start_civil_war = {
+            ideology = neutrality
+            size = 0.35
+            set_country_flag = FRA_mau_royalists
+            FRA_mau_restore_monarchy = yes
+        }
+    }
+}
+
+# ---------- Le Pacte de Versailles ----------
+
+# Invitations sent when the focus is completed: any Spanish faction
+# that is not red, Portugal, and Italy if it has not sided with
+# Germany. AI countries answer by event FRA_mau.50.
+FRA_mau_pacte_invitations = {
+    every_country = {
+        limit = {
+            exists = yes
+            is_ai = yes
+            is_in_faction = no
+            is_subject = no
+            NOT = { has_war_with = ROOT }
+            OR = {
+                AND = { FRA_is_spanish_faction = yes NOT = { has_government = communism } }
+                original_tag = POR
+                AND = { original_tag = ITA NOT = { FRA_mau_italy_with_germany = yes } }
+            }
+        }
+        country_event = { id = FRA_mau.50 days = 2 }
+    }
+}
+
+# ---------- Westphalia: German kingdoms and duchies ----------
+# Scope: France. Releases TAG from the core states we own or
+# control, then gives back any state that must stay French (the
+# Rhineland) or belongs to another German land not yet released.
+FRA_mau_westphalia_fix = {
+    every_state = {
+        limit = {
+            OR = { state = 42 state = 51 }
+            NOT = { is_owned_by = ROOT }
+            owner = { is_subject_of = ROOT }
+        }
+        transfer_state_to = ROOT
+    }
+}

@@ -1826,5 +1826,36 @@ ideas = {
                 experience_gain_army_factor = 0.10    # +10% army experience gain
             }
         }
+
+        # ---------- Maurras political branch ----------
+        # Focus: The Latin Union
+        FRA_mau_latin_union_spirit = {
+            picture = FRA_mau_latin_union_spirit
+            allowed = { always = no }
+            removal_cost = -1
+            modifier = {
+                stability_factor = 0.03                              # +3% stability
+                trade_opinion_factor = 0.10                          # +10% trade opinion
+                production_factory_efficiency_gain_factor = 0.05     # +5% factory efficiency growth
+            }
+        }
+        # Focus: Le Sacre de Reims (one year)
+        FRA_mau_coronation = {
+            picture = FRA_mau_coronation
+            allowed = { always = no }
+            removal_cost = -1
+            modifier = {
+                war_support_factor = 0.10                            # +10% war support
+            }
+        }
+        # Event: The Exodus of the Scholars (two years)
+        FRA_mau_exodus_of_scholars = {
+            picture = FRA_mau_exodus_of_scholars
+            allowed = { always = no }
+            removal_cost = -1
+            modifier = {
+                research_speed_factor = -0.05                        # -5% research speed
+            }
+        }
     }
 }

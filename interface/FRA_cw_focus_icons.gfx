@@ -1703,4 +1703,152 @@ spriteTypes = {
 		name = "GFX_FRA_st_socialist_camp"
 		texturefile = "gfx/interface/goals/FRA_cw/the_red_tide.dds"
 	}
+	spriteType = {
+		name = "GFX_FRA_mau_coup_de_force"
+		texturefile = "gfx/interface/goals/FRA_cw/utilize_the_leagues.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_mau_lieutenant_general"
+		texturefile = "gfx/interface/goals/FRA_cw/fatherland.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_mau_a_bas_la_gueuse"
+		texturefile = "gfx/interface/goals/FRA_cw/suspend_the_constitution.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_mau_integral_nationalism"
+		texturefile = "gfx/interface/goals/FRA_cw/national_regeneration.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_mau_la_france_seule"
+		texturefile = "gfx/interface/goals/FRA_cw/france_undividable.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_mau_natural_frontiers"
+		texturefile = "gfx/interface/goals/FRA_cw/metropolitan_france.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_mau_spanish_crown"
+		texturefile = "gfx/interface/goals/FRA_cw/facilitate_pyrenees_freight_transports.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_mau_roman_question"
+		texturefile = "gfx/interface/goals/FRA_cw/latin_entente.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_mau_lusitanian_integralism"
+		texturefile = "gfx/interface/goals/FRA_cw/two_countries_two_crowns.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_mau_pacte_de_versailles"
+		texturefile = "gfx/interface/goals/FRA_cw/france_leads.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_mau_latin_union"
+		texturefile = "gfx/interface/goals/FRA_cw/reconciliation.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_mau_four_confederate_states"
+		texturefile = "gfx/interface/goals/FRA_cw/counter_action.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_mau_dissolve_the_lodges"
+		texturefile = "gfx/interface/goals/FRA_cw/ban_the_leagues.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_mau_state_antisemitism"
+		texturefile = "gfx/interface/goals/FRA_cw/banish_the_party_leaders.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_mau_denaturalisation_commission"
+		texturefile = "gfx/interface/goals/FRA_cw/expand_the_citizenship.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_mau_rome_lifts_the_ban"
+		texturefile = "gfx/interface/goals/FRA_cw/appropriate_church_riches.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_mau_cagoule_question"
+		texturefile = "gfx/interface/goals/FRA_cw/stamp_out_the_maquis.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_mau_eldest_daughter"
+		texturefile = "gfx/interface/goals/FRA_cw/battle_rites.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_mau_tradition_heredity"
+		texturefile = "gfx/interface/goals/FRA_cw/the_first_citizen_of_the_state.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_mau_law_of_exile"
+		texturefile = "gfx/interface/goals/FRA_cw/invite_anti_fascist_emigrants.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_mau_vive_jean_iii"
+		texturefile = "gfx/interface/goals/FRA_cw/restoration_of_the_monarchy.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_mau_alphonse_two_crowns"
+		texturefile = "gfx/interface/goals/FRA_cw/unite_the_crowns.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_mau_regent_remains"
+		texturefile = "gfx/interface/goals/FRA_cw/appeal_to_the_french_nation.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_mau_sacre_de_reims"
+		texturefile = "gfx/interface/goals/FRA_cw/the_legitimate_heir.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_mau_royal_council"
+		texturefile = "gfx/interface/goals/FRA_cw/the_congress_of_paris.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_mau_monarchy_without_king"
+		texturefile = "gfx/interface/goals/FRA_cw/guarantee_the_constitution.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_mau_heir_to_the_throne"
+		texturefile = "gfx/interface/goals/FRA_cw/establish_the_directory.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_mau_political_consequences"
+		texturefile = "gfx/interface/goals/FRA_cw/disunite_germany.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_mau_rhine_frontier"
+		texturefile = "gfx/interface/goals/FRA_cw/metropolitan_army.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_mau_catholic_germany"
+		texturefile = "gfx/interface/goals/FRA_cw/establish_spheres_of_influence.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_mau_treaties_of_westphalia"
+		texturefile = "gfx/interface/goals/FRA_cw/constitutional_convention.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_mau_danubian_crown"
+		texturefile = "gfx/interface/goals/FRA_cw/reorganize_the_dutch.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_mau_empire_of_kings"
+		texturefile = "gfx/interface/goals/FRA_cw/strengthen_the_empire.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_mau_revoke_cremieux"
+		texturefile = "gfx/interface/goals/FRA_cw/algerie_france.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_mau_sultan_and_bey"
+		texturefile = "gfx/interface/goals/FRA_cw/demand_french_north_africa.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_mau_crown_of_annam"
+		texturefile = "gfx/interface/goals/FRA_cw/invest_in_indochina.dds"
+	}
+	spriteType = {
+		name = "GFX_FRA_mau_roi_tres_chretien"
+		texturefile = "gfx/interface/goals/FRA_cw/revive_the_national_bloc.dds"
+	}
 }

@@ -359,3 +359,36 @@ FRA_bkc_colonial_mines = {
     icon = GFX_idea_FRA_bkc_socialist_legality
     local_resources_factor = 0.25
 }
+
+# ---------- Maurras political branch (effects: FRA_mau_effects.txt) ----------
+
+# Integral Nationalism: the Maurras twin of the Party Line
+# (variables FRA_mi_*; effect FRA_mau_refresh_integral)
+FRA_mau_integral = {
+    icon = GFX_idea_FRA_mau_integral
+    stability_factor = FRA_mi_stab
+    political_power_gain = FRA_mi_pp
+    drift_defence_factor = FRA_mi_drift
+    political_power_factor = FRA_mi_ppf
+    opinion_gain_monthly_factor = FRA_mi_opinion
+    improve_relations_maintain_cost_factor = FRA_mi_rel
+    production_factory_max_efficiency_factor = FRA_mi_output
+    monthly_population = FRA_mi_pop
+    consumer_goods_factor = FRA_mi_cg
+}
+
+# The Restoration: +0.1% stability per point of Royal Legitimacy
+# (effect FRA_mau_refresh_restoration)
+FRA_mau_restoration = {
+    icon = GFX_idea_FRA_mau_restoration
+    stability_factor = FRA_mr_stab
+}
+
+# The National Emergency: the malus softened by the purge decisions
+# (effects FRA_mau_start_emergency / FRA_mau_soften_emergency)
+FRA_mau_emergency = {
+    icon = GFX_idea_FRA_mau_emergency
+    stability_factor = FRA_me_stab
+    political_power_factor = FRA_me_pp
+    war_support_factor = FRA_me_ws
+}

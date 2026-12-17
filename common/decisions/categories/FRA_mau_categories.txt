@@ -1,0 +1,78 @@
+############################################################
+#  MAURRAS (MONARCHIST) POLITICAL BRANCH - decision categories
+#  File: common/decisions/categories/FRA_mau_categories.txt
+#  Decisions: common/decisions/FRA_mau_decisions.txt
+############################################################
+
+# The National Emergency: one year to break the United Front
+FRA_mau_emergency_category = {
+    icon = generic_political_actions
+    allowed = { original_tag = FRA }
+    visible = {
+        has_country_flag = FRA_monarchist_path
+        has_country_flag = FRA_mau_emergency_active
+    }
+}
+
+# The Royal Council: Royal Legitimacy and the running of the regime
+FRA_mau_council_category = {
+    icon = generic_political_actions
+    allowed = { original_tag = FRA }
+    visible = {
+        has_country_flag = FRA_monarchist_path
+        has_completed_focus = FRA_mau_a_bas_la_gueuse
+    }
+}
+
+# The Anti-France: the lodges, the naturalisations, the press
+FRA_mau_antifrance_category = {
+    icon = generic_political_actions
+    allowed = { original_tag = FRA }
+    visible = {
+        has_country_flag = FRA_monarchist_path
+        has_completed_focus = FRA_mau_four_confederate_states
+    }
+}
+
+# Concert of Crowns: restorations abroad, the Pacte, the Two Crowns
+FRA_mau_crowns_category = {
+    icon = generic_foreign_policy
+    allowed = { original_tag = FRA }
+    visible = {
+        has_country_flag = FRA_monarchist_path
+        has_country_flag = FRA_mau_concert_open
+    }
+}
+
+# The Natural Frontiers: the Benelux settlement and the Rhineland
+FRA_mau_frontiers_category = {
+    icon = generic_foreign_policy
+    allowed = { original_tag = FRA }
+    visible = {
+        has_country_flag = FRA_monarchist_path
+        OR = {
+            has_country_flag = FRA_mau_northern_war
+            has_country_flag = FRA_mau_westphalia
+        }
+    }
+}
+
+# The Treaties of Westphalia: German kingdoms and duchies
+FRA_mau_westphalia_category = {
+    icon = generic_foreign_policy
+    allowed = { original_tag = FRA }
+    visible = {
+        has_country_flag = FRA_monarchist_path
+        has_country_flag = FRA_mau_westphalia
+    }
+}
+
+# The Empire of Kings: the protectorates and their monarchs
+FRA_mau_empire_category = {
+    icon = generic_political_actions
+    allowed = { original_tag = FRA }
+    visible = {
+        has_country_flag = FRA_monarchist_path
+        has_completed_focus = FRA_mau_empire_of_kings
+    }
+}

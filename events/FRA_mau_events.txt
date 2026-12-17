@@ -1,0 +1,614 @@
+############################################################
+#  MAURRAS (MONARCHIST) POLITICAL BRANCH - events
+#  File: events/FRA_mau_events.txt
+#  Focuses:   common/national_focus/FRA_focus.txt (FRA_mau_*)
+#  Decisions: common/decisions/FRA_mau_decisions.txt
+#  Effects:   common/scripted_effects/FRA_mau_effects.txt
+#  Our own events: never hidden (news cut does not apply).
+############################################################
+
+add_namespace = FRA_mau
+
+# ---------- The regime ----------
+
+# Le Coup de Force: the Camelots in the ministries
+country_event = {
+    id = FRA_mau.1
+    title = FRA_mau.1.t
+    desc = FRA_mau.1.desc
+    picture = GFX_report_event_generic_rally_3
+    is_triggered_only = yes
+    option = { name = FRA_mau.1.a }
+}
+
+# A bas la Gueuse: the Republic is abolished
+country_event = {
+    id = FRA_mau.2
+    title = FRA_mau.2.t
+    desc = FRA_mau.2.desc
+    picture = GFX_report_event_generic_parliament
+    is_triggered_only = yes
+    option = { name = FRA_mau.2.a }
+}
+
+# ---------- The Anti-France ----------
+
+# Dissolve the Lodges: the Grand Orient is closed
+country_event = {
+    id = FRA_mau.10
+    title = FRA_mau.10.t
+    desc = FRA_mau.10.desc
+    picture = GFX_report_event_generic_read_write
+    is_triggered_only = yes
+    option = { name = FRA_mau.10.a }
+}
+
+# Publish the Masonic lists: Freemasonry "unveiled"
+country_event = {
+    id = FRA_mau.11
+    title = FRA_mau.11.t
+    desc = FRA_mau.11.desc
+    picture = GFX_report_event_generic_read_write
+    is_triggered_only = yes
+    option = { name = FRA_mau.11.a }
+}
+
+# State Antisemitism: the Statut des Juifs. The scholars leave a
+# month later (FRA_mau.14).
+country_event = {
+    id = FRA_mau.12
+    title = FRA_mau.12.t
+    desc = FRA_mau.12.desc
+    picture = GFX_report_event_generic_read_write
+    is_triggered_only = yes
+    option = {
+        name = FRA_mau.12.a
+        custom_effect_tooltip = FRA_mau.12.a_tt
+        hidden_effect = { country_event = { id = FRA_mau.14 days = 30 } }
+    }
+}
+
+# Revoke the Cremieux Decree
+country_event = {
+    id = FRA_mau.13
+    title = FRA_mau.13.t
+    desc = FRA_mau.13.desc
+    picture = GFX_report_event_generic_read_write
+    is_triggered_only = yes
+    option = { name = FRA_mau.13.a }
+}
+
+# The scholars leave: a two-year research penalty
+country_event = {
+    id = FRA_mau.14
+    title = FRA_mau.14.t
+    desc = FRA_mau.14.desc
+    picture = GFX_report_event_generic_sign_treaty2
+    is_triggered_only = yes
+    option = {
+        name = FRA_mau.14.a
+        add_timed_idea = { idea = FRA_mau_exodus_of_scholars days = 730 }
+    }
+}
+
+# Rome Lifts the Ban
+country_event = {
+    id = FRA_mau.15
+    title = FRA_mau.15.t
+    desc = FRA_mau.15.desc
+    picture = GFX_report_event_generic_sign_treaty1
+    is_triggered_only = yes
+    option = { name = FRA_mau.15.a }
+}
+
+# The Cagoule Question. During the National Emergency, either
+# answer also weakens the United Front's plot.
+country_event = {
+    id = FRA_mau.16
+    title = FRA_mau.16.t
+    desc = FRA_mau.16.desc
+    picture = GFX_report_event_generic_riot
+    is_triggered_only = yes
+    # Co-opt them as a royal militia
+    option = {
+        name = FRA_mau.16.a
+        add_war_support = 0.05
+        add_popularity = { ideology = fascism popularity = 0.05 }
+        if = {
+            limit = { has_country_flag = FRA_mau_emergency_active }
+            custom_effect_tooltip = FRA_mau_plot_minus10_tt
+            hidden_effect = { subtract_from_variable = { FRA_mau_plot = 10 } FRA_mau_soften_emergency = yes }
+        }
+        ai_chance = { base = 40 }
+    }
+    # Arrest Deloncle and the Cagoulards
+    option = {
+        name = FRA_mau.16.b
+        add_stability = 0.05
+        add_popularity = { ideology = fascism popularity = -0.05 }
+        if = {
+            limit = { has_country_flag = FRA_mau_emergency_active }
+            custom_effect_tooltip = FRA_mau_plot_minus15_tt
+            hidden_effect = { subtract_from_variable = { FRA_mau_plot = 15 } FRA_mau_soften_emergency = yes }
+        }
+        ai_chance = { base = 60 }
+    }
+}
+
+# ---------- The Question of the King ----------
+
+# The Prince's Declaration (Abrogate the Law of Exile)
+country_event = {
+    id = FRA_mau.20
+    title = FRA_mau.20.t
+    desc = FRA_mau.20.desc
+    picture = GFX_report_event_generic_read_write
+    is_triggered_only = yes
+    # The King comes first
+    option = {
+        name = FRA_mau.20.a
+        custom_effect_tooltip = FRA_mau_legit_plus5_tt
+        hidden_effect = { add_to_variable = { FRA_mau_legit = 5 } FRA_mau_refresh_restoration = yes }
+        ai_chance = { base = 70 }
+    }
+    # France needs no prince's blessing
+    option = {
+        name = FRA_mau.20.b
+        add_political_power = 50
+        custom_effect_tooltip = FRA_mau_legit_minus5_tt
+        hidden_effect = { add_to_variable = { FRA_mau_legit = -5 } FRA_mau_refresh_restoration = yes }
+        ai_chance = { base = 30 }
+    }
+}
+
+# Vive Jean III!
+country_event = {
+    id = FRA_mau.21
+    title = FRA_mau.21.t
+    desc = FRA_mau.21.desc
+    picture = GFX_news_event_french_parade
+    is_triggered_only = yes
+    option = { name = FRA_mau.21.a }
+}
+
+# Alphonse I and the Two Crowns: Britain protests (Utrecht, 1713)
+country_event = {
+    id = FRA_mau.22
+    title = FRA_mau.22.t
+    desc = FRA_mau.22.desc
+    picture = GFX_news_event_french_parade
+    is_triggered_only = yes
+    option = {
+        name = FRA_mau.22.a
+        if = {
+            limit = { country_exists = ENG }
+            custom_effect_tooltip = FRA_mau.22.a_tt
+            hidden_effect = { ENG = { add_opinion_modifier = { target = ROOT modifier = FRA_mau_utrecht } } }
+        }
+    }
+}
+
+# The Regent Remains
+country_event = {
+    id = FRA_mau.23
+    title = FRA_mau.23.t
+    desc = FRA_mau.23.desc
+    picture = GFX_report_event_generic_rally_3
+    is_triggered_only = yes
+    option = { name = FRA_mau.23.a }
+}
+
+# Le Sacre de Reims
+country_event = {
+    id = FRA_mau.24
+    title = FRA_mau.24.t
+    desc = FRA_mau.24.desc
+    picture = GFX_news_event_french_parade
+    is_triggered_only = yes
+    option = { name = FRA_mau.24.a }
+}
+
+# The Heir (Orleans): the Count of Paris
+country_event = {
+    id = FRA_mau.30
+    title = FRA_mau.30.t
+    desc = FRA_mau.30.desc
+    picture = GFX_report_event_generic_read_write
+    is_triggered_only = yes
+    # Reconcile: Henri is the heir
+    option = {
+        name = FRA_mau.30.a
+        set_country_flag = FRA_mau_heir_henri
+        add_stability = 0.03
+        ai_chance = { base = 70 }
+    }
+    # Disinherit him: the Council keeps the crown in trust
+    option = {
+        name = FRA_mau.30.b
+        set_country_flag = FRA_mau_heir_regency
+        add_political_power = 100
+        custom_effect_tooltip = FRA_mau_legit_minus10_tt
+        hidden_effect = { add_to_variable = { FRA_mau_legit = -10 } FRA_mau_refresh_restoration = yes }
+        ai_chance = { base = 30 }
+    }
+}
+
+# Death of Jean III (the Duke of Guise died on 25 August 1940)
+country_event = {
+    id = FRA_mau.31
+    title = FRA_mau.31.t
+    desc = {
+        text = FRA_mau.31.desc_henri
+        trigger = { NOT = { has_country_flag = FRA_mau_heir_regency } }
+    }
+    desc = {
+        text = FRA_mau.31.desc_regency
+        trigger = { has_country_flag = FRA_mau_heir_regency }
+    }
+    picture = GFX_report_event_generic_read_write
+    trigger = {
+        original_tag = FRA
+        has_country_flag = FRA_mau_king_jean
+        NOT = { has_country_flag = FRA_mau_jean_dead }
+        date > 1940.8.24
+    }
+    mean_time_to_happen = { days = 3 }
+    immediate = { set_country_flag = FRA_mau_jean_dead }
+    option = {
+        name = FRA_mau.31.a
+        if = {
+            limit = { NOT = { has_country_flag = FRA_mau_heir_regency } }
+            create_country_leader = {
+                name = "Henri VI"
+                picture = "gfx/leaders/FRA/portrait_fra_henry_count_of_paris.dds"
+                expire = "1999.6.19"
+                ideology = autocratic_monarchy
+                traits = { count_of_paris }
+            }
+        }
+        else = {
+            set_country_flag = FRA_mau_regency
+            create_country_leader = {
+                name = "Charles Maurras"
+                picture = "gfx/leaders/FRA/portrait_FRA_charles_maurras.dds"
+                expire = "1952.11.16"
+                ideology = autocratic_monarchy
+                traits = { FRA_mau_regent_for_life }
+            }
+        }
+    }
+}
+
+# The Heir (Bourbon): Jaime or Juan
+country_event = {
+    id = FRA_mau.32
+    title = FRA_mau.32.t
+    desc = FRA_mau.32.desc
+    picture = GFX_report_event_generic_read_write
+    is_triggered_only = yes
+    # Jaime, Duke of Anjou: Henri VI
+    option = {
+        name = FRA_mau.32.a
+        set_country_flag = FRA_mau_heir_jaime
+        add_stability = 0.03
+        ai_chance = { base = 50 }
+    }
+    # Juan, Count of Barcelona: one heir for both crowns
+    option = {
+        name = FRA_mau.32.b
+        set_country_flag = FRA_mau_heir_juan
+        add_political_power = 50
+        hidden_effect = {
+            every_country = {
+                limit = { FRA_is_spanish_faction = yes has_country_flag = FRA_mau_restored }
+                add_opinion_modifier = { target = ROOT modifier = FRA_mau_latin_brother }
+            }
+        }
+        ai_chance = { base = 50 }
+    }
+}
+
+# Death of Alphonse I (Alfonso XIII died on 28 February 1941)
+country_event = {
+    id = FRA_mau.33
+    title = FRA_mau.33.t
+    desc = FRA_mau.33.desc
+    picture = GFX_report_event_generic_read_write
+    trigger = {
+        original_tag = FRA
+        has_country_flag = FRA_mau_king_alphonse
+        NOT = { has_country_flag = FRA_mau_alphonse_dead }
+        date > 1941.2.27
+    }
+    mean_time_to_happen = { days = 3 }
+    immediate = { set_country_flag = FRA_mau_alphonse_dead }
+    option = {
+        name = FRA_mau.33.a
+        if = {
+            limit = { has_country_flag = FRA_mau_heir_juan }
+            create_country_leader = {
+                name = "Jean IV"
+                picture = "gfx/leaders/FRA/Portrait_France_Generic_3.dds"
+                expire = "1993.4.1"
+                ideology = autocratic_monarchy
+                traits = { FRA_mau_king_of_two_crowns }
+            }
+        }
+        else = {
+            create_country_leader = {
+                name = "Henri VI"
+                picture = "gfx/leaders/FRA/portrait_fra_infante_jaime.dds"
+                expire = "1975.3.20"
+                ideology = autocratic_monarchy
+                traits = { FRA_mau_king_of_two_crowns }
+            }
+        }
+    }
+}
+
+# The Heir (Regency): who comes after Maurras?
+country_event = {
+    id = FRA_mau.34
+    title = FRA_mau.34.t
+    desc = FRA_mau.34.desc
+    picture = GFX_report_event_generic_read_write
+    is_triggered_only = yes
+    # Call the Marshal: Petain becomes Head of State, Maurras advises
+    option = {
+        name = FRA_mau.34.a
+        set_country_flag = FRA_mau_marshal_regent
+        create_country_leader = {
+            name = "Philippe Petain"
+            picture = "gfx/leaders/FRA/Portrait_France_Philippe_Petain.dds"
+            expire = "1951.7.23"
+            ideology = autocratic_monarchy
+            traits = { great_war_hero }
+        }
+        recruit_character = FRA_mau_maurras_adviser
+        ai_chance = { base = 40 }
+    }
+    # Leon Daudet, the oldest comrade
+    option = {
+        name = FRA_mau.34.b
+        set_country_flag = FRA_mau_daudet_heir
+        add_war_support = 0.05
+        ai_chance = { base = 30 }
+    }
+    # Maurice Pujo, the man of the Camelots
+    option = {
+        name = FRA_mau.34.c
+        set_country_flag = FRA_mau_pujo_heir
+        add_stability = 0.05
+        ai_chance = { base = 30 }
+    }
+}
+
+# ---------- The National Emergency ----------
+
+# 30 days after Maurras takes power (FRA_rightsel.1)
+country_event = {
+    id = FRA_mau.40
+    title = FRA_mau.40.t
+    desc = FRA_mau.40.desc
+    picture = GFX_report_event_generic_riot
+    is_triggered_only = yes
+    trigger = { has_country_flag = FRA_monarchist_path }
+    option = {
+        name = FRA_mau.40.a
+        custom_effect_tooltip = FRA_mau.40.a_tt
+        hidden_effect = { FRA_mau_start_emergency = yes }
+    }
+}
+
+# The plot is broken: the emergency is lifted
+country_event = {
+    id = FRA_mau.41
+    title = FRA_mau.41.t
+    desc = FRA_mau.41.desc
+    picture = GFX_report_event_generic_rally_3
+    is_triggered_only = yes
+    option = {
+        name = FRA_mau.41.a
+        custom_effect_tooltip = FRA_mau_emergency_lifted_tt
+        hidden_effect = { FRA_mau_lift_emergency = yes }
+    }
+}
+
+# The year ran out: the United Front strikes
+country_event = {
+    id = FRA_mau.42
+    title = FRA_mau.42.t
+    desc = FRA_mau.42.desc
+    picture = GFX_report_event_generic_riot
+    is_triggered_only = yes
+    option = {
+        name = FRA_mau.42.a
+        custom_effect_tooltip = FRA_mau.42.a_tt
+        hidden_effect = { FRA_mau_united_front_coup = yes }
+    }
+}
+
+# Bucard arrested
+country_event = {
+    id = FRA_mau.43
+    title = FRA_mau.43.t
+    desc = FRA_mau.43.desc
+    picture = GFX_report_event_generic_riot
+    is_triggered_only = yes
+    option = { name = FRA_mau.43.a }
+}
+
+# The United Front's revolt is crushed (on_civil_war_end)
+country_event = {
+    id = FRA_mau.44
+    title = FRA_mau.44.t
+    desc = FRA_mau.44.desc
+    picture = GFX_news_event_soldiers_marching
+    is_triggered_only = yes
+    option = {
+        name = FRA_mau.44.a
+        custom_effect_tooltip = FRA_mau_emergency_lifted_tt
+    }
+}
+
+# ---------- Le Pacte de Versailles ----------
+
+# To an AI country (FROM = France): join the Pacte?
+country_event = {
+    id = FRA_mau.50
+    title = FRA_mau.50.t
+    desc = FRA_mau.50.desc
+    picture = GFX_report_event_generic_sign_treaty1
+    is_triggered_only = yes
+    option = {
+        name = FRA_mau.50.a
+        set_country_flag = FRA_mau_joined_pacte
+        if = {
+            limit = { is_in_faction = no FROM = { is_faction_leader = yes } }
+            FROM = { add_to_faction = ROOT }
+        }
+        FROM = { country_event = { id = FRA_mau.51 days = 1 } }
+        ai_chance = {
+            base = 50
+            modifier = { factor = 2 has_country_flag = FRA_mau_restored }
+            modifier = { factor = 2 has_opinion = { target = FROM value > 49 } }
+            modifier = { factor = 0.2 has_government = fascism NOT = { has_country_flag = FRA_mau_restored } }
+        }
+    }
+    option = {
+        name = FRA_mau.50.b
+        FROM = { country_event = { id = FRA_mau.51 days = 1 } }
+        ai_chance = { base = 50 }
+    }
+}
+
+# To France: the answer
+country_event = {
+    id = FRA_mau.51
+    title = FRA_mau.51.t
+    desc = {
+        text = FRA_mau.51.desc_yes
+        trigger = { FROM = { has_country_flag = FRA_mau_joined_pacte } }
+    }
+    desc = {
+        text = FRA_mau.51.desc_no
+        trigger = { FROM = { NOT = { has_country_flag = FRA_mau_joined_pacte } } }
+    }
+    picture = GFX_report_event_generic_sign_treaty1
+    is_triggered_only = yes
+    option = { name = FRA_mau.51.a }
+}
+
+# ---------- Concert of Crowns ----------
+
+# To an AI country (FROM = France): restore the crown?
+# Only ever sent to AI countries (decision FRA_mau_restoration_offer).
+country_event = {
+    id = FRA_mau.60
+    title = FRA_mau.60.t
+    desc = FRA_mau.60.desc
+    picture = GFX_report_event_generic_parliament
+    is_triggered_only = yes
+    # Accept: the monarchy returns without a fight
+    option = {
+        name = FRA_mau.60.a
+        custom_effect_tooltip = FRA_mau.60.a_tt
+        hidden_effect = { FRA_mau_restore_monarchy = yes }
+        FROM = { country_event = { id = FRA_mau.61 days = 1 } }
+        ai_chance = {
+            base = 40
+            modifier = { factor = 2 neutrality > 0.5 }
+            modifier = { factor = 1.5 has_government = neutrality }
+            modifier = { factor = 0.5 is_in_faction = yes }
+        }
+    }
+    # Refuse: France gets a war goal, the royalists rise
+    option = {
+        name = FRA_mau.60.b
+        set_country_flag = FRA_mau_restoration_refused
+        custom_effect_tooltip = FRA_mau.60.b_tt
+        hidden_effect = { FRA_mau_royalist_rising = yes }
+        FROM = { country_event = { id = FRA_mau.61 days = 1 } }
+        ai_chance = { base = 60 }
+    }
+}
+
+# To France: the answer
+country_event = {
+    id = FRA_mau.61
+    title = FRA_mau.61.t
+    desc = {
+        text = FRA_mau.61.desc_yes
+        trigger = { NOT = { FROM = { has_country_flag = FRA_mau_restoration_refused } } }
+    }
+    desc = {
+        text = FRA_mau.61.desc_no
+        trigger = { FROM = { has_country_flag = FRA_mau_restoration_refused } }
+    }
+    picture = GFX_report_event_generic_parliament
+    is_triggered_only = yes
+    option = { name = FRA_mau.61.a }
+}
+
+# To Spain (AI only, FROM = France): Unite the Crowns
+country_event = {
+    id = FRA_mau.62
+    title = FRA_mau.62.t
+    desc = FRA_mau.62.desc
+    picture = GFX_report_event_generic_sign_treaty2
+    is_triggered_only = yes
+    option = {
+        name = FRA_mau.62.a
+        set_country_flag = FRA_mau_crowns_united
+        FROM = { set_autonomy = { target = ROOT autonomy_state = autonomy_dominion } }
+        FROM = { country_event = { id = FRA_mau.63 days = 1 } }
+        ai_chance = {
+            base = 40
+            modifier = { factor = 2 has_country_flag = FRA_mau_restored }
+            modifier = { factor = 2 has_opinion = { target = FROM value > 49 } }
+        }
+    }
+    option = {
+        name = FRA_mau.62.b
+        FROM = { create_wargoal = { type = puppet_wargoal_focus target = ROOT } }
+        FROM = { country_event = { id = FRA_mau.63 days = 1 } }
+        ai_chance = { base = 60 }
+    }
+}
+
+# To France: the Spanish answer
+country_event = {
+    id = FRA_mau.63
+    title = FRA_mau.63.t
+    desc = {
+        text = FRA_mau.63.desc_yes
+        trigger = { FROM = { has_country_flag = FRA_mau_crowns_united } }
+    }
+    desc = {
+        text = FRA_mau.63.desc_no
+        trigger = { FROM = { NOT = { has_country_flag = FRA_mau_crowns_united } } }
+    }
+    picture = GFX_report_event_generic_sign_treaty2
+    is_triggered_only = yes
+    option = { name = FRA_mau.63.a }
+}
+
+# The King of Italy dismisses Mussolini
+country_event = {
+    id = FRA_mau.64
+    title = FRA_mau.64.t
+    desc = FRA_mau.64.desc
+    picture = GFX_report_event_generic_sign_treaty1
+    is_triggered_only = yes
+    option = { name = FRA_mau.64.a }
+}
+
+# A royalist rising has won its civil war (on_civil_war_end)
+country_event = {
+    id = FRA_mau.65
+    title = FRA_mau.65.t
+    desc = FRA_mau.65.desc
+    picture = GFX_news_event_soldiers_marching
+    is_triggered_only = yes
+    option = { name = FRA_mau.65.a }
+}

@@ -1,0 +1,87 @@
+############################################################
+#  MAURRAS (MONARCHIST) POLITICAL BRANCH - advisors
+#  File: common/characters/FRA_mau_characters.txt
+#  Recruited by the focuses Coup de Force (Pujo), Royal Council
+#  (Daudet, Alibert, Massis, Vallat) and Vive Jean III (Maurras
+#  hands the regency to the King and stays on as his advisor).
+#  Traits: common/country_leader/FRA_mau_traits.txt.
+############################################################
+characters = {
+    FRA_mau_maurice_pujo = {
+        name = "Maurice Pujo"
+        advisor = {
+            slot = political_advisor
+            idea_token = FRA_mau_maurice_pujo
+            allowed = { original_tag = FRA }
+            available = { has_country_flag = FRA_monarchist_path }
+            traits = { FRA_mau_camelot_chief }
+            cost = 150
+            ai_will_do = { factor = 1 }
+        }
+    }
+    FRA_mau_leon_daudet = {
+        name = "Léon Daudet"
+        advisor = {
+            slot = political_advisor
+            idea_token = FRA_mau_leon_daudet
+            allowed = { original_tag = FRA }
+            available = { has_country_flag = FRA_monarchist_path }
+            traits = { FRA_mau_polemicist }
+            cost = 150
+            ai_will_do = { factor = 1 }
+        }
+    }
+    FRA_mau_raphael_alibert = {
+        name = "Raphaël Alibert"
+        advisor = {
+            slot = political_advisor
+            idea_token = FRA_mau_raphael_alibert
+            allowed = { original_tag = FRA }
+            available = { has_country_flag = FRA_monarchist_path }
+            traits = { FRA_mau_keeper_of_the_seals }
+            cost = 150
+            ai_will_do = { factor = 1 }
+        }
+    }
+    FRA_mau_henri_massis = {
+        name = "Henri Massis"
+        advisor = {
+            slot = political_advisor
+            idea_token = FRA_mau_henri_massis
+            allowed = { original_tag = FRA }
+            available = { has_country_flag = FRA_monarchist_path }
+            traits = { FRA_mau_minister_of_cults }
+            cost = 150
+            ai_will_do = { factor = 1 }
+        }
+    }
+    FRA_mau_xavier_vallat = {
+        name = "Xavier Vallat"
+        advisor = {
+            slot = political_advisor
+            idea_token = FRA_mau_xavier_vallat
+            allowed = { original_tag = FRA }
+            available = { has_country_flag = FRA_monarchist_path }
+            traits = { FRA_mau_anti_france_commissioner }
+            cost = 150
+            ai_will_do = { factor = 1 }
+        }
+    }
+    FRA_mau_maurras_adviser = {
+        name = "Charles Maurras"
+        portraits = {
+            civilian = {
+                large = "gfx/leaders/FRA/portrait_FRA_charles_maurras.dds"
+            }
+        }
+        advisor = {
+            slot = political_advisor
+            idea_token = FRA_mau_maurras_adviser
+            allowed = { original_tag = FRA }
+            available = { OR = { has_country_flag = FRA_mau_has_king has_country_flag = FRA_mau_marshal_regent } }
+            traits = { monarchist_media_mogul }
+            cost = 150
+            ai_will_do = { factor = 1 }
+        }
+    }
+}
