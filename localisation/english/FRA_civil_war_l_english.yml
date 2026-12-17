@@ -3249,7 +3249,7 @@
  FRA_mau_create_accion_espanola:0 "Call Acción Española to Power"
  FRA_mau_create_accion_espanola_desc:0 "Acción Española, the monarchist review of Eugenio Vegas Latapié, took its ideas from Maurras and ‘L'Action française’. Its men are ready to govern Spain as a kingdom under our protection."
  FRA_mau_holds_madrid_tt:0 "We control §YMadrid§!"
- FRA_mau_create_accion_espanola_tt:0 "Every Spanish state we own or control that is §Ynot§! our core goes to §YAcción Española§!, a new Spanish kingdom and our §Ypuppet§!, led by §YEugenio Vegas Latapié§!.\n"
+ FRA_mau_create_accion_espanola_tt:0 "Every Spanish state we own or control that is §Ynot§! our core goes to §YAcción Española§!, a new Spanish kingdom and our §Ypuppet§!, led by §YEugenio Vegas Latapié§!.\n§YAcción Española§! gets §Ycores§! on all of Spain.\n"
  FRA_mau_indies_category:0 "The Viceroyalties"
  FRA_mau_indies_category_desc:0 "For three centuries the viceroys of the King of Spain ruled from Mexico to Buenos Aires. The Franco-Spanish crown asks the republics of Spanish America to come back under its protection. Those who refuse give us a reason for war."
  FRA_mau_viceroyalty_new_spain:0 "Restore the Viceroyalty of New Spain"

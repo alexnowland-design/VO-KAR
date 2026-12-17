@@ -1051,6 +1051,12 @@ FRA_mau_spain_category = {
                     add_core_of = AES
                 }
                 release_puppet_on_controlled = AES
+                # After the release: AES has cores on all of Spain (France
+                # keeps the states it had already cored, e.g. the Crown of Aragon)
+                every_state = {
+                    limit = { FRA_mau_is_spanish_state = yes }
+                    add_core_of = AES
+                }
                 AES = {
                     set_politics = { ruling_party = neutrality elections_allowed = no }
                     set_popularities = { neutrality = 70 fascism = 20 democratic = 5 communism = 5 }
