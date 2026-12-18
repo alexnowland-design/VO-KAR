@@ -633,7 +633,7 @@ guiTypes = {
 			position = { x=48 y=-17 }
             ButtonType = {
                 name = "homepage_button"
-                position = { x=0 y=0 }
+                position = { x=-5000 y=-5000 } # VO-KAR: hidden (off screen)
                 quadTextureSprite ="homepage"
                 clicksound = click_default
                 pdx_tooltip = "MENU_HOMEPAGE"
@@ -641,7 +641,7 @@ guiTypes = {
             }
             ButtonType = {
                 name = "forum_button"
-                position = { x=36 y=0 }
+                position = { x=-5000 y=-5000 } # VO-KAR: hidden (off screen)
                 quadTextureSprite ="forum"
                 clicksound = click_default
                 pdx_tooltip = "MENU_FORUM"
@@ -650,16 +650,16 @@ guiTypes = {
             }
             ButtonType = {
                 name = "discord_button"
-                position = { x=72 y=0 }
+                position = { x=72 y=18 } # VO-KAR: the only button, centred
                 quadTextureSprite ="discord"
                 #clicksound = click_default
                 pdx_tooltip = "MENU_DISCORD"
-                web_link = "https://discord.gg/hoi4"
+                web_link = "https://discord.gg/wP9XMAXhvu" # VO-KAR Discord
                 scale = 0.9
             }
             ButtonType = {
                 name = "privacy_policy_button"
-                position = { x=108 y=0 }
+                position = { x=-5000 y=-5000 } # VO-KAR: hidden (off screen)
                 quadTextureSprite ="privacy"
                 #clicksound = click_default
                 pdx_tooltip = "MENU_PRIVACY_POLICY"
@@ -671,7 +671,7 @@ guiTypes = {
 			position = { x=30 y=19 }
             ButtonType = {
                 name = "bluesky_button"
-                position = { x=0 y=0 }
+                position = { x=-5000 y=-5000 } # VO-KAR: hidden (off screen)
                 quadTextureSprite ="bluesky"
                 #clicksound = click_default
                 pdx_tooltip = "MENU_BLUESKY"
@@ -680,7 +680,7 @@ guiTypes = {
             }
             ButtonType = {
                 name = "twitter_button"
-                position = { x=36 y=0 }
+                position = { x=-5000 y=-5000 } # VO-KAR: hidden (off screen)
                 quadTextureSprite ="x"
                 #clicksound = click_default
                 pdx_tooltip = "MENU_X"
@@ -689,7 +689,7 @@ guiTypes = {
             }
             ButtonType = {
                 name = "facebook_button"
-                position = { x=72 y=0 }
+                position = { x=-5000 y=-5000 } # VO-KAR: hidden (off screen)
                 quadTextureSprite ="facebook"
                 clicksound = click_default
                 pdx_tooltip = "MENU_FACEBOOK"
@@ -698,7 +698,7 @@ guiTypes = {
             }
             ButtonType = {
                 name = "instagram_button"
-                position = { x=108 y=0 }
+                position = { x=-5000 y=-5000 } # VO-KAR: hidden (off screen)
                 quadTextureSprite ="instagram"
                 #clicksound = click_default
                 pdx_tooltip = "MENU_INSTAGRAM"
@@ -708,7 +708,7 @@ guiTypes = {
 
             ButtonType = {
                 name = "youtube_button"
-                position = { x=144 y=0 }
+                position = { x=-5000 y=-5000 } # VO-KAR: hidden (off screen)
                 quadTextureSprite ="youtube"
                 #clicksound = click_default
                 pdx_tooltip = "MENU_YOUTUBE"
