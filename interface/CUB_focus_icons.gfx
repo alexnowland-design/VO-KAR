@@ -225,4 +225,45 @@ spriteTypes = {
 		name = "GFX_CUB_loyalty_to_moscow"
 		texturefile = "gfx/interface/goals/FRA_cw/loyalty_to_moscow.dds"
 	}
+	# Cigar brand icons: logos sent by Alex (2026-12-19) on a frame from his Cuba pack
+	spriteType = {
+		name = "GFX_CUB_bolivar"
+		texturefile = "gfx/interface/goals/CUB/CUB_bolivar.dds"
+	}
+	spriteType = {
+		name = "GFX_CUB_el_laguito_cohiba"
+		texturefile = "gfx/interface/goals/CUB/CUB_el_laguito_cohiba.dds"
+	}
+	spriteType = {
+		name = "GFX_CUB_h_upmann"
+		texturefile = "gfx/interface/goals/CUB/CUB_h_upmann.dds"
+	}
+	spriteType = {
+		name = "GFX_CUB_habanos_sa"
+		texturefile = "gfx/interface/goals/CUB/CUB_habanos_sa.dds"
+	}
+	spriteType = {
+		name = "GFX_CUB_hoyo_de_monterrey"
+		texturefile = "gfx/interface/goals/CUB/CUB_hoyo_de_monterrey.dds"
+	}
+	spriteType = {
+		name = "GFX_CUB_montecristo"
+		texturefile = "gfx/interface/goals/CUB/CUB_montecristo.dds"
+	}
+	spriteType = {
+		name = "GFX_CUB_por_larranaga"
+		texturefile = "gfx/interface/goals/CUB/CUB_por_larranaga.dds"
+	}
+	spriteType = {
+		name = "GFX_CUB_romeo_y_julieta"
+		texturefile = "gfx/interface/goals/CUB/CUB_romeo_y_julieta.dds"
+	}
+	spriteType = {
+		name = "GFX_CUB_the_lectores_of_partagas"
+		texturefile = "gfx/interface/goals/CUB/CUB_the_lectores_of_partagas.dds"
+	}
+	spriteType = {
+		name = "GFX_CUB_trinidad"
+		texturefile = "gfx/interface/goals/CUB/CUB_trinidad.dds"
+	}
 }

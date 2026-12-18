@@ -570,6 +570,7 @@ focus_tree = {
 
     focus = {
         id = CUB_por_larranaga
+        icon = GFX_CUB_por_larranaga
         prerequisite = { focus = CUB_vuelta_abajo_leaf }
         x = 1
         y = 1
@@ -583,6 +584,7 @@ focus_tree = {
 
     focus = {
         id = CUB_bolivar
+        icon = GFX_CUB_bolivar
         prerequisite = { focus = CUB_vuelta_abajo_leaf }
         x = 5
         y = 1
@@ -596,6 +598,7 @@ focus_tree = {
 
     focus = {
         id = CUB_montecristo
+        icon = GFX_CUB_montecristo
         prerequisite = { focus = CUB_por_larranaga }
         x = 1
         y = 2
@@ -610,6 +613,7 @@ focus_tree = {
 
     focus = {
         id = CUB_h_upmann
+        icon = GFX_CUB_h_upmann
         prerequisite = { focus = CUB_bolivar }
         x = 5
         y = 2
@@ -623,6 +627,7 @@ focus_tree = {
 
     focus = {
         id = CUB_the_lectores_of_partagas
+        icon = GFX_CUB_the_lectores_of_partagas
         prerequisite = { focus = CUB_montecristo }
         prerequisite = { focus = CUB_h_upmann }
         x = 3
@@ -638,6 +643,7 @@ focus_tree = {
 
     focus = {
         id = CUB_romeo_y_julieta
+        icon = GFX_CUB_romeo_y_julieta
         prerequisite = { focus = CUB_the_lectores_of_partagas }
         x = 1
         y = 4
@@ -651,6 +657,7 @@ focus_tree = {
 
     focus = {
         id = CUB_hoyo_de_monterrey
+        icon = GFX_CUB_hoyo_de_monterrey
         prerequisite = { focus = CUB_the_lectores_of_partagas }
         x = 5
         y = 4
@@ -664,6 +671,7 @@ focus_tree = {
 
     focus = {
         id = CUB_el_laguito_cohiba
+        icon = GFX_CUB_el_laguito_cohiba
         prerequisite = { focus = CUB_romeo_y_julieta }
         x = 1
         y = 5
@@ -677,6 +685,7 @@ focus_tree = {
 
     focus = {
         id = CUB_trinidad
+        icon = GFX_CUB_trinidad
         prerequisite = { focus = CUB_hoyo_de_monterrey }
         x = 5
         y = 5
@@ -690,6 +699,7 @@ focus_tree = {
 
     focus = {
         id = CUB_habanos_sa
+        icon = GFX_CUB_habanos_sa
         prerequisite = { focus = CUB_el_laguito_cohiba }
         prerequisite = { focus = CUB_trinidad }
         x = 3
