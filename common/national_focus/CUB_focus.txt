@@ -1171,8 +1171,8 @@ focus_tree = {
         search_filters = { FOCUS_FILTER_AIR_XP FOCUS_FILTER_INDUSTRY }
         completion_reward = {
             air_experience = 25
-            1084 = { if = { limit = { is_owned_and_controlled_by = ROOT } add_building_construction = { type = air_base level = 2 instant_build = yes } } }
-            1084 = { if = { limit = { is_owned_and_controlled_by = ROOT } CUB_mil_here = yes } }
+            1092 = { if = { limit = { is_owned_and_controlled_by = ROOT } add_building_construction = { type = air_base level = 2 instant_build = yes } } }
+            1092 = { if = { limit = { is_owned_and_controlled_by = ROOT } CUB_mil_here = yes } }
         }
         ai_will_do = { factor = 1 }
     }
@@ -1263,7 +1263,7 @@ focus_tree = {
         cost = 5
         search_filters = { FOCUS_FILTER_INDUSTRY }
         completion_reward = {
-            1082 = { if = { limit = { is_owned_and_controlled_by = ROOT } CUB_dock_here = yes add_building_construction = { type = naval_base level = 2 province = 13416 instant_build = yes } } }
+            1092 = { if = { limit = { is_owned_and_controlled_by = ROOT } CUB_dock_here = yes add_building_construction = { type = naval_base level = 2 province = 13416 instant_build = yes } } }
         }
         ai_will_do = { factor = 1 }
     }

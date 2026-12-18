@@ -1,0 +1,28 @@
+state={
+	id=1096
+	name="STATE_1096"
+	manpower = 130089
+	state_category = town
+
+	history={
+		owner = CUB
+		buildings = {
+			infrastructure = 2
+		}
+		add_core_of = CUB
+		victory_points = {
+			13431 3
+		}
+		victory_points = {
+			13432 1
+		}
+		victory_points = {
+			13444 1
+		}
+	}
+	provinces={
+		13431 13432 13444 
+	}
+
+	local_supplies=0.0 
+}

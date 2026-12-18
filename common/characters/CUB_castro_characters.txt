@@ -5,7 +5,7 @@
 #  Fidel Castro already exists in the base game
 #  (CUB_fidel_castro); he is turned into the country leader by
 #  CUB_castro_takes_power in common/scripted_effects/CUB_effects.txt.
-#  Portraits are base-game placeholders until Alex sends pictures.
+#  Portraits: Blas Roca uses Alex's picture; others are base-game placeholders until Alex sends pictures.
 ############################################################
 characters = {
     # Blas Roca (Francisco Calderío), general secretary of the
@@ -14,7 +14,7 @@ characters = {
     CUB_blas_roca = {
         name = CUB_blas_roca
         portraits = {
-            civilian = { large = GFX_portrait_south_america_generic_leader_1 }
+            civilian = { large = "gfx/leaders/CUB/Blas_Roca.dds" }
         }
         country_leader = {
             ideology = stalinism

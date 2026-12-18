@@ -1,7 +1,7 @@
 state={
 	id=1087
 	name="STATE_1087"
-	manpower = 181805
+	manpower = 145554
 	state_category = town
 
 	history={
@@ -11,14 +11,11 @@ state={
 		}
 		add_core_of = CUB
 		victory_points = {
-			13422 2
-		}
-		victory_points = {
-			13423 1
+			13422 3
 		}
 	}
 	provinces={
-		13422 13423 
+		13422 
 	}
 
 	local_supplies=0.0 

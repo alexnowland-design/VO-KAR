@@ -1,7 +1,7 @@
 state={
 	id=1088
 	name="STATE_1088"
-	manpower = 372700
+	manpower = 263817
 	resources={
 		chromium=55
 	}
@@ -15,23 +15,23 @@ state={
 		}
 		add_core_of = CUB
 		victory_points = {
-			13424 1
+			4476 5
 		}
 		victory_points = {
-			13425 1
-		}
-		victory_points = {
-			4476 2
+			13438 1
 		}
 		victory_points = {
 			13426 1
+		}
+		victory_points = {
+			13439 1
 		}
 		victory_points = {
 			13427 1
 		}
 	}
 	provinces={
-		13424 13425 4476 13426 13427 
+		4476 13438 13426 13439 13427 
 	}
 
 	local_supplies=0.0 

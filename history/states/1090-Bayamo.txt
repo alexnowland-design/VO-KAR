@@ -1,7 +1,7 @@
 state={
 	id=1090
 	name="STATE_1090"
-	manpower = 209076
+	manpower = 200137
 	state_category = rural
 
 	history={
@@ -14,14 +14,14 @@ state={
 		}
 		add_core_of = CUB
 		victory_points = {
-			1550 1
+			13430 1
 		}
 		victory_points = {
-			13430 1
+			1550 1
 		}
 	}
 	provinces={
-		1550 13430 
+		13430 1550 
 	}
 
 	local_supplies=0.0 

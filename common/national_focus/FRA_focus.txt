@@ -11217,7 +11217,7 @@ focus_tree = {
         completion_reward = {
             # Cuba (all states since the map split)
             every_state = {
-                limit = { OR = { state = 315 state = 1082 state = 1083 state = 1084 state = 1085 state = 1086 state = 1087 state = 1088 state = 1089 state = 1090 state = 1091 } }
+                limit = { OR = { state = 315 state = 1082 state = 1083 state = 1084 state = 1085 state = 1086 state = 1087 state = 1088 state = 1089 state = 1090 state = 1091 state = 1092 state = 1093 state = 1094 state = 1095 state = 1096 } }
                 add_claim_by = ROOT
             }
             315 = {
@@ -11226,7 +11226,7 @@ focus_tree = {
                     owner = {
                         if = {
                             limit = { NOT = { has_war_with = ROOT } }
-                            ROOT = { create_wargoal = { type = take_state_focus target = PREV generator = { 315 1082 1083 1084 1085 1086 1087 1088 1089 1090 1091 } } }
+                            ROOT = { create_wargoal = { type = take_state_focus target = PREV generator = { 315 1082 1083 1084 1085 1086 1087 1088 1089 1090 1091 1092 1093 1094 1095 1096 } } }
                         }
                         FRA_mau_war_plans_against = yes
                     }

@@ -1,0 +1,25 @@
+state={
+	id=1094
+	name="STATE_1094"
+	manpower = 107346
+	state_category = rural
+
+	history={
+		owner = CUB
+		buildings = {
+			infrastructure = 2
+		}
+		add_core_of = CUB
+		victory_points = {
+			13425 1
+		}
+		victory_points = {
+			13424 1
+		}
+	}
+	provinces={
+		13425 13424 
+	}
+
+	local_supplies=0.0 
+}
