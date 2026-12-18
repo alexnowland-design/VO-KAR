@@ -1,0 +1,160 @@
+# VO-KAR: the original Hearts of Iron IV songs, moved to the "Hearts of Iron classic" station.
+# No sound files are copied: "file" points at the songs in the game's own music folder.
+# New names (vokar_classic_*) because VO-KAR's music.asset reuses the old vanilla names.
+
+music = {
+	name = "vokar_classic_hoi4mainthemeallies"
+	file = "hoi4mainthemeallies.ogg"
+	volume = 0.65
+}
+
+music = {
+	name = "vokar_classic_general_peace_heartsofmen"
+	file = "general_peace_heartsofmen.ogg"
+	volume = 0.65
+}
+
+music = {
+	name = "vokar_classic_thewarends"
+	file = "thewarends.ogg"
+	volume = 0.65
+}
+
+music = {
+	name = "vokar_classic_asongforthechildrenofww2"
+	file = "asongforthechildrenofww2.ogg"
+	volume = 0.65
+}
+
+music = {
+	name = "vokar_classic_general_war_bringforththetanks"
+	file = "general_war_bringforththetanks.ogg"
+	volume = 0.65
+}
+
+music = {
+	name = "vokar_classic_general_war_theattack"
+	file = "general_war_theattack.ogg"
+	volume = 0.65
+}
+
+music = {
+	name = "vokar_classic_allies_peace_morningofdday"
+	file = "allies_peace_morningofdday.ogg"
+	volume = 0.65
+}
+
+music = {
+	name = "vokar_classic_endofthetour"
+	file = "endofthetour.ogg"
+	volume = 0.65
+}
+
+music = {
+	name = "vokar_classic_wearesoldiers"
+	file = "wearesoldiers.ogg"
+	volume = 0.65
+}
+
+music = {
+	name = "vokar_classic_allies_war_theroyalairforce"
+	file = "allies_war_theroyalairforce.ogg"
+	volume = 0.65
+}
+
+music = {
+	name = "vokar_classic_axis_peace_krakow"
+	file = "axis_peace_krakow.ogg"
+	volume = 0.65
+}
+
+music = {
+	name = "vokar_classic_luftwaffemarch_reprise"
+	file = "luftwaffemarch_reprise.ogg"
+	volume = 0.65
+}
+
+music = {
+	name = "vokar_classic_axistheme"
+	file = "axistheme.ogg"
+	volume = 0.65
+}
+
+music = {
+	name = "vokar_classic_heavywater"
+	file = "heavywater.ogg"
+	volume = 0.65
+}
+
+music = {
+	name = "vokar_classic_operationbarbarossa"
+	file = "operationbarbarossa.ogg"
+	volume = 0.65
+}
+
+music = {
+	name = "vokar_classic_war_axis_1_daysofthunder"
+	file = "war_axis_1_daysofthunder.ogg"
+	volume = 0.65
+}
+
+music = {
+	name = "vokar_classic_motherrussia"
+	file = "motherrussia.ogg"
+	volume = 0.65
+}
+
+music = {
+	name = "vokar_classic_theredarmy"
+	file = "theredarmy.ogg"
+	volume = 0.65
+}
+
+music = {
+	name = "vokar_classic_sovietvictory"
+	file = "sovietvictory.ogg"
+	volume = 0.65
+}
+
+music = {
+	name = "vokar_classic_themightofsovietunion"
+	file = "themightofsovietunion.ogg"
+	volume = 0.65
+}
+
+music = {
+	name = "vokar_classic_cominterntheme"
+	file = "cominterntheme.ogg"
+	volume = 0.65
+}
+
+music = {
+	name = "vokar_classic_thegreatpatrioticwar"
+	file = "thegreatpatrioticwar.ogg"
+	volume = 0.65
+}
+
+music = {
+	name = "vokar_classic_la_autocracia"
+	file = "La_Autocracia.ogg"
+	volume = 0.65
+}
+
+music = {
+	name = "vokar_classic_la_liberte"
+	file = "La_Liberté.ogg"
+	volume = 0.65
+}
+
+music = {
+	name = "vokar_classic_l_autoritario"
+	file = "L'Autoritario.ogg"
+	volume = 0.65
+}
+
+music = {
+	name = "vokar_classic_under_veils_of_secrets"
+	file = "Under_Veils_Of_Secrets.ogg"
+	volume = 0.65
+}
+

@@ -148,6 +148,69 @@ music = {
 
 # Superevents: one minute of silence (played by scoped_play_song, never picked at random)
 music = {
+	song = "vokar_vivaldi_cello_rv399"
+	chance = {
+		modifier = {
+			factor = 1
+		}
+	}
+}
+
+music = {
+	song = "vokar_mozart_clarinet_adagio"
+	chance = {
+		modifier = {
+			factor = 1
+		}
+	}
+}
+
+music = {
+	song = "vokar_tchaikovsky_poltava"
+	chance = {
+		modifier = {
+			factor = 1
+		}
+	}
+}
+
+music = {
+	song = "vokar_tchaikovsky_1812"
+	chance = {
+		modifier = {
+			factor = 1
+		}
+	}
+}
+
+music = {
+	song = "vokar_wagner_lohengrin_act3"
+	chance = {
+		modifier = {
+			factor = 1
+		}
+	}
+}
+
+music = {
+	song = "vokar_wagner_rheingold_valhalla"
+	chance = {
+		modifier = {
+			factor = 1
+		}
+	}
+}
+
+music = {
+	song = "vokar_stenhammar_sangen"
+	chance = {
+		modifier = {
+			factor = 1
+		}
+	}
+}
+
+music = {
 	song = "FRA_se_silence"
 	chance = {
 		modifier = {
