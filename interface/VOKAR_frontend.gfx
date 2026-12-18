@@ -5,4 +5,16 @@ spriteTypes = {
 		texturefile = "gfx/interface/VOKAR/discord_button.png"
 		effectFile = "gfx/FX/buttonstate.lua"
 	}
+
+	# Main menu, top left: the VO-KAR logo (replaces the HOI4 logo)
+	spriteType = {
+		name = "GFX_VOKAR_game_logo"
+		texturefile = "gfx/interface/VOKAR/vokar_logo.png"
+	}
+
+	# Main menu, bottom right: GOIDA Studios (replaces Paradox Development Studio)
+	spriteType = {
+		name = "GFX_VOKAR_goida_studios_logo"
+		texturefile = "gfx/interface/VOKAR/goida_studios_logo.png"
+	}
 }
