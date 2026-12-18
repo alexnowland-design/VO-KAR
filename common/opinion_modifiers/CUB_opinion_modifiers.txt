@@ -1,0 +1,17 @@
+############################################################
+#  CUBA - OPINION MODIFIERS
+#  File: common/opinion_modifiers/CUB_opinion_modifiers.txt
+############################################################
+opinion_modifiers = {
+    # Communist Cuba and the Soviet Union (focus Delegation to Moscow)
+    CUB_revolutionary_brothers = {
+        value = 50
+    }
+    # The USA after Cuba hurts American business (decisions, nationalisation)
+    CUB_us_interests_hurt = {
+        value = -15
+    }
+    CUB_us_property_seized = {
+        value = -50
+    }
+}

@@ -1,0 +1,151 @@
+############################################################
+#  CUBA - EVENTS
+#  File: events/CUB_events.txt
+#
+#  CUB_comm.1  The general strike: the communists take power
+#  CUB_comm.2  A student from Birán (Castro enters politics)
+#  CUB_comm.3  (to the USA) Washington reacts to the seized mills
+#  CUB_comm.4  (to the Soviet Union) Cuba asks to join its faction
+#  CUB_comm.5  (to Cuba) Moscow's answer
+#  CUB_batista.1  The Sergeant stirs (Batista hits back)
+#  CUB_batista.2  Batista leaves for Daytona Beach
+############################################################
+
+add_namespace = CUB_comm
+add_namespace = CUB_batista
+
+# The Revolutionary General Strike succeeds
+country_event = {
+    id = CUB_comm.1
+    title = CUB_comm.1.t
+    desc = CUB_comm.1.d
+    picture = GFX_report_event_worker_protests
+    is_triggered_only = yes
+
+    option = {
+        name = CUB_comm.1.a
+        CUB_communist_takeover = yes
+    }
+}
+
+# A student from Birán: Fidel Castro joins the movement
+country_event = {
+    id = CUB_comm.2
+    title = CUB_comm.2.t
+    desc = CUB_comm.2.d
+    picture = GFX_report_event_gathering_protest
+    is_triggered_only = yes
+
+    option = {
+        name = CUB_comm.2.a
+        add_political_power = 50
+        add_popularity = { ideology = communism popularity = 0.05 }
+    }
+}
+
+# Washington reacts to the nationalisation of the American sugar mills
+country_event = {
+    id = CUB_comm.3
+    title = CUB_comm.3.t
+    desc = CUB_comm.3.d
+    picture = GFX_report_event_merchant_ship_01
+    is_triggered_only = yes
+
+    # Impose an embargo
+    option = {
+        name = CUB_comm.3.a
+        ai_chance = { factor = 70 }
+        add_opinion_modifier = { target = FROM modifier = CUB_us_property_seized }
+        FROM = { add_timed_idea = { idea = CUB_the_embargo days = 730 } }
+    }
+    # Protest, and demand compensation
+    option = {
+        name = CUB_comm.3.b
+        ai_chance = { factor = 30 }
+        add_opinion_modifier = { target = FROM modifier = CUB_us_interests_hurt }
+    }
+}
+
+# The Soviet Union is asked to take Cuba into its faction
+country_event = {
+    id = CUB_comm.4
+    title = CUB_comm.4.t
+    desc = CUB_comm.4.d
+    picture = GFX_report_event_generic_handshake
+    is_triggered_only = yes
+
+    option = {
+        name = CUB_comm.4.a
+        ai_chance = { factor = 80 }
+        add_to_faction = FROM
+        FROM = { country_event = { id = CUB_comm.5 days = 1 } }
+    }
+    option = {
+        name = CUB_comm.4.b
+        ai_chance = { factor = 20 }
+        give_guarantee = FROM
+    }
+}
+
+# Moscow said yes
+country_event = {
+    id = CUB_comm.5
+    title = CUB_comm.5.t
+    desc = CUB_comm.5.d
+    picture = GFX_report_event_generic_handshake
+    is_triggered_only = yes
+
+    option = {
+        name = CUB_comm.5.a
+        add_war_support = 0.05
+    }
+}
+
+# The Sergeant stirs: Batista answers the transfers
+country_event = {
+    id = CUB_batista.1
+    title = CUB_batista.1.t
+    desc = CUB_batista.1.d
+    picture = GFX_report_event_soldiers_marching
+    is_triggered_only = yes
+
+    trigger = { check_variable = { CUB_batista_influence > 0 } }
+
+    # Give his officers back their posts
+    option = {
+        name = CUB_batista.1.a
+        ai_chance = { factor = 50 }
+        custom_effect_tooltip = CUB_batista_influence_plus_10_tt
+        hidden_effect = {
+            add_to_variable = { CUB_batista_influence = 10 }
+            CUB_update_influence = yes
+        }
+    }
+    # Stand firm
+    option = {
+        name = CUB_batista.1.b
+        ai_chance = { factor = 50 }
+        add_stability = -0.05
+        add_war_support = -0.03
+    }
+}
+
+# Batista goes into exile
+country_event = {
+    id = CUB_batista.2
+    title = CUB_batista.2.t
+    desc = CUB_batista.2.d
+    picture = GFX_report_event_merchant_ship_01
+    is_triggered_only = yes
+
+    option = {
+        name = CUB_batista.2.a
+        if = {
+            limit = { has_character = CUB_fulgencio_batista }
+            retire_character = CUB_fulgencio_batista
+        }
+        set_variable = { CUB_batista_influence = 0 }
+        CUB_update_influence = yes
+        add_stability = 0.05
+    }
+}

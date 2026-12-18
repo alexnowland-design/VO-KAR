@@ -1,0 +1,21 @@
+############################################################
+#  CUBA - DYNAMIC MODIFIERS
+#  File: common/dynamic_modifiers/CUB_dynamic_modifiers.txt
+#
+#  National spirits whose numbers come from variables, set by
+#  CUB_update_influence (common/scripted_effects/CUB_effects.txt).
+############################################################
+
+# Batista's influence (CUB_batista_influence, 0-100)
+CUB_sergeants_shadow = {
+    icon = GFX_idea_MEX_politicised_army
+    political_power_factor = CUB_batista_pp
+    stability_factor = CUB_batista_stab
+}
+
+# US influence (CUB_us_influence, 0-100)
+CUB_yankee_influence = {
+    icon = GFX_idea_ARG_monroe_doctrine_idea
+    consumer_goods_factor = CUB_us_cg
+    min_export = CUB_us_export
+}

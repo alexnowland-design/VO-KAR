@@ -1,0 +1,111 @@
+# Cuba focus icons, from Alex's Cuba icon pack (cubagoals.zip)
+spriteTypes = {
+	spriteType = {
+		name = "GFX_CUB_the_batista_regime"
+		texturefile = "gfx/interface/goals/CUB/CUB_the_batista_regime.dds"
+	}
+	spriteType = {
+		name = "GFX_CUB_student_politicians"
+		texturefile = "gfx/interface/goals/CUB/CUB_student_politicians.dds"
+	}
+	spriteType = {
+		name = "GFX_CUB_remove_restrictions_on_communist_groups"
+		texturefile = "gfx/interface/goals/CUB/CUB_remove_restrictions_on_communist_groups.dds"
+	}
+	spriteType = {
+		name = "GFX_CUB_power_to_the_people"
+		texturefile = "gfx/interface/goals/CUB/CUB_power_to_the_people.dds"
+	}
+	spriteType = {
+		name = "GFX_CUB_organized_strikes"
+		texturefile = "gfx/interface/goals/CUB/CUB_organized_strikes.dds"
+	}
+	spriteType = {
+		name = "GFX_CUB_farmruralprograms"
+		texturefile = "gfx/interface/goals/CUB/CUB_farmruralprograms.dds"
+	}
+	spriteType = {
+		name = "GFX_CUB_march_on_havana"
+		texturefile = "gfx/interface/goals/CUB/CUB_march_on_havana.dds"
+	}
+	spriteType = {
+		name = "GFX_CUB_a_proletariat_republic"
+		texturefile = "gfx/interface/goals/CUB/CUB_a_proletariat_republic.dds"
+	}
+	spriteType = {
+		name = "GFX_CUB_limitbatistasinfluence"
+		texturefile = "gfx/interface/goals/CUB/CUB_limitbatistasinfluence.dds"
+	}
+	spriteType = {
+		name = "GFX_CUB_revolutionary_army"
+		texturefile = "gfx/interface/goals/CUB/CUB_revolutionary_army.dds"
+	}
+	spriteType = {
+		name = "GFX_CUB_every_man_a_gun"
+		texturefile = "gfx/interface/goals/CUB/CUB_every_man_a_gun.dds"
+	}
+	spriteType = {
+		name = "GFX_CUB_far"
+		texturefile = "gfx/interface/goals/CUB/CUB_far.dds"
+	}
+	spriteType = {
+		name = "GFX_CUB_land_reforms"
+		texturefile = "gfx/interface/goals/CUB/CUB_land_reforms.dds"
+	}
+	spriteType = {
+		name = "GFX_CUB_productivity_is_first"
+		texturefile = "gfx/interface/goals/CUB/CUB_productivity_is_first.dds"
+	}
+	spriteType = {
+		name = "GFX_CUB_literacy_schools"
+		texturefile = "gfx/interface/goals/CUB/CUB_literacy_schools.dds"
+	}
+	spriteType = {
+		name = "GFX_CUB_new_economic_politics"
+		texturefile = "gfx/interface/goals/CUB/CUB_new_economic_politics.dds"
+	}
+	spriteType = {
+		name = "GFX_CUB_apply_to_join_the_comintern"
+		texturefile = "gfx/interface/goals/CUB/CUB_apply_to_join_the_comintern.dds"
+	}
+	spriteType = {
+		name = "GFX_CUB_deals_with_communists"
+		texturefile = "gfx/interface/goals/CUB/CUB_deals_with_communists.dds"
+	}
+	spriteType = {
+		name = "GFX_CUB_back_caribbean_independence"
+		texturefile = "gfx/interface/goals/CUB/CUB_back_caribbean_independence.dds"
+	}
+	spriteType = {
+		name = "GFX_CUB_the_revolution_elsewhere"
+		texturefile = "gfx/interface/goals/CUB/CUB_the_revolution_elsewhere.dds"
+	}
+	spriteType = {
+		name = "GFX_CUB_castro_brothers"
+		texturefile = "gfx/interface/goals/CUB/CUB_castro_brothers.dds"
+	}
+	spriteType = {
+		name = "GFX_CUB_fidel_castro"
+		texturefile = "gfx/interface/goals/CUB/CUB_fidel_castro.dds"
+	}
+	spriteType = {
+		name = "GFX_CUB_territorial_defence"
+		texturefile = "gfx/interface/goals/CUB/CUB_territorial_defence.dds"
+	}
+	spriteType = {
+		name = "GFX_CUB_che_guevara"
+		texturefile = "gfx/interface/goals/CUB/CUB_che_guevara.dds"
+	}
+	spriteType = {
+		name = "GFX_CUB_pcc_reforms"
+		texturefile = "gfx/interface/goals/CUB/CUB_pcc_reforms.dds"
+	}
+	spriteType = {
+		name = "GFX_CUB_never_surrender"
+		texturefile = "gfx/interface/goals/CUB/CUB_never_surrender.dds"
+	}
+	spriteType = {
+		name = "GFX_CUB_wealth_redistribution"
+		texturefile = "gfx/interface/goals/FRA_cw/wealth_redistribution.dds"
+	}
+}

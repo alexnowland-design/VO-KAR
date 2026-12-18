@@ -1,0 +1,17 @@
+############################################################
+#  CUBA - DECISION CATEGORIES
+#  File: common/decisions/categories/CUB_categories.txt
+############################################################
+
+# The Sergeant and the Eagle: shrink Batista's and Washington's
+# grip on Cuba. Shown while either influence is above 0.
+CUB_sergeant_and_eagle_category = {
+    icon = army_reform
+    allowed = { original_tag = CUB }
+    visible = {
+        OR = {
+            check_variable = { CUB_batista_influence > 0 }
+            check_variable = { CUB_us_influence > 0 }
+        }
+    }
+}

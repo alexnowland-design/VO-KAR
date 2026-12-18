@@ -1,0 +1,16 @@
+############################################################
+#  CUBA - ON_ACTIONS
+#  File: common/on_actions/CUB_on_actions.txt
+############################################################
+
+on_actions = {
+    # Game start: Batista's influence (60) and US influence (75)
+    on_startup = {
+        effect = {
+            if = {
+                limit = { country_exists = CUB }
+                CUB = { CUB_init_influence = yes }
+            }
+        }
+    }
+}

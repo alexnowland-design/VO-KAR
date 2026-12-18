@@ -1,0 +1,43 @@
+############################################################
+#  CUBA - NEW CHARACTERS (communist branch)
+#  File: common/characters/CUB_castro_characters.txt
+#
+#  Fidel Castro already exists in the base game
+#  (CUB_fidel_castro); he is turned into the country leader by
+#  CUB_castro_takes_power in common/scripted_effects/CUB_effects.txt.
+#  Portraits are base-game placeholders until Alex sends pictures.
+############################################################
+characters = {
+    # Blas Roca (Francisco Calderío), general secretary of the
+    # Communist Party of Cuba from 1934. Recruited by the focus
+    # Legalise the Communist Party.
+    CUB_blas_roca = {
+        name = CUB_blas_roca
+        portraits = {
+            civilian = { large = GFX_portrait_south_america_generic_leader_1 }
+        }
+        country_leader = {
+            ideology = stalinism
+            expire = "1987.4.25.1"
+            id = -1
+        }
+    }
+
+    # Lázaro Peña, communist union leader, head of the CTC
+    # (Confederation of Cuban Workers) from 1939. Recruited by the
+    # focus The CTC.
+    CUB_lazaro_pena = {
+        name = CUB_lazaro_pena
+        portraits = {
+            army = { small = GFX_idea_generic_political_advisor_south_america_2 }
+        }
+        advisor = {
+            slot = political_advisor
+            idea_token = CUB_lazaro_pena
+            allowed = { original_tag = CUB }
+            traits = { communist_revolutionary }
+            cost = 150
+            ai_will_do = { factor = 1 }
+        }
+    }
+}

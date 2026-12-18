@@ -1,0 +1,138 @@
+############################################################
+#  CUBA - DECISIONS
+#  File: common/decisions/CUB_decisions.txt
+#
+#  The Sergeant and the Eagle: every path can use these to cut
+#  Batista's influence (CUB_batista_influence) and US influence
+#  (CUB_us_influence). See CUB_update_influence in
+#  common/scripted_effects/CUB_effects.txt for what the
+#  influences do.
+############################################################
+
+CUB_sergeant_and_eagle_category = {
+
+    # --- Batista ---------------------------------------------
+
+    # Move Batista's loyal sergeants to far-away garrisons.
+    # While he is still strong (50+), he may hit back.
+    CUB_transfer_batista_loyalists = {
+        icon = generic_army_support
+        cost = 50
+        days_re_enable = 90
+        visible = { check_variable = { CUB_batista_influence > 0 } }
+        complete_effect = {
+            custom_effect_tooltip = CUB_batista_influence_minus_10_tt
+            hidden_effect = {
+                add_to_variable = { CUB_batista_influence = -10 }
+                CUB_update_influence = yes
+            }
+            if = {
+                limit = { check_variable = { CUB_batista_influence > 49 } }
+                custom_effect_tooltip = CUB_batista_may_react_tt
+                hidden_effect = {
+                    random = { chance = 35 country_event = { id = CUB_batista.1 days = 3 } }
+                }
+            }
+        }
+        ai_will_do = { factor = 1 }
+    }
+
+    # Put the army under a civilian ministry. Needs some
+    # stability, and costs more.
+    CUB_civilian_command = {
+        icon = generic_political_address
+        cost = 100
+        days_re_enable = 180
+        visible = { check_variable = { CUB_batista_influence > 0 } }
+        available = { has_stability > 0.39 }
+        complete_effect = {
+            custom_effect_tooltip = CUB_batista_influence_minus_20_tt
+            hidden_effect = {
+                add_to_variable = { CUB_batista_influence = -20 }
+                CUB_update_influence = yes
+            }
+            add_stability = -0.03
+            if = {
+                limit = { check_variable = { CUB_batista_influence > 49 } }
+                custom_effect_tooltip = CUB_batista_may_react_tt
+                hidden_effect = {
+                    random = { chance = 50 country_event = { id = CUB_batista.1 days = 3 } }
+                }
+            }
+        }
+        ai_will_do = { factor = 1 }
+    }
+
+    # Once he is weak (20 or less), send him into exile.
+    CUB_exile_batista = {
+        icon = generic_break_treaty
+        cost = 75
+        fire_only_once = yes
+        visible = { check_variable = { CUB_batista_influence > 0 } }
+        available = { check_variable = { CUB_batista_influence < 21 } }
+        complete_effect = {
+            country_event = { id = CUB_batista.2 }
+        }
+        ai_will_do = { factor = 1 }
+    }
+
+    # --- United States -------------------------------------
+
+    # Bargain over the US sugar quota.
+    CUB_renegotiate_the_sugar_quota = {
+        icon = generic_industry
+        cost = 50
+        days_re_enable = 90
+        visible = { check_variable = { CUB_us_influence > 0 } }
+        complete_effect = {
+            custom_effect_tooltip = CUB_us_influence_minus_10_tt
+            hidden_effect = {
+                add_to_variable = { CUB_us_influence = -10 }
+                CUB_update_influence = yes
+            }
+            if = {
+                limit = { country_exists = USA }
+                USA = { add_opinion_modifier = { target = ROOT modifier = CUB_us_interests_hurt } }
+            }
+        }
+        ai_will_do = { factor = 1 }
+    }
+
+    # Buy the American-owned power and telephone companies.
+    CUB_buy_out_american_utilities = {
+        icon = generic_protection
+        cost = 75
+        days_re_enable = 180
+        visible = { check_variable = { CUB_us_influence > 0 } }
+        complete_effect = {
+            custom_effect_tooltip = CUB_us_influence_minus_15_tt
+            hidden_effect = {
+                add_to_variable = { CUB_us_influence = -15 }
+                CUB_update_influence = yes
+            }
+        }
+        ai_will_do = { factor = 1 }
+    }
+
+    # End the 1934 Reciprocity Treaty, once US influence is
+    # down to 50 or less.
+    CUB_end_the_reciprocity_treaty = {
+        icon = generic_nationalism
+        cost = 100
+        fire_only_once = yes
+        visible = { check_variable = { CUB_us_influence > 0 } }
+        available = { check_variable = { CUB_us_influence < 51 } }
+        complete_effect = {
+            custom_effect_tooltip = CUB_us_influence_minus_25_tt
+            hidden_effect = {
+                add_to_variable = { CUB_us_influence = -25 }
+                CUB_update_influence = yes
+            }
+            if = {
+                limit = { country_exists = USA }
+                USA = { add_opinion_modifier = { target = ROOT modifier = CUB_us_property_seized } }
+            }
+        }
+        ai_will_do = { factor = 1 }
+    }
+}

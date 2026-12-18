@@ -1,0 +1,128 @@
+############################################################
+#  CUBA - SCRIPTED EFFECTS
+#  File: common/scripted_effects/CUB_effects.txt
+#
+#  A scripted effect is a named list of effects that focuses,
+#  events and decisions can call with  NAME = yes.
+############################################################
+
+# ---------------------------------------------------------
+# Factories. Each factory comes with its own building slot
+# plus 2 free slots (Alex's rule: +2 slots per factory).
+# ---------------------------------------------------------
+CUB_build_civ_in_capital = {
+    capital_scope = {
+        add_extra_state_shared_building_slots = 3
+        add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+    }
+}
+
+CUB_build_mil_in_capital = {
+    capital_scope = {
+        add_extra_state_shared_building_slots = 3
+        add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+    }
+}
+
+# ---------------------------------------------------------
+# Batista's influence and US influence
+#
+# Two variables, 0 to 100:
+#   CUB_batista_influence  starts at 60
+#   CUB_us_influence       starts at 75
+# Each drives a national spirit (common/dynamic_modifiers/
+# CUB_dynamic_modifiers.txt). The numbers in those spirits are
+# recalculated here every time an influence changes:
+#   Batista: -0.3% political power and -0.2% stability per point
+#            (60 points = -18% political power, -12% stability)
+#   USA:     +0.15% consumer goods and +0.4% resources exported
+#            per point (75 points = +11% consumer goods,
+#            +30% exported resources)
+# At 0 the spirit disappears.
+# ---------------------------------------------------------
+CUB_init_influence = {
+    set_variable = { CUB_batista_influence = 60 }
+    set_variable = { CUB_us_influence = 75 }
+    add_dynamic_modifier = { modifier = CUB_sergeants_shadow }
+    add_dynamic_modifier = { modifier = CUB_yankee_influence }
+    CUB_update_influence = yes
+}
+
+CUB_update_influence = {
+    clamp_variable = { var = CUB_batista_influence min = 0 max = 100 }
+    clamp_variable = { var = CUB_us_influence min = 0 max = 100 }
+
+    set_variable = { CUB_batista_pp = CUB_batista_influence }
+    multiply_variable = { CUB_batista_pp = -0.003 }
+    set_variable = { CUB_batista_stab = CUB_batista_influence }
+    multiply_variable = { CUB_batista_stab = -0.002 }
+
+    set_variable = { CUB_us_cg = CUB_us_influence }
+    multiply_variable = { CUB_us_cg = 0.0015 }
+    set_variable = { CUB_us_export = CUB_us_influence }
+    multiply_variable = { CUB_us_export = 0.004 }
+
+    if = {
+        limit = { check_variable = { CUB_batista_influence < 1 } }
+        remove_dynamic_modifier = { modifier = CUB_sergeants_shadow }
+    }
+    if = {
+        limit = { check_variable = { CUB_us_influence < 1 } }
+        remove_dynamic_modifier = { modifier = CUB_yankee_influence }
+    }
+}
+
+# ---------------------------------------------------------
+# The communist takeover (event CUB_comm.1)
+# Blas Roca's communists take the government. If Batista
+# still holds 40 or more influence, the army revolts and a
+# civil war starts; the bigger his influence, the bigger the
+# revolt. The war (or the strike) ends his influence.
+# ---------------------------------------------------------
+CUB_communist_takeover = {
+    set_politics = {
+        ruling_party = communism
+        elections_allowed = no
+    }
+    add_popularity = { ideology = communism popularity = 0.25 }
+    promote_character = CUB_blas_roca
+    if = {
+        limit = { check_variable = { CUB_batista_influence > 69 } }
+        start_civil_war = { ideology = democratic size = 0.5 }
+    }
+    else_if = {
+        limit = { check_variable = { CUB_batista_influence > 39 } }
+        start_civil_war = { ideology = democratic size = 0.3 }
+    }
+    else = {
+        add_stability = 0.05
+    }
+    set_variable = { CUB_batista_influence = 0 }
+    CUB_update_influence = yes
+}
+
+# ---------------------------------------------------------
+# Fidel Castro becomes leader (focus History Will Absolve Me).
+# In the base game he is only a high-command advisor; he
+# loses that role and becomes the country leader.
+# Portrait is a placeholder until Alex supplies one.
+# ---------------------------------------------------------
+CUB_castro_takes_power = {
+    if = {
+        limit = { NOT = { has_character = CUB_fidel_castro } }
+        recruit_character = CUB_fidel_castro
+    }
+    remove_advisor_role = { character = CUB_fidel_castro slot = high_command }
+    add_country_leader_role = {
+        character = CUB_fidel_castro
+        promote_leader = yes
+        country_leader = {
+            ideology = leninism
+            expire = "2016.11.25.1"
+        }
+    }
+    set_portraits = {
+        character = CUB_fidel_castro
+        civilian = { large = GFX_portrait_south_america_generic_leader_1 }
+    }
+}
