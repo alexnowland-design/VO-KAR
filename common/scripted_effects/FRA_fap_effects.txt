@@ -1,0 +1,415 @@
+############################################################
+#  FASCIST POLITICAL BRANCH ("Neither Right nor Left") - effects
+#  File: common/scripted_effects/FRA_fap_effects.txt
+#  Focuses:   common/national_focus/FRA_focus.txt (FRA_fap_*)
+#  Decisions: common/decisions/FRA_fap_decisions.txt
+#  Events:    events/FRA_fap_events.txt (FRA_fap.*)
+#  Country scope: France unless noted.
+############################################################
+
+# The stacking spirit "Neither Right nor Left" (variables FRA_nr_*;
+# dynamic modifier FRA_fap_nrnl). Added the first time.
+FRA_fap_refresh_nrnl = {
+    if = {
+        limit = { NOT = { has_dynamic_modifier = { modifier = FRA_fap_nrnl } } }
+        add_dynamic_modifier = { modifier = FRA_fap_nrnl }
+    }
+}
+
+# ---------- The Struggle of the Chiefs ----------
+
+# Focus "The United Front Government": starting influence, the
+# Factional Strife spirit, the monthly drift and the AI's road.
+FRA_fap_start_struggle = {
+    if = {
+        # The United Front won its coup against Maurras: three equal partners
+        limit = { has_country_flag = FRA_mau_front_rebels }
+        set_variable = { FRA_fap_fr = 34 }
+        set_variable = { FRA_fap_ppf = 33 }
+        set_variable = { FRA_fap_nc = 33 }
+    }
+    else = {
+        set_variable = { FRA_fap_fr = 45 }
+        set_variable = { FRA_fap_ppf = 35 }
+        set_variable = { FRA_fap_nc = 20 }
+    }
+    # The Oath at the Etoile: the Francistes start with a head start
+    if = {
+        limit = { has_country_flag = FRA_fap_oath_sworn }
+        add_to_variable = { FRA_fap_fr = 5 }
+        subtract_from_variable = { FRA_fap_ppf = 3 }
+        subtract_from_variable = { FRA_fap_nc = 2 }
+    }
+    set_variable = { FRA_fs_stab = -0.10 }
+    set_variable = { FRA_fs_pp = -0.15 }
+    set_variable = { FRA_fs_ws = -0.05 }
+    add_dynamic_modifier = { modifier = FRA_fap_strife }
+    set_country_flag = FRA_fap_struggle_active
+    set_country_flag = { flag = FRA_fap_congress_wait days = 180 value = 1 }
+    country_event = { id = FRA_fap.90 days = 30 }
+    country_event = { id = FRA_fap.91 days = 180 }
+    # The road the AI will push for (game rule; random on non-historical)
+    if = {
+        limit = { is_ai = yes }
+        if = {
+            limit = { has_game_rule = { rule = FRA_ai_behavior option = FASCIST } }
+            set_country_flag = FRA_fap_ai_fr
+        }
+        else_if = {
+            limit = { has_game_rule = { rule = FRA_ai_behavior option = FASCIST_DORIOT } }
+            set_country_flag = FRA_fap_ai_ppf
+        }
+        else_if = {
+            limit = { has_game_rule = { rule = FRA_ai_behavior option = FASCIST_CLEMENTI } }
+            set_country_flag = FRA_fap_ai_nc
+        }
+        else_if = {
+            limit = { has_game_rule = { rule = FRA_ai_behavior option = FASCIST_DEAT } }
+            set_country_flag = FRA_fap_ai_deat
+        }
+        else_if = {
+            limit = { has_game_rule = { rule = FRA_ai_behavior option = DEFAULT } is_historical_focus_on = yes }
+            set_country_flag = FRA_fap_ai_fr
+        }
+        else = {
+            random_list = {
+                25 = { set_country_flag = FRA_fap_ai_fr }
+                25 = { set_country_flag = FRA_fap_ai_ppf }
+                25 = { set_country_flag = FRA_fap_ai_nc }
+                25 = { set_country_flag = FRA_fap_ai_deat }
+            }
+        }
+    }
+}
+
+# Keeps the three shares between 0 and 100 and adding up to 100.
+FRA_fap_normalise = {
+    if = { limit = { check_variable = { FRA_fap_fr < 0 } } set_variable = { FRA_fap_fr = 0 } }
+    if = { limit = { check_variable = { FRA_fap_ppf < 0 } } set_variable = { FRA_fap_ppf = 0 } }
+    if = { limit = { check_variable = { FRA_fap_nc < 0 } } set_variable = { FRA_fap_nc = 0 } }
+    set_temp_variable = { fap_total = FRA_fap_fr }
+    add_to_temp_variable = { fap_total = FRA_fap_ppf }
+    add_to_temp_variable = { fap_total = FRA_fap_nc }
+    if = {
+        limit = { check_variable = { fap_total > 0 } }
+        multiply_variable = { FRA_fap_fr = 100 }
+        divide_variable = { FRA_fap_fr = fap_total }
+        multiply_variable = { FRA_fap_ppf = 100 }
+        divide_variable = { FRA_fap_ppf = fap_total }
+        multiply_variable = { FRA_fap_nc = 100 }
+        divide_variable = { FRA_fap_nc = fap_total }
+        round_variable = FRA_fap_fr
+        round_variable = FRA_fap_ppf
+        set_variable = { FRA_fap_nc = 100 }
+        subtract_from_variable = { FRA_fap_nc = FRA_fap_fr }
+        subtract_from_variable = { FRA_fap_nc = FRA_fap_ppf }
+    }
+}
+
+# One faction gains, the other two pay half each.
+# Call with the faction's own effect below.
+FRA_fap_gain_fr_8 = {
+    add_to_variable = { FRA_fap_fr = 8 }
+    subtract_from_variable = { FRA_fap_ppf = 4 }
+    subtract_from_variable = { FRA_fap_nc = 4 }
+    FRA_fap_normalise = yes
+}
+FRA_fap_gain_ppf_8 = {
+    add_to_variable = { FRA_fap_ppf = 8 }
+    subtract_from_variable = { FRA_fap_fr = 4 }
+    subtract_from_variable = { FRA_fap_nc = 4 }
+    FRA_fap_normalise = yes
+}
+FRA_fap_gain_nc_8 = {
+    add_to_variable = { FRA_fap_nc = 8 }
+    subtract_from_variable = { FRA_fap_fr = 4 }
+    subtract_from_variable = { FRA_fap_ppf = 4 }
+    FRA_fap_normalise = yes
+}
+FRA_fap_gain_fr_12 = {
+    add_to_variable = { FRA_fap_fr = 12 }
+    subtract_from_variable = { FRA_fap_ppf = 6 }
+    subtract_from_variable = { FRA_fap_nc = 6 }
+    FRA_fap_normalise = yes
+}
+FRA_fap_gain_ppf_12 = {
+    add_to_variable = { FRA_fap_ppf = 12 }
+    subtract_from_variable = { FRA_fap_fr = 6 }
+    subtract_from_variable = { FRA_fap_nc = 6 }
+    FRA_fap_normalise = yes
+}
+FRA_fap_gain_nc_12 = {
+    add_to_variable = { FRA_fap_nc = 12 }
+    subtract_from_variable = { FRA_fap_fr = 6 }
+    subtract_from_variable = { FRA_fap_ppf = 6 }
+    FRA_fap_normalise = yes
+}
+# The faction of the current Chief gains 5 (rallies, the Cagoule)
+FRA_fap_gain_leader_5 = {
+    if = {
+        limit = { has_country_flag = FRA_fap_road_ppf }
+        add_to_variable = { FRA_fap_ppf = 5 }
+    }
+    else_if = {
+        limit = { has_country_flag = FRA_fap_road_nc }
+        add_to_variable = { FRA_fap_nc = 5 }
+    }
+    else = {
+        add_to_variable = { FRA_fap_fr = 5 }
+    }
+    FRA_fap_normalise = yes
+}
+
+# Monthly drift (hidden event FRA_fap.90): +1 at most per faction
+FRA_fap_monthly_drift = {
+    if = {
+        limit = { FRA_fap_rome_friendly = yes }
+        add_to_variable = { FRA_fap_fr = 1 }
+    }
+    if = {
+        limit = {
+            OR = {
+                communism > 0.10
+                any_country = {
+                    has_war_with = SOV
+                    has_opinion = { target = ROOT value > 25 }
+                }
+            }
+        }
+        add_to_variable = { FRA_fap_ppf = 1 }
+    }
+    if = {
+        limit = {
+            country_exists = GER
+            GER = {
+                has_government = fascism
+                has_war = yes
+                surrender_progress < 0.1
+                any_enemy_country = { is_major = yes surrender_progress > 0.5 }
+            }
+        }
+        add_to_variable = { FRA_fap_nc = 1 }
+    }
+    FRA_fap_normalise = yes
+}
+
+# "Arbitrate" and other calming measures: Factional Strife loses a
+# fifth of its malus (+2% stability, +3% PP, +1% war support back).
+FRA_fap_soften_strife = {
+    add_to_variable = { FRA_fs_stab = 0.02 }
+    add_to_variable = { FRA_fs_pp = 0.03 }
+    add_to_variable = { FRA_fs_ws = 0.01 }
+    if = { limit = { check_variable = { FRA_fs_stab > -0.02 } } set_variable = { FRA_fs_stab = -0.02 } }
+    if = { limit = { check_variable = { FRA_fs_pp > -0.03 } } set_variable = { FRA_fs_pp = -0.03 } }
+    if = { limit = { check_variable = { FRA_fs_ws > -0.01 } } set_variable = { FRA_fs_ws = -0.01 } }
+}
+
+# Congress: the AI makes sure its road wins (hidden)
+FRA_fap_ai_congress_setup = {
+    if = {
+        limit = { is_ai = yes has_country_flag = FRA_fap_ai_fr }
+        set_variable = { FRA_fap_fr = 50 } set_variable = { FRA_fap_ppf = 30 } set_variable = { FRA_fap_nc = 20 }
+    }
+    else_if = {
+        limit = { is_ai = yes has_country_flag = FRA_fap_ai_ppf }
+        set_variable = { FRA_fap_fr = 25 } set_variable = { FRA_fap_ppf = 50 } set_variable = { FRA_fap_nc = 25 }
+    }
+    else_if = {
+        limit = { is_ai = yes has_country_flag = FRA_fap_ai_nc }
+        set_variable = { FRA_fap_fr = 25 } set_variable = { FRA_fap_ppf = 25 } set_variable = { FRA_fap_nc = 50 }
+    }
+    else_if = {
+        limit = { is_ai = yes has_country_flag = FRA_fap_ai_deat }
+        set_variable = { FRA_fap_fr = 34 } set_variable = { FRA_fap_ppf = 33 } set_variable = { FRA_fap_nc = 33 }
+    }
+}
+
+# The Single Party: the struggle is over
+FRA_fap_end_struggle = {
+    clr_country_flag = FRA_fap_struggle_active
+    set_country_flag = FRA_fap_single_party
+    if = {
+        limit = { has_dynamic_modifier = { modifier = FRA_fap_strife } }
+        remove_dynamic_modifier = { modifier = FRA_fap_strife }
+    }
+}
+
+# ---------- The roads ----------
+
+# Scope: France. Bucard stays (road 1).
+FRA_fap_set_road_fr = {
+    set_country_flag = FRA_fap_road_fr
+    set_country_flag = FRA_fap_road_chosen
+    set_cosmetic_tag = FRA_Francist_State
+    set_party_name = { ideology = fascism long_name = FRA_fap_party_fr_long name = FRA_fap_party_fr }
+    mark_focus_tree_layout_dirty = yes
+}
+FRA_fap_set_road_ppf = {
+    set_country_flag = FRA_fap_road_ppf
+    set_country_flag = FRA_fap_road_chosen
+    set_cosmetic_tag = FRA_Popular_State
+    set_party_name = { ideology = fascism long_name = FRA_fap_party_ppf_long name = FRA_fap_party_ppf }
+    mark_focus_tree_layout_dirty = yes
+}
+FRA_fap_set_road_nc = {
+    set_country_flag = FRA_fap_road_nc
+    set_country_flag = FRA_fap_road_chosen
+    set_cosmetic_tag = FRA_Greater_French_State
+    set_party_name = { ideology = fascism long_name = FRA_fap_party_nc_long name = FRA_fap_party_nc }
+    mark_focus_tree_layout_dirty = yes
+}
+FRA_fap_set_road_deat = {
+    set_country_flag = FRA_fap_road_deat
+    set_country_flag = FRA_fap_road_chosen
+    set_cosmetic_tag = FRA_National_Popular_State
+    set_party_name = { ideology = fascism long_name = FRA_fap_party_deat_long name = FRA_fap_party_deat }
+    mark_focus_tree_layout_dirty = yes
+}
+
+# ---------- The Fascist International (road 1) ----------
+
+# Scope: the target that accepted. A fascist government friendly to France.
+FRA_fap_fascist_takeover = {
+    set_country_flag = FRA_fap_fascist_ally
+    set_politics = { ruling_party = fascism elections_allowed = no }
+    add_popularity = { ideology = fascism popularity = 0.2 }
+    add_opinion_modifier = { target = FRA modifier = FRA_fap_fascist_brother }
+    FRA = { add_opinion_modifier = { target = PREV modifier = FRA_fap_fascist_brother } }
+}
+
+# Scope: the target that refused. France gets a war goal; if half the
+# country is fascist, the fascists rise (AI targets only).
+FRA_fap_fascist_rising = {
+    FRA = { create_wargoal = { type = topple_government target = PREV } }
+    if = {
+        limit = { is_ai = yes has_civil_war = no fascism > 0.39 }
+        start_civil_war = {
+            ideology = fascism
+            size = 0.3
+            set_country_flag = FRA_fap_fascist_rebels
+        }
+    }
+}
+
+# ---------- Greater France (road 3) ----------
+
+# Scope: France. Wallonia (34, 980) becomes French; the rest of the
+# Belgian lands we hold is released as a Flemish puppet Belgium.
+FRA_fap_partition_belgium_puppet = {
+    every_state = {
+        limit = {
+            OR = { state = 34 state = 980 }
+            OR = { is_owned_by = ROOT is_controlled_by = ROOT }
+        }
+        if = { limit = { NOT = { is_owned_by = ROOT } } transfer_state_to = ROOT }
+        add_core_of = ROOT
+        remove_core_of = BEL
+    }
+    if = {
+        limit = { NOT = { country_exists = BEL } any_owned_state = { is_core_of = BEL } }
+        release_puppet = BEL
+    }
+}
+
+# Scope: France. Wallonia becomes French; the Flemish lands go to Germany.
+FRA_fap_partition_belgium_germany = {
+    every_state = {
+        limit = {
+            OR = { state = 34 state = 980 }
+            OR = { is_owned_by = ROOT is_controlled_by = ROOT }
+        }
+        if = { limit = { NOT = { is_owned_by = ROOT } } transfer_state_to = ROOT }
+        add_core_of = ROOT
+        remove_core_of = BEL
+    }
+    every_owned_state = {
+        limit = { is_core_of = BEL NOT = { is_core_of = ROOT } }
+        GER = { transfer_state = PREV }
+    }
+}
+
+# ---------- Factions ----------
+
+# Scope: France. Joins Italy's faction if its leader is an AI (Italy
+# or whoever leads it); otherwise founds the Latin Axis and invites
+# Italy, the Spanish factions that are not red, and Portugal, if they
+# are AI and in no faction.
+FRA_fap_join_italy = {
+    if = {
+        limit = {
+            country_exists = ITA
+            ITA = { is_in_faction = yes }
+            is_in_faction = no
+            any_country = { is_faction_leader = yes is_in_faction_with = ITA is_ai = yes NOT = { has_war_with = ROOT } }
+        }
+        random_country = {
+            limit = { is_faction_leader = yes is_in_faction_with = ITA is_ai = yes }
+            add_to_faction = ROOT
+        }
+    }
+    else_if = {
+        limit = { is_in_faction = no }
+        create_faction = FRA_fap_latin_axis_faction
+        every_country = {
+            limit = {
+                exists = yes
+                is_ai = yes
+                is_in_faction = no
+                is_subject = no
+                NOT = { has_war_with = ROOT }
+                OR = {
+                    original_tag = ITA
+                    original_tag = POR
+                    AND = { FRA_is_spanish_faction = yes NOT = { has_government = communism } }
+                }
+            }
+            ROOT = { add_to_faction = PREV }
+        }
+    }
+}
+
+# Scope: France. Joins Germany's faction if its leader is an AI;
+# otherwise Italy's; otherwise founds the European Front with the
+# fascist AI countries of Europe that are in no faction.
+FRA_fap_join_germany = {
+    if = {
+        limit = {
+            country_exists = GER
+            GER = { has_government = fascism is_in_faction = yes }
+            is_in_faction = no
+            any_country = { is_faction_leader = yes is_in_faction_with = GER is_ai = yes NOT = { has_war_with = ROOT } }
+        }
+        random_country = {
+            limit = { is_faction_leader = yes is_in_faction_with = GER is_ai = yes }
+            add_to_faction = ROOT
+        }
+    }
+    else_if = {
+        limit = {
+            country_exists = ITA
+            ITA = { has_government = fascism is_in_faction = yes }
+            is_in_faction = no
+            any_country = { is_faction_leader = yes is_in_faction_with = ITA is_ai = yes NOT = { has_war_with = ROOT } }
+        }
+        random_country = {
+            limit = { is_faction_leader = yes is_in_faction_with = ITA is_ai = yes }
+            add_to_faction = ROOT
+        }
+    }
+    else_if = {
+        limit = { is_in_faction = no }
+        create_faction = FRA_fap_european_front_faction
+        every_country = {
+            limit = {
+                exists = yes
+                is_ai = yes
+                is_in_faction = no
+                is_subject = no
+                has_government = fascism
+                capital_scope = { is_on_continent = europe }
+                NOT = { has_war_with = ROOT }
+            }
+            ROOT = { add_to_faction = PREV }
+        }
+    }
+}

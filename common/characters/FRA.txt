@@ -1406,6 +1406,8 @@ characters={
 				original_tag = FRA
 			}
 			available  = {
+				# Valois left fascism in 1928: never on the fascist path
+				NOT = { has_country_flag = FRA_fascist_path }
 				OR = {
 					has_government = fascism
 					has_government = neutrality

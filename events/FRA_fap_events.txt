@@ -1,0 +1,490 @@
+############################################################
+#  FASCIST POLITICAL BRANCH ("Neither Right nor Left") - events
+#  File: events/FRA_fap_events.txt
+#  Focuses:   common/national_focus/FRA_focus.txt (FRA_fap_*)
+#  Decisions: common/decisions/FRA_fap_decisions.txt
+#  Effects:   common/scripted_effects/FRA_fap_effects.txt
+#  Our own events: never hidden (news cut does not apply), except
+#  the two timers FRA_fap.90 and FRA_fap.91.
+############################################################
+
+add_namespace = FRA_fap
+
+# ---------- The regime ----------
+
+# The Oath of the Etoile: midnight at the Unknown Soldier
+country_event = {
+    id = FRA_fap.1
+    title = FRA_fap.1.t
+    desc = FRA_fap.1.desc
+    picture = GFX_report_event_generic_rally_1
+    is_triggered_only = yes
+    option = { name = FRA_fap.1.a }
+}
+
+# The United Front takes the ministries
+country_event = {
+    id = FRA_fap.2
+    title = FRA_fap.2.t
+    desc = FRA_fap.2.desc
+    picture = GFX_report_event_generic_parliament
+    is_triggered_only = yes
+    option = { name = FRA_fap.2.a }
+}
+
+# ---------- The Enemies Within ----------
+
+# The fate of Charles Maurras (Bucard won FRA_rightsel.1)
+country_event = {
+    id = FRA_fap.3
+    title = FRA_fap.3.t
+    desc = FRA_fap.3.desc
+    picture = GFX_report_event_generic_read_write
+    is_triggered_only = yes
+    # Arrest him and close L'Action francaise
+    option = {
+        name = FRA_fap.3.a
+        ai_chance = { factor = 40 }
+        add_popularity = { ideology = neutrality popularity = -0.10 }
+        add_stability = -0.03
+    }
+    # Exile to Switzerland
+    option = {
+        name = FRA_fap.3.b
+        ai_chance = { factor = 40 }
+        add_stability = 0.02
+    }
+    # Buy the Camelots
+    option = {
+        name = FRA_fap.3.c
+        ai_chance = { factor = 20 }
+        add_war_support = 0.03
+    }
+}
+
+# The trial of Charles Maurras (the United Front won its coup)
+country_event = {
+    id = FRA_fap.4
+    title = FRA_fap.4.t
+    desc = FRA_fap.4.desc
+    picture = GFX_report_event_soviet_purge_trial
+    is_triggered_only = yes
+    # Life imprisonment (his real sentence in January 1945)
+    option = {
+        name = FRA_fap.4.a
+        ai_chance = { factor = 70 }
+        add_stability = 0.02
+        add_popularity = { ideology = neutrality popularity = -0.05 }
+    }
+    # Pardon and exile: an old deaf man is no danger
+    option = {
+        name = FRA_fap.4.b
+        ai_chance = { factor = 30 }
+        add_political_power = 25
+    }
+}
+
+# The Front de la Liberte: La Rocque and the PSF
+country_event = {
+    id = FRA_fap.5
+    title = FRA_fap.5.t
+    desc = FRA_fap.5.desc
+    picture = GFX_report_event_generic_rally_3
+    is_triggered_only = yes
+    # Absorb the PSF by decree
+    option = {
+        name = FRA_fap.5.a
+        ai_chance = { factor = 40 }
+        add_popularity = { ideology = fascism popularity = 0.10 }
+        add_popularity = { ideology = neutrality popularity = -0.05 }
+        add_stability = -0.03
+        if = {
+            limit = { has_country_flag = FRA_fap_struggle_active }
+            custom_effect_tooltip = FRA_fap_ppf_plus8_tt
+            hidden_effect = { FRA_fap_gain_ppf_8 = yes }
+        }
+    }
+    # Arrest La Rocque
+    option = {
+        name = FRA_fap.5.b
+        ai_chance = { factor = 30 }
+        add_stability = -0.03
+        add_popularity = { ideology = neutrality popularity = -0.05 }
+    }
+    # Leave him be
+    option = {
+        name = FRA_fap.5.c
+        ai_chance = { factor = 30 }
+        if = {
+            limit = { has_country_flag = FRA_fap_struggle_active }
+            custom_effect_tooltip = FRA_fap_leader_minus5_tt
+            hidden_effect = {
+                if = {
+                    limit = { has_country_flag = FRA_fap_road_ppf }
+                    subtract_from_variable = { FRA_fap_ppf = 5 }
+                }
+                else_if = {
+                    limit = { has_country_flag = FRA_fap_road_nc }
+                    subtract_from_variable = { FRA_fap_nc = 5 }
+                }
+                else = {
+                    subtract_from_variable = { FRA_fap_fr = 5 }
+                }
+                FRA_fap_normalise = yes
+            }
+        }
+        add_political_power = 25
+    }
+}
+
+# The scientists leave (Jewish Statute, roads 1, 2 and 4)
+country_event = {
+    id = FRA_fap.6
+    title = FRA_fap.6.t
+    desc = FRA_fap.6.desc
+    picture = GFX_report_event_generic_read_write
+    is_triggered_only = yes
+    option = {
+        name = FRA_fap.6.a
+        add_ideas = FRA_fap_exodus
+    }
+}
+
+# The scientists flee (racial law, road 3)
+country_event = {
+    id = FRA_fap.7
+    title = FRA_fap.7.t
+    desc = FRA_fap.7.desc
+    picture = GFX_report_event_generic_read_write
+    is_triggered_only = yes
+    option = {
+        name = FRA_fap.7.a
+        add_ideas = FRA_fap_exodus_hard
+    }
+}
+
+# The Champs-Elysees riot (Aug 1940: Clementi's French Guards)
+country_event = {
+    id = FRA_fap.8
+    title = FRA_fap.8.t
+    desc = FRA_fap.8.desc
+    picture = GFX_report_event_generic_riot
+    is_triggered_only = yes
+    option = {
+        name = FRA_fap.8.a
+        add_stability = -0.02
+        add_popularity = { ideology = fascism popularity = 0.03 }
+    }
+}
+
+# The Cagoule Question
+country_event = {
+    id = FRA_fap.9
+    title = FRA_fap.9.t
+    desc = FRA_fap.9.desc
+    picture = GFX_report_event_generic_read_write
+    is_triggered_only = yes
+    # Take it in as the secret police
+    option = {
+        name = FRA_fap.9.a
+        ai_chance = { factor = 50 }
+        add_stability = -0.02
+        if = {
+            limit = { has_country_flag = FRA_fap_struggle_active }
+            custom_effect_tooltip = FRA_fap_leader_plus5_tt
+            hidden_effect = { FRA_fap_gain_leader_5 = yes }
+        }
+    }
+    # Arrest Deloncle and his men
+    option = {
+        name = FRA_fap.9.b
+        ai_chance = { factor = 50 }
+        add_stability = 0.03
+    }
+}
+
+# ---------- The Struggle of the Chiefs ----------
+
+# The Congress of the Single Party
+country_event = {
+    id = FRA_fap.10
+    title = FRA_fap.10.t
+    desc = FRA_fap.10.desc
+    picture = GFX_report_event_generic_rally_1
+    is_triggered_only = yes
+    # Bucard
+    option = {
+        name = FRA_fap.10.a
+        trigger = { FRA_fap_fr_can_win = yes }
+        ai_chance = {
+            factor = 1
+            modifier = { factor = 1000 has_country_flag = FRA_fap_ai_fr }
+        }
+        set_country_flag = FRA_fap_winner_fr
+        custom_effect_tooltip = FRA_fap_unlocks_road_fr_tt
+    }
+    # Doriot
+    option = {
+        name = FRA_fap.10.b
+        trigger = { FRA_fap_ppf_can_win = yes }
+        ai_chance = {
+            factor = 1
+            modifier = { factor = 1000 has_country_flag = FRA_fap_ai_ppf }
+        }
+        set_country_flag = FRA_fap_winner_ppf
+        custom_effect_tooltip = FRA_fap_unlocks_road_ppf_tt
+    }
+    # Clementi
+    option = {
+        name = FRA_fap.10.c
+        trigger = { FRA_fap_nc_can_win = yes }
+        ai_chance = {
+            factor = 1
+            modifier = { factor = 1000 has_country_flag = FRA_fap_ai_nc }
+        }
+        set_country_flag = FRA_fap_winner_nc
+        custom_effect_tooltip = FRA_fap_unlocks_road_nc_tt
+    }
+    # Deat: nobody reached 40
+    option = {
+        name = FRA_fap.10.d
+        trigger = { FRA_fap_deat_wins = yes }
+        set_country_flag = FRA_fap_winner_deat
+        custom_effect_tooltip = FRA_fap_unlocks_road_deat_tt
+    }
+}
+
+# The Fate of the Defeated
+country_event = {
+    id = FRA_fap.11
+    title = FRA_fap.11.t
+    desc = FRA_fap.11.desc
+    picture = GFX_report_event_soviet_purge_politicians
+    is_triggered_only = yes
+    # Road 1: Doriot sent to govern Algeria
+    option = {
+        name = FRA_fap.11.a
+        trigger = { has_country_flag = FRA_fap_road_fr }
+        ai_chance = { factor = 50 }
+        add_political_power = 25
+        add_manpower = 5000
+    }
+    # Road 1: Doriot arrested
+    option = {
+        name = FRA_fap.11.b
+        trigger = { has_country_flag = FRA_fap_road_fr }
+        ai_chance = { factor = 50 }
+        add_stability = 0.03
+        add_war_support = -0.02
+    }
+    # Road 2: Bucard sent to Rome as ambassador
+    option = {
+        name = FRA_fap.11.c
+        trigger = { has_country_flag = FRA_fap_road_ppf }
+        ai_chance = { factor = 50 }
+        if = {
+            limit = { country_exists = ITA }
+            ITA = { add_opinion_modifier = { target = ROOT modifier = FRA_fap_new_europe } }
+        }
+        add_political_power = 25
+    }
+    # Road 2: Bucard arrested
+    option = {
+        name = FRA_fap.11.d
+        trigger = { has_country_flag = FRA_fap_road_ppf }
+        ai_chance = { factor = 50 }
+        set_country_flag = FRA_fap_bucard_arrested
+        add_stability = 0.03
+        add_war_support = -0.02
+    }
+    # Road 3: both rivals arrested in one night
+    option = {
+        name = FRA_fap.11.e
+        trigger = { has_country_flag = FRA_fap_road_nc }
+        set_country_flag = FRA_fap_bucard_arrested
+        add_stability = 0.03
+        add_manpower = -10000
+    }
+    # Road 4: every chief keeps a ministry
+    option = {
+        name = FRA_fap.11.f
+        trigger = { has_country_flag = FRA_fap_road_deat }
+        add_political_power = 50
+    }
+}
+
+# ---------- France in the New Europe ----------
+
+# "Nizza, Savoia, Corsica, Tunisi!" (road 1)
+country_event = {
+    id = FRA_fap.12
+    title = FRA_fap.12.t
+    desc = FRA_fap.12.desc
+    picture = GFX_report_event_generic_sign_treaty1
+    is_triggered_only = yes
+    # Cede Tunisia for an alliance
+    option = {
+        name = FRA_fap.12.a
+        trigger = {
+            any_owned_state = { is_core_of = TUN }
+            ITA = { exists = yes }
+        }
+        ai_chance = { factor = 0 }
+        custom_effect_tooltip = FRA_fap_cede_tunisia_tt
+        hidden_effect = {
+            every_owned_state = {
+                limit = { is_core_of = TUN }
+                ITA = { transfer_state = PREV }
+            }
+        }
+        ITA = { add_opinion_modifier = { target = ROOT modifier = FRA_fap_latin_settlement } }
+        set_country_flag = FRA_fap_tunis_ceded
+    }
+    # Offer Djibouti's railway and a share of the Suez Company
+    option = {
+        name = FRA_fap.12.b
+        ai_chance = { factor = 50 }
+        add_political_power = -50
+        ITA = { add_opinion_modifier = { target = ROOT modifier = FRA_fap_new_europe } }
+        ITA = { add_opinion_modifier = { target = ROOT modifier = FRA_fap_new_europe } }
+    }
+    # Refuse
+    option = {
+        name = FRA_fap.12.c
+        ai_chance = { factor = 50 }
+        add_war_support = 0.03
+        ITA = { add_opinion_modifier = { target = ROOT modifier = FRA_fap_claims_refused } }
+        set_country_flag = FRA_fap_italy_refused
+    }
+}
+
+# The Alsace Question (road 3)
+country_event = {
+    id = FRA_fap.14
+    title = FRA_fap.14.t
+    desc = FRA_fap.14.desc
+    picture = GFX_report_event_generic_sign_treaty2
+    is_triggered_only = yes
+    # Give Alsace to the Reich
+    option = {
+        name = FRA_fap.14.a
+        trigger = { 28 = { is_owned_by = ROOT } }
+        ai_chance = { factor = 0 }
+        custom_effect_tooltip = FRA_fap_cede_alsace_tt
+        hidden_effect = { GER = { transfer_state = 28 } }
+        GER = {
+            add_opinion_modifier = { target = ROOT modifier = FRA_fap_alsace_ceded }
+            give_guarantee = ROOT
+        }
+        add_stability = -0.05
+        set_country_flag = FRA_fap_alsace_ceded
+    }
+    # Alsace is French
+    option = {
+        name = FRA_fap.14.b
+        ai_chance = { factor = 100 }
+        add_war_support = 0.03
+        GER = { add_opinion_modifier = { target = ROOT modifier = FRA_fap_claims_refused } }
+    }
+}
+
+# The intellectuals walk out (after choosing a camp abroad)
+country_event = {
+    id = FRA_fap.15
+    title = FRA_fap.15.t
+    desc = FRA_fap.15.desc
+    picture = GFX_report_event_generic_read_write
+    is_triggered_only = yes
+    option = {
+        name = FRA_fap.15.a
+        add_stability = -0.02
+    }
+}
+
+# A rival chief's militants riot (decision "Arrest a Rival Chief")
+country_event = {
+    id = FRA_fap.16
+    title = FRA_fap.16.t
+    desc = FRA_fap.16.desc
+    picture = GFX_report_event_generic_riot
+    is_triggered_only = yes
+    option = {
+        name = FRA_fap.16.a
+        add_stability = -0.05
+    }
+}
+
+# ---------- The Fascist International (road 1) ----------
+
+# To the target (AI only): France offers to bring its fascists to power
+country_event = {
+    id = FRA_fap.20
+    title = FRA_fap.20.t
+    desc = FRA_fap.20.desc
+    picture = GFX_report_event_generic_rally_1
+    is_triggered_only = yes
+    # Accept
+    option = {
+        name = FRA_fap.20.a
+        ai_chance = {
+            factor = 20
+            modifier = { factor = 3 fascism > 0.39 }
+            modifier = { factor = 0.2 has_government = democratic }
+        }
+        FRA_fap_fascist_takeover = yes
+        FRA = { country_event = { id = FRA_fap.21 days = 1 } }
+    }
+    # Refuse
+    option = {
+        name = FRA_fap.20.b
+        ai_chance = { factor = 50 }
+        FRA_fap_fascist_rising = yes
+        FRA = { country_event = { id = FRA_fap.22 days = 1 } }
+    }
+}
+
+# To France: they accepted
+country_event = {
+    id = FRA_fap.21
+    title = FRA_fap.21.t
+    desc = FRA_fap.21.desc
+    picture = GFX_report_event_generic_sign_treaty1
+    is_triggered_only = yes
+    option = { name = FRA_fap.21.a }
+}
+
+# To France: they refused
+country_event = {
+    id = FRA_fap.22
+    title = FRA_fap.22.t
+    desc = FRA_fap.22.desc
+    picture = GFX_report_event_generic_riot
+    is_triggered_only = yes
+    option = { name = FRA_fap.22.a }
+}
+
+# ---------- Timers (hidden) ----------
+
+# Every 30 days while the struggle lasts: the factions drift
+country_event = {
+    id = FRA_fap.90
+    hidden = yes
+    is_triggered_only = yes
+    immediate = {
+        if = {
+            limit = { has_country_flag = FRA_fap_struggle_active }
+            FRA_fap_monthly_drift = yes
+            country_event = { id = FRA_fap.90 days = 30 }
+        }
+    }
+}
+
+# 180 days after the United Front Government: the Congress may meet
+country_event = {
+    id = FRA_fap.91
+    hidden = yes
+    is_triggered_only = yes
+    immediate = {
+        set_country_flag = FRA_fap_congress_ready
+    }
+}

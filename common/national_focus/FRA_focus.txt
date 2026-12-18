@@ -128,7 +128,7 @@ focus_tree = {
             # Historical focus mode with the Default rule: Centre
             modifier = { factor = 0 has_game_rule = { rule = FRA_ai_behavior option = DEFAULT } is_historical_focus_on = yes }
             modifier = { factor = 1000 OR = { has_game_rule = { rule = FRA_ai_behavior option = STALINIST } has_game_rule = { rule = FRA_ai_behavior option = TROTSKYIST } has_game_rule = { rule = FRA_ai_behavior option = BUKHARINIST } has_game_rule = { rule = FRA_ai_behavior option = INDEPENDENT } } }
-            modifier = { factor = 0 OR = { has_game_rule = { rule = FRA_ai_behavior option = CENTER } has_game_rule = { rule = FRA_ai_behavior option = MONARCHIST } has_game_rule = { rule = FRA_ai_behavior option = FASCIST } } }
+            modifier = { factor = 0 OR = { has_game_rule = { rule = FRA_ai_behavior option = CENTER } has_game_rule = { rule = FRA_ai_behavior option = MONARCHIST } FRA_rule_any_fascist = yes } }
         }
 
         search_filters = { FOCUS_FILTER_POLITICAL }
@@ -196,7 +196,7 @@ focus_tree = {
             # Historical focus mode with the Default rule: Centre
             modifier = { factor = 1000 has_game_rule = { rule = FRA_ai_behavior option = DEFAULT } is_historical_focus_on = yes }
             modifier = { factor = 1000 OR = { has_game_rule = { rule = FRA_ai_behavior option = CENTER } } }
-            modifier = { factor = 0 OR = { has_game_rule = { rule = FRA_ai_behavior option = STALINIST } has_game_rule = { rule = FRA_ai_behavior option = TROTSKYIST } has_game_rule = { rule = FRA_ai_behavior option = BUKHARINIST } has_game_rule = { rule = FRA_ai_behavior option = INDEPENDENT } has_game_rule = { rule = FRA_ai_behavior option = MONARCHIST } has_game_rule = { rule = FRA_ai_behavior option = FASCIST } } }
+            modifier = { factor = 0 OR = { has_game_rule = { rule = FRA_ai_behavior option = STALINIST } has_game_rule = { rule = FRA_ai_behavior option = TROTSKYIST } has_game_rule = { rule = FRA_ai_behavior option = BUKHARINIST } has_game_rule = { rule = FRA_ai_behavior option = INDEPENDENT } has_game_rule = { rule = FRA_ai_behavior option = MONARCHIST } FRA_rule_any_fascist = yes } }
         }
 
         search_filters = { FOCUS_FILTER_POLITICAL }
@@ -248,7 +248,7 @@ focus_tree = {
             factor = 1
             # Historical focus mode with the Default rule: Centre
             modifier = { factor = 0 has_game_rule = { rule = FRA_ai_behavior option = DEFAULT } is_historical_focus_on = yes }
-            modifier = { factor = 1000 OR = { has_game_rule = { rule = FRA_ai_behavior option = MONARCHIST } has_game_rule = { rule = FRA_ai_behavior option = FASCIST } } }
+            modifier = { factor = 1000 OR = { has_game_rule = { rule = FRA_ai_behavior option = MONARCHIST } FRA_rule_any_fascist = yes } }
             modifier = { factor = 0 OR = { has_game_rule = { rule = FRA_ai_behavior option = STALINIST } has_game_rule = { rule = FRA_ai_behavior option = TROTSKYIST } has_game_rule = { rule = FRA_ai_behavior option = BUKHARINIST } has_game_rule = { rule = FRA_ai_behavior option = INDEPENDENT } has_game_rule = { rule = FRA_ai_behavior option = CENTER } } }
         }
 
@@ -10900,6 +10900,1181 @@ focus_tree = {
             hidden_effect = {
                 add_to_variable = { FRA_mi_drift = 0.05 }
                 FRA_mau_refresh_integral = yes
+            }
+        }
+    }
+
+    ############################################################
+    #  FASCIST POLITICAL BRANCH: "NEITHER RIGHT NOR LEFT"
+    #  (FRA_fap_..., x 16-36, y 1-9). Same spot as the Maurras
+    #  branch; only visible when Bucard's Francistes won the event
+    #  FRA_rightsel.1 (flag FRA_fascist_path).
+    #  The United Front partners fight over the State (faction
+    #  influence FRA_fap_fr / _ppf / _nc, spirit Factional Strife).
+    #  The Congress of the Single Party picks the road:
+    #     Bucard (Francisme), Doriot (PPF), Clementi (National-
+    #     Collectivism) or Deat (compromise party).
+    #  Columns: x 16-20 The Totalitarian State, x 22-24 The Enemies
+    #  Within, x 26-32 The Struggle of the Chiefs, x 33-36 France in
+    #  the New Europe (one set per road, same spots), x 31-35 The
+    #  Imperial Community. War goal focuses wait for The Single Party.
+    #  Effects, triggers, decisions and events: FRA_fap_* files.
+    #  The weakest path: the stacking spirit is about half of
+    #  Maurras's Integral Nationalism.
+    ############################################################
+
+    # 29 Sep 1933, 11 pm: Bucard founded Francisme at the Arc de Triomphe
+    focus = {
+        id = FRA_fap_oath_of_the_etoile
+        icon = GFX_FRA_fap_oath_of_the_etoile
+        x = 27
+        y = 1
+        cost = 2
+        ai_will_do = { factor = 100 }
+        prerequisite = { focus = FRA_rs_national_state_endures }
+
+        allow_branch = {
+            has_country_flag = FRA_fascist_path
+        }
+
+        search_filters = { FOCUS_FILTER_POLITICAL }
+
+        completion_reward = {
+            add_stability = 0.03
+            custom_effect_tooltip = FRA_fap_oath_of_the_etoile_tt
+            set_country_flag = FRA_fap_oath_sworn
+            country_event = { id = FRA_fap.1 hours = 6 }
+        }
+    }
+
+    # Bucard leads the coalition that won the civil war, for now
+    focus = {
+        id = FRA_fap_chief_of_the_united_front
+        icon = GFX_FRA_fap_chief_of_the_united_front
+        x = 29
+        y = 1
+        cost = 2
+        ai_will_do = { factor = 100 }
+        prerequisite = { focus = FRA_rs_national_state_endures }
+
+        allow_branch = {
+            has_country_flag = FRA_fascist_path
+        }
+
+        search_filters = { FOCUS_FILTER_POLITICAL }
+
+        completion_reward = {
+            add_country_leader_trait = FRA_fap_chief_united_front
+            add_political_power = 50
+        }
+    }
+
+    # The Francistes, the PPF and the National-Collectivists share the ministries
+    focus = {
+        id = FRA_fap_united_front_government
+        icon = GFX_FRA_fap_united_front_government
+        x = 28
+        y = 2
+        cost = 5
+        ai_will_do = { factor = 100 }
+        prerequisite = { focus = FRA_fap_oath_of_the_etoile }
+        prerequisite = { focus = FRA_fap_chief_of_the_united_front }
+
+        search_filters = { FOCUS_FILTER_POLITICAL }
+
+        completion_reward = {
+            add_popularity = { ideology = democratic popularity = -0.05 }
+            custom_effect_tooltip = FRA_fap_struggle_starts_tt
+            hidden_effect = { FRA_fap_start_struggle = yes }
+            country_event = { id = FRA_fap.2 hours = 6 }
+        }
+    }
+
+    # "Ni droite ni gauche": the fascist slogan, and Sternhell's book title
+    focus = {
+        id = FRA_fap_neither_right_nor_left
+        icon = GFX_FRA_fap_neither_right_nor_left
+        x = 28
+        y = 3
+        cost = 5
+        ai_will_do = { factor = 100 }
+        prerequisite = { focus = FRA_fap_united_front_government }
+
+        search_filters = { FOCUS_FILTER_POLITICAL }
+
+        completion_reward = {
+            add_political_power = 50
+            custom_effect_tooltip = FRA_fap_neither_right_nor_left_line_tt
+            hidden_effect = {
+                add_to_variable = { FRA_nr_ws = 0.03 }
+                FRA_fap_refresh_nrnl = yes
+            }
+        }
+    }
+
+    # ---------- Column 1: The Totalitarian State ----------
+
+    # A Chamber of Corporations replaces the Chamber of Deputies
+    focus = {
+        id = FRA_fap_corporative_state
+        icon = GFX_FRA_fap_corporative_state
+        x = 18
+        y = 4
+        cost = 5
+        ai_will_do = { factor = 30 }
+        prerequisite = { focus = FRA_fap_neither_right_nor_left }
+
+        search_filters = { FOCUS_FILTER_POLITICAL }
+
+        completion_reward = {
+            add_political_power = 25
+            add_popularity = { ideology = democratic popularity = -0.05 }
+        }
+    }
+
+    # The unions folded into the corporations
+    focus = {
+        id = FRA_fap_labour_charter
+        icon = GFX_FRA_fap_labour_charter
+        x = 16
+        y = 5
+        cost = 5
+        ai_will_do = { factor = 20 }
+        prerequisite = { focus = FRA_fap_corporative_state }
+
+        search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INDUSTRY }
+
+        completion_reward = {
+            custom_effect_tooltip = FRA_fap_labour_charter_line_tt
+            hidden_effect = {
+                add_to_variable = { FRA_nr_cg = -0.03 }
+                FRA_fap_refresh_nrnl = yes
+            }
+        }
+    }
+
+    # Jeunesses francistes, PPF youth or Hersant's Jeune Front
+    focus = {
+        id = FRA_fap_youth_of_the_nation
+        icon = GFX_FRA_fap_youth_of_the_nation
+        x = 18
+        y = 5
+        cost = 5
+        ai_will_do = { factor = 20 }
+        prerequisite = { focus = FRA_fap_corporative_state }
+
+        search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_MANPOWER }
+
+        completion_reward = {
+            custom_effect_tooltip = FRA_fap_youth_of_the_nation_line_tt
+            hidden_effect = {
+                add_to_variable = { FRA_nr_pop = 0.03 }
+                FRA_fap_refresh_nrnl = yes
+            }
+        }
+    }
+
+    # Radio-Paris and Je suis partout
+    focus = {
+        id = FRA_fap_ministry_of_information
+        icon = GFX_FRA_fap_ministry_of_information
+        x = 20
+        y = 5
+        cost = 5
+        ai_will_do = { factor = 20 }
+        prerequisite = { focus = FRA_fap_corporative_state }
+
+        search_filters = { FOCUS_FILTER_POLITICAL }
+
+        completion_reward = {
+            add_popularity = { ideology = fascism popularity = 0.05 }
+            recruit_character = FRA_fap_philippe_henriot
+            recruit_character = FRA_fap_robert_brasillach
+            recruit_character = FRA_fap_pierre_pucheu
+        }
+    }
+
+    # One veterans' league for all (the Legion francaise des combattants, 1940)
+    focus = {
+        id = FRA_fap_legion_of_combatants
+        icon = GFX_FRA_fap_legion_of_combatants
+        x = 17
+        y = 6
+        cost = 5
+        ai_will_do = { factor = 20 }
+        prerequisite = { focus = FRA_fap_labour_charter focus = FRA_fap_youth_of_the_nation }
+
+        search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_ARMY_XP }
+
+        completion_reward = {
+            army_experience = 25
+            if = {
+                limit = { NOT = { has_country_flag = FRA_fap_la_rocque_asked } }
+                set_country_flag = FRA_fap_la_rocque_asked
+                country_event = { id = FRA_fap.5 hours = 6 }
+            }
+        }
+    }
+
+    # The Secours national feeds the cities
+    focus = {
+        id = FRA_fap_national_relief
+        icon = GFX_FRA_fap_national_relief
+        x = 19
+        y = 6
+        cost = 5
+        ai_will_do = { factor = 20 }
+        prerequisite = { focus = FRA_fap_youth_of_the_nation focus = FRA_fap_ministry_of_information }
+
+        search_filters = { FOCUS_FILTER_STABILITY }
+
+        completion_reward = {
+            add_stability = 0.03
+        }
+    }
+
+    # Clementi's own word, taken by all of them
+    focus = {
+        id = FRA_fap_totalitarian_state
+        icon = GFX_FRA_fap_totalitarian_state
+        x = 18
+        y = 7
+        cost = 5
+        ai_will_do = { factor = 20 }
+        prerequisite = { focus = FRA_fap_legion_of_combatants }
+        prerequisite = { focus = FRA_fap_national_relief }
+
+        search_filters = { FOCUS_FILTER_POLITICAL }
+
+        completion_reward = {
+            custom_effect_tooltip = FRA_fap_totalitarian_state_line_tt
+            hidden_effect = {
+                add_to_variable = { FRA_nr_ppf = 0.05 }
+                FRA_fap_refresh_nrnl = yes
+            }
+        }
+    }
+
+    # ---------- Column 2: The Enemies Within ----------
+
+    focus = {
+        id = FRA_fap_enemies_within
+        icon = GFX_FRA_fap_enemies_within
+        x = 23
+        y = 4
+        cost = 5
+        ai_will_do = { factor = 30 }
+        prerequisite = { focus = FRA_fap_neither_right_nor_left }
+
+        search_filters = { FOCUS_FILTER_POLITICAL }
+
+        completion_reward = {
+            add_political_power = 25
+            custom_effect_tooltip = FRA_fap_unlock_enemies_tt
+        }
+    }
+
+    # The royalists lost FRA_rightsel.1 (or the United Front coup)
+    focus = {
+        id = FRA_fap_settle_with_the_af
+        icon = GFX_FRA_fap_settle_with_the_af
+        x = 22
+        y = 5
+        cost = 5
+        ai_will_do = { factor = 20 }
+        prerequisite = { focus = FRA_fap_enemies_within }
+
+        search_filters = { FOCUS_FILTER_POLITICAL }
+
+        completion_reward = {
+            if = {
+                limit = { has_country_flag = FRA_mau_front_rebels }
+                country_event = { id = FRA_fap.4 hours = 6 }
+            }
+            else = {
+                country_event = { id = FRA_fap.3 hours = 6 }
+            }
+        }
+    }
+
+    # The Commune's last cells (Doriot knows the party from inside)
+    focus = {
+        id = FRA_fap_liquidate_the_commune
+        icon = GFX_FRA_fap_liquidate_the_commune
+        x = 24
+        y = 5
+        cost = 5
+        ai_will_do = { factor = 20 }
+        prerequisite = { focus = FRA_fap_enemies_within }
+
+        search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+
+        completion_reward = {
+            add_stability = 0.02
+            if = {
+                limit = { has_country_flag = FRA_fap_road_ppf }
+                add_popularity = { ideology = communism popularity = -0.15 }
+            }
+            else = {
+                add_popularity = { ideology = communism popularity = -0.10 }
+            }
+        }
+    }
+
+    # The lodges dissolved, their member lists published
+    focus = {
+        id = FRA_fap_masonic_files
+        icon = GFX_FRA_fap_masonic_files
+        x = 22
+        y = 6
+        cost = 5
+        ai_will_do = { factor = 20 }
+        prerequisite = { focus = FRA_fap_settle_with_the_af }
+
+        search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+
+        completion_reward = {
+            add_stability = 0.02
+            custom_effect_tooltip = FRA_fap_democracies_angry_tt
+            hidden_effect = {
+                every_country = {
+                    limit = { has_government = democratic NOT = { tag = ROOT } }
+                    add_opinion_modifier = { target = ROOT modifier = FRA_mau_persecution }
+                }
+            }
+        }
+    }
+
+    # Road 1: the State statute; road 2: also the Cremieux decree;
+    # road 3: racial law and expulsions
+    focus = {
+        id = FRA_fap_jewish_statute
+        icon = GFX_FRA_fap_jewish_statute
+        x = 24
+        y = 6
+        cost = 5
+        ai_will_do = { factor = 20 }
+        prerequisite = { focus = FRA_fap_liquidate_the_commune }
+
+        search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+
+        completion_reward = {
+            add_stability = 0.02
+            custom_effect_tooltip = FRA_fap_democracies_angry_20_tt
+            hidden_effect = {
+                every_country = {
+                    limit = { has_government = democratic NOT = { tag = ROOT } }
+                    add_opinion_modifier = { target = ROOT modifier = FRA_mau_persecution }
+                    add_opinion_modifier = { target = ROOT modifier = FRA_mau_persecution }
+                }
+            }
+            if = {
+                limit = { has_country_flag = FRA_fap_road_ppf }
+                set_country_flag = FRA_fap_cremieux_revoked
+                custom_effect_tooltip = FRA_fap_cremieux_tt
+            }
+            if = {
+                limit = { has_country_flag = FRA_fap_road_nc }
+                custom_effect_tooltip = FRA_fap_exodus_nc_tt
+                hidden_effect = {
+                    country_event = { id = FRA_fap.8 days = 3 }
+                    country_event = { id = FRA_fap.7 days = 30 }
+                }
+            }
+            else = {
+                custom_effect_tooltip = FRA_fap_exodus_tt
+                hidden_effect = { country_event = { id = FRA_fap.6 days = 30 } }
+            }
+        }
+    }
+
+    # Deloncle's Cagoule: secret police or prison
+    focus = {
+        id = FRA_fap_cagoule_question
+        icon = GFX_FRA_fap_cagoule_question
+        x = 22
+        y = 7
+        cost = 5
+        ai_will_do = { factor = 20 }
+        prerequisite = { focus = FRA_fap_masonic_files }
+
+        search_filters = { FOCUS_FILTER_POLITICAL }
+
+        completion_reward = {
+            country_event = { id = FRA_fap.9 hours = 6 }
+        }
+    }
+
+    # Bucard is an ex-seminarian and wants the bishops on side
+    focus = {
+        id = FRA_fap_church_and_movement
+        icon = GFX_FRA_fap_church_and_movement
+        x = 24
+        y = 7
+        cost = 5
+        ai_will_do = { factor = 20 }
+        prerequisite = { focus = FRA_fap_jewish_statute }
+
+        search_filters = { FOCUS_FILTER_STABILITY }
+
+        completion_reward = {
+            custom_effect_tooltip = FRA_fap_church_and_movement_line_tt
+            hidden_effect = {
+                add_to_variable = { FRA_nr_stab = 0.02 }
+                FRA_fap_refresh_nrnl = yes
+            }
+        }
+    }
+
+    # A party militia beside the police (the Milice model)
+    focus = {
+        id = FRA_fap_militia_of_order
+        icon = GFX_FRA_fap_militia_of_order
+        x = 23
+        y = 8
+        cost = 5
+        ai_will_do = { factor = 20 }
+        prerequisite = { focus = FRA_fap_cagoule_question }
+        prerequisite = { focus = FRA_fap_church_and_movement }
+
+        search_filters = { FOCUS_FILTER_POLITICAL }
+
+        completion_reward = {
+            custom_effect_tooltip = FRA_fap_militia_of_order_line_tt
+            hidden_effect = {
+                add_to_variable = { FRA_nr_drift = 0.10 }
+                FRA_fap_refresh_nrnl = yes
+            }
+        }
+    }
+
+    # ---------- Column 3: The Struggle of the Chiefs ----------
+
+    # The Congress (the PPF's "Congres du pouvoir" of 4 Nov 1942 as model)
+    focus = {
+        id = FRA_fap_congress_of_the_single_party
+        icon = GFX_FRA_fap_congress_of_the_single_party
+        x = 29
+        y = 4
+        cost = 5
+        ai_will_do = { factor = 100 }
+        prerequisite = { focus = FRA_fap_neither_right_nor_left }
+        available = {
+            FRA_fap_congress_ready = yes
+        }
+
+        search_filters = { FOCUS_FILTER_POLITICAL }
+
+        completion_reward = {
+            custom_effect_tooltip = FRA_fap_congress_tt
+            hidden_effect = {
+                FRA_fap_ai_congress_setup = yes
+                country_event = { id = FRA_fap.10 hours = 6 }
+            }
+        }
+    }
+
+    # Road 1: Bucard stays
+    focus = {
+        id = FRA_fap_francisme_triumphant
+        icon = GFX_FRA_fap_francisme_triumphant
+        x = 26
+        y = 5
+        cost = 5
+        ai_will_do = { factor = 100 }
+        prerequisite = { focus = FRA_fap_congress_of_the_single_party }
+        mutually_exclusive = { focus = FRA_fap_en_avant_doriot focus = FRA_fap_national_collectivism focus = FRA_fap_rally_of_the_nation }
+        available = {
+            custom_trigger_tooltip = {
+                tooltip = FRA_fap_winner_fr_tt
+                has_country_flag = FRA_fap_winner_fr
+            }
+        }
+
+        search_filters = { FOCUS_FILTER_POLITICAL }
+
+        completion_reward = {
+            remove_country_leader_trait = FRA_fap_chief_united_front
+            add_country_leader_trait = FRA_fap_first_franciste
+            FRA_fap_set_road_fr = yes
+            add_stability = 0.05
+        }
+    }
+
+    # Road 2: Doriot takes power
+    focus = {
+        id = FRA_fap_en_avant_doriot
+        icon = GFX_FRA_fap_en_avant_doriot
+        x = 28
+        y = 5
+        cost = 5
+        ai_will_do = { factor = 100 }
+        prerequisite = { focus = FRA_fap_congress_of_the_single_party }
+        mutually_exclusive = { focus = FRA_fap_francisme_triumphant focus = FRA_fap_national_collectivism focus = FRA_fap_rally_of_the_nation }
+        available = {
+            custom_trigger_tooltip = {
+                tooltip = FRA_fap_winner_ppf_tt
+                has_country_flag = FRA_fap_winner_ppf
+            }
+        }
+
+        search_filters = { FOCUS_FILTER_POLITICAL }
+
+        completion_reward = {
+            create_country_leader = {
+                name = "Jacques Doriot"
+                picture = "gfx/leaders/FRA/portrait_fra_jacques_doriot.dds"
+                expire = "1965.1.1"
+                ideology = fascism_ideology
+                traits = { FRA_fap_man_of_saint_denis }
+            }
+            FRA_fap_set_road_ppf = yes
+            add_war_support = 0.05
+        }
+    }
+
+    # Road 3: Clementi takes power
+    focus = {
+        id = FRA_fap_national_collectivism
+        icon = GFX_FRA_fap_national_collectivism
+        x = 30
+        y = 5
+        cost = 5
+        ai_will_do = { factor = 100 }
+        prerequisite = { focus = FRA_fap_congress_of_the_single_party }
+        mutually_exclusive = { focus = FRA_fap_francisme_triumphant focus = FRA_fap_en_avant_doriot focus = FRA_fap_rally_of_the_nation }
+        available = {
+            custom_trigger_tooltip = {
+                tooltip = FRA_fap_winner_nc_tt
+                has_country_flag = FRA_fap_winner_nc
+            }
+        }
+
+        search_filters = { FOCUS_FILTER_POLITICAL }
+
+        completion_reward = {
+            create_country_leader = {
+                name = "Pierre Clémenti"
+                picture = "gfx/leaders/FRA/portrait_FRA_pierre_clementi.dds"
+                expire = "1965.1.1"
+                ideology = fascism_ideology
+                traits = { FRA_fap_new_order_frenchman }
+            }
+            FRA_fap_set_road_nc = yes
+            add_popularity = { ideology = fascism popularity = 0.10 }
+            add_stability = -0.05
+        }
+    }
+
+    # Road 4: nobody reached 40, Deat's compromise single party (the RNP idea of 1941)
+    focus = {
+        id = FRA_fap_rally_of_the_nation
+        icon = GFX_FRA_fap_rally_of_the_nation
+        x = 32
+        y = 5
+        cost = 5
+        ai_will_do = { factor = 100 }
+        prerequisite = { focus = FRA_fap_congress_of_the_single_party }
+        mutually_exclusive = { focus = FRA_fap_francisme_triumphant focus = FRA_fap_en_avant_doriot focus = FRA_fap_national_collectivism }
+        available = {
+            custom_trigger_tooltip = {
+                tooltip = FRA_fap_winner_deat_tt
+                has_country_flag = FRA_fap_winner_deat
+            }
+        }
+
+        search_filters = { FOCUS_FILTER_POLITICAL }
+
+        completion_reward = {
+            create_country_leader = {
+                name = "Marcel Déat"
+                picture = "gfx/leaders/FRA/portrait_FRA_marcel_deat.dds"
+                expire = "1965.1.1"
+                ideology = fascism_ideology
+                traits = { FRA_fap_secretary_general }
+            }
+            FRA_fap_set_road_deat = yes
+            add_political_power = 25
+        }
+    }
+
+    # Every official swears loyalty to the Chief
+    focus = {
+        id = FRA_fap_oath_to_the_chief
+        icon = GFX_FRA_fap_oath_to_the_chief
+        x = 29
+        y = 6
+        cost = 5
+        ai_will_do = { factor = 100 }
+        prerequisite = { focus = FRA_fap_francisme_triumphant focus = FRA_fap_en_avant_doriot focus = FRA_fap_national_collectivism focus = FRA_fap_rally_of_the_nation }
+
+        search_filters = { FOCUS_FILTER_POLITICAL }
+
+        completion_reward = {
+            add_political_power = 50
+        }
+    }
+
+    # A Grand Council on the Italian model
+    focus = {
+        id = FRA_fap_grand_council
+        icon = GFX_FRA_fap_grand_council
+        x = 28
+        y = 7
+        cost = 5
+        ai_will_do = { factor = 100 }
+        prerequisite = { focus = FRA_fap_oath_to_the_chief }
+
+        search_filters = { FOCUS_FILTER_POLITICAL }
+
+        completion_reward = {
+            custom_effect_tooltip = FRA_fap_grand_council_line_tt
+            hidden_effect = {
+                add_to_variable = { FRA_nr_pp = 0.05 }
+                FRA_fap_refresh_nrnl = yes
+            }
+            custom_effect_tooltip = FRA_fap_council_advisors_tt
+            hidden_effect = {
+                if = {
+                    limit = { has_country_flag = FRA_fap_road_fr }
+                    recruit_character = FRA_fap_pierre_laval
+                    recruit_character = FRA_fap_paul_guiraud
+                }
+                if = {
+                    limit = { has_country_flag = FRA_fap_road_ppf }
+                    recruit_character = FRA_fap_victor_barthelemy
+                    recruit_character = FRA_fap_simon_sabiani
+                }
+                if = {
+                    limit = { has_country_flag = FRA_fap_road_nc }
+                    recruit_character = FRA_fap_robert_hersant
+                }
+                if = {
+                    limit = {
+                        OR = { has_country_flag = FRA_fap_road_ppf has_country_flag = FRA_fap_road_deat }
+                        NOT = { has_country_flag = FRA_fap_bucard_arrested }
+                    }
+                    recruit_character = FRA_fap_bucard_adviser
+                }
+            }
+        }
+    }
+
+    # The losers of the Congress
+    focus = {
+        id = FRA_fap_fate_of_the_defeated
+        icon = GFX_FRA_fap_fate_of_the_defeated
+        x = 30
+        y = 7
+        cost = 5
+        ai_will_do = { factor = 100 }
+        prerequisite = { focus = FRA_fap_oath_to_the_chief }
+
+        search_filters = { FOCUS_FILTER_POLITICAL }
+
+        completion_reward = {
+            country_event = { id = FRA_fap.11 hours = 6 }
+        }
+    }
+
+    # The factions merge: Factional Strife ends, war goals unlock
+    focus = {
+        id = FRA_fap_the_single_party
+        icon = GFX_FRA_fap_the_single_party
+        x = 29
+        y = 8
+        cost = 5
+        ai_will_do = { factor = 100 }
+        prerequisite = { focus = FRA_fap_grand_council }
+        prerequisite = { focus = FRA_fap_fate_of_the_defeated }
+
+        search_filters = { FOCUS_FILTER_POLITICAL }
+
+        completion_reward = {
+            custom_effect_tooltip = FRA_fap_single_party_tt
+            hidden_effect = { FRA_fap_end_struggle = yes }
+            custom_effect_tooltip = FRA_fap_the_single_party_line_tt
+            hidden_effect = {
+                add_to_variable = { FRA_nr_stab = 0.02 }
+                add_to_variable = { FRA_nr_ppf = 0.05 }
+                FRA_fap_refresh_nrnl = yes
+            }
+        }
+    }
+
+    # ---------- Column 4: France in the New Europe ----------
+
+    focus = {
+        id = FRA_fap_france_in_the_new_europe
+        icon = GFX_FRA_fap_france_in_the_new_europe
+        x = 33
+        y = 4
+        cost = 5
+        ai_will_do = { factor = 30 }
+        prerequisite = { focus = FRA_fap_neither_right_nor_left }
+
+        search_filters = { FOCUS_FILTER_POLITICAL }
+
+        completion_reward = {
+            add_political_power = 25
+            custom_effect_tooltip = FRA_fap_new_europe_tt
+            hidden_effect = {
+                if = {
+                    limit = { country_exists = ITA ITA = { has_government = fascism } }
+                    ITA = { add_opinion_modifier = { target = ROOT modifier = FRA_fap_new_europe } }
+                }
+                if = {
+                    limit = { country_exists = GER GER = { has_government = fascism } }
+                    GER = { add_opinion_modifier = { target = ROOT modifier = FRA_fap_new_europe } }
+                }
+            }
+        }
+    }
+
+    # --- Road 1 (Bucard): the Latin Sister ---
+
+    # The CAUR and the Montreux conference (16-17 Dec 1934)
+    focus = {
+        id = FRA_fap_universality_of_rome
+        icon = GFX_FRA_fap_universality_of_rome
+        x = 34
+        y = 5
+        cost = 5
+        ai_will_do = { factor = 30 }
+        prerequisite = { focus = FRA_fap_france_in_the_new_europe }
+
+        allow_branch = {
+            has_country_flag = FRA_fap_road_fr
+        }
+
+        search_filters = { FOCUS_FILTER_POLITICAL }
+
+        completion_reward = {
+            set_country_flag = FRA_fap_international_open
+            custom_effect_tooltip = FRA_fap_unlock_international_tt
+            if = {
+                limit = { country_exists = ITA }
+                ITA = { add_opinion_modifier = { target = ROOT modifier = FRA_fap_fascist_brother } }
+            }
+        }
+    }
+
+    # 30 Nov 1938: "Nizza, Savoia, Corsica, Tunisi!"
+    focus = {
+        id = FRA_fap_nizza_savoia_corsica_tunisi
+        icon = GFX_FRA_fap_nizza_savoia_corsica_tunisi
+        x = 36
+        y = 5
+        cost = 5
+        ai_will_do = { factor = 20 }
+        prerequisite = { focus = FRA_fap_france_in_the_new_europe }
+        available = { country_exists = ITA }
+
+        allow_branch = {
+            has_country_flag = FRA_fap_road_fr
+        }
+
+        search_filters = { FOCUS_FILTER_POLITICAL }
+
+        completion_reward = {
+            country_event = { id = FRA_fap.12 hours = 6 }
+        }
+    }
+
+    focus = {
+        id = FRA_fap_latin_axis
+        icon = GFX_FRA_fap_latin_axis
+        x = 35
+        y = 6
+        cost = 5
+        ai_will_do = { factor = 30 }
+        prerequisite = { focus = FRA_fap_universality_of_rome }
+        prerequisite = { focus = FRA_fap_nizza_savoia_corsica_tunisi }
+        available = {
+            FRA_fap_party_united = yes
+        }
+
+        search_filters = { FOCUS_FILTER_POLITICAL }
+
+        completion_reward = {
+            custom_effect_tooltip = FRA_fap_latin_axis_tt
+            hidden_effect = {
+                set_rule = { can_create_factions = yes can_join_factions = yes }
+                FRA_fap_join_italy = yes
+            }
+            country_event = { id = FRA_fap.15 days = 30 }
+        }
+    }
+
+    # --- Road 2 (Doriot): the Crusade ---
+
+    focus = {
+        id = FRA_fap_against_bolshevism
+        icon = GFX_FRA_fap_against_bolshevism
+        x = 34
+        y = 5
+        cost = 5
+        ai_will_do = { factor = 30 }
+        prerequisite = { focus = FRA_fap_france_in_the_new_europe }
+
+        allow_branch = {
+            has_country_flag = FRA_fap_road_ppf
+        }
+
+        search_filters = { FOCUS_FILTER_POLITICAL }
+
+        completion_reward = {
+            add_political_power = 25
+            set_country_flag = FRA_fap_crusade_open
+            custom_effect_tooltip = FRA_fap_unlock_crusade_tt
+        }
+    }
+
+    focus = {
+        id = FRA_fap_front_of_europe
+        icon = GFX_FRA_fap_front_of_europe
+        x = 36
+        y = 5
+        cost = 5
+        ai_will_do = { factor = 30 }
+        prerequisite = { focus = FRA_fap_france_in_the_new_europe }
+        available = {
+            FRA_fap_party_united = yes
+        }
+
+        allow_branch = {
+            has_country_flag = FRA_fap_road_ppf
+        }
+
+        search_filters = { FOCUS_FILTER_POLITICAL }
+
+        completion_reward = {
+            custom_effect_tooltip = FRA_fap_front_of_europe_tt
+            hidden_effect = {
+                set_rule = { can_create_factions = yes can_join_factions = yes }
+                FRA_fap_join_germany = yes
+            }
+            country_event = { id = FRA_fap.15 days = 30 }
+        }
+    }
+
+    focus = {
+        id = FRA_fap_crusade_in_the_east
+        icon = GFX_FRA_fap_crusade_in_the_east
+        x = 35
+        y = 6
+        cost = 5
+        ai_will_do = { factor = 30 }
+        prerequisite = { focus = FRA_fap_against_bolshevism }
+        prerequisite = { focus = FRA_fap_front_of_europe }
+        available = {
+            FRA_fap_party_united = yes
+            country_exists = SOV
+            custom_trigger_tooltip = {
+                tooltip = FRA_fap_ally_fights_sov_tt
+                any_country = {
+                    is_in_faction_with = ROOT
+                    has_war_with = SOV
+                }
+            }
+        }
+
+        search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_ARMY_XP }
+
+        completion_reward = {
+            army_experience = 25
+            create_wargoal = { type = topple_government target = SOV }
+        }
+    }
+
+    # --- Road 3 (Clementi): Greater France ---
+
+    # Oct 1936: Clementi calls for an attack on Belgium
+    focus = {
+        id = FRA_fap_rattachist_programme
+        icon = GFX_FRA_fap_rattachist_programme
+        x = 34
+        y = 5
+        cost = 5
+        ai_will_do = {
+            factor = 10
+            modifier = { factor = 0 has_war = yes }
+        }
+        prerequisite = { focus = FRA_fap_france_in_the_new_europe }
+        available = {
+            FRA_fap_party_united = yes
+        }
+
+        allow_branch = {
+            has_country_flag = FRA_fap_road_nc
+        }
+
+        search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_ANNEXATION }
+
+        completion_reward = {
+            add_state_claim = 34
+            add_state_claim = 980
+            set_country_flag = FRA_fap_belgian_war
+            if = {
+                limit = { country_exists = BEL BEL = { NOT = { is_subject_of = ROOT } } }
+                create_wargoal = { type = annex_everything target = BEL }
+            }
+        }
+    }
+
+    # The Reich wants Alsace
+    focus = {
+        id = FRA_fap_alsace_question
+        icon = GFX_FRA_fap_alsace_question
+        x = 36
+        y = 5
+        cost = 5
+        ai_will_do = { factor = 20 }
+        prerequisite = { focus = FRA_fap_france_in_the_new_europe }
+        available = { country_exists = GER }
+
+        allow_branch = {
+            has_country_flag = FRA_fap_road_nc
+        }
+
+        search_filters = { FOCUS_FILTER_POLITICAL }
+
+        completion_reward = {
+            country_event = { id = FRA_fap.14 hours = 6 }
+        }
+    }
+
+    focus = {
+        id = FRA_fap_the_new_order
+        icon = GFX_FRA_fap_the_new_order
+        x = 35
+        y = 6
+        cost = 5
+        ai_will_do = { factor = 30 }
+        prerequisite = { focus = FRA_fap_rattachist_programme }
+        prerequisite = { focus = FRA_fap_alsace_question }
+        available = {
+            FRA_fap_party_united = yes
+        }
+
+        search_filters = { FOCUS_FILTER_POLITICAL }
+
+        completion_reward = {
+            custom_effect_tooltip = FRA_fap_new_order_tt
+            hidden_effect = {
+                set_rule = { can_create_factions = yes can_join_factions = yes }
+                FRA_fap_join_germany = yes
+            }
+            country_event = { id = FRA_fap.15 days = 30 }
+        }
+    }
+
+    # --- Road 4 (Deat): the European Federation ---
+
+    # 4 May 1939, L'Oeuvre: "Mourir pour Dantzig?"
+    focus = {
+        id = FRA_fap_why_die_for_danzig
+        icon = GFX_FRA_fap_why_die_for_danzig
+        x = 34
+        y = 5
+        cost = 5
+        ai_will_do = { factor = 30 }
+        prerequisite = { focus = FRA_fap_france_in_the_new_europe }
+
+        allow_branch = {
+            has_country_flag = FRA_fap_road_deat
+        }
+
+        search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+
+        completion_reward = {
+            add_stability = 0.03
+            add_war_support = -0.03
+        }
+    }
+
+    # Deat's planisme on a European scale
+    focus = {
+        id = FRA_fap_planned_europe
+        icon = GFX_FRA_fap_planned_europe
+        x = 36
+        y = 5
+        cost = 5
+        ai_will_do = { factor = 30 }
+        prerequisite = { focus = FRA_fap_france_in_the_new_europe }
+
+        allow_branch = {
+            has_country_flag = FRA_fap_road_deat
+        }
+
+        search_filters = { FOCUS_FILTER_POLITICAL }
+
+        completion_reward = {
+            add_political_power = 50
+        }
+    }
+
+    focus = {
+        id = FRA_fap_european_federation
+        icon = GFX_FRA_fap_european_federation
+        x = 35
+        y = 6
+        cost = 5
+        ai_will_do = { factor = 30 }
+        prerequisite = { focus = FRA_fap_why_die_for_danzig }
+        prerequisite = { focus = FRA_fap_planned_europe }
+        available = {
+            FRA_fap_party_united = yes
+        }
+
+        search_filters = { FOCUS_FILTER_POLITICAL }
+
+        completion_reward = {
+            custom_effect_tooltip = FRA_fap_european_federation_tt
+            hidden_effect = {
+                set_rule = { can_create_factions = yes can_join_factions = yes }
+                FRA_fap_join_germany = yes
+            }
+            country_event = { id = FRA_fap.15 days = 30 }
+        }
+    }
+
+    # ---------- Column 5: The Imperial Community ----------
+
+    # "Eurafrique": the Empire as France's strength
+    focus = {
+        id = FRA_fap_imperial_community
+        icon = GFX_FRA_fap_imperial_community
+        x = 32
+        y = 7
+        cost = 5
+        ai_will_do = { factor = 30 }
+        prerequisite = { focus = FRA_fap_oath_to_the_chief }
+
+        search_filters = { FOCUS_FILTER_POLITICAL }
+
+        completion_reward = {
+            set_country_flag = FRA_fap_empire_open
+            custom_effect_tooltip = FRA_fap_unlock_empire_tt
+            custom_effect_tooltip = FRA_fap_imperial_community_line_tt
+            hidden_effect = {
+                add_to_variable = { FRA_nr_stab = 0.02 }
+                FRA_fap_refresh_nrnl = yes
+            }
+        }
+    }
+
+    # The PPF's strongest sections were in Algeria
+    focus = {
+        id = FRA_fap_algeria_is_france
+        icon = GFX_FRA_fap_algeria_is_france
+        x = 31
+        y = 8
+        cost = 5
+        ai_will_do = { factor = 20 }
+        prerequisite = { focus = FRA_fap_imperial_community }
+
+        search_filters = { FOCUS_FILTER_MANPOWER }
+
+        completion_reward = {
+            add_manpower = 10000
+            if = {
+                limit = { NOT = { has_country_flag = FRA_fap_cremieux_revoked } }
+                set_country_flag = FRA_fap_cremieux_revoked
+                custom_effect_tooltip = FRA_fap_cremieux_tt
+            }
+        }
+    }
+
+    # Mangin's "Force Noire" (1910) reborn
+    focus = {
+        id = FRA_fap_force_noire
+        icon = GFX_FRA_fap_force_noire
+        x = 33
+        y = 8
+        cost = 5
+        ai_will_do = { factor = 20 }
+        prerequisite = { focus = FRA_fap_imperial_community }
+
+        search_filters = { FOCUS_FILTER_MANPOWER }
+
+        completion_reward = {
+            add_manpower = 20000
+            set_country_flag = FRA_fap_colonial_levy_open
+            custom_effect_tooltip = FRA_fap_unlock_levy_tt
+        }
+    }
+
+    focus = {
+        id = FRA_fap_hold_indochina
+        icon = GFX_FRA_fap_hold_indochina
+        x = 35
+        y = 8
+        cost = 5
+        ai_will_do = { factor = 20 }
+        prerequisite = { focus = FRA_fap_imperial_community }
+        available = {
+            any_owned_state = { is_on_continent = asia }
+        }
+
+        search_filters = { FOCUS_FILTER_POLITICAL }
+
+        completion_reward = {
+            random_owned_controlled_state = {
+                limit = { is_on_continent = asia }
+                add_building_construction = { type = air_base level = 2 instant_build = yes }
+            }
+            if = {
+                limit = {
+                    has_country_flag = FRA_fap_road_ppf
+                    country_exists = JAP
+                    NOT = { has_war_with = JAP }
+                }
+                diplomatic_relation = { country = JAP relation = non_aggression_pact active = yes }
+            }
+        }
+    }
+
+    # ---------- Capstone ----------
+
+    focus = {
+        id = FRA_fap_french_national_state
+        icon = GFX_FRA_fap_french_national_state
+        x = 29
+        y = 9
+        cost = 5
+        ai_will_do = { factor = 50 }
+        prerequisite = { focus = FRA_fap_the_single_party }
+        available = {
+            custom_trigger_tooltip = {
+                tooltip = FRA_fap_capstone_two_tt
+                count_triggers = {
+                    amount = 2
+                    has_completed_focus = FRA_fap_totalitarian_state
+                    has_completed_focus = FRA_fap_militia_of_order
+                    OR = {
+                        has_completed_focus = FRA_fap_latin_axis
+                        has_completed_focus = FRA_fap_crusade_in_the_east
+                        has_completed_focus = FRA_fap_the_new_order
+                        has_completed_focus = FRA_fap_european_federation
+                    }
+                    OR = {
+                        has_completed_focus = FRA_fap_algeria_is_france
+                        has_completed_focus = FRA_fap_force_noire
+                        has_completed_focus = FRA_fap_hold_indochina
+                    }
+                }
+            }
+        }
+
+        search_filters = { FOCUS_FILTER_POLITICAL }
+
+        completion_reward = {
+            custom_effect_tooltip = FRA_fap_french_national_state_line_tt
+            hidden_effect = {
+                add_to_variable = { FRA_nr_cg = -0.03 }
+                add_to_variable = { FRA_nr_opinion = 0.05 }
+                FRA_fap_refresh_nrnl = yes
             }
         }
     }

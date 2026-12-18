@@ -1,0 +1,373 @@
+############################################################
+#  FASCIST POLITICAL BRANCH ("Neither Right nor Left") - decisions
+#  File: common/decisions/FRA_fap_decisions.txt
+#  Categories: common/decisions/categories/FRA_fap_categories.txt
+#  Effects:    common/scripted_effects/FRA_fap_effects.txt
+#  Events:     events/FRA_fap_events.txt (FRA_fap.*)
+#
+#  Multiplayer rule: the Fascist International can start a civil
+#  war abroad, so it only targets AI countries, never a player.
+#  Everything that can lead to war waits for The Single Party.
+############################################################
+
+FRA_fap_front_category = {
+
+    # Mussolini's money (the CAUR, 1933-36)
+    FRA_fap_rome_envelope = {
+        icon = generic_foreign_policy
+        cost = 25
+        days_re_enable = 60
+        visible = { has_country_flag = FRA_fap_struggle_active }
+        available = { FRA_fap_rome_friendly = yes }
+        complete_effect = {
+            custom_effect_tooltip = FRA_fap_fr_plus8_tt
+            hidden_effect = { FRA_fap_gain_fr_8 = yes }
+        }
+        ai_will_do = {
+            factor = 1
+            modifier = { factor = 20 has_country_flag = FRA_fap_ai_fr }
+        }
+    }
+
+    # Business money through Pucheu
+    FRA_fap_worms_dinner = {
+        icon = generic_industry
+        cost = 25
+        days_re_enable = 60
+        visible = { has_country_flag = FRA_fap_struggle_active }
+        complete_effect = {
+            custom_effect_tooltip = FRA_fap_ppf_plus8_tt
+            hidden_effect = { FRA_fap_gain_ppf_8 = yes }
+        }
+        ai_will_do = {
+            factor = 1
+            modifier = { factor = 20 has_country_flag = FRA_fap_ai_ppf }
+        }
+    }
+
+    # German money, as the PPF and the PFNC got after 1940
+    FRA_fap_embassy_fund = {
+        icon = generic_foreign_policy
+        cost = 25
+        days_re_enable = 60
+        visible = { has_country_flag = FRA_fap_struggle_active }
+        available = {
+            country_exists = GER
+            GER = { has_government = fascism NOT = { has_war_with = ROOT } }
+        }
+        complete_effect = {
+            custom_effect_tooltip = FRA_fap_nc_plus8_tt
+            hidden_effect = { FRA_fap_gain_nc_8 = yes }
+        }
+        ai_will_do = {
+            factor = 1
+            modifier = { factor = 20 has_country_flag = FRA_fap_ai_nc }
+        }
+    }
+
+    # The Ministry of the Interior, to one faction
+    FRA_fap_interior_to_fr = {
+        icon = generic_political_discourse
+        cost = 50
+        days_re_enable = 120
+        visible = { has_country_flag = FRA_fap_struggle_active }
+        complete_effect = {
+            custom_effect_tooltip = FRA_fap_fr_plus12_tt
+            hidden_effect = { FRA_fap_gain_fr_12 = yes }
+            add_stability = -0.03
+        }
+        ai_will_do = {
+            factor = 0
+            modifier = { add = 10 has_country_flag = FRA_fap_ai_fr }
+        }
+    }
+    FRA_fap_interior_to_ppf = {
+        icon = generic_political_discourse
+        cost = 50
+        days_re_enable = 120
+        visible = { has_country_flag = FRA_fap_struggle_active }
+        complete_effect = {
+            custom_effect_tooltip = FRA_fap_ppf_plus12_tt
+            hidden_effect = { FRA_fap_gain_ppf_12 = yes }
+            add_stability = -0.03
+        }
+        ai_will_do = {
+            factor = 0
+            modifier = { add = 10 has_country_flag = FRA_fap_ai_ppf }
+        }
+    }
+    FRA_fap_interior_to_nc = {
+        icon = generic_political_discourse
+        cost = 50
+        days_re_enable = 120
+        visible = { has_country_flag = FRA_fap_struggle_active }
+        complete_effect = {
+            custom_effect_tooltip = FRA_fap_nc_plus12_tt
+            hidden_effect = { FRA_fap_gain_nc_12 = yes }
+            add_stability = -0.03
+        }
+        ai_will_do = {
+            factor = 0
+            modifier = { add = 10 has_country_flag = FRA_fap_ai_nc }
+        }
+    }
+
+    # A rally at the Velodrome d'Hiver, the leagues' favourite hall
+    FRA_fap_great_rally = {
+        icon = generic_political_rally
+        cost = 25
+        days_re_enable = 90
+        visible = { has_country_flag = FRA_fap_struggle_active }
+        complete_effect = {
+            custom_effect_tooltip = FRA_fap_leader_plus5_tt
+            hidden_effect = { FRA_fap_gain_leader_5 = yes }
+            add_war_support = 0.03
+        }
+        ai_will_do = { factor = 2 }
+    }
+
+    # Arrest Doriot (before the Congress, Bucard is the Chief)
+    FRA_fap_arrest_doriot = {
+        icon = generic_prepare_civil_war
+        cost = 50
+        fire_only_once = yes
+        visible = { has_country_flag = FRA_fap_struggle_active NOT = { has_country_flag = FRA_fap_road_chosen } }
+        complete_effect = {
+            custom_effect_tooltip = FRA_fap_ppf_minus20_tt
+            hidden_effect = {
+                subtract_from_variable = { FRA_fap_ppf = 20 }
+                add_to_variable = { FRA_fap_fr = 10 }
+                add_to_variable = { FRA_fap_nc = 10 }
+                FRA_fap_normalise = yes
+            }
+            custom_effect_tooltip = FRA_fap_riot_risk_tt
+            hidden_effect = {
+                random_list = {
+                    50 = { country_event = { id = FRA_fap.16 days = 3 } }
+                    50 = { }
+                }
+            }
+        }
+        ai_will_do = {
+            factor = 0
+            modifier = { add = 5 has_country_flag = FRA_fap_ai_fr }
+        }
+    }
+
+    # Arrest Clementi
+    FRA_fap_arrest_clementi = {
+        icon = generic_prepare_civil_war
+        cost = 50
+        fire_only_once = yes
+        visible = { has_country_flag = FRA_fap_struggle_active NOT = { has_country_flag = FRA_fap_road_chosen } }
+        complete_effect = {
+            custom_effect_tooltip = FRA_fap_nc_minus20_tt
+            hidden_effect = {
+                subtract_from_variable = { FRA_fap_nc = 20 }
+                add_to_variable = { FRA_fap_fr = 10 }
+                add_to_variable = { FRA_fap_ppf = 10 }
+                FRA_fap_normalise = yes
+            }
+            custom_effect_tooltip = FRA_fap_riot_risk_tt
+            hidden_effect = {
+                random_list = {
+                    50 = { country_event = { id = FRA_fap.16 days = 3 } }
+                    50 = { }
+                }
+            }
+        }
+        ai_will_do = {
+            factor = 0
+            modifier = { add = 5 has_country_flag = FRA_fap_ai_fr }
+        }
+    }
+
+    # Arbitrate between the chiefs: Factional Strife loses a fifth
+    FRA_fap_arbitrate = {
+        icon = generic_political_discourse
+        cost = 50
+        days_re_enable = 60
+        visible = { has_country_flag = FRA_fap_struggle_active }
+        available = {
+            custom_trigger_tooltip = {
+                tooltip = FRA_fap_strife_left_tt
+                check_variable = { FRA_fs_stab < -0.021 }
+            }
+        }
+        complete_effect = {
+            custom_effect_tooltip = FRA_fap_soften_strife_tt
+            hidden_effect = { FRA_fap_soften_strife = yes }
+        }
+        ai_will_do = { factor = 5 }
+    }
+}
+
+FRA_fap_enemies_category = {
+
+    # The lists of the Freemasons published in the official journal
+    FRA_fap_publish_lodge_lists = {
+        icon = generic_political_discourse
+        cost = 50
+        fire_only_once = yes
+        visible = { has_completed_focus = FRA_fap_masonic_files }
+        complete_effect = {
+            add_stability = 0.01
+            add_popularity = { ideology = democratic popularity = -0.03 }
+        }
+        ai_will_do = { factor = 5 }
+    }
+
+    # Review of every naturalisation since 1927
+    FRA_fap_denaturalisation_reviews = {
+        icon = generic_political_discourse
+        cost = 50
+        fire_only_once = yes
+        visible = { has_completed_focus = FRA_fap_jewish_statute }
+        complete_effect = {
+            add_stability = 0.02
+            add_manpower = -5000
+        }
+        ai_will_do = { factor = 5 }
+    }
+
+    # Hunt the Commune's cells
+    FRA_fap_hunt_commune_cells = {
+        icon = generic_prepare_civil_war
+        cost = 25
+        days_re_enable = 90
+        visible = { has_completed_focus = FRA_fap_liquidate_the_commune }
+        available = { communism > 0.02 }
+        complete_effect = {
+            add_popularity = { ideology = communism popularity = -0.02 }
+        }
+        ai_will_do = { factor = 3 }
+    }
+}
+
+FRA_fap_international_category = {
+
+    # Fund a fascist movement abroad (the Montreux delegates). AI only.
+    FRA_fap_fund_fascists = {
+        icon = generic_political_discourse
+        cost = 150
+        visible = { has_country_flag = FRA_fap_international_open }
+        target_trigger = {
+            FROM = { FRA_fap_is_international_target = yes }
+        }
+        available = {
+            FRA_fap_party_united = yes
+            NOT = { has_country_flag = FRA_fap_offer_pending }
+            FROM = {
+                custom_trigger_tooltip = {
+                    tooltip = FRA_fap_fascists_20_tt
+                    fascism > 0.19
+                }
+            }
+        }
+        complete_effect = {
+            set_country_flag = { flag = FRA_fap_offer_pending days = 30 value = 1 }
+            custom_effect_tooltip = FRA_fap_fund_fascists_tt
+            hidden_effect = {
+                FROM = {
+                    set_country_flag = FRA_fap_international_offered
+                    country_event = { id = FRA_fap.20 days = 1 }
+                }
+            }
+        }
+        ai_will_do = { factor = 5 }
+    }
+}
+
+FRA_fap_crusade_category = {
+
+    # The Legion of French Volunteers (LVF, July 1941)
+    FRA_fap_legion_of_volunteers = {
+        icon = generic_military
+        cost = 50
+        days_re_enable = 180
+        visible = { has_country_flag = FRA_fap_crusade_open }
+        target_trigger = {
+            FROM = {
+                exists = yes
+                NOT = { tag = ROOT }
+                has_war_with = SOV
+                NOT = { has_war_with = ROOT }
+            }
+        }
+        available = {
+            has_war = no
+            has_equipment = { infantry_equipment > 999 }
+        }
+        complete_effect = {
+            custom_effect_tooltip = FRA_fap_legion_tt
+            send_equipment = { type = infantry_equipment amount = 1000 target = FROM }
+            add_manpower = -5000
+            army_experience = 10
+            hidden_effect = { FROM = { add_manpower = 5000 } }
+        }
+        ai_will_do = { factor = 5 }
+    }
+}
+
+FRA_fap_greater_france_category = {
+
+    # Wallonia to France, Flanders a puppet Belgium
+    FRA_fap_partition_puppet = {
+        icon = generic_territorial_claim
+        cost = 50
+        fire_only_once = yes
+        visible = { has_country_flag = FRA_fap_belgian_war NOT = { has_country_flag = FRA_fap_belgium_settled } }
+        available = {
+            custom_trigger_tooltip = {
+                tooltip = FRA_fap_holds_wallonia_tt
+                34 = { OR = { is_owned_by = ROOT is_controlled_by = ROOT } }
+            }
+            NOT = { has_war_with = BEL }
+        }
+        complete_effect = {
+            set_country_flag = FRA_fap_belgium_settled
+            custom_effect_tooltip = FRA_fap_partition_puppet_tt
+            hidden_effect = { FRA_fap_partition_belgium_puppet = yes }
+        }
+        ai_will_do = { factor = 20 }
+    }
+
+    # Wallonia to France, Flanders to the Reich
+    FRA_fap_partition_germany = {
+        icon = generic_territorial_claim
+        cost = 50
+        fire_only_once = yes
+        visible = { has_country_flag = FRA_fap_belgian_war NOT = { has_country_flag = FRA_fap_belgium_settled } }
+        available = {
+            custom_trigger_tooltip = {
+                tooltip = FRA_fap_holds_wallonia_tt
+                34 = { OR = { is_owned_by = ROOT is_controlled_by = ROOT } }
+            }
+            NOT = { has_war_with = BEL }
+            country_exists = GER
+            NOT = { has_war_with = GER }
+        }
+        complete_effect = {
+            set_country_flag = FRA_fap_belgium_settled
+            custom_effect_tooltip = FRA_fap_partition_germany_tt
+            hidden_effect = { FRA_fap_partition_belgium_germany = yes }
+            GER = { add_opinion_modifier = { target = ROOT modifier = FRA_fap_fascist_brother } }
+        }
+        ai_will_do = { factor = 5 }
+    }
+}
+
+FRA_fap_empire_category = {
+
+    # Raise colonial infantry (the Force Noire)
+    FRA_fap_colonial_levy = {
+        icon = generic_military
+        cost = 50
+        days_re_enable = 180
+        visible = { has_country_flag = FRA_fap_colonial_levy_open }
+        complete_effect = {
+            add_manpower = 8000
+        }
+        ai_will_do = { factor = 3 }
+    }
+}

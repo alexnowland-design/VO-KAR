@@ -392,3 +392,28 @@ FRA_mau_emergency = {
     political_power_factor = FRA_me_pp
     war_support_factor = FRA_me_ws
 }
+
+# ---------- Fascist political branch (FRA_fap_*) ----------
+
+# "Neither Right nor Left": the stacking spirit (effect FRA_fap_refresh_nrnl).
+# About half of Maurras's Integral Nationalism: the weakest path.
+FRA_fap_nrnl = {
+    icon = GFX_idea_FRA_idea_leader_principle
+    stability_factor = FRA_nr_stab
+    political_power_gain = FRA_nr_pp
+    political_power_factor = FRA_nr_ppf
+    drift_defence_factor = FRA_nr_drift
+    opinion_gain_monthly_factor = FRA_nr_opinion
+    war_support_factor = FRA_nr_ws
+    consumer_goods_factor = FRA_nr_cg
+    monthly_population = FRA_nr_pop
+}
+
+# Factional Strife: the United Front partners fight over the State.
+# Softened by "Arbitrate", removed by the focus "The Single Party".
+FRA_fap_strife = {
+    icon = GFX_idea_FRA_political_violence_spirit
+    stability_factor = FRA_fs_stab
+    political_power_factor = FRA_fs_pp
+    war_support_factor = FRA_fs_ws
+}

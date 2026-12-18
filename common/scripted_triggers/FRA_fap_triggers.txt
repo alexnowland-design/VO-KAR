@@ -1,0 +1,97 @@
+############################################################
+#  FASCIST POLITICAL BRANCH ("Neither Right nor Left") - triggers
+#  File: common/scripted_triggers/FRA_fap_triggers.txt
+#  Focuses:   common/national_focus/FRA_focus.txt (FRA_fap_*)
+#  Effects:   common/scripted_effects/FRA_fap_effects.txt
+#  Decisions: common/decisions/FRA_fap_decisions.txt
+#  Events:    events/FRA_fap_events.txt (FRA_fap.*)
+#
+#  Faction influence (always adds up to 100):
+#     FRA_fap_fr   Francistes (Bucard)
+#     FRA_fap_ppf  PPF (Doriot)
+#     FRA_fap_nc   National-Collectivists (Clementi)
+############################################################
+
+# Any of the fascist AI game rule options (one per road)
+FRA_rule_any_fascist = {
+    OR = {
+        has_game_rule = { rule = FRA_ai_behavior option = FASCIST }
+        has_game_rule = { rule = FRA_ai_behavior option = FASCIST_DORIOT }
+        has_game_rule = { rule = FRA_ai_behavior option = FASCIST_CLEMENTI }
+        has_game_rule = { rule = FRA_ai_behavior option = FASCIST_DEAT }
+    }
+}
+
+# Some faction has 40 or more: the Congress has a clear winner
+FRA_fap_has_leader_40 = {
+    OR = {
+        check_variable = { FRA_fap_fr > 39.9 }
+        check_variable = { FRA_fap_ppf > 39.9 }
+        check_variable = { FRA_fap_nc > 39.9 }
+    }
+}
+
+# A faction can win the Congress if some faction reached 40 and it
+# has at least 30 itself (two strong factions: the player picks)
+FRA_fap_fr_can_win = {
+    FRA_fap_has_leader_40 = yes
+    check_variable = { FRA_fap_fr > 29.9 }
+}
+FRA_fap_ppf_can_win = {
+    FRA_fap_has_leader_40 = yes
+    check_variable = { FRA_fap_ppf > 29.9 }
+}
+FRA_fap_nc_can_win = {
+    FRA_fap_has_leader_40 = yes
+    check_variable = { FRA_fap_nc > 29.9 }
+}
+# Nobody reached 40: Deat's compromise party
+FRA_fap_deat_wins = {
+    NOT = { FRA_fap_has_leader_40 = yes }
+}
+
+# War goal focuses wait for the Single Party
+FRA_fap_party_united = {
+    custom_trigger_tooltip = {
+        tooltip = FRA_fap_party_united_tt
+        has_country_flag = FRA_fap_single_party
+    }
+}
+
+# 180 days after the United Front Government
+FRA_fap_congress_ready = {
+    custom_trigger_tooltip = {
+        tooltip = FRA_fap_congress_ready_tt
+        has_country_flag = FRA_fap_congress_ready
+    }
+}
+
+# Italy: fascist, friendly and not at war with us (Francistes drift up)
+FRA_fap_rome_friendly = {
+    country_exists = ITA
+    ITA = {
+        has_government = fascism
+        NOT = { has_war_with = ROOT }
+        has_opinion = { target = ROOT value > 0 }
+    }
+}
+
+# Possible targets of the Fascist International: AI countries at
+# peace, not fascist yet, fascist support of 20% or more.
+FRA_fap_is_international_target = {
+    exists = yes
+    is_ai = yes
+    has_war = no
+    has_civil_war = no
+    NOT = { has_government = fascism }
+    NOT = { has_country_flag = FRA_fap_international_offered }
+    OR = {
+        original_tag = NOR
+        original_tag = IRE
+        original_tag = ROM
+        original_tag = SWI
+        original_tag = BEL
+        original_tag = HOL
+        original_tag = POR
+    }
+}

@@ -68,6 +68,26 @@ opinion_modifiers = {
 
     # ---------- Maurras political branch ----------
     # A crown restored with French help / a member of the Pacte
+    # Fascist path: a brother movement brought to power by France
+    FRA_fap_fascist_brother = {
+        value = 30
+    }
+    # Fascist path: France in the New Europe
+    FRA_fap_new_europe = {
+        value = 10
+    }
+    # Fascist path: Italy's claims settled by France
+    FRA_fap_latin_settlement = {
+        value = 40
+    }
+    # Fascist path: France gave Alsace to the Reich
+    FRA_fap_alsace_ceded = {
+        value = 50
+    }
+    # Fascist path: France refused to give Alsace or Tunis
+    FRA_fap_claims_refused = {
+        value = -40
+    }
     FRA_mau_latin_brother = {
         value = 30
     }

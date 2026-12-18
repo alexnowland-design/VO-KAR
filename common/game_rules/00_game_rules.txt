@@ -808,6 +808,21 @@ FRA_ai_behavior = {
 		desc = "RULE_OPTION_FRA_FASCIST_DESC"
 	}
 	option = {
+		name = FASCIST_DORIOT
+		text = "RULE_OPTION_FRA_FASCIST_DORIOT"
+		desc = "RULE_OPTION_FRA_FASCIST_DORIOT_DESC"
+	}
+	option = {
+		name = FASCIST_CLEMENTI
+		text = "RULE_OPTION_FRA_FASCIST_CLEMENTI"
+		desc = "RULE_OPTION_FRA_FASCIST_CLEMENTI_DESC"
+	}
+	option = {
+		name = FASCIST_DEAT
+		text = "RULE_OPTION_FRA_FASCIST_DEAT"
+		desc = "RULE_OPTION_FRA_FASCIST_DEAT_DESC"
+	}
+	option = {
 		name = RANDOM
 		text = "RULE_OPTION_RANDOM"
 		desc = "RULE_OPTION_RANDOM_AI_DESC"

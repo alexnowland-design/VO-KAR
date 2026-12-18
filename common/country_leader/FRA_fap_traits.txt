@@ -1,0 +1,119 @@
+############################################################
+#  FASCIST POLITICAL BRANCH - leader and advisor traits
+#  File: common/country_leader/FRA_fap_traits.txt
+#  Leader traits: focuses The Chief of the United Front and the
+#    four road focuses (Bucard, Doriot, Clementi, Deat).
+#  Advisor traits: common/characters/FRA_fap_characters.txt.
+#  Weaker than the Maurras traits: the weakest path.
+############################################################
+leader_traits = {
+
+    # Bucard, first among the United Front partners (until the Congress)
+    FRA_fap_chief_united_front = {
+        random = no
+        political_power_factor = 0.05
+    }
+
+    # Road 1: Bucard, founder of Francisme (29 Sep 1933)
+    FRA_fap_first_franciste = {
+        random = no
+        stability_factor = 0.05
+        political_power_factor = 0.05
+    }
+
+    # Road 2: Doriot, the ex-communist mayor of Saint-Denis
+    FRA_fap_man_of_saint_denis = {
+        random = no
+        war_support_factor = 0.05
+        conscription_factor = 0.03
+    }
+
+    # Road 3: Clementi, admirer of the German model
+    FRA_fap_new_order_frenchman = {
+        random = no
+        opinion_gain_monthly_factor = 0.1
+        fascism_drift = 0.05
+    }
+
+    # Road 4: Deat, Secretary-General of the compromise party
+    FRA_fap_secretary_general = {
+        random = no
+        political_power_factor = 0.05
+        drift_defence_factor = 0.05
+    }
+
+    # ---------- Advisor traits ----------
+
+    # Pierre Laval, the man of the Rome Accords (7 Jan 1935)
+    FRA_fap_rome_negotiator = {
+        sprite = 13
+        random = no
+        opinion_gain_monthly_factor = 0.1
+        ai_will_do = { factor = 1 }
+    }
+
+    # Paul Guiraud, organiser of Francisme
+    FRA_fap_party_organiser = {
+        sprite = 13
+        random = no
+        stability_factor = 0.05
+        ai_will_do = { factor = 1 }
+    }
+
+    # Victor Barthelemy, general secretary of the PPF
+    FRA_fap_party_secretary = {
+        sprite = 13
+        random = no
+        drift_defence_factor = 0.1
+        ai_will_do = { factor = 1 }
+    }
+
+    # Simon Sabiani, the Marseille machine
+    FRA_fap_marseille_boss = {
+        sprite = 13
+        random = no
+        conscription_factor = 0.03
+        stability_factor = 0.02
+        ai_will_do = { factor = 1 }
+    }
+
+    # Pierre Pucheu, steel cartel manager
+    FRA_fap_minister_of_production = {
+        sprite = 13
+        random = no
+        consumer_goods_factor = -0.03
+        ai_will_do = { factor = 1 }
+    }
+
+    # Philippe Henriot, the voice of the radio
+    FRA_fap_radio_voice = {
+        sprite = 13
+        random = no
+        war_support_factor = 0.08
+        ai_will_do = { factor = 1 }
+    }
+
+    # Robert Brasillach, Je suis partout
+    FRA_fap_fascist_writer = {
+        sprite = 13
+        random = no
+        fascism_drift = 0.08
+        ai_will_do = { factor = 1 }
+    }
+
+    # Robert Hersant, leader of the Jeune Front
+    FRA_fap_youth_leader = {
+        sprite = 13
+        random = no
+        conscription_factor = 0.03
+        ai_will_do = { factor = 1 }
+    }
+
+    # Marcel Bucard as an advisor (when another Chief rules)
+    FRA_fap_blueshirt_veteran = {
+        sprite = 13
+        random = no
+        war_support_factor = 0.05
+        ai_will_do = { factor = 1 }
+    }
+}

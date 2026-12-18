@@ -1,0 +1,65 @@
+############################################################
+#  FASCIST POLITICAL BRANCH - decision categories
+#  File: common/decisions/categories/FRA_fap_categories.txt
+#  Decisions: common/decisions/FRA_fap_decisions.txt
+############################################################
+
+# The United Front: the three factions fight over the State
+FRA_fap_front_category = {
+    icon = generic_political_actions
+    allowed = { original_tag = FRA }
+    visible = {
+        has_country_flag = FRA_fascist_path
+        has_country_flag = FRA_fap_struggle_active
+    }
+}
+
+# The Enemies Within: lodges, naturalisations, the Commune's cells
+FRA_fap_enemies_category = {
+    icon = generic_political_actions
+    allowed = { original_tag = FRA }
+    visible = {
+        has_country_flag = FRA_fascist_path
+        has_completed_focus = FRA_fap_enemies_within
+    }
+}
+
+# The Fascist International (road 1)
+FRA_fap_international_category = {
+    icon = generic_foreign_policy
+    allowed = { original_tag = FRA }
+    visible = {
+        has_country_flag = FRA_fascist_path
+        has_country_flag = FRA_fap_international_open
+    }
+}
+
+# The Crusade (road 2)
+FRA_fap_crusade_category = {
+    icon = generic_foreign_policy
+    allowed = { original_tag = FRA }
+    visible = {
+        has_country_flag = FRA_fascist_path
+        has_country_flag = FRA_fap_crusade_open
+    }
+}
+
+# Greater France (road 3): the partition of Belgium
+FRA_fap_greater_france_category = {
+    icon = generic_foreign_policy
+    allowed = { original_tag = FRA }
+    visible = {
+        has_country_flag = FRA_fascist_path
+        has_country_flag = FRA_fap_belgian_war
+    }
+}
+
+# The Imperial Community
+FRA_fap_empire_category = {
+    icon = generic_political_actions
+    allowed = { original_tag = FRA }
+    visible = {
+        has_country_flag = FRA_fascist_path
+        has_country_flag = FRA_fap_empire_open
+    }
+}

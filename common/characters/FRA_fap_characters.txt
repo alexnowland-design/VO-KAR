@@ -1,0 +1,123 @@
+############################################################
+#  FASCIST POLITICAL BRANCH - advisors
+#  File: common/characters/FRA_fap_characters.txt
+#  Recruited by the focuses The Ministry of Information (Henriot,
+#  Brasillach, Pucheu) and The Grand Council (the road's men).
+#  Leaders (Doriot, Clementi, Deat) are created by the road focuses.
+#  Marcel Deat as an advisor is the existing FRA_marcel_deat.
+#  Traits: common/country_leader/FRA_fap_traits.txt.
+############################################################
+characters = {
+    FRA_fap_pierre_laval = {
+        name = "Pierre Laval"
+        advisor = {
+            slot = political_advisor
+            idea_token = FRA_fap_pierre_laval
+            allowed = { original_tag = FRA }
+            available = { has_country_flag = FRA_fascist_path has_country_flag = FRA_fap_road_fr }
+            traits = { FRA_fap_rome_negotiator }
+            cost = 150
+            ai_will_do = { factor = 1 }
+        }
+    }
+    FRA_fap_paul_guiraud = {
+        name = "Paul Guiraud"
+        advisor = {
+            slot = political_advisor
+            idea_token = FRA_fap_paul_guiraud
+            allowed = { original_tag = FRA }
+            available = { has_country_flag = FRA_fascist_path has_country_flag = FRA_fap_road_fr }
+            traits = { FRA_fap_party_organiser }
+            cost = 150
+            ai_will_do = { factor = 1 }
+        }
+    }
+    FRA_fap_victor_barthelemy = {
+        name = "Victor Barthélemy"
+        advisor = {
+            slot = political_advisor
+            idea_token = FRA_fap_victor_barthelemy
+            allowed = { original_tag = FRA }
+            available = { has_country_flag = FRA_fascist_path has_country_flag = FRA_fap_road_ppf }
+            traits = { FRA_fap_party_secretary }
+            cost = 150
+            ai_will_do = { factor = 1 }
+        }
+    }
+    FRA_fap_simon_sabiani = {
+        name = "Simon Sabiani"
+        advisor = {
+            slot = political_advisor
+            idea_token = FRA_fap_simon_sabiani
+            allowed = { original_tag = FRA }
+            available = { has_country_flag = FRA_fascist_path has_country_flag = FRA_fap_road_ppf }
+            traits = { FRA_fap_marseille_boss }
+            cost = 150
+            ai_will_do = { factor = 1 }
+        }
+    }
+    FRA_fap_robert_hersant = {
+        name = "Robert Hersant"
+        advisor = {
+            slot = political_advisor
+            idea_token = FRA_fap_robert_hersant
+            allowed = { original_tag = FRA }
+            available = { has_country_flag = FRA_fascist_path has_country_flag = FRA_fap_road_nc }
+            traits = { FRA_fap_youth_leader }
+            cost = 150
+            ai_will_do = { factor = 1 }
+        }
+    }
+    FRA_fap_bucard_adviser = {
+        name = "Marcel Bucard"
+        advisor = {
+            slot = political_advisor
+            idea_token = FRA_fap_bucard_adviser
+            allowed = { original_tag = FRA }
+            available = {
+                has_country_flag = FRA_fascist_path
+                OR = { has_country_flag = FRA_fap_road_ppf has_country_flag = FRA_fap_road_deat }
+                NOT = { has_country_flag = FRA_fap_bucard_arrested }
+            }
+            traits = { FRA_fap_blueshirt_veteran }
+            cost = 150
+            ai_will_do = { factor = 1 }
+        }
+    }
+    FRA_fap_pierre_pucheu = {
+        name = "Pierre Pucheu"
+        advisor = {
+            slot = political_advisor
+            idea_token = FRA_fap_pierre_pucheu
+            allowed = { original_tag = FRA }
+            available = { has_country_flag = FRA_fascist_path }
+            traits = { FRA_fap_minister_of_production }
+            cost = 150
+            ai_will_do = { factor = 1 }
+        }
+    }
+    FRA_fap_philippe_henriot = {
+        name = "Philippe Henriot"
+        advisor = {
+            slot = political_advisor
+            idea_token = FRA_fap_philippe_henriot
+            allowed = { original_tag = FRA }
+            available = { has_country_flag = FRA_fascist_path }
+            traits = { FRA_fap_radio_voice }
+            cost = 150
+            ai_will_do = { factor = 1 }
+        }
+    }
+    FRA_fap_robert_brasillach = {
+        name = "Robert Brasillach"
+        advisor = {
+            slot = political_advisor
+            idea_token = FRA_fap_robert_brasillach
+            allowed = { original_tag = FRA }
+            available = { has_country_flag = FRA_fascist_path }
+            traits = { FRA_fap_fascist_writer }
+            cost = 150
+            ai_will_do = { factor = 1 }
+        }
+    }
+}
