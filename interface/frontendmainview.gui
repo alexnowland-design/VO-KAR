@@ -650,12 +650,12 @@ guiTypes = {
             }
             ButtonType = {
                 name = "discord_button"
-                position = { x=72 y=18 } # VO-KAR: the only button, centred
-                quadTextureSprite ="discord"
+                position = { x=-33 y=17 } # VO-KAR: the only button, centred
+                quadTextureSprite ="GFX_VOKAR_discord_button"
                 #clicksound = click_default
                 pdx_tooltip = "MENU_DISCORD"
                 web_link = "https://discord.gg/wP9XMAXhvu" # VO-KAR Discord
-                scale = 0.9
+                scale = 1.0
             }
             ButtonType = {
                 name = "privacy_policy_button"

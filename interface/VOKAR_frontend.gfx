@@ -1,0 +1,8 @@
+spriteTypes = {
+	# Main menu: the VO-KAR Discord button (interface/frontendmainview.gui)
+	spriteType = {
+		name = "GFX_VOKAR_discord_button"
+		texturefile = "gfx/interface/VOKAR/discord_button.png"
+		effectFile = "gfx/FX/buttonstate.lua"
+	}
+}
