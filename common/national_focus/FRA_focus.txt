@@ -11471,7 +11471,7 @@ focus_tree = {
 
         completion_reward = {
             create_country_leader = {
-                name = "Pierre Clémenti"
+                name = FRA_fap_leader_clementi
                 picture = "gfx/leaders/FRA/portrait_FRA_pierre_clementi.dds"
                 expire = "1965.1.1"
                 ideology = fascism_ideology
@@ -11504,7 +11504,7 @@ focus_tree = {
 
         completion_reward = {
             create_country_leader = {
-                name = "Marcel Déat"
+                name = FRA_fap_leader_deat
                 picture = "gfx/leaders/FRA/portrait_FRA_marcel_deat.dds"
                 expire = "1965.1.1"
                 ideology = fascism_ideology

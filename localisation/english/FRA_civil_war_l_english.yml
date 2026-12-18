@@ -3659,3 +3659,5 @@
  FRA_fap.22.t:0 "[From.GetName] Refuses"
  FRA_fap.22.desc:0 "The government of [From.GetName] has arrested our envoy's contacts and refused. If its fascists are strong enough, they will rise; either way, we have our reason for war."
  FRA_fap.22.a:0 "So be it."
+ FRA_fap_leader_clementi:0 "Pierre Clémenti"
+ FRA_fap_leader_deat:0 "Marcel Déat"
