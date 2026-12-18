@@ -563,7 +563,7 @@ focus_tree = {
         search_filters = { FOCUS_FILTER_INDUSTRY }
         completion_reward = {
             CUB_habanos_vuelta_abajo = yes
-            CUB_build_civ_in_capital = yes
+            1082 = { if = { limit = { is_owned_and_controlled_by = ROOT } CUB_civ_here = yes } }
         }
         ai_will_do = { factor = 1 }
     }
@@ -718,7 +718,7 @@ focus_tree = {
         search_filters = { FOCUS_FILTER_INDUSTRY }
         completion_reward = {
             CUB_ron_zafra = yes
-            CUB_build_civ_in_capital = yes
+            1085 = { if = { limit = { is_owned_and_controlled_by = ROOT } CUB_civ_here = yes } }
         }
         ai_will_do = { factor = 1 }
     }
@@ -733,7 +733,7 @@ focus_tree = {
         search_filters = { FOCUS_FILTER_INDUSTRY }
         completion_reward = {
             CUB_ron_centrales = yes
-            CUB_build_civ_in_capital = yes
+            1086 = { if = { limit = { is_owned_and_controlled_by = ROOT } CUB_civ_here = yes } }
         }
         ai_will_do = { factor = 1 }
     }
@@ -748,7 +748,7 @@ focus_tree = {
         search_filters = { FOCUS_FILTER_INDUSTRY }
         completion_reward = {
             CUB_ron_railways = yes
-            capital_scope = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+            1088 = { if = { limit = { is_owned_and_controlled_by = ROOT } add_building_construction = { type = infrastructure level = 1 instant_build = yes } } }
         }
         ai_will_do = { factor = 1 }
     }
@@ -776,7 +776,7 @@ focus_tree = {
         search_filters = { FOCUS_FILTER_INDUSTRY }
         completion_reward = {
             CUB_ron_bacardi = yes
-            CUB_build_civ_in_capital = yes
+            1091 = { if = { limit = { is_owned_and_controlled_by = ROOT } CUB_civ_here = yes } }
         }
         ai_will_do = { factor = 1 }
     }
@@ -836,7 +836,7 @@ focus_tree = {
         search_filters = { FOCUS_FILTER_INDUSTRY }
         completion_reward = {
             CUB_ron_worldwide = yes
-            CUB_build_civ_in_capital = yes
+            1085 = { if = { limit = { is_owned_and_controlled_by = ROOT } CUB_civ_here = yes } }
         }
         ai_will_do = { factor = 1 }
     }
@@ -852,8 +852,8 @@ focus_tree = {
         cost = 5
         search_filters = { FOCUS_FILTER_INDUSTRY }
         completion_reward = {
-            capital_scope = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
-            CUB_build_civ_in_capital = yes
+            1086 = { if = { limit = { is_owned_and_controlled_by = ROOT } add_building_construction = { type = infrastructure level = 1 instant_build = yes } } }
+            1086 = { if = { limit = { is_owned_and_controlled_by = ROOT } CUB_civ_here = yes } }
         }
         ai_will_do = { factor = 1 }
     }
@@ -867,7 +867,7 @@ focus_tree = {
         cost = 5
         search_filters = { FOCUS_FILTER_INDUSTRY }
         completion_reward = {
-            CUB_build_civ_in_capital = yes
+            1091 = { if = { limit = { is_owned_and_controlled_by = ROOT } CUB_civ_here = yes } }
             add_tech_bonus = { name = CUB_electrify_the_island bonus = 1.0 uses = 1 category = industry }
         }
         ai_will_do = { factor = 1 }
@@ -897,8 +897,8 @@ focus_tree = {
         cost = 7
         search_filters = { FOCUS_FILTER_INDUSTRY }
         completion_reward = {
-            CUB_build_civ_in_capital = yes
-            CUB_build_civ_in_capital = yes
+            1085 = { if = { limit = { is_owned_and_controlled_by = ROOT } CUB_civ_here = yes } }
+            1087 = { if = { limit = { is_owned_and_controlled_by = ROOT } CUB_civ_here = yes } }
             add_ideas = CUB_import_substitution
         }
         ai_will_do = { factor = 1 }
@@ -966,8 +966,8 @@ focus_tree = {
         }
         search_filters = { FOCUS_FILTER_INDUSTRY }
         completion_reward = {
-            capital_scope = { add_resource = { type = tungsten amount = 6 } }
-            capital_scope = { add_resource = { type = steel amount = 8 } }
+            1083 = { if = { limit = { is_owned_and_controlled_by = ROOT } add_resource = { type = tungsten amount = 6 } } }
+            1089 = { if = { limit = { is_owned_and_controlled_by = ROOT } add_resource = { type = steel amount = 8 } } }
         }
         ai_will_do = { factor = 1 }
     }
@@ -1005,7 +1005,7 @@ focus_tree = {
         }
         search_filters = { FOCUS_FILTER_INDUSTRY }
         completion_reward = {
-            capital_scope = { add_resource = { type = chromium amount = 10 } }
+            1089 = { if = { limit = { is_owned_and_controlled_by = ROOT } add_resource = { type = chromium amount = 10 } } }
         }
         ai_will_do = { factor = 1 }
     }
@@ -1025,7 +1025,7 @@ focus_tree = {
         search_filters = { FOCUS_FILTER_INDUSTRY }
         completion_reward = {
             add_ideas = CUB_soviet_aid_1
-            CUB_build_mil_in_capital = yes
+            1086 = { if = { limit = { is_owned_and_controlled_by = ROOT } CUB_mil_here = yes } }
         }
         ai_will_do = { factor = 1 }
     }
@@ -1044,8 +1044,8 @@ focus_tree = {
         search_filters = { FOCUS_FILTER_INDUSTRY }
         completion_reward = {
             swap_ideas = { remove_idea = CUB_soviet_aid_1 add_idea = CUB_soviet_aid_2 }
-            CUB_build_civ_in_capital = yes
-            CUB_build_civ_in_capital = yes
+            1088 = { if = { limit = { is_owned_and_controlled_by = ROOT } CUB_civ_here = yes } }
+            1088 = { if = { limit = { is_owned_and_controlled_by = ROOT } CUB_civ_here = yes } }
         }
         ai_will_do = { factor = 1 }
     }
@@ -1064,8 +1064,8 @@ focus_tree = {
         search_filters = { FOCUS_FILTER_INDUSTRY }
         completion_reward = {
             swap_ideas = { remove_idea = CUB_soviet_aid_2 add_idea = CUB_soviet_aid_3 }
-            CUB_build_civ_in_capital = yes
-            CUB_build_civ_in_capital = yes
+            1089 = { if = { limit = { is_owned_and_controlled_by = ROOT } CUB_civ_here = yes } }
+            1091 = { if = { limit = { is_owned_and_controlled_by = ROOT } CUB_civ_here = yes } }
         }
         ai_will_do = { factor = 1 }
     }
@@ -1111,7 +1111,7 @@ focus_tree = {
         # Camaguey shipped about 600,000 t of chromite to the US by 1940
         search_filters = { FOCUS_FILTER_INDUSTRY }
         completion_reward = {
-            capital_scope = { add_resource = { type = chromium amount = 8 } }
+            1088 = { if = { limit = { is_owned_and_controlled_by = ROOT } add_resource = { type = chromium amount = 8 } } }
         }
         ai_will_do = { factor = 1 }
     }
@@ -1125,8 +1125,8 @@ focus_tree = {
         cost = 5
         search_filters = { FOCUS_FILTER_INDUSTRY }
         completion_reward = {
-            CUB_build_mil_in_capital = yes
-            CUB_build_mil_in_capital = yes
+            1091 = { if = { limit = { is_owned_and_controlled_by = ROOT } CUB_mil_here = yes } }
+            1091 = { if = { limit = { is_owned_and_controlled_by = ROOT } CUB_mil_here = yes } }
         }
         ai_will_do = { factor = 1 }
     }
@@ -1140,7 +1140,7 @@ focus_tree = {
         # The Daiquiri and Firmeza iron mines near Santiago
         search_filters = { FOCUS_FILTER_INDUSTRY }
         completion_reward = {
-            capital_scope = { add_resource = { type = steel amount = 8 } }
+            1091 = { if = { limit = { is_owned_and_controlled_by = ROOT } add_resource = { type = steel amount = 8 } } }
         }
         ai_will_do = { factor = 1 }
     }
@@ -1155,7 +1155,7 @@ focus_tree = {
         search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_INDUSTRY }
         completion_reward = {
             add_tech_bonus = { name = CUB_small_arms_of_the_republic bonus = 1.0 uses = 2 category = infantry_weapons }
-            CUB_build_mil_in_capital = yes
+            1086 = { if = { limit = { is_owned_and_controlled_by = ROOT } CUB_mil_here = yes } }
         }
         ai_will_do = { factor = 1 }
     }
@@ -1171,8 +1171,8 @@ focus_tree = {
         search_filters = { FOCUS_FILTER_AIR_XP FOCUS_FILTER_INDUSTRY }
         completion_reward = {
             air_experience = 25
-            capital_scope = { add_building_construction = { type = air_base level = 2 instant_build = yes } }
-            CUB_build_mil_in_capital = yes
+            1084 = { if = { limit = { is_owned_and_controlled_by = ROOT } add_building_construction = { type = air_base level = 2 instant_build = yes } } }
+            1084 = { if = { limit = { is_owned_and_controlled_by = ROOT } CUB_mil_here = yes } }
         }
         ai_will_do = { factor = 1 }
     }
@@ -1202,7 +1202,7 @@ focus_tree = {
         search_filters = { FOCUS_FILTER_RESEARCH }
         completion_reward = {
             add_tech_bonus = { name = CUB_artillery_of_the_republic bonus = 1.0 uses = 2 category = artillery }
-            CUB_build_mil_in_capital = yes
+            1089 = { if = { limit = { is_owned_and_controlled_by = ROOT } CUB_mil_here = yes } }
         }
         ai_will_do = { factor = 1 }
     }
@@ -1231,8 +1231,8 @@ focus_tree = {
         search_filters = { FOCUS_FILTER_INDUSTRY }
         completion_reward = {
             add_ideas = CUB_fortress_cuba
-            CUB_build_mil_in_capital = yes
-            CUB_build_mil_in_capital = yes
+            1090 = { if = { limit = { is_owned_and_controlled_by = ROOT } CUB_mil_here = yes } }
+            1085 = { if = { limit = { is_owned_and_controlled_by = ROOT } CUB_mil_here = yes } }
         }
         ai_will_do = { factor = 1 }
     }
@@ -1263,7 +1263,7 @@ focus_tree = {
         cost = 5
         search_filters = { FOCUS_FILTER_INDUSTRY }
         completion_reward = {
-            CUB_build_dock_in_capital = yes
+            1082 = { if = { limit = { is_owned_and_controlled_by = ROOT } CUB_dock_here = yes add_building_construction = { type = naval_base level = 2 province = 13416 instant_build = yes } } }
         }
         ai_will_do = { factor = 1 }
     }
@@ -1290,8 +1290,8 @@ focus_tree = {
         cost = 7
         search_filters = { FOCUS_FILTER_INDUSTRY }
         completion_reward = {
-            CUB_build_dock_in_capital = yes
-            CUB_build_dock_in_capital = yes
+            1087 = { if = { limit = { is_owned_and_controlled_by = ROOT } CUB_dock_here = yes add_building_construction = { type = naval_base level = 2 province = 13422 instant_build = yes } } }
+            1087 = { if = { limit = { is_owned_and_controlled_by = ROOT } CUB_dock_here = yes } }
         }
         ai_will_do = { factor = 1 }
     }
@@ -1348,8 +1348,8 @@ focus_tree = {
         search_filters = { FOCUS_FILTER_NAVY_XP }
         completion_reward = {
             add_tech_bonus = { name = CUB_the_caribbean_fleet bonus = 1.0 uses = 2 category = naval_doctrine }
-            CUB_build_dock_in_capital = yes
-            CUB_build_dock_in_capital = yes
+            1091 = { if = { limit = { is_owned_and_controlled_by = ROOT } CUB_dock_here = yes add_building_construction = { type = naval_base level = 2 province = 7590 instant_build = yes } } }
+            1091 = { if = { limit = { is_owned_and_controlled_by = ROOT } CUB_dock_here = yes } }
         }
         ai_will_do = { factor = 1 }
     }

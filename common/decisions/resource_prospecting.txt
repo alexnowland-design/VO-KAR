@@ -2144,7 +2144,7 @@ prospect_for_resources = {
 		}
 	}
 
-	develop_cuba_steel = { #315
+	develop_cuba_steel = { #1091
 
 		icon = steel
 
@@ -2154,21 +2154,21 @@ prospect_for_resources = {
 
 		highlight_states = {
 			highlight_state_targets = {
-				state = 315
+				state = 1091
 			}
 		}
 
 		available = {
 			has_tech = excavation3
 			num_of_civilian_factories_available_for_projects > 2
-			owns_state = 315
-			controls_state = 315
+			owns_state = 1091
+			controls_state = 1091
 		}
 
 		visible = {
-			owns_state = 315
-			controls_state = 315
-			315 = {
+			owns_state = 1091
+			controls_state = 1091
+			1091 = {
 				NOT = {
 					has_state_flag = cuba_steel_developed
 				}
@@ -2217,10 +2217,10 @@ prospect_for_resources = {
 		}
 
 		remove_effect = {
-			315 = {
+			1091 = {
 				set_state_flag = cuba_steel_developed
 			}
-			315 = {
+			1091 = {
 				add_resource = {
 					type = steel
 					amount = 6

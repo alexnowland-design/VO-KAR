@@ -11215,14 +11215,18 @@ focus_tree = {
         search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_ANNEXATION }
 
         completion_reward = {
-            315 = {
+            # Cuba (all states since the map split)
+            every_state = {
+                limit = { OR = { state = 315 state = 1082 state = 1083 state = 1084 state = 1085 state = 1086 state = 1087 state = 1088 state = 1089 state = 1090 state = 1091 } }
                 add_claim_by = ROOT
+            }
+            315 = {
                 if = {
                     limit = { NOT = { is_owned_by = ROOT } owner = { NOT = { is_subject_of = ROOT } } }
                     owner = {
                         if = {
                             limit = { NOT = { has_war_with = ROOT } }
-                            ROOT = { create_wargoal = { type = take_state_focus target = PREV generator = { 315 } } }
+                            ROOT = { create_wargoal = { type = take_state_focus target = PREV generator = { 315 1082 1083 1084 1085 1086 1087 1088 1089 1090 1091 } } }
                         }
                         FRA_mau_war_plans_against = yes
                     }

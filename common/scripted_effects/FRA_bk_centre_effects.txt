@@ -455,7 +455,7 @@ FRA_bkc_create_ATS = {
                 is_core_of = GDL is_core_of = CAY state = 730
                 # the whole Caribbean: Cuba, Haiti, Dominican Republic, Puerto Rico,
                 # Jamaica, Bahamas, Trinidad, Windward Islands, French Caribbean, Curacao
-                state = 315 state = 318 state = 319 state = 686 state = 689 state = 690
+                state = 315 state = 1082 state = 1083 state = 1084 state = 1085 state = 1086 state = 1087 state = 1088 state = 1089 state = 1090 state = 1091 state = 318 state = 319 state = 686 state = 689 state = 690
                 state = 691 state = 692 state = 693 state = 694 state = 695
             }
         }

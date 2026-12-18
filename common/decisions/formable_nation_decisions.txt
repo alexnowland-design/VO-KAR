@@ -15788,6 +15788,36 @@ antilles_category = {
 			315 = {
 				is_fully_controlled_by = ROOT
 			}
+			1082 = { # Cuba (map split)
+				is_fully_controlled_by = ROOT
+			}
+			1083 = { # Cuba (map split)
+				is_fully_controlled_by = ROOT
+			}
+			1084 = { # Cuba (map split)
+				is_fully_controlled_by = ROOT
+			}
+			1085 = { # Cuba (map split)
+				is_fully_controlled_by = ROOT
+			}
+			1086 = { # Cuba (map split)
+				is_fully_controlled_by = ROOT
+			}
+			1087 = { # Cuba (map split)
+				is_fully_controlled_by = ROOT
+			}
+			1088 = { # Cuba (map split)
+				is_fully_controlled_by = ROOT
+			}
+			1089 = { # Cuba (map split)
+				is_fully_controlled_by = ROOT
+			}
+			1090 = { # Cuba (map split)
+				is_fully_controlled_by = ROOT
+			}
+			1091 = { # Cuba (map split)
+				is_fully_controlled_by = ROOT
+			}
 
 		}
 
@@ -15830,6 +15860,16 @@ antilles_category = {
 					}
 				}
 				315 = { add_core_of = ROOT }
+				1082 = { add_core_of = ROOT } # Cuba (map split)
+				1083 = { add_core_of = ROOT } # Cuba (map split)
+				1084 = { add_core_of = ROOT } # Cuba (map split)
+				1085 = { add_core_of = ROOT } # Cuba (map split)
+				1086 = { add_core_of = ROOT } # Cuba (map split)
+				1087 = { add_core_of = ROOT } # Cuba (map split)
+				1088 = { add_core_of = ROOT } # Cuba (map split)
+				1089 = { add_core_of = ROOT } # Cuba (map split)
+				1090 = { add_core_of = ROOT } # Cuba (map split)
+				1091 = { add_core_of = ROOT } # Cuba (map split)
 			}
 
 			# Jamaica

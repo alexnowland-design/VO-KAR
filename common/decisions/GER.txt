@@ -9644,6 +9644,36 @@ GER_reichskommissariats = {
 				315 = {
 				    is_controlled_by_ROOT_or_subject = yes
 				}
+				1082 = { # Cuba (map split)
+				    is_controlled_by_ROOT_or_subject = yes
+				}
+				1083 = { # Cuba (map split)
+				    is_controlled_by_ROOT_or_subject = yes
+				}
+				1084 = { # Cuba (map split)
+				    is_controlled_by_ROOT_or_subject = yes
+				}
+				1085 = { # Cuba (map split)
+				    is_controlled_by_ROOT_or_subject = yes
+				}
+				1086 = { # Cuba (map split)
+				    is_controlled_by_ROOT_or_subject = yes
+				}
+				1087 = { # Cuba (map split)
+				    is_controlled_by_ROOT_or_subject = yes
+				}
+				1088 = { # Cuba (map split)
+				    is_controlled_by_ROOT_or_subject = yes
+				}
+				1089 = { # Cuba (map split)
+				    is_controlled_by_ROOT_or_subject = yes
+				}
+				1090 = { # Cuba (map split)
+				    is_controlled_by_ROOT_or_subject = yes
+				}
+				1091 = { # Cuba (map split)
+				    is_controlled_by_ROOT_or_subject = yes
+				}
 				689 = {
 				    is_controlled_by_ROOT_or_subject = yes
 				}
@@ -9733,6 +9763,16 @@ GER_reichskommissariats = {
 				state = 482
 				state = 483
 				state = 315
+				state = 1082 # Cuba (map split)
+				state = 1083 # Cuba (map split)
+				state = 1084 # Cuba (map split)
+				state = 1085 # Cuba (map split)
+				state = 1086 # Cuba (map split)
+				state = 1087 # Cuba (map split)
+				state = 1088 # Cuba (map split)
+				state = 1089 # Cuba (map split)
+				state = 1090 # Cuba (map split)
+				state = 1091 # Cuba (map split)
 				state = 689
 				state = 693
 				state = 690

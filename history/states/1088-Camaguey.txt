@@ -1,0 +1,38 @@
+state={
+	id=1088
+	name="STATE_1088"
+	manpower = 372700
+	resources={
+		chromium=55
+	}
+
+	state_category = large_town
+
+	history={
+		owner = CUB
+		buildings = {
+			infrastructure = 2
+		}
+		add_core_of = CUB
+		victory_points = {
+			13424 1
+		}
+		victory_points = {
+			13425 1
+		}
+		victory_points = {
+			4476 2
+		}
+		victory_points = {
+			13426 1
+		}
+		victory_points = {
+			13427 1
+		}
+	}
+	provinces={
+		13424 13425 4476 13426 13427 
+	}
+
+	local_supplies=0.0 
+}
