@@ -20,7 +20,9 @@ explain changes in plain language, short, and say what was and wasn't tested.
 1. Edit in this repo, commit, push.
 2. Write the changed files straight into Alex's mod folder (stage the PC copy first,
    then commit with its mtime).
-3. Rebuild `/mnt/project-files/VO-KAR.zip` from the full mod.
+3. Rebuild `/mnt/project-files/VO-KAR.zip` from the full mod, minus `gfx/loadingscreens`.
+   The loading screens (~580 MB, uncompressed DDS) go in `/mnt/project-files/VO-KAR_loadingscreens.zip`
+   (same `VO-KAR/` folder layout): one zip with both is over the project-files size limit.
 
 ## Rules (mirror of the project instructions; Alex's settings win if they differ)
 - Explain every change to Alex in plain language, and say what was and wasn't tested.
