@@ -7,7 +7,18 @@
 #  branches and the economy, Russia and military branches
 #  come later.
 #
-#  Layout of the communist branch (x = column, y = row):
+#  Whole tree, left to right (x = column, y = row):
+#    x 0-6    Economy: tobacco and cigars (Habanos spirit)
+#    x 10-14  Economy: sugar and rum (Ron Cubano spirit)
+#    x 18     Economy: industry and roads
+#    x 21-25  Economy: cooperation with Russia
+#    x 28-36  Political (centre)
+#    x 40-46  Army
+#    x 49-53  Navy
+#  Every economy, army and navy branch has its own root focus,
+#  so they can all be started at game start.
+#
+#  Political branch (x numbers below are +26 in the file):
 #    y0  The Sergeants' Republic (x 6)
 #    y1  The Generation of 1930
 #    y2  Legalise the Party (x 4) | The Sugar Mill Soviets (x 8)
@@ -34,7 +45,7 @@ focus_tree = {
     continuous_focus_position = { x = 50 y = 1900 }
 
     initial_show_position = {
-        x = 6
+        x = 32
         y = 0
     }
 
@@ -44,7 +55,7 @@ focus_tree = {
     focus = {
         id = CUB_the_sergeants_republic
         icon = GFX_CUB_the_batista_regime
-        x = 6
+        x = 32
         y = 0
         cost = 5
         search_filters = { FOCUS_FILTER_POLITICAL }
@@ -63,7 +74,7 @@ focus_tree = {
         id = CUB_the_generation_of_1930
         icon = GFX_CUB_student_politicians
         prerequisite = { focus = CUB_the_sergeants_republic }
-        x = 6
+        x = 32
         y = 1
         cost = 5
         search_filters = { FOCUS_FILTER_POLITICAL }
@@ -80,7 +91,7 @@ focus_tree = {
         id = CUB_legalise_the_communist_party
         icon = GFX_CUB_remove_restrictions_on_communist_groups
         prerequisite = { focus = CUB_the_generation_of_1930 }
-        x = 4
+        x = 30
         y = 2
         cost = 5
         search_filters = { FOCUS_FILTER_POLITICAL }
@@ -97,7 +108,7 @@ focus_tree = {
         id = CUB_the_sugar_mill_soviets
         icon = GFX_CUB_power_to_the_people
         prerequisite = { focus = CUB_the_generation_of_1930 }
-        x = 8
+        x = 34
         y = 2
         cost = 5
         search_filters = { FOCUS_FILTER_POLITICAL }
@@ -114,7 +125,7 @@ focus_tree = {
         id = CUB_the_ctc_unions
         icon = GFX_CUB_organized_strikes
         prerequisite = { focus = CUB_legalise_the_communist_party }
-        x = 4
+        x = 30
         y = 3
         cost = 5
         search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
@@ -130,7 +141,7 @@ focus_tree = {
         id = CUB_realengo_18
         icon = GFX_CUB_farmruralprograms
         prerequisite = { focus = CUB_the_sugar_mill_soviets }
-        x = 8
+        x = 34
         y = 3
         cost = 5
         search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_MANPOWER }
@@ -148,7 +159,7 @@ focus_tree = {
         icon = GFX_CUB_march_on_havana
         prerequisite = { focus = CUB_the_ctc_unions }
         prerequisite = { focus = CUB_realengo_18 }
-        x = 6
+        x = 32
         y = 4
         cost = 7
         available = {
@@ -167,7 +178,7 @@ focus_tree = {
         id = CUB_the_republic_of_workers_and_peasants
         icon = GFX_CUB_a_proletariat_republic
         prerequisite = { focus = CUB_the_revolutionary_general_strike }
-        x = 6
+        x = 32
         y = 5
         cost = 5
         available = { has_government = communism }
@@ -185,7 +196,7 @@ focus_tree = {
         id = CUB_purge_the_sergeants
         icon = GFX_CUB_limitbatistasinfluence
         prerequisite = { focus = CUB_the_republic_of_workers_and_peasants }
-        x = 2
+        x = 28
         y = 6
         cost = 5
         search_filters = { FOCUS_FILTER_POLITICAL }
@@ -201,7 +212,7 @@ focus_tree = {
         id = CUB_the_rebel_army
         icon = GFX_CUB_revolutionary_army
         prerequisite = { focus = CUB_purge_the_sergeants }
-        x = 2
+        x = 28
         y = 7
         cost = 5
         search_filters = { FOCUS_FILTER_RESEARCH }
@@ -221,7 +232,7 @@ focus_tree = {
         id = CUB_militias_of_the_people
         icon = GFX_CUB_every_man_a_gun
         prerequisite = { focus = CUB_the_rebel_army }
-        x = 2
+        x = 28
         y = 8
         cost = 5
         search_filters = { FOCUS_FILTER_MANPOWER FOCUS_FILTER_INDUSTRY }
@@ -236,7 +247,7 @@ focus_tree = {
         id = CUB_the_revolutionary_armed_forces
         icon = GFX_CUB_far
         prerequisite = { focus = CUB_militias_of_the_people }
-        x = 2
+        x = 28
         y = 9
         cost = 7
         search_filters = { FOCUS_FILTER_INDUSTRY }
@@ -255,7 +266,7 @@ focus_tree = {
         id = CUB_first_agrarian_reform
         icon = GFX_CUB_land_reforms
         prerequisite = { focus = CUB_the_republic_of_workers_and_peasants }
-        x = 6
+        x = 32
         y = 6
         cost = 5
         search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
@@ -271,7 +282,7 @@ focus_tree = {
         id = CUB_nationalise_the_foreign_mills
         icon = GFX_CUB_productivity_is_first
         prerequisite = { focus = CUB_first_agrarian_reform }
-        x = 5
+        x = 31
         y = 7
         cost = 7
         search_filters = { FOCUS_FILTER_INDUSTRY }
@@ -292,7 +303,7 @@ focus_tree = {
         id = CUB_peoples_farms
         icon = GFX_focus_generic_farmland
         prerequisite = { focus = CUB_first_agrarian_reform }
-        x = 7
+        x = 33
         y = 7
         cost = 5
         search_filters = { FOCUS_FILTER_STABILITY FOCUS_FILTER_INDUSTRY }
@@ -309,7 +320,7 @@ focus_tree = {
         id = CUB_nationalise_bacardi
         icon = GFX_CUB_wealth_redistribution
         prerequisite = { focus = CUB_nationalise_the_foreign_mills }
-        x = 5
+        x = 31
         y = 8
         cost = 5
         search_filters = { FOCUS_FILTER_INDUSTRY }
@@ -328,7 +339,7 @@ focus_tree = {
         id = CUB_the_literacy_campaign
         icon = GFX_CUB_literacy_schools
         prerequisite = { focus = CUB_peoples_farms }
-        x = 7
+        x = 33
         y = 8
         cost = 7
         search_filters = { FOCUS_FILTER_RESEARCH }
@@ -343,7 +354,7 @@ focus_tree = {
         icon = GFX_CUB_new_economic_politics
         prerequisite = { focus = CUB_nationalise_bacardi }
         prerequisite = { focus = CUB_the_literacy_campaign }
-        x = 6
+        x = 32
         y = 9
         cost = 7
         search_filters = { FOCUS_FILTER_INDUSTRY }
@@ -360,7 +371,7 @@ focus_tree = {
         id = CUB_delegation_to_moscow
         icon = GFX_CUB_apply_to_join_the_comintern
         prerequisite = { focus = CUB_the_republic_of_workers_and_peasants }
-        x = 10
+        x = 36
         y = 6
         cost = 5
         available = { country_exists = SOV }
@@ -377,7 +388,7 @@ focus_tree = {
         id = CUB_comrades_across_the_ocean
         icon = GFX_CUB_deals_with_communists
         prerequisite = { focus = CUB_delegation_to_moscow }
-        x = 10
+        x = 36
         y = 7
         cost = 5
         available = {
@@ -403,7 +414,7 @@ focus_tree = {
         id = CUB_the_caribbean_bureau
         icon = GFX_CUB_back_caribbean_independence
         prerequisite = { focus = CUB_comrades_across_the_ocean }
-        x = 10
+        x = 36
         y = 8
         cost = 5
         search_filters = { FOCUS_FILTER_POLITICAL }
@@ -426,7 +437,7 @@ focus_tree = {
         id = CUB_export_the_revolution
         icon = GFX_CUB_the_revolution_elsewhere
         prerequisite = { focus = CUB_the_caribbean_bureau }
-        x = 10
+        x = 36
         y = 9
         cost = 7
         search_filters = { FOCUS_FILTER_ANNEXATION }
@@ -450,7 +461,7 @@ focus_tree = {
         id = CUB_the_university_militant
         icon = GFX_CUB_castro_brothers
         prerequisite = { focus = CUB_the_inra }
-        x = 6
+        x = 32
         y = 10
         cost = 5
         # Fidel Castro (born 1926) enters the University of Havana in 1945
@@ -467,7 +478,7 @@ focus_tree = {
         id = CUB_history_will_absolve_me
         icon = GFX_CUB_fidel_castro
         prerequisite = { focus = CUB_the_university_militant }
-        x = 6
+        x = 32
         y = 11
         cost = 7
         search_filters = { FOCUS_FILTER_POLITICAL }
@@ -482,7 +493,7 @@ focus_tree = {
         id = CUB_committees_for_the_defence_of_the_revolution
         icon = GFX_CUB_territorial_defence
         prerequisite = { focus = CUB_history_will_absolve_me }
-        x = 4
+        x = 30
         y = 12
         cost = 5
         search_filters = { FOCUS_FILTER_STABILITY }
@@ -496,7 +507,7 @@ focus_tree = {
         id = CUB_the_new_man
         icon = GFX_CUB_che_guevara
         prerequisite = { focus = CUB_history_will_absolve_me }
-        x = 6
+        x = 32
         y = 12
         cost = 5
         search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_WAR_SUPPORT }
@@ -510,7 +521,7 @@ focus_tree = {
         id = CUB_the_first_secretary
         icon = GFX_CUB_pcc_reforms
         prerequisite = { focus = CUB_history_will_absolve_me }
-        x = 8
+        x = 34
         y = 12
         cost = 5
         search_filters = { FOCUS_FILTER_POLITICAL }
@@ -527,7 +538,7 @@ focus_tree = {
         prerequisite = { focus = CUB_committees_for_the_defence_of_the_revolution }
         prerequisite = { focus = CUB_the_new_man }
         prerequisite = { focus = CUB_the_first_secretary }
-        x = 6
+        x = 32
         y = 13
         cost = 7
         search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_STABILITY }
@@ -536,4 +547,811 @@ focus_tree = {
         }
         ai_will_do = { factor = 1 }
     }
+
+    # =========================================================
+    # ECONOMY: TOBACCO AND CIGARS (x 0-6)
+    # Each brand adds a line to the stacking spirit "Habanos"
+    # (dynamic modifier CUB_habanos). Values: CUB_habanos_* in
+    # common/scripted_effects/CUB_effects.txt.
+    # =========================================================
+    focus = {
+        id = CUB_vuelta_abajo_leaf
+        icon = GFX_CUB_sugar_and_tobacco
+        x = 3
+        y = 0
+        cost = 5
+        search_filters = { FOCUS_FILTER_INDUSTRY }
+        completion_reward = {
+            CUB_habanos_vuelta_abajo = yes
+            CUB_build_civ_in_capital = yes
+        }
+        ai_will_do = { factor = 1 }
+    }
+
+    focus = {
+        id = CUB_por_larranaga
+        prerequisite = { focus = CUB_vuelta_abajo_leaf }
+        x = 1
+        y = 1
+        cost = 5
+        search_filters = { FOCUS_FILTER_INDUSTRY }
+        completion_reward = {
+            CUB_habanos_larranaga = yes
+        }
+        ai_will_do = { factor = 1 }
+    }
+
+    focus = {
+        id = CUB_bolivar
+        prerequisite = { focus = CUB_vuelta_abajo_leaf }
+        x = 5
+        y = 1
+        cost = 5
+        search_filters = { FOCUS_FILTER_INDUSTRY }
+        completion_reward = {
+            CUB_habanos_bolivar = yes
+        }
+        ai_will_do = { factor = 1 }
+    }
+
+    focus = {
+        id = CUB_montecristo
+        prerequisite = { focus = CUB_por_larranaga }
+        x = 1
+        y = 2
+        cost = 7
+        search_filters = { FOCUS_FILTER_INDUSTRY }
+        completion_reward = {
+            CUB_habanos_montecristo = yes
+            CUB_build_civ_in_capital = yes
+        }
+        ai_will_do = { factor = 1 }
+    }
+
+    focus = {
+        id = CUB_h_upmann
+        prerequisite = { focus = CUB_bolivar }
+        x = 5
+        y = 2
+        cost = 5
+        search_filters = { FOCUS_FILTER_INDUSTRY }
+        completion_reward = {
+            CUB_habanos_upmann = yes
+        }
+        ai_will_do = { factor = 1 }
+    }
+
+    focus = {
+        id = CUB_the_lectores_of_partagas
+        prerequisite = { focus = CUB_montecristo }
+        prerequisite = { focus = CUB_h_upmann }
+        x = 3
+        y = 3
+        cost = 7
+        search_filters = { FOCUS_FILTER_INDUSTRY }
+        completion_reward = {
+            CUB_habanos_partagas = yes
+            CUB_build_civ_in_capital = yes
+        }
+        ai_will_do = { factor = 1 }
+    }
+
+    focus = {
+        id = CUB_romeo_y_julieta
+        prerequisite = { focus = CUB_the_lectores_of_partagas }
+        x = 1
+        y = 4
+        cost = 5
+        search_filters = { FOCUS_FILTER_INDUSTRY }
+        completion_reward = {
+            CUB_habanos_romeo = yes
+        }
+        ai_will_do = { factor = 1 }
+    }
+
+    focus = {
+        id = CUB_hoyo_de_monterrey
+        prerequisite = { focus = CUB_the_lectores_of_partagas }
+        x = 5
+        y = 4
+        cost = 5
+        search_filters = { FOCUS_FILTER_INDUSTRY }
+        completion_reward = {
+            CUB_habanos_hoyo = yes
+        }
+        ai_will_do = { factor = 1 }
+    }
+
+    focus = {
+        id = CUB_el_laguito_cohiba
+        prerequisite = { focus = CUB_romeo_y_julieta }
+        x = 1
+        y = 5
+        cost = 7
+        search_filters = { FOCUS_FILTER_INDUSTRY }
+        completion_reward = {
+            CUB_habanos_cohiba = yes
+        }
+        ai_will_do = { factor = 1 }
+    }
+
+    focus = {
+        id = CUB_trinidad
+        prerequisite = { focus = CUB_hoyo_de_monterrey }
+        x = 5
+        y = 5
+        cost = 7
+        search_filters = { FOCUS_FILTER_INDUSTRY }
+        completion_reward = {
+            CUB_habanos_trinidad = yes
+        }
+        ai_will_do = { factor = 1 }
+    }
+
+    focus = {
+        id = CUB_habanos_sa
+        prerequisite = { focus = CUB_el_laguito_cohiba }
+        prerequisite = { focus = CUB_trinidad }
+        x = 3
+        y = 6
+        cost = 10
+        search_filters = { FOCUS_FILTER_INDUSTRY }
+        completion_reward = {
+            CUB_habanos_habanos_sa = yes
+            CUB_build_civ_in_capital = yes
+            CUB_build_civ_in_capital = yes
+        }
+        ai_will_do = { factor = 1 }
+    }
+
+    # =========================================================
+    # ECONOMY: SUGAR AND RUM (x 10-14)
+    # Each rum focus adds a line to the stacking spirit
+    # "Ron Cubano" (dynamic modifier CUB_ron_cubano).
+    # =========================================================
+    focus = {
+        id = CUB_the_zafra
+        icon = GFX_focus_BRA_support_sugar_barons
+        x = 12
+        y = 0
+        cost = 5
+        search_filters = { FOCUS_FILTER_INDUSTRY }
+        completion_reward = {
+            CUB_ron_zafra = yes
+            CUB_build_civ_in_capital = yes
+        }
+        ai_will_do = { factor = 1 }
+    }
+
+    focus = {
+        id = CUB_modernise_the_centrales
+        icon = GFX_CUB_modernize
+        prerequisite = { focus = CUB_the_zafra }
+        x = 10
+        y = 1
+        cost = 5
+        search_filters = { FOCUS_FILTER_INDUSTRY }
+        completion_reward = {
+            CUB_ron_centrales = yes
+            CUB_build_civ_in_capital = yes
+        }
+        ai_will_do = { factor = 1 }
+    }
+
+    focus = {
+        id = CUB_the_cane_railways
+        icon = GFX_CUB_nationwide_public_transport
+        prerequisite = { focus = CUB_the_zafra }
+        x = 14
+        y = 1
+        cost = 5
+        search_filters = { FOCUS_FILTER_INDUSTRY }
+        completion_reward = {
+            CUB_ron_railways = yes
+            capital_scope = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+        }
+        ai_will_do = { factor = 1 }
+    }
+
+    focus = {
+        id = CUB_havana_club
+        icon = GFX_CUB_havana_club
+        prerequisite = { focus = CUB_modernise_the_centrales }
+        x = 10
+        y = 2
+        cost = 5
+        search_filters = { FOCUS_FILTER_INDUSTRY }
+        completion_reward = {
+            CUB_ron_havana_club = yes
+        }
+        ai_will_do = { factor = 1 }
+    }
+
+    focus = {
+        id = CUB_bacardi
+        prerequisite = { focus = CUB_the_cane_railways }
+        x = 14
+        y = 2
+        cost = 7
+        search_filters = { FOCUS_FILTER_INDUSTRY }
+        completion_reward = {
+            CUB_ron_bacardi = yes
+            CUB_build_civ_in_capital = yes
+        }
+        ai_will_do = { factor = 1 }
+    }
+
+    focus = {
+        id = CUB_conde_de_cuba
+        prerequisite = { focus = CUB_havana_club }
+        x = 10
+        y = 3
+        cost = 5
+        search_filters = { FOCUS_FILTER_INDUSTRY }
+        completion_reward = {
+            CUB_ron_conde = yes
+        }
+        ai_will_do = { factor = 1 }
+    }
+
+    focus = {
+        id = CUB_matusalem
+        prerequisite = { focus = CUB_bacardi }
+        x = 14
+        y = 3
+        cost = 5
+        search_filters = { FOCUS_FILTER_INDUSTRY }
+        completion_reward = {
+            CUB_ron_matusalem = yes
+        }
+        ai_will_do = { factor = 1 }
+    }
+
+    focus = {
+        id = CUB_sugar_chemistry
+        icon = GFX_CUB_utilize_our_resources
+        prerequisite = { focus = CUB_conde_de_cuba }
+        prerequisite = { focus = CUB_matusalem }
+        x = 12
+        y = 4
+        cost = 7
+        search_filters = { FOCUS_FILTER_INDUSTRY }
+        completion_reward = {
+            CUB_ron_chemistry = yes
+            capital_scope = {
+                add_extra_state_shared_building_slots = 3
+                add_building_construction = { type = synthetic_refinery level = 1 instant_build = yes }
+            }
+        }
+        ai_will_do = { factor = 1 }
+    }
+
+    focus = {
+        id = CUB_ron_cubano_worldwide
+        icon = GFX_CUB_foreign_civilian_markets
+        prerequisite = { focus = CUB_sugar_chemistry }
+        x = 12
+        y = 5
+        cost = 10
+        search_filters = { FOCUS_FILTER_INDUSTRY }
+        completion_reward = {
+            CUB_ron_worldwide = yes
+            CUB_build_civ_in_capital = yes
+        }
+        ai_will_do = { factor = 1 }
+    }
+
+    # =========================================================
+    # ECONOMY: INDUSTRY AND ROADS (x 18)
+    # =========================================================
+    focus = {
+        id = CUB_the_carretera_central
+        icon = GFX_CUB_central_road
+        x = 18
+        y = 0
+        cost = 5
+        search_filters = { FOCUS_FILTER_INDUSTRY }
+        completion_reward = {
+            capital_scope = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+            CUB_build_civ_in_capital = yes
+        }
+        ai_will_do = { factor = 1 }
+    }
+
+    focus = {
+        id = CUB_electrify_the_island
+        icon = GFX_CUB_continued_electrification
+        prerequisite = { focus = CUB_the_carretera_central }
+        x = 18
+        y = 1
+        cost = 5
+        search_filters = { FOCUS_FILTER_INDUSTRY }
+        completion_reward = {
+            CUB_build_civ_in_capital = yes
+            add_tech_bonus = { name = CUB_electrify_the_island bonus = 1.0 uses = 1 category = industry }
+        }
+        ai_will_do = { factor = 1 }
+    }
+
+    focus = {
+        id = CUB_havana_industrial_belt
+        icon = GFX_CUB_infra_havana
+        prerequisite = { focus = CUB_electrify_the_island }
+        x = 18
+        y = 2
+        cost = 7
+        search_filters = { FOCUS_FILTER_INDUSTRY }
+        completion_reward = {
+            CUB_build_civ_in_capital = yes
+            CUB_build_civ_in_capital = yes
+        }
+        ai_will_do = { factor = 1 }
+    }
+
+    focus = {
+        id = CUB_import_substitution
+        icon = GFX_CUB_introduce_protective_tariffs
+        prerequisite = { focus = CUB_havana_industrial_belt }
+        x = 18
+        y = 3
+        cost = 7
+        search_filters = { FOCUS_FILTER_INDUSTRY }
+        completion_reward = {
+            CUB_build_civ_in_capital = yes
+            CUB_build_civ_in_capital = yes
+            add_ideas = CUB_import_substitution
+        }
+        ai_will_do = { factor = 1 }
+    }
+
+    # =========================================================
+    # ECONOMY: COOPERATION WITH RUSSIA (x 21-25)
+    # Needs the Soviet Union to exist and not be at war with us.
+    # Resources go to the capital state until Cuba is split
+    # into new states.
+    # =========================================================
+    focus = {
+        id = CUB_open_relations_with_moscow
+        icon = GFX_CUB_loyalty_to_moscow
+        x = 23
+        y = 0
+        cost = 5
+        available = {
+            country_exists = SOV
+            NOT = { has_war_with = SOV }
+        }
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        completion_reward = {
+            add_political_power = 50
+            SOV = { add_opinion_modifier = { target = ROOT modifier = CUB_soviet_partners } }
+            add_opinion_modifier = { target = SOV modifier = CUB_soviet_partners }
+        }
+        ai_will_do = { factor = 1 }
+    }
+
+    focus = {
+        id = CUB_sugar_for_oil
+        icon = GFX_CUB_oil
+        prerequisite = { focus = CUB_open_relations_with_moscow }
+        x = 21
+        y = 1
+        cost = 5
+        # Soviet oil for Cuban sugar also ends the American embargo
+        available = {
+            country_exists = SOV
+            NOT = { has_war_with = SOV }
+        }
+        search_filters = { FOCUS_FILTER_INDUSTRY }
+        completion_reward = {
+            capital_scope = { add_resource = { type = oil amount = 8 } }
+            if = {
+                limit = { has_idea = CUB_the_embargo }
+                remove_ideas = CUB_the_embargo
+            }
+        }
+        ai_will_do = { factor = 1 }
+    }
+
+    focus = {
+        id = CUB_soviet_geological_mission
+        icon = GFX_CUB_mining
+        prerequisite = { focus = CUB_open_relations_with_moscow }
+        x = 25
+        y = 1
+        cost = 5
+        # Real tungsten on Isla de Pinos, iron at Mayari (Holguin)
+        available = {
+            country_exists = SOV
+            NOT = { has_war_with = SOV }
+        }
+        search_filters = { FOCUS_FILTER_INDUSTRY }
+        completion_reward = {
+            capital_scope = { add_resource = { type = tungsten amount = 6 } }
+            capital_scope = { add_resource = { type = steel amount = 8 } }
+        }
+        ai_will_do = { factor = 1 }
+    }
+
+    focus = {
+        id = CUB_antillana_de_acero
+        icon = GFX_CUB_mass_industrializing
+        prerequisite = { focus = CUB_sugar_for_oil }
+        x = 21
+        y = 2
+        cost = 7
+        available = {
+            country_exists = SOV
+            NOT = { has_war_with = SOV }
+        }
+        search_filters = { FOCUS_FILTER_INDUSTRY }
+        completion_reward = {
+            CUB_build_civ_in_capital = yes
+            CUB_build_civ_in_capital = yes
+            capital_scope = { add_resource = { type = steel amount = 8 } }
+        }
+        ai_will_do = { factor = 1 }
+    }
+
+    focus = {
+        id = CUB_moa_nickel_and_chrome
+        icon = GFX_CUB_mining_2
+        prerequisite = { focus = CUB_soviet_geological_mission }
+        x = 25
+        y = 2
+        cost = 5
+        available = {
+            country_exists = SOV
+            NOT = { has_war_with = SOV }
+        }
+        search_filters = { FOCUS_FILTER_INDUSTRY }
+        completion_reward = {
+            capital_scope = { add_resource = { type = chromium amount = 10 } }
+        }
+        ai_will_do = { factor = 1 }
+    }
+
+    focus = {
+        id = CUB_soviet_engineers
+        icon = GFX_CUB_adopt_foreign_designs
+        prerequisite = { focus = CUB_antillana_de_acero }
+        prerequisite = { focus = CUB_moa_nickel_and_chrome }
+        x = 23
+        y = 3
+        cost = 7
+        available = {
+            country_exists = SOV
+            NOT = { has_war_with = SOV }
+        }
+        search_filters = { FOCUS_FILTER_INDUSTRY }
+        completion_reward = {
+            add_ideas = CUB_soviet_aid_1
+            CUB_build_mil_in_capital = yes
+        }
+        ai_will_do = { factor = 1 }
+    }
+
+    focus = {
+        id = CUB_soviet_credit_lines
+        icon = GFX_CUB_banks
+        prerequisite = { focus = CUB_soviet_engineers }
+        x = 23
+        y = 4
+        cost = 7
+        available = {
+            country_exists = SOV
+            NOT = { has_war_with = SOV }
+        }
+        search_filters = { FOCUS_FILTER_INDUSTRY }
+        completion_reward = {
+            swap_ideas = { remove_idea = CUB_soviet_aid_1 add_idea = CUB_soviet_aid_2 }
+            CUB_build_civ_in_capital = yes
+            CUB_build_civ_in_capital = yes
+        }
+        ai_will_do = { factor = 1 }
+    }
+
+    focus = {
+        id = CUB_socialist_division_of_labour
+        icon = GFX_CUB_peso
+        prerequisite = { focus = CUB_soviet_credit_lines }
+        x = 23
+        y = 5
+        cost = 10
+        available = {
+            country_exists = SOV
+            NOT = { has_war_with = SOV }
+        }
+        search_filters = { FOCUS_FILTER_INDUSTRY }
+        completion_reward = {
+            swap_ideas = { remove_idea = CUB_soviet_aid_2 add_idea = CUB_soviet_aid_3 }
+            CUB_build_civ_in_capital = yes
+            CUB_build_civ_in_capital = yes
+        }
+        ai_will_do = { factor = 1 }
+    }
+
+    # =========================================================
+    # ARMY (x 40-46)
+    # =========================================================
+    focus = {
+        id = CUB_reform_the_army
+        icon = GFX_CUB_army_reforms
+        x = 43
+        y = 0
+        cost = 5
+        search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_INDUSTRY }
+        completion_reward = {
+            army_experience = 25
+            CUB_build_mil_in_capital = yes
+        }
+        ai_will_do = { factor = 1 }
+    }
+
+    focus = {
+        id = CUB_the_havana_arsenal
+        icon = GFX_CUB_enlarge_weapon_caches
+        prerequisite = { focus = CUB_reform_the_army }
+        x = 41
+        y = 1
+        cost = 7
+        search_filters = { FOCUS_FILTER_INDUSTRY }
+        completion_reward = {
+            CUB_build_mil_in_capital = yes
+            CUB_build_mil_in_capital = yes
+        }
+        ai_will_do = { factor = 1 }
+    }
+
+    focus = {
+        id = CUB_camaguey_chrome_mines
+        prerequisite = { focus = CUB_reform_the_army }
+        x = 45
+        y = 1
+        cost = 5
+        # Camaguey shipped about 600,000 t of chromite to the US by 1940
+        search_filters = { FOCUS_FILTER_INDUSTRY }
+        completion_reward = {
+            capital_scope = { add_resource = { type = chromium amount = 8 } }
+        }
+        ai_will_do = { factor = 1 }
+    }
+
+    focus = {
+        id = CUB_santiago_armoury
+        icon = GFX_CUB_expand_the_armies
+        prerequisite = { focus = CUB_the_havana_arsenal }
+        x = 41
+        y = 2
+        cost = 5
+        search_filters = { FOCUS_FILTER_INDUSTRY }
+        completion_reward = {
+            CUB_build_mil_in_capital = yes
+            CUB_build_mil_in_capital = yes
+        }
+        ai_will_do = { factor = 1 }
+    }
+
+    focus = {
+        id = CUB_daiquiri_iron_mines
+        prerequisite = { focus = CUB_camaguey_chrome_mines }
+        x = 45
+        y = 2
+        cost = 5
+        # The Daiquiri and Firmeza iron mines near Santiago
+        search_filters = { FOCUS_FILTER_INDUSTRY }
+        completion_reward = {
+            capital_scope = { add_resource = { type = steel amount = 8 } }
+        }
+        ai_will_do = { factor = 1 }
+    }
+
+    focus = {
+        id = CUB_small_arms_of_the_republic
+        icon = GFX_CUB_drills
+        prerequisite = { focus = CUB_santiago_armoury }
+        x = 41
+        y = 3
+        cost = 5
+        search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_INDUSTRY }
+        completion_reward = {
+            add_tech_bonus = { name = CUB_small_arms_of_the_republic bonus = 1.0 uses = 2 category = infantry_weapons }
+            CUB_build_mil_in_capital = yes
+        }
+        ai_will_do = { factor = 1 }
+    }
+
+    focus = {
+        id = CUB_san_antonio_airfield
+        icon = GFX_CUB_air_bases
+        prerequisite = { focus = CUB_daiquiri_iron_mines }
+        x = 45
+        y = 3
+        cost = 5
+        # Real airfield, built with the US in 1942
+        search_filters = { FOCUS_FILTER_AIR_XP FOCUS_FILTER_INDUSTRY }
+        completion_reward = {
+            air_experience = 25
+            capital_scope = { add_building_construction = { type = air_base level = 2 instant_build = yes } }
+            CUB_build_mil_in_capital = yes
+        }
+        ai_will_do = { factor = 1 }
+    }
+
+    focus = {
+        id = CUB_a_modern_army
+        icon = GFX_CUB_modern_army
+        prerequisite = { focus = CUB_small_arms_of_the_republic }
+        prerequisite = { focus = CUB_san_antonio_airfield }
+        x = 43
+        y = 4
+        cost = 7
+        search_filters = { FOCUS_FILTER_ARMY_XP }
+        completion_reward = {
+            add_ideas = CUB_modern_army
+            add_tech_bonus = { name = CUB_a_modern_army bonus = 1.0 uses = 2 category = land_doctrine }
+        }
+        ai_will_do = { factor = 1 }
+    }
+
+    focus = {
+        id = CUB_artillery_of_the_republic
+        prerequisite = { focus = CUB_a_modern_army }
+        x = 41
+        y = 5
+        cost = 5
+        search_filters = { FOCUS_FILTER_RESEARCH }
+        completion_reward = {
+            add_tech_bonus = { name = CUB_artillery_of_the_republic bonus = 1.0 uses = 2 category = artillery }
+            CUB_build_mil_in_capital = yes
+        }
+        ai_will_do = { factor = 1 }
+    }
+
+    focus = {
+        id = CUB_sierra_maestra_warfare
+        icon = GFX_CUB_special_forces
+        prerequisite = { focus = CUB_a_modern_army }
+        x = 45
+        y = 5
+        cost = 5
+        search_filters = { FOCUS_FILTER_ARMY_XP }
+        completion_reward = {
+            add_ideas = CUB_sierra_maestra_warfare
+        }
+        ai_will_do = { factor = 1 }
+    }
+
+    focus = {
+        id = CUB_fortress_cuba
+        prerequisite = { focus = CUB_artillery_of_the_republic }
+        prerequisite = { focus = CUB_sierra_maestra_warfare }
+        x = 43
+        y = 6
+        cost = 10
+        search_filters = { FOCUS_FILTER_INDUSTRY }
+        completion_reward = {
+            add_ideas = CUB_fortress_cuba
+            CUB_build_mil_in_capital = yes
+            CUB_build_mil_in_capital = yes
+        }
+        ai_will_do = { factor = 1 }
+    }
+
+    # =========================================================
+    # NAVY (x 49-53)
+    # =========================================================
+    focus = {
+        id = CUB_the_cuban_navy
+        icon = GFX_CUB_navy
+        x = 51
+        y = 0
+        cost = 5
+        search_filters = { FOCUS_FILTER_NAVY_XP }
+        completion_reward = {
+            navy_experience = 25
+            CUB_build_dock_in_capital = yes
+        }
+        ai_will_do = { factor = 1 }
+    }
+
+    focus = {
+        id = CUB_mariel_naval_base
+        icon = GFX_CUB_naval_base
+        prerequisite = { focus = CUB_the_cuban_navy }
+        x = 49
+        y = 1
+        cost = 5
+        search_filters = { FOCUS_FILTER_INDUSTRY }
+        completion_reward = {
+            CUB_build_dock_in_capital = yes
+        }
+        ai_will_do = { factor = 1 }
+    }
+
+    focus = {
+        id = CUB_convoy_escorts
+        icon = GFX_CUB_ships
+        prerequisite = { focus = CUB_the_cuban_navy }
+        x = 53
+        y = 1
+        cost = 5
+        search_filters = { FOCUS_FILTER_NAVY_XP }
+        completion_reward = {
+            add_ideas = CUB_convoy_escorts
+        }
+        ai_will_do = { factor = 1 }
+    }
+
+    focus = {
+        id = CUB_cienfuegos_dockyards
+        prerequisite = { focus = CUB_mariel_naval_base }
+        x = 49
+        y = 2
+        cost = 7
+        search_filters = { FOCUS_FILTER_INDUSTRY }
+        completion_reward = {
+            CUB_build_dock_in_capital = yes
+            CUB_build_dock_in_capital = yes
+        }
+        ai_will_do = { factor = 1 }
+    }
+
+    focus = {
+        id = CUB_hunt_the_u_boats
+        prerequisite = { focus = CUB_convoy_escorts }
+        x = 53
+        y = 2
+        cost = 5
+        # The Cuban Navy sank U-176 in May 1943
+        search_filters = { FOCUS_FILTER_NAVY_XP }
+        completion_reward = {
+            swap_ideas = { remove_idea = CUB_convoy_escorts add_idea = CUB_sub_hunters }
+        }
+        ai_will_do = { factor = 1 }
+    }
+
+    focus = {
+        id = CUB_coastal_patrol_boats
+        prerequisite = { focus = CUB_cienfuegos_dockyards }
+        x = 49
+        y = 3
+        cost = 5
+        search_filters = { FOCUS_FILTER_RESEARCH }
+        completion_reward = {
+            add_tech_bonus = { name = CUB_coastal_patrol_boats bonus = 1.0 uses = 2 category = dd_tech }
+        }
+        ai_will_do = { factor = 1 }
+    }
+
+    focus = {
+        id = CUB_naval_aviation
+        icon = GFX_CUB_air_force
+        prerequisite = { focus = CUB_hunt_the_u_boats }
+        x = 53
+        y = 3
+        cost = 5
+        search_filters = { FOCUS_FILTER_AIR_XP }
+        completion_reward = {
+            air_experience = 25
+            add_tech_bonus = { name = CUB_naval_aviation bonus = 1.0 uses = 2 category = naval_air }
+        }
+        ai_will_do = { factor = 1 }
+    }
+
+    focus = {
+        id = CUB_the_caribbean_fleet
+        prerequisite = { focus = CUB_coastal_patrol_boats }
+        prerequisite = { focus = CUB_naval_aviation }
+        x = 51
+        y = 4
+        cost = 10
+        search_filters = { FOCUS_FILTER_NAVY_XP }
+        completion_reward = {
+            add_tech_bonus = { name = CUB_the_caribbean_fleet bonus = 1.0 uses = 2 category = naval_doctrine }
+            CUB_build_dock_in_capital = yes
+            CUB_build_dock_in_capital = yes
+        }
+        ai_will_do = { factor = 1 }
+    }
+
 }

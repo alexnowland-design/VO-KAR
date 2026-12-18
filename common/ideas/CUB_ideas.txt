@@ -141,5 +141,113 @@ ideas = {
                 production_factory_max_efficiency_factor = -0.05
             }
         }
+
+        # Focus: Soviet Engineers (Russia branch, level 1 of 3)
+        CUB_soviet_aid_1 = {
+            picture = saf_soviet_advisers
+            allowed = { always = no }
+            allowed_civil_war = { always = yes }
+            modifier = {
+                production_lack_of_resource_penalty_factor = -0.40
+                industrial_capacity_factory = 0.05
+            }
+        }
+
+        # Focus: Soviet Credit Lines (level 2 of 3)
+        CUB_soviet_aid_2 = {
+            picture = saf_soviet_advisers
+            allowed = { always = no }
+            allowed_civil_war = { always = yes }
+            modifier = {
+                production_lack_of_resource_penalty_factor = -0.60
+                industrial_capacity_factory = 0.10
+                production_factory_max_efficiency_factor = 0.05
+            }
+        }
+
+        # Focus: Socialist Division of Labour (level 3 of 3)
+        CUB_soviet_aid_3 = {
+            picture = saf_soviet_advisers
+            allowed = { always = no }
+            allowed_civil_war = { always = yes }
+            modifier = {
+                production_lack_of_resource_penalty_factor = -0.80
+                industrial_capacity_factory = 0.15
+                production_factory_max_efficiency_factor = 0.10
+                consumer_goods_factor = -0.05
+            }
+        }
+
+        # Focus: Import Substitution
+        CUB_import_substitution = {
+            picture = ROM_industrial_subsidies_idea
+            allowed = { always = no }
+            allowed_civil_war = { always = yes }
+            modifier = {
+                consumer_goods_factor = -0.05
+                production_speed_industrial_complex_factor = 0.15
+            }
+        }
+
+        # Focus: A Modern Army
+        CUB_modern_army = {
+            picture = generic_communist_army
+            allowed = { always = no }
+            allowed_civil_war = { always = yes }
+            modifier = {
+                army_org_factor = 0.05
+                army_attack_factor = 0.05
+                experience_gain_army_factor = 0.10
+            }
+        }
+
+        # Focus: Sierra Maestra Warfare
+        CUB_sierra_maestra_warfare = {
+            picture = generic_mountain_warfare
+            allowed = { always = no }
+            allowed_civil_war = { always = yes }
+            modifier = {
+                army_defence_factor = 0.05
+                special_forces_attack_factor = 0.10
+                special_forces_defence_factor = 0.10
+                terrain_penalty_reduction = 0.10
+                acclimatization_hot_climate_gain_factor = 0.25
+            }
+        }
+
+        # Focus: Fortress Cuba
+        CUB_fortress_cuba = {
+            picture = generic_fortify_the_borders
+            allowed = { always = no }
+            allowed_civil_war = { always = yes }
+            modifier = {
+                army_defence_factor = 0.10
+                army_core_defence_factor = 0.10
+                dig_in_speed_factor = 0.25
+            }
+        }
+
+        # Focus: Convoy Escorts
+        CUB_convoy_escorts = {
+            picture = escort_effort_focus
+            allowed = { always = no }
+            allowed_civil_war = { always = yes }
+            modifier = {
+                convoy_escort_efficiency = 0.15
+                navy_submarine_detection_factor = 0.10
+            }
+        }
+
+        # Focus: Hunt the U-Boats (replaces Convoy Escorts)
+        CUB_sub_hunters = {
+            picture = ast_naval_auxiliary_patrol
+            allowed = { always = no }
+            allowed_civil_war = { always = yes }
+            modifier = {
+                convoy_escort_efficiency = 0.25
+                navy_submarine_detection_factor = 0.20
+                naval_detection = 0.10
+            }
+        }
     }
 }

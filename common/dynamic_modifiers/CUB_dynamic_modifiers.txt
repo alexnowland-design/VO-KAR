@@ -19,3 +19,31 @@ CUB_yankee_influence = {
     consumer_goods_factor = CUB_us_cg
     min_export = CUB_us_export
 }
+
+# Stacking spirit "Habanos" (variables CUB_hab_*, set by the CUB_habanos_* effects)
+CUB_habanos = {
+    icon = GFX_idea_ETH_coffee_exports
+    consumer_goods_factor = CUB_hab_cg
+    political_power_factor = CUB_hab_pp
+    industrial_capacity_factory = CUB_hab_ic
+    production_speed_buildings_factor = CUB_hab_build
+    stability_factor = CUB_hab_stab
+    war_support_factor = CUB_hab_ws
+    production_factory_efficiency_gain_factor = CUB_hab_effgain
+    production_factory_max_efficiency_factor = CUB_hab_eff
+    research_speed_factor = CUB_hab_res
+    trade_opinion_factor = CUB_hab_trade
+}
+
+# Stacking spirit "Ron Cubano" (variables CUB_ron_*, set by the CUB_ron_* effects)
+CUB_ron_cubano = {
+    icon = GFX_idea_ROM_harvest_excellent
+    consumer_goods_factor = CUB_ron_cg
+    production_factory_efficiency_gain_factor = CUB_ron_effgain
+    production_speed_buildings_factor = CUB_ron_build
+    political_power_factor = CUB_ron_pp
+    trade_opinion_factor = CUB_ron_trade
+    industrial_capacity_factory = CUB_ron_ic
+    stability_factor = CUB_ron_stab
+    fuel_gain_factor = CUB_ron_fuel
+}

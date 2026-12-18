@@ -14,4 +14,8 @@ opinion_modifiers = {
     CUB_us_property_seized = {
         value = -50
     }
+    # Focus: Open Relations with Moscow (economy tree, any ideology)
+    CUB_soviet_partners = {
+        value = 25
+    }
 }

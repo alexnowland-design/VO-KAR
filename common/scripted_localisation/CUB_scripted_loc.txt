@@ -1,0 +1,126 @@
+############################################################
+#  CUBA - SCRIPTED LOCALISATION
+#  One line per brand in the spirits Habanos and Ron Cubano.
+#  A line shows only once its focus is done.
+############################################################
+
+defined_text = {
+    name = CUB_hab_line_vuelta_abajo
+    text = { trigger = { has_country_flag = CUB_hab_vuelta_abajo } localization_key = CUB_hab_line_vuelta_abajo_on }
+    text = { localization_key = CUB_empty_line }
+}
+
+defined_text = {
+    name = CUB_hab_line_larranaga
+    text = { trigger = { has_country_flag = CUB_hab_larranaga } localization_key = CUB_hab_line_larranaga_on }
+    text = { localization_key = CUB_empty_line }
+}
+
+defined_text = {
+    name = CUB_hab_line_bolivar
+    text = { trigger = { has_country_flag = CUB_hab_bolivar } localization_key = CUB_hab_line_bolivar_on }
+    text = { localization_key = CUB_empty_line }
+}
+
+defined_text = {
+    name = CUB_hab_line_montecristo
+    text = { trigger = { has_country_flag = CUB_hab_montecristo } localization_key = CUB_hab_line_montecristo_on }
+    text = { localization_key = CUB_empty_line }
+}
+
+defined_text = {
+    name = CUB_hab_line_upmann
+    text = { trigger = { has_country_flag = CUB_hab_upmann } localization_key = CUB_hab_line_upmann_on }
+    text = { localization_key = CUB_empty_line }
+}
+
+defined_text = {
+    name = CUB_hab_line_partagas
+    text = { trigger = { has_country_flag = CUB_hab_partagas } localization_key = CUB_hab_line_partagas_on }
+    text = { localization_key = CUB_empty_line }
+}
+
+defined_text = {
+    name = CUB_hab_line_romeo
+    text = { trigger = { has_country_flag = CUB_hab_romeo } localization_key = CUB_hab_line_romeo_on }
+    text = { localization_key = CUB_empty_line }
+}
+
+defined_text = {
+    name = CUB_hab_line_hoyo
+    text = { trigger = { has_country_flag = CUB_hab_hoyo } localization_key = CUB_hab_line_hoyo_on }
+    text = { localization_key = CUB_empty_line }
+}
+
+defined_text = {
+    name = CUB_hab_line_cohiba
+    text = { trigger = { has_country_flag = CUB_hab_cohiba } localization_key = CUB_hab_line_cohiba_on }
+    text = { localization_key = CUB_empty_line }
+}
+
+defined_text = {
+    name = CUB_hab_line_trinidad
+    text = { trigger = { has_country_flag = CUB_hab_trinidad } localization_key = CUB_hab_line_trinidad_on }
+    text = { localization_key = CUB_empty_line }
+}
+
+defined_text = {
+    name = CUB_hab_line_habanos_sa
+    text = { trigger = { has_country_flag = CUB_hab_habanos_sa } localization_key = CUB_hab_line_habanos_sa_on }
+    text = { localization_key = CUB_empty_line }
+}
+
+defined_text = {
+    name = CUB_ron_line_zafra
+    text = { trigger = { has_country_flag = CUB_ron_zafra } localization_key = CUB_ron_line_zafra_on }
+    text = { localization_key = CUB_empty_line }
+}
+
+defined_text = {
+    name = CUB_ron_line_centrales
+    text = { trigger = { has_country_flag = CUB_ron_centrales } localization_key = CUB_ron_line_centrales_on }
+    text = { localization_key = CUB_empty_line }
+}
+
+defined_text = {
+    name = CUB_ron_line_railways
+    text = { trigger = { has_country_flag = CUB_ron_railways } localization_key = CUB_ron_line_railways_on }
+    text = { localization_key = CUB_empty_line }
+}
+
+defined_text = {
+    name = CUB_ron_line_havana_club
+    text = { trigger = { has_country_flag = CUB_ron_havana_club } localization_key = CUB_ron_line_havana_club_on }
+    text = { localization_key = CUB_empty_line }
+}
+
+defined_text = {
+    name = CUB_ron_line_bacardi
+    text = { trigger = { has_country_flag = CUB_ron_bacardi has_country_flag = CUB_bacardi_nationalised } localization_key = CUB_ron_line_bacardi_nat }
+    text = { trigger = { has_country_flag = CUB_ron_bacardi } localization_key = CUB_ron_line_bacardi_on }
+    text = { localization_key = CUB_empty_line }
+}
+
+defined_text = {
+    name = CUB_ron_line_conde
+    text = { trigger = { has_country_flag = CUB_ron_conde } localization_key = CUB_ron_line_conde_on }
+    text = { localization_key = CUB_empty_line }
+}
+
+defined_text = {
+    name = CUB_ron_line_matusalem
+    text = { trigger = { has_country_flag = CUB_ron_matusalem } localization_key = CUB_ron_line_matusalem_on }
+    text = { localization_key = CUB_empty_line }
+}
+
+defined_text = {
+    name = CUB_ron_line_chemistry
+    text = { trigger = { has_country_flag = CUB_ron_chemistry } localization_key = CUB_ron_line_chemistry_on }
+    text = { localization_key = CUB_empty_line }
+}
+
+defined_text = {
+    name = CUB_ron_line_worldwide
+    text = { trigger = { has_country_flag = CUB_ron_worldwide } localization_key = CUB_ron_line_worldwide_on }
+    text = { localization_key = CUB_empty_line }
+}

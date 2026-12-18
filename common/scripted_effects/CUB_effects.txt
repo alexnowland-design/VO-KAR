@@ -126,3 +126,227 @@ CUB_castro_takes_power = {
         civilian = { large = GFX_portrait_south_america_generic_leader_1 }
     }
 }
+
+# ---------------------------------------------------------
+# Docks. Like factories: each dockyard brings its own slot
+# plus 2 free slots.
+# ---------------------------------------------------------
+CUB_build_dock_in_capital = {
+    capital_scope = {
+        add_extra_state_shared_building_slots = 3
+        add_building_construction = { type = dockyard level = 1 instant_build = yes }
+    }
+}
+
+# ---------------------------------------------------------
+# Stacking spirit "Habanos" (dynamic modifier CUB_habanos).
+# Each focus adds its values to the variables HAB: CUB_hab_<stat>.
+# The spirit appears with the first focus of the branch.
+# ---------------------------------------------------------
+CUB_hab_activate = {
+    if = {
+        limit = { NOT = { has_country_flag = CUB_habanos_active } }
+        set_country_flag = CUB_habanos_active
+        add_dynamic_modifier = { modifier = CUB_habanos }
+    }
+}
+
+CUB_habanos_vuelta_abajo = {
+    custom_effect_tooltip = CUB_hab_vuelta_abajo_tt
+    hidden_effect = {
+        add_to_variable = { CUB_hab_cg = -0.03 }
+        set_country_flag = CUB_hab_vuelta_abajo
+        CUB_hab_activate = yes
+    }
+}
+
+CUB_habanos_larranaga = {
+    custom_effect_tooltip = CUB_hab_larranaga_tt
+    hidden_effect = {
+        add_to_variable = { CUB_hab_pp = 0.10 }
+        set_country_flag = CUB_hab_larranaga
+        CUB_hab_activate = yes
+    }
+}
+
+CUB_habanos_bolivar = {
+    custom_effect_tooltip = CUB_hab_bolivar_tt
+    hidden_effect = {
+        add_to_variable = { CUB_hab_cg = -0.04 }
+        set_country_flag = CUB_hab_bolivar
+        CUB_hab_activate = yes
+    }
+}
+
+CUB_habanos_montecristo = {
+    custom_effect_tooltip = CUB_hab_montecristo_tt
+    hidden_effect = {
+        add_to_variable = { CUB_hab_ic = 0.05 }
+        add_to_variable = { CUB_hab_build = 0.10 }
+        set_country_flag = CUB_hab_montecristo
+        CUB_hab_activate = yes
+    }
+}
+
+CUB_habanos_upmann = {
+    custom_effect_tooltip = CUB_hab_upmann_tt
+    hidden_effect = {
+        add_to_variable = { CUB_hab_stab = 0.05 }
+        set_country_flag = CUB_hab_upmann
+        CUB_hab_activate = yes
+    }
+}
+
+CUB_habanos_partagas = {
+    custom_effect_tooltip = CUB_hab_partagas_tt
+    hidden_effect = {
+        add_to_variable = { CUB_hab_ic = 0.05 }
+        set_country_flag = CUB_hab_partagas
+        CUB_hab_activate = yes
+    }
+}
+
+CUB_habanos_romeo = {
+    custom_effect_tooltip = CUB_hab_romeo_tt
+    hidden_effect = {
+        add_to_variable = { CUB_hab_ws = 0.05 }
+        set_country_flag = CUB_hab_romeo
+        CUB_hab_activate = yes
+    }
+}
+
+CUB_habanos_hoyo = {
+    custom_effect_tooltip = CUB_hab_hoyo_tt
+    hidden_effect = {
+        add_to_variable = { CUB_hab_effgain = 0.05 }
+        set_country_flag = CUB_hab_hoyo
+        CUB_hab_activate = yes
+    }
+}
+
+CUB_habanos_cohiba = {
+    custom_effect_tooltip = CUB_hab_cohiba_tt
+    hidden_effect = {
+        add_to_variable = { CUB_hab_cg = -0.05 }
+        add_to_variable = { CUB_hab_eff = 0.05 }
+        set_country_flag = CUB_hab_cohiba
+        CUB_hab_activate = yes
+    }
+}
+
+CUB_habanos_trinidad = {
+    custom_effect_tooltip = CUB_hab_trinidad_tt
+    hidden_effect = {
+        add_to_variable = { CUB_hab_res = 0.05 }
+        add_to_variable = { CUB_hab_stab = 0.05 }
+        set_country_flag = CUB_hab_trinidad
+        CUB_hab_activate = yes
+    }
+}
+
+CUB_habanos_habanos_sa = {
+    custom_effect_tooltip = CUB_hab_habanos_sa_tt
+    hidden_effect = {
+        add_to_variable = { CUB_hab_ic = 0.10 }
+        add_to_variable = { CUB_hab_cg = -0.05 }
+        add_to_variable = { CUB_hab_trade = 0.25 }
+        set_country_flag = CUB_hab_habanos_sa
+        CUB_hab_activate = yes
+    }
+}
+
+# ---------------------------------------------------------
+# Stacking spirit "Ron Cubano" (dynamic modifier CUB_ron_cubano).
+# Each focus adds its values to the variables RON: CUB_ron_<stat>.
+# The spirit appears with the first focus of the branch.
+# ---------------------------------------------------------
+CUB_ron_activate = {
+    if = {
+        limit = { NOT = { has_country_flag = CUB_ron_cubano_active } }
+        set_country_flag = CUB_ron_cubano_active
+        add_dynamic_modifier = { modifier = CUB_ron_cubano }
+    }
+}
+
+CUB_ron_zafra = {
+    custom_effect_tooltip = CUB_ron_zafra_tt
+    hidden_effect = {
+        add_to_variable = { CUB_ron_cg = -0.03 }
+        set_country_flag = CUB_ron_zafra
+        CUB_ron_activate = yes
+    }
+}
+
+CUB_ron_centrales = {
+    custom_effect_tooltip = CUB_ron_centrales_tt
+    hidden_effect = {
+        add_to_variable = { CUB_ron_effgain = 0.10 }
+        set_country_flag = CUB_ron_centrales
+        CUB_ron_activate = yes
+    }
+}
+
+CUB_ron_railways = {
+    custom_effect_tooltip = CUB_ron_railways_tt
+    hidden_effect = {
+        add_to_variable = { CUB_ron_build = 0.05 }
+        set_country_flag = CUB_ron_railways
+        CUB_ron_activate = yes
+    }
+}
+
+CUB_ron_havana_club = {
+    custom_effect_tooltip = CUB_ron_havana_club_tt
+    hidden_effect = {
+        add_to_variable = { CUB_ron_pp = 0.10 }
+        add_to_variable = { CUB_ron_trade = 0.25 }
+        set_country_flag = CUB_ron_havana_club
+        CUB_ron_activate = yes
+    }
+}
+
+CUB_ron_bacardi = {
+    custom_effect_tooltip = CUB_ron_bacardi_tt
+    hidden_effect = {
+        add_to_variable = { CUB_ron_ic = 0.05 }
+        set_country_flag = CUB_ron_bacardi
+        CUB_ron_activate = yes
+    }
+}
+
+CUB_ron_conde = {
+    custom_effect_tooltip = CUB_ron_conde_tt
+    hidden_effect = {
+        add_to_variable = { CUB_ron_stab = 0.05 }
+        set_country_flag = CUB_ron_conde
+        CUB_ron_activate = yes
+    }
+}
+
+CUB_ron_matusalem = {
+    custom_effect_tooltip = CUB_ron_matusalem_tt
+    hidden_effect = {
+        add_to_variable = { CUB_ron_cg = -0.03 }
+        set_country_flag = CUB_ron_matusalem
+        CUB_ron_activate = yes
+    }
+}
+
+CUB_ron_chemistry = {
+    custom_effect_tooltip = CUB_ron_chemistry_tt
+    hidden_effect = {
+        add_to_variable = { CUB_ron_fuel = 0.25 }
+        set_country_flag = CUB_ron_chemistry
+        CUB_ron_activate = yes
+    }
+}
+
+CUB_ron_worldwide = {
+    custom_effect_tooltip = CUB_ron_worldwide_tt
+    hidden_effect = {
+        add_to_variable = { CUB_ron_cg = -0.05 }
+        add_to_variable = { CUB_ron_ic = 0.10 }
+        set_country_flag = CUB_ron_worldwide
+        CUB_ron_activate = yes
+    }
+}

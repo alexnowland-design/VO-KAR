@@ -1,4 +1,5 @@
-# Cuba focus icons, from Alex's Cuba icon pack (cubagoals.zip)
+# Cuba focus icons: Alex's Cuba icon pack (cubagoals.zip) in gfx/interface/goals/CUB,
+# plus two from his main pack (gfx/interface/goals/FRA_cw)
 spriteTypes = {
 	spriteType = {
 		name = "GFX_CUB_the_batista_regime"
@@ -105,7 +106,123 @@ spriteTypes = {
 		texturefile = "gfx/interface/goals/CUB/CUB_never_surrender.dds"
 	}
 	spriteType = {
+		name = "GFX_CUB_sugar_and_tobacco"
+		texturefile = "gfx/interface/goals/CUB/CUB_sugar_and_tobacco.dds"
+	}
+	spriteType = {
+		name = "GFX_CUB_modernize"
+		texturefile = "gfx/interface/goals/CUB/CUB_modernize.dds"
+	}
+	spriteType = {
+		name = "GFX_CUB_nationwide_public_transport"
+		texturefile = "gfx/interface/goals/CUB/CUB_nationwide_public_transport.dds"
+	}
+	spriteType = {
+		name = "GFX_CUB_havana_club"
+		texturefile = "gfx/interface/goals/CUB/CUB_havana_club.dds"
+	}
+	spriteType = {
+		name = "GFX_CUB_utilize_our_resources"
+		texturefile = "gfx/interface/goals/CUB/CUB_utilize_our_resources.dds"
+	}
+	spriteType = {
+		name = "GFX_CUB_foreign_civilian_markets"
+		texturefile = "gfx/interface/goals/CUB/CUB_foreign_civilian_markets.dds"
+	}
+	spriteType = {
+		name = "GFX_CUB_central_road"
+		texturefile = "gfx/interface/goals/CUB/CUB_central_road.dds"
+	}
+	spriteType = {
+		name = "GFX_CUB_continued_electrification"
+		texturefile = "gfx/interface/goals/CUB/CUB_continued_electrification.dds"
+	}
+	spriteType = {
+		name = "GFX_CUB_infra_havana"
+		texturefile = "gfx/interface/goals/CUB/CUB_infra_havana.dds"
+	}
+	spriteType = {
+		name = "GFX_CUB_introduce_protective_tariffs"
+		texturefile = "gfx/interface/goals/CUB/CUB_introduce_protective_tariffs.dds"
+	}
+	spriteType = {
+		name = "GFX_CUB_oil"
+		texturefile = "gfx/interface/goals/CUB/CUB_oil.dds"
+	}
+	spriteType = {
+		name = "GFX_CUB_mining"
+		texturefile = "gfx/interface/goals/CUB/CUB_mining.dds"
+	}
+	spriteType = {
+		name = "GFX_CUB_mass_industrializing"
+		texturefile = "gfx/interface/goals/CUB/CUB_mass_industrializing.dds"
+	}
+	spriteType = {
+		name = "GFX_CUB_mining_2"
+		texturefile = "gfx/interface/goals/CUB/CUB_mining_2.dds"
+	}
+	spriteType = {
+		name = "GFX_CUB_adopt_foreign_designs"
+		texturefile = "gfx/interface/goals/CUB/CUB_adopt_foreign_designs.dds"
+	}
+	spriteType = {
+		name = "GFX_CUB_banks"
+		texturefile = "gfx/interface/goals/CUB/CUB_banks.dds"
+	}
+	spriteType = {
+		name = "GFX_CUB_peso"
+		texturefile = "gfx/interface/goals/CUB/CUB_peso.dds"
+	}
+	spriteType = {
+		name = "GFX_CUB_army_reforms"
+		texturefile = "gfx/interface/goals/CUB/CUB_army_reforms.dds"
+	}
+	spriteType = {
+		name = "GFX_CUB_enlarge_weapon_caches"
+		texturefile = "gfx/interface/goals/CUB/CUB_enlarge_weapon_caches.dds"
+	}
+	spriteType = {
+		name = "GFX_CUB_expand_the_armies"
+		texturefile = "gfx/interface/goals/CUB/CUB_expand_the_armies.dds"
+	}
+	spriteType = {
+		name = "GFX_CUB_drills"
+		texturefile = "gfx/interface/goals/CUB/CUB_drills.dds"
+	}
+	spriteType = {
+		name = "GFX_CUB_air_bases"
+		texturefile = "gfx/interface/goals/CUB/CUB_air_bases.dds"
+	}
+	spriteType = {
+		name = "GFX_CUB_modern_army"
+		texturefile = "gfx/interface/goals/CUB/CUB_modern_army.dds"
+	}
+	spriteType = {
+		name = "GFX_CUB_special_forces"
+		texturefile = "gfx/interface/goals/CUB/CUB_special_forces.dds"
+	}
+	spriteType = {
+		name = "GFX_CUB_navy"
+		texturefile = "gfx/interface/goals/CUB/CUB_navy.dds"
+	}
+	spriteType = {
+		name = "GFX_CUB_naval_base"
+		texturefile = "gfx/interface/goals/CUB/CUB_naval_base.dds"
+	}
+	spriteType = {
+		name = "GFX_CUB_ships"
+		texturefile = "gfx/interface/goals/CUB/CUB_ships.dds"
+	}
+	spriteType = {
+		name = "GFX_CUB_air_force"
+		texturefile = "gfx/interface/goals/CUB/CUB_air_force.dds"
+	}
+	spriteType = {
 		name = "GFX_CUB_wealth_redistribution"
 		texturefile = "gfx/interface/goals/FRA_cw/wealth_redistribution.dds"
+	}
+	spriteType = {
+		name = "GFX_CUB_loyalty_to_moscow"
+		texturefile = "gfx/interface/goals/FRA_cw/loyalty_to_moscow.dds"
 	}
 }
