@@ -119,7 +119,7 @@ FRA_mau_is_spanish_crown = {
     }
 }
 
-# State scope: one of the 19 states of Spain (mainland, Balearics, Canaries)
+# State scope: one of the 22 states of Spain (mainland, Balearics, Canaries)
 FRA_mau_is_spanish_state = {
     OR = {
         state = 41
@@ -137,6 +137,9 @@ FRA_mau_is_spanish_state = {
         state = 176
         state = 177
         state = 178
+        state = 788
+        state = 789
+        state = 790
         state = 791
         state = 792
         state = 793

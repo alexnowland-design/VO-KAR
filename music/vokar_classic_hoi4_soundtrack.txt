@@ -1,0 +1,134 @@
+# VO-KAR: the original Hearts of Iron IV songs play on the "Hearts of Iron classic" station.
+
+music_station = "classic"
+
+music = {
+	song = "vokar_classic_hoi4mainthemeallies"
+
+}
+
+music = {
+	song = "vokar_classic_general_peace_heartsofmen"
+
+}
+
+music = {
+	song = "vokar_classic_thewarends"
+
+}
+
+music = {
+	song = "vokar_classic_asongforthechildrenofww2"
+
+}
+
+music = {
+	song = "vokar_classic_general_war_bringforththetanks"
+
+}
+
+music = {
+	song = "vokar_classic_general_war_theattack"
+
+}
+
+music = {
+	song = "vokar_classic_allies_peace_morningofdday"
+
+}
+
+music = {
+	song = "vokar_classic_endofthetour"
+
+}
+
+music = {
+	song = "vokar_classic_wearesoldiers"
+
+}
+
+music = {
+	song = "vokar_classic_allies_war_theroyalairforce"
+
+}
+
+music = {
+	song = "vokar_classic_axis_peace_krakow"
+
+}
+
+music = {
+	song = "vokar_classic_luftwaffemarch_reprise"
+
+}
+
+music = {
+	song = "vokar_classic_axistheme"
+
+}
+
+music = {
+	song = "vokar_classic_heavywater"
+
+}
+
+music = {
+	song = "vokar_classic_operationbarbarossa"
+
+}
+
+music = {
+	song = "vokar_classic_war_axis_1_daysofthunder"
+
+}
+
+music = {
+	song = "vokar_classic_motherrussia"
+
+}
+
+music = {
+	song = "vokar_classic_theredarmy"
+
+}
+
+music = {
+	song = "vokar_classic_sovietvictory"
+
+}
+
+music = {
+	song = "vokar_classic_themightofsovietunion"
+
+}
+
+music = {
+	song = "vokar_classic_cominterntheme"
+
+}
+
+music = {
+	song = "vokar_classic_thegreatpatrioticwar"
+
+}
+
+music = {
+	song = "vokar_classic_la_autocracia"
+
+}
+
+music = {
+	song = "vokar_classic_la_liberte"
+
+}
+
+music = {
+	song = "vokar_classic_l_autoritario"
+
+}
+
+music = {
+	song = "vokar_classic_under_veils_of_secrets"
+
+}
+

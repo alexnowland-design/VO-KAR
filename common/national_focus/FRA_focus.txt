@@ -9129,218 +9129,822 @@ focus_tree = {
                 add_to_variable = { FRA_ce_army_plan_speed = 0.10 }
                 FRA_ce_army_refresh = yes
             }
+            # The Great War generation retires: France is ready for a new war
+            if = { limit = { has_idea = FRA_victors_of_wwi } remove_ideas = FRA_victors_of_wwi }
         }
     }
 
     ############################################################
-    #  PATH OF THE CENTER - ECONOMIC SECTION (x 0-6)
-    #  Only visible once FRA_path_center is completed (allow_branch
-    #  on the first focus). All three economic sections share
-    #  the same spot: only one is ever shown.
+    #  PATH OF THE CENTER - ECONOMIC SECTION (x 0-8, y 0-4)
+    #  For now: the base game's France economy tree (common/
+    #  national_focus/france.txt, "Devalue the Franc"), copied with
+    #  new ids (FRA_ctr_...) so they don't clash with the vanilla
+    #  tree. Names, descriptions, icons and ideas are the vanilla
+    #  ones. Only change: "Metropolitan France" picks core states
+    #  in Europe only. Hidden unless "The Center" was completed.
+    #  The old VO-KAR centre economy (FRA_eco_center_...) is in
+    #  git history (commit before this one).
     ############################################################
 
     focus = {
-        id = FRA_eco_center_matignon_accords
-        icon = GFX_FRA_eco_center_matignon_accords
-        x = 6
+        id = FRA_ctr_devalue_the_franc
+        icon = GFX_focus_fra_devalue_the_franc
+        x = 0
         y = 0
         cost = 10
 
-        # Hidden unless this condition is true. Hides every
-        # focus below this one too.
-        allow_branch = {
-            has_completed_focus = FRA_path_center
+        # Only after the civil war was averted ("The Center").
+        # Hides every focus below this one too.
+        allow_branch = { has_completed_focus = FRA_path_center }
+        ai_will_do = {
+            factor = 1
+        }
+        available = {
+
         }
 
-        search_filters = { FOCUS_FILTER_INDUSTRY }
+        bypass = {
 
+        }
+        cancel_if_invalid = yes
+        continue_if_invalid = no
+        available_if_capitulated = no
+        search_filters = { FOCUS_FILTER_INDUSTRY }
         completion_reward = {
-            add_stability = 0.05
-            add_political_power = 75
+            add_timed_idea = {
+                idea = FRA_devalue_the_franc
+                days = 365
+            }
         }
     }
 
     focus = {
-        id = FRA_eco_center_devalue_franc
-        icon = GFX_FRA_eco_center_devalue_franc
+        id = FRA_ctr_autoroutes
+        icon = GFX_goal_generic_construct_infrastructure
         x = 2
         y = 1
+
+        prerequisite = { focus = FRA_ctr_devalue_the_franc }
         cost = 10
-        prerequisite = { focus = FRA_eco_center_matignon_accords }
+
+        ai_will_do = {
+            factor = 1
+        }
+
+        available = {
+            any_owned_state = {
+                is_core_of = ROOT
+                infrastructure < 4
+            }
+        }
+
+        bypass = {
+
+        }
+
+        cancel_if_invalid = yes
+        continue_if_invalid = no
+        available_if_capitulated = no
 
         search_filters = { FOCUS_FILTER_INDUSTRY }
-
         completion_reward = {
-            random_owned_controlled_state = { limit = { is_core_of = ROOT is_on_continent = europe free_building_slots = { building = industrial_complex size > 0 include_locked = yes } } add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
-            random_owned_controlled_state = { limit = { is_core_of = ROOT is_on_continent = europe free_building_slots = { building = industrial_complex size > 0 include_locked = yes } } add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
+            random_owned_state = {
+                limit = {
+                    is_core_of = ROOT
+                    infrastructure < 4
+                    not = { has_state_flag = FRA_autoroutes_target }
+                }
+                add_building_construction = {
+                    type = infrastructure
+                    level = 1
+                    instant_build = yes
+                }
+                set_state_flag = FRA_autoroutes_target
+            }
+            random_owned_state = {
+                limit = {
+                    is_core_of = ROOT
+                    infrastructure < 4
+                    not = { has_state_flag = FRA_autoroutes_target }
+                }
+                add_building_construction = {
+                    type = infrastructure
+                    level = 1
+                    instant_build = yes
+                }
+                set_state_flag = FRA_autoroutes_target
+            }
+            random_owned_state = {
+                limit = {
+                    is_core_of = ROOT
+                    infrastructure < 4
+                    not = { has_state_flag = FRA_autoroutes_target }
+                }
+                add_building_construction = {
+                    type = infrastructure
+                    level = 1
+                    instant_build = yes
+                }
+                set_state_flag = FRA_autoroutes_target
+            }
+            random_owned_state = {
+                limit = {
+                    is_core_of = ROOT
+                    infrastructure < 4
+                    not = { has_state_flag = FRA_autoroutes_target }
+                }
+                add_building_construction = {
+                    type = infrastructure
+                    level = 1
+                    instant_build = yes
+                }
+                set_state_flag = FRA_autoroutes_target
+            }
+
         }
     }
 
     focus = {
-        id = FRA_eco_center_modernise_arsenals
-        icon = GFX_FRA_eco_center_modernise_arsenals
-        x = 10
+        id = FRA_ctr_invest_in_the_metropole
+        icon = GFX_goal_generic_construct_civilian
+        x = 0
         y = 1
+
+        prerequisite = { focus = FRA_ctr_devalue_the_franc }
         cost = 10
-        prerequisite = { focus = FRA_eco_center_matignon_accords }
 
-        search_filters = { FOCUS_FILTER_INDUSTRY }
+        ai_will_do = {
+            factor = 1
+        }
 
+        available = {
+
+        }
+
+        bypass = {
+
+        }
+
+        cancel_if_invalid = yes
+        continue_if_invalid = no
+        available_if_capitulated = no
+
+        search_filters = { FOCUS_FILTER_STABILITY }
         completion_reward = {
-            random_owned_controlled_state = { limit = { is_core_of = ROOT is_on_continent = europe free_building_slots = { building = arms_factory size > 0 include_locked = yes } } add_extra_state_shared_building_slots = 1 add_building_construction = { type = arms_factory level = 1 instant_build = yes } }
-            random_owned_controlled_state = { limit = { is_core_of = ROOT is_on_continent = europe free_building_slots = { building = arms_factory size > 0 include_locked = yes } } add_extra_state_shared_building_slots = 1 add_building_construction = { type = arms_factory level = 1 instant_build = yes } }
+            add_stability = 0.05
         }
     }
 
     focus = {
-        id = FRA_eco_center_public_works
-        icon = GFX_FRA_eco_center_public_works
+        id = FRA_ctr_metropolitan_france
+        icon = GFX_focus_generic_industry_1
+        available = {
+            any_owned_state = {
+                is_core_of = ROOT
+                is_on_continent = europe # VO-KAR: factories only in mainland Europe
+                free_building_slots = { #less than 24 unlocked slots
+                    building = industrial_complex
+                    size > 1
+                    include_locked = yes
+                }
+            }
+        }
         x = 0
         y = 2
         cost = 10
-        prerequisite = { focus = FRA_eco_center_devalue_franc }
+        ai_will_do = {
+            factor = 1
+        }
+        prerequisite = { focus = FRA_ctr_invest_in_the_metropole }
+        cancel_if_invalid = yes
+        continue_if_invalid = no
+        available_if_capitulated = no
+        bypass = {
+
+        }
+
+        complete_tooltip = {
+            every_owned_state = {
+                limit = {
+                    has_state_flag = FRA_industrial_expansion_target
+                }
+                add_extra_state_shared_building_slots = 2
+            }
+        }
 
         search_filters = { FOCUS_FILTER_INDUSTRY }
-
         completion_reward = {
-            random_owned_controlled_state = { limit = { is_core_of = ROOT is_on_continent = europe } add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
-            random_owned_controlled_state = { limit = { is_core_of = ROOT is_on_continent = europe } add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
-            random_owned_controlled_state = { limit = { is_core_of = ROOT is_on_continent = europe } add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
-            random_owned_controlled_state = { limit = { is_core_of = ROOT is_on_continent = europe free_building_slots = { building = industrial_complex size > 0 include_locked = yes } } add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
+            random_owned_state = {
+                limit = {
+                    is_core_of = ROOT
+                    is_on_continent = europe
+                    NOT = {
+                        has_state_flag = FRA_industrial_expansion_target
+                    }
+                }
+                add_extra_state_shared_building_slots = 2
+                set_state_flag = FRA_industrial_expansion_target
+                random_neighbor_state = {
+                    limit = {
+                        is_core_of = ROOT
+                        is_on_continent = europe
+                        is_owned_by = ROOT
+                        NOT = {
+                            has_state_flag = FRA_industrial_expansion_target
+                        }
+                    }
+                    add_extra_state_shared_building_slots = 2
+                    set_state_flag = FRA_industrial_expansion_target
+                }
+            }
         }
     }
 
     focus = {
-        id = FRA_eco_center_nationalise_railways
-        icon = GFX_FRA_eco_center_nationalise_railways
+        id = FRA_ctr_industrial_expansion
+        icon = GFX_focus_generic_industry_3
+        available = {
+        }
+        prerequisite = { focus = FRA_ctr_metropolitan_france focus = FRA_ctr_algerie_france }
+        x = 0
+        y = 3
+        cost = 10
+        ai_will_do = {
+            factor = 1
+        }
+
+        bypass = {
+
+        }
+        cancel_if_invalid = yes
+        continue_if_invalid = no
+        available_if_capitulated = no
+        complete_tooltip = {
+            every_owned_state = {
+                limit = {
+                    is_controlled_by = ROOT
+                    has_state_flag = FRA_industrial_expansion_target
+                }
+                add_building_construction = {
+                    type = industrial_complex
+                    level = 2
+                    instant_build = yes
+                }
+            }
+        }
+
+        search_filters = {  FOCUS_FILTER_INDUSTRY }
+        completion_reward = {
+            custom_effect_tooltip = FRA_industrial_expansion_effect_tt
+            every_owned_state = {
+                limit = {
+                    is_controlled_by = ROOT
+                    has_state_flag = FRA_industrial_expansion_target
+                }
+                add_building_construction = {
+                    type = industrial_complex
+                    level = 2
+                    instant_build = yes
+                }
+            }
+        }
+    }
+
+    focus = {
+        id = FRA_ctr_military_factories
+        icon = GFX_goal_generic_construct_mil_factory
+        available = {
+        }
+        prerequisite = { focus = FRA_ctr_industrial_expansion focus = FRA_ctr_colonial_industry }
+        x = 2
+        y = 4
+        cost = 10
+        ai_will_do = {
+            factor = 1
+        }
+
+        bypass = {
+
+        }
+
+        complete_tooltip = {
+            every_owned_state = {
+                limit = {
+                    is_controlled_by = ROOT
+                    OR = {
+                        has_state_flag = FRA_industrial_expansion_target
+                        has_state_flag = FRA_colonial_industry_target
+                    }
+                }
+                add_extra_state_shared_building_slots = 2
+                add_building_construction = {
+                    type = arms_factory
+                    level = 2
+                    instant_build = yes
+                }
+            }
+        }
+
+        search_filters = { FOCUS_FILTER_INDUSTRY }
+        completion_reward = {
+            custom_effect_tooltip = FRA_military_factories_effect_tt
+            every_owned_state = {
+                limit = {
+                    is_controlled_by = ROOT
+                    OR = {
+                        has_state_flag = FRA_industrial_expansion_target
+                        has_state_flag = FRA_colonial_industry_target
+                    }
+                }
+                add_extra_state_shared_building_slots = 2 #States already got 2 building slots and 2 civs in previous focuses, so let's just add 2 more slots and mils here
+                add_building_construction = {
+                    type = arms_factory
+                    level = 2
+                    instant_build = yes
+                }
+            }
+        }
+    }
+
+    focus = {
+        id = FRA_ctr_algerie_france
+        icon = GFX_focus_generic_industry_1
+        available = {
+            any_state = {
+                OR = {
+                    state = 459
+                    state = 460
+                    state = 513
+                }
+                OWNER = {
+                    OR = {
+                        tag = ROOT
+                        is_subject_of = ROOT
+                    }
+                }
+                free_building_slots = {
+                    building = industrial_complex
+                    size > 1
+                    include_locked = yes
+                }
+            }
+        }
+        x = 2
+        y = 2
+        cost = 10
+        ai_will_do = {
+            factor = 0.2
+        }
+        prerequisite = { focus = FRA_ctr_invest_in_the_metropole focus = FRA_ctr_invest_in_the_colonies }
+        available_if_capitulated = yes
+
+        bypass = {
+
+        }
+
+        complete_tooltip = {
+            every_state = {
+                limit = {
+                    OR = {
+                        state = 459
+                        state = 460
+                        state = 513
+                    }
+                    is_owned_or_subject_trigger = yes
+                    OR = {
+                        has_state_flag = FRA_industrial_expansion_target
+                        has_state_flag = FRA_colonial_industry_target
+                    }
+                }
+                add_extra_state_shared_building_slots = 2
+            }
+        }
+
+        search_filters = { FOCUS_FILTER_INDUSTRY }
+        completion_reward = {
+            random_state = {
+                limit = {
+                    OR = {
+                        state = 459
+                        state = 460
+                        state = 513
+                    }
+                    NOT  = {
+                        has_state_flag = FRA_industrial_expansion_target
+                        has_state_flag = FRA_colonial_industry_target
+                    }
+                    is_owned_or_subject_trigger = yes
+                }
+                add_extra_state_shared_building_slots = 2
+                set_state_flag = FRA_industrial_expansion_target
+                set_state_flag = FRA_colonial_industry_target
+                random_neighbor_state = {
+                    limit = {
+                        OR = {
+                            state = 459
+                            state = 460
+                            state = 513
+                        }
+                        is_owned_or_subject_trigger = yes
+                        NOT  = {
+                            has_state_flag = FRA_industrial_expansion_target
+                            has_state_flag = FRA_colonial_industry_target
+                        }
+                    }
+                    add_extra_state_shared_building_slots = 2
+                    set_state_flag = FRA_industrial_expansion_target
+                    set_state_flag = FRA_colonial_industry_target
+                }
+            }
+        }
+    }
+
+    focus = {
+        id = FRA_ctr_invest_in_the_colonies
+        icon = GFX_goal_generic_construct_civilian
+        x = 4
+        y = 1
+
+        prerequisite = { focus = FRA_ctr_devalue_the_franc }
+        cost = 10
+
+        ai_will_do = {
+            factor = 1
+        }
+
+        available = {
+            any_owned_state = {
+                not = { is_core_of = ROOT }
+                not = { is_on_continent = europe }
+                is_controlled_by = ROOT
+            }
+        }
+
+        bypass = {
+
+        }
+
+        cancel_if_invalid = yes
+        continue_if_invalid = no
+        available_if_capitulated = yes
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        completion_reward = {
+            every_owned_state = {
+                limit = {
+                    not = { is_core_of = ROOT }
+                    not = { is_on_continent = europe }
+                    has_resistance = yes
+                }
+                add_compliance = 10
+            }
+        }
+    }
+
+    focus = {
+        id = FRA_ctr_invest_in_west_africa
+        icon = GFX_focus_generic_industry_1
         x = 4
         y = 2
+
+        prerequisite = {focus = FRA_ctr_invest_in_the_colonies }
         cost = 10
-        prerequisite = { focus = FRA_eco_center_devalue_franc }
+
+        ai_will_do = {
+            factor = 1
+        }
+
+        available = {
+            any_state_of = {
+                target = {272 780 556 779 778 781 776 777}
+
+                is_owned_or_subject_trigger = yes
+            }
+        }
+
+        bypass = {
+
+        }
+
+        cancel_if_invalid = yes
+        continue_if_invalid = no
+        available_if_capitulated = yes
 
         search_filters = { FOCUS_FILTER_INDUSTRY }
-
         completion_reward = {
-            random_owned_controlled_state = { limit = { is_core_of = ROOT is_on_continent = europe } add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
-            random_owned_controlled_state = { limit = { is_core_of = ROOT is_on_continent = europe } add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
-            add_tech_bonus = { name = FRA_eco_center_nationalise_railways bonus = 0.5 uses = 1 category = construction_tech }
+            random_state = {
+                limit = {
+                    OR = {
+                        state = 272
+                        state = 780
+                        state = 556
+                        state = 779
+                        state = 778
+                        state = 781
+                        state = 776
+                        state = 777
+                    }
+                    OWNER = { is_owned_or_subject_trigger = yes }
+                    NOT = {
+                        has_state_flag = FRA_colonial_industry_target
+                    }
+                }
+                add_extra_state_shared_building_slots = 2
+                set_state_flag = FRA_colonial_industry_target
+            }
         }
     }
 
     focus = {
-        id = FRA_eco_center_nationalise_aviation
-        icon = GFX_FRA_eco_center_nationalise_aviation
+        id = FRA_ctr_invest_in_indochina
+        icon = GFX_focus_generic_industry_1
+        x = 6
+        y = 2
+
+        prerequisite = { focus = FRA_ctr_invest_in_the_colonies }
+        cost = 10
+
+        ai_will_do = {
+            factor = 1
+        }
+
+        available = {
+            any_state = {
+                OR = {
+                    is_core_of = VIN
+                    is_core_of = CAM
+                    is_core_of = LAO
+                }
+                is_owned_or_subject_trigger = yes
+            }
+        }
+
+        bypass = {
+
+        }
+
+        cancel_if_invalid = yes
+        continue_if_invalid = no
+        available_if_capitulated = yes
+
+        search_filters = { FOCUS_FILTER_INDUSTRY }
+        completion_reward = {
+            random_state = {
+                limit = {
+                    OR = {
+                        state = 741
+                        state = 286
+                        state = 671
+                        state = 670
+                        state = 1017
+                        state = 1066
+                        state = 1067
+                        state = 1068
+                        state = 1069
+                    }
+                    OWNER = { is_owned_or_subject_trigger = yes }
+                    NOT = {
+                        has_state_flag = FRA_colonial_industry_target
+                    }
+                }
+                add_extra_state_shared_building_slots = 2
+                set_state_flag = FRA_colonial_industry_target
+            }
+            IF = {
+                limit = {
+                    VIN = {
+                        is_subject_of = ROOT
+                    }
+                }
+                VIN = {
+                    add_autonomy_score = {
+                        value = -150
+                        localization = FRA_invest_in_indochina
+                    }
+                }
+            }
+            IF = {
+                limit = {
+                    CAM = {
+                        is_subject_of = ROOT
+                    }
+                }
+                CAM = {
+                    add_autonomy_score = {
+                        value = -150
+                        localization = FRA_invest_in_indochina
+                    }
+                }
+            }
+            IF = {
+                limit = {
+                    LAO = {
+                        is_subject_of = ROOT
+                    }
+                }
+                LAO = {
+                    add_autonomy_score = {
+                        value = -150
+                        localization = FRA_invest_in_indochina
+                    }
+                }
+            }
+        }
+    }
+
+    focus = {
+        id = FRA_ctr_invest_in_syria
+        icon = GFX_focus_generic_industry_1
         x = 8
         y = 2
+
+        prerequisite = {focus = FRA_ctr_invest_in_the_colonies }
         cost = 10
-        prerequisite = { focus = FRA_eco_center_modernise_arsenals }
+
+        ai_will_do = {
+            factor = 1
+        }
+
+        available = {
+            any_state = {
+                OR = {
+                    is_core_of = SYR
+                    is_core_of = LEB
+                }
+                is_owned_or_subject_trigger = yes
+            }
+        }
+
+        bypass = {
+
+        }
+
+        cancel_if_invalid = yes
+        continue_if_invalid = no
+        available_if_capitulated = yes
 
         search_filters = { FOCUS_FILTER_INDUSTRY }
-
         completion_reward = {
-            random_owned_controlled_state = { limit = { is_core_of = ROOT is_on_continent = europe free_building_slots = { building = arms_factory size > 0 include_locked = yes } } add_extra_state_shared_building_slots = 1 add_building_construction = { type = arms_factory level = 1 instant_build = yes } }
-            add_tech_bonus = { name = FRA_eco_center_nationalise_aviation bonus = 0.5 uses = 2 category = air_equipment }
+            random_state = {
+                limit = {
+                    OR = {
+                        state = 677
+                        state = 680
+                        state = 554
+                        state = 553
+                    }
+                    is_owned_or_subject_trigger = yes
+                    NOT = {
+                        has_state_flag = FRA_colonial_industry_target
+                    }
+                }
+                add_extra_state_shared_building_slots = 2
+                set_state_flag = FRA_colonial_industry_target
+            }
+            IF = {
+                limit = {
+                    SYR = {
+                        is_subject_of = ROOT
+                    }
+                }
+                SYR = {
+                    add_autonomy_score = {
+                        value = -150
+                        localization = FRA_invest_in_syria
+                    }
+                }
+            }
+            IF = {
+                limit = {
+                    LEB = {
+                        is_subject_of = ROOT
+                    }
+                }
+                LEB = {
+                    add_autonomy_score = {
+                        value = -150
+                        localization = FRA_invest_in_syria
+                    }
+                }
+            }
         }
     }
 
     focus = {
-        id = FRA_eco_center_national_research_fund
-        icon = GFX_FRA_eco_center_national_research_fund
-        x = 12
-        y = 2
+        id = FRA_ctr_colonial_industry
+        icon = GFX_focus_generic_industry_3
+        available = {
+        }
+        prerequisite = { focus = FRA_ctr_algerie_france focus = FRA_ctr_invest_in_west_africa focus = FRA_ctr_invest_in_indochina focus = FRA_ctr_invest_in_syria }
+        x = 4
+        y = 3
         cost = 10
-        prerequisite = { focus = FRA_eco_center_modernise_arsenals }
+        ai_will_do = {
+            factor = 1
+        }
 
+        available_if_capitulated = yes
+
+        bypass = {
+
+        }
+
+        search_filters = {  FOCUS_FILTER_INDUSTRY }
+        completion_reward = {
+            custom_effect_tooltip = FRA_colonial_industry_effect_tt
+            every_state = {
+                limit = {
+                    is_owned_or_subject_trigger = yes
+                    has_state_flag = FRA_colonial_industry_target
+                }
+                add_building_construction = {
+                    type = industrial_complex
+                    level = 2
+                    instant_build = yes
+                }
+            }
+        }
+    }
+
+    focus = {
+        id = FRA_ctr_extra_research_slot
+        icon = GFX_focus_research
+        available = {
+            if = {
+                limit = { amount_research_slots > 3 }
+                num_of_factories > 75
+            }
+            amount_research_slots < 5
+        }
+        prerequisite = {
+            focus = FRA_ctr_industrial_expansion
+
+        }
+        x = 0
+        y = 4
+        cost = 10
+
+        available_if_capitulated = yes
+
+        ai_will_do = {
+            factor = 1
+        }
         search_filters = { FOCUS_FILTER_RESEARCH }
-
         completion_reward = {
             add_research_slot = 1
         }
     }
 
     focus = {
-        id = FRA_eco_center_paid_holidays
-        icon = GFX_FRA_eco_center_paid_holidays
-        x = 2
-        y = 3
-        cost = 10
-        prerequisite = { focus = FRA_eco_center_public_works }
-        prerequisite = { focus = FRA_eco_center_nationalise_railways }
-
-        search_filters = { FOCUS_FILTER_INDUSTRY }
-
-        completion_reward = {
-            add_stability = 0.08
+        id = FRA_ctr_extra_research_slot_2
+        icon = GFX_focus_research
+        prerequisite = {
+            focus = FRA_ctr_colonial_industry
         }
-    }
-
-    focus = {
-        id = FRA_eco_center_rearmament_plan
-        icon = GFX_FRA_eco_center_rearmament_plan
-        x = 10
-        y = 3
-        cost = 10
-        prerequisite = { focus = FRA_eco_center_nationalise_aviation }
-        prerequisite = { focus = FRA_eco_center_national_research_fund }
-
-        search_filters = { FOCUS_FILTER_INDUSTRY }
-
-        completion_reward = {
-            random_owned_controlled_state = { limit = { is_core_of = ROOT is_on_continent = europe free_building_slots = { building = arms_factory size > 0 include_locked = yes } } add_extra_state_shared_building_slots = 1 add_building_construction = { type = arms_factory level = 1 instant_build = yes } }
-            random_owned_controlled_state = { limit = { is_core_of = ROOT is_on_continent = europe free_building_slots = { building = arms_factory size > 0 include_locked = yes } } add_extra_state_shared_building_slots = 1 add_building_construction = { type = arms_factory level = 1 instant_build = yes } }
-            add_war_support = 0.05
+        available = {
+            if = {
+                limit = { amount_research_slots > 3 }
+                num_of_factories > 75
+            }
+            amount_research_slots < 5
         }
-    }
-
-    focus = {
-        id = FRA_eco_center_liberal_reform
-        icon = GFX_FRA_eco_center_liberal_reform
         x = 4
         y = 4
         cost = 10
-        prerequisite = { focus = FRA_eco_center_paid_holidays }
-        mutually_exclusive = { focus = FRA_eco_center_social_reform }
 
-        search_filters = { FOCUS_FILTER_INDUSTRY }
-
+        available_if_capitulated = yes
+        search_filters = { FOCUS_FILTER_RESEARCH }
         completion_reward = {
-            add_ideas = FRA_idea_liberal_recovery
+            add_research_slot = 1
         }
     }
 
     focus = {
-        id = FRA_eco_center_social_reform
-        icon = GFX_FRA_eco_center_social_reform
-        x = 8
-        y = 4
-        cost = 10
-        prerequisite = { focus = FRA_eco_center_rearmament_plan }
-        mutually_exclusive = { focus = FRA_eco_center_liberal_reform }
-
-        search_filters = { FOCUS_FILTER_INDUSTRY }
-
-        completion_reward = {
-            add_ideas = FRA_idea_social_reform
-        }
-    }
-
-    focus = {
-        id = FRA_eco_center_economic_recovery
-        icon = GFX_FRA_eco_center_economic_recovery
+        id = FRA_ctr_global_integration
+        icon = GFX_goal_generic_construction
         x = 6
-        y = 5
+        y = 4
+
+        prerequisite = {focus = FRA_ctr_colonial_industry }
         cost = 10
-        prerequisite = { focus = FRA_eco_center_liberal_reform focus = FRA_eco_center_social_reform }
+
+        ai_will_do = {
+            factor = 1
+        }
+
+        available = {
+
+        }
+
+        bypass = {
+        }
+
+        cancel_if_invalid = yes
+        continue_if_invalid = no
+        available_if_capitulated = no
 
         search_filters = { FOCUS_FILTER_INDUSTRY }
-
         completion_reward = {
-            custom_effect_tooltip = FRA_remove_full_employment_tt
-            if = { limit = { has_idea = FRA_full_employment } remove_ideas = FRA_full_employment }
-            random_owned_controlled_state = { limit = { is_core_of = ROOT is_on_continent = europe free_building_slots = { building = industrial_complex size > 0 include_locked = yes } } add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
-            random_owned_controlled_state = { limit = { is_core_of = ROOT is_on_continent = europe free_building_slots = { building = industrial_complex size > 0 include_locked = yes } } add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
-            random_owned_controlled_state = { limit = { is_core_of = ROOT is_on_continent = europe free_building_slots = { building = arms_factory size > 0 include_locked = yes } } add_extra_state_shared_building_slots = 1 add_building_construction = { type = arms_factory level = 1 instant_build = yes } }
-            random_owned_controlled_state = { limit = { is_core_of = ROOT is_on_continent = europe free_building_slots = { building = arms_factory size > 0 include_locked = yes } } add_extra_state_shared_building_slots = 1 add_building_construction = { type = arms_factory level = 1 instant_build = yes } }
+            add_ideas = { FRA_global_investments }
         }
     }
 

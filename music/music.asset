@@ -87,6 +87,41 @@ music = {
 	volume = 0.65
 }
 
+music = {
+	name = "vokar_vivaldi_cello_rv399"
+	file = "vokar_vivaldi_cello_rv399.ogg"
+	volume = 0.65
+}
+music = {
+	name = "vokar_mozart_clarinet_adagio"
+	file = "vokar_mozart_clarinet_adagio.ogg"
+	volume = 0.65
+}
+music = {
+	name = "vokar_tchaikovsky_poltava"
+	file = "vokar_tchaikovsky_poltava.ogg"
+	volume = 0.65
+}
+music = {
+	name = "vokar_tchaikovsky_1812"
+	file = "vokar_tchaikovsky_1812.ogg"
+	volume = 0.65
+}
+music = {
+	name = "vokar_wagner_lohengrin_act3"
+	file = "vokar_wagner_lohengrin_act3.ogg"
+	volume = 0.65
+}
+music = {
+	name = "vokar_wagner_rheingold_valhalla"
+	file = "vokar_wagner_rheingold_valhalla.ogg"
+	volume = 0.65
+}
+music = {
+	name = "vokar_stenhammar_sangen"
+	file = "vokar_stenhammar_sangen.ogg"
+	volume = 0.65
+}
 # The old vanilla song names now point to VO-KAR songs, so no
 # vanilla file plays even if another station still lists them.
 music = {

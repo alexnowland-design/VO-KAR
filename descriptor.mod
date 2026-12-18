@@ -11,6 +11,7 @@ tags={
 	"Map"
 }
 name="VO-KAR Non-Hist"
-supported_version="1.20.1.0"
-remote_file_id="3849607180"
 replace_path="gfx/loadingscreens"
+supported_version="1.20.2.1"
+remote_file_id="3849607180"
+picture="thumbnail.png"
