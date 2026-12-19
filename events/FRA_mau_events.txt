@@ -363,13 +363,18 @@ country_event = {
     option = {
         name = FRA_mau.34.a
         set_country_flag = FRA_mau_marshal_regent
-        create_country_leader = {
-            name = "Philippe Petain"
-            picture = "gfx/leaders/FRA/Portrait_France_Philippe_Petain.dds"
-            expire = "1951.7.23"
-            ideology = autocratic_monarchy
-            traits = { great_war_hero }
+        # The real Petain character: he leads the country AND the army
+        if = { limit = { NOT = { has_character = FRA_philippe_petain } } recruit_character = FRA_philippe_petain }
+        add_country_leader_role = {
+            character = FRA_philippe_petain
+            promote_leader = yes
+            country_leader = {
+                expire = "1951.7.23"
+                ideology = autocratic_monarchy
+                traits = { great_war_hero }
+            }
         }
+        FRA_petain_field_marshal = yes
         ai_chance = { base = 40 }
     }
     # Leon Daudet, the oldest comrade
@@ -478,6 +483,8 @@ country_event = {
             modifier = { factor = 2 has_country_flag = FRA_mau_restored }
             modifier = { factor = 2 has_opinion = { target = FROM value > 49 } }
             modifier = { factor = 0.2 has_government = fascism NOT = { has_country_flag = FRA_mau_restored } }
+            # Anarchists and communists never join a royalist pact
+            modifier = { factor = 0 OR = { has_country_leader_ideology = anarchism has_government = communism } }
         }
     }
     option = {

@@ -10174,7 +10174,7 @@ focus_tree = {
         completion_reward = {
             custom_effect_tooltip = FRA_mau_natural_frontiers_tt
             hidden_effect = {
-                if = { limit = { country_exists = BEL BEL = { NOT = { is_subject_of = ROOT } } } create_wargoal = { type = annex_everything target = BEL } BEL = { FRA_mau_war_plans_against = yes } }
+                if = { limit = { country_exists = BEL BEL = { NOT = { is_subject_of = ROOT } } } create_wargoal = { type = annex_everything target = BEL } BEL = { FRA_mau_war_plans_against = yes } FRA_end_british_guarantee_on_belgium = yes }
                 if = { limit = { country_exists = LUX LUX = { NOT = { is_subject_of = ROOT } } } create_wargoal = { type = annex_everything target = LUX } LUX = { FRA_mau_war_plans_against = yes } }
                 if = { limit = { country_exists = HOL HOL = { NOT = { is_subject_of = ROOT } } } create_wargoal = { type = annex_everything target = HOL } HOL = { FRA_mau_war_plans_against = yes } }
             }
@@ -10203,7 +10203,7 @@ focus_tree = {
             custom_effect_tooltip = FRA_mau_spanish_crown_tt
             hidden_effect = {
                 every_country = {
-                    limit = { FRA_is_spanish_faction = yes OR = { has_government = fascism has_government = neutrality } }
+                    limit = { FRA_is_spanish_faction = yes OR = { has_government = fascism has_government = neutrality } NOT = { has_country_leader_ideology = anarchism } }
                     add_opinion_modifier = { target = ROOT modifier = FRA_mau_latin_brother }
                     ROOT = { add_opinion_modifier = { target = PREV modifier = FRA_mau_latin_brother } }
                     if = { limit = { has_civil_war = yes } add_equipment_to_stockpile = { type = infantry_equipment amount = 3000 producer = FRA } }

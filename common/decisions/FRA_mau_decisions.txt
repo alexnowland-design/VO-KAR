@@ -277,6 +277,8 @@ FRA_mau_crowns_category = {
                 has_war = no
                 has_civil_war = no
                 OR = { has_government = neutrality has_country_flag = FRA_mau_restored }
+                # Anarchists are "non-aligned" too, but never take a king
+                NOT = { has_country_leader_ideology = anarchism }
             }
         }
         complete_effect = {
@@ -311,7 +313,7 @@ FRA_mau_crowns_category = {
             }
         }
         available = {
-            FROM = { NOT = { has_war_with = ROOT } NOT = { has_government = communism } }
+            FROM = { NOT = { has_war_with = ROOT } NOT = { has_government = communism } NOT = { has_country_leader_ideology = anarchism } }
         }
         complete_effect = {
             hidden_effect = { FROM = { set_country_flag = FRA_mau_pacte_invited country_event = { id = FRA_mau.50 days = 1 } } }

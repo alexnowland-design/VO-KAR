@@ -355,6 +355,7 @@ category_test_decisions = {
 						promote_leader = yes
 					}
 				}
+				FRA_petain_field_marshal = yes # VO-KAR: Petain also commands the army
 				set_cosmetic_tag = FRA_VICHY
 				add_ideas = FRA_occupation_costs_4
 				load_focus_tree = vichy_french_focus

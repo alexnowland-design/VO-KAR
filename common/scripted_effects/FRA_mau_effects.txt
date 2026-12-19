@@ -216,7 +216,7 @@ FRA_mau_pacte_invitations = {
             is_subject = no
             NOT = { has_war_with = ROOT }
             OR = {
-                AND = { FRA_is_spanish_faction = yes NOT = { has_government = communism } }
+                AND = { FRA_is_spanish_faction = yes NOT = { has_government = communism } NOT = { has_country_leader_ideology = anarchism } }
                 original_tag = POR
                 AND = { original_tag = ITA NOT = { FRA_mau_italy_with_germany = yes } }
             }
@@ -280,5 +280,44 @@ FRA_mau_maurras_leaves = {
     if = {
         limit = { FRA_mau_maurras_was_head = yes }
         country_event = { id = FRA_mau.34 }
+    }
+}
+
+# ---------- Petain, Marshal of France ----------
+# Scope: the country Petain now leads. Also makes him a field
+# marshal (once). Called wherever Petain becomes country leader.
+FRA_petain_field_marshal = {
+    if = {
+        limit = {
+            has_character = FRA_philippe_petain
+            FRA_philippe_petain = { NOT = { is_field_marshal = yes } }
+        }
+        add_field_marshal_role = {
+            character = FRA_philippe_petain
+            traits = {
+                infantry_leader cavalry_leader panzer_leader organizer
+                hill_fighter urban_assault_specialist ranger adaptable
+            }
+            skill = 5
+            attack_skill = 5
+            defense_skill = 4
+            planning_skill = 6
+            logistics_skill = 5
+        }
+    }
+}
+
+# ---------- Belgium loses its British guarantee ----------
+# Scope: France (any path). Once France has a war goal on Belgium,
+# Britain drops its guarantee. Also checked weekly in
+# common/on_actions/FRA_civil_war_on_actions.txt.
+FRA_end_british_guarantee_on_belgium = {
+    if = {
+        limit = {
+            country_exists = ENG
+            country_exists = BEL
+            ENG = { has_guaranteed = BEL }
+        }
+        ENG = { diplomatic_relation = { country = BEL relation = guarantee active = no } }
     }
 }

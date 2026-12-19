@@ -123,6 +123,10 @@ characters={
 			civilian={
 				large=GFX_portrait_FRA_philippe_petain
 			}
+			army={
+				large=GFX_portrait_FRA_philippe_petain
+				small=GFX_idea_FRA_philippe_petain
+			}
 		}
 		
 		
