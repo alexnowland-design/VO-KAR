@@ -43,14 +43,7 @@ country_event = {
                 }
                 set_global_flag = CUB_churchill_assassinated
                 news_event = { id = CUB_cigar.4 hours = 12 }
-                # Make sure a British successor exists
-                if = {
-                    limit = {
-                        NOT = { has_character = ENG_neville_chamberlain }
-                        NOT = { has_character = ENG_stanley_baldwin }
-                    }
-                    recruit_character = ENG_neville_chamberlain
-                }
+                # The next British leader in line takes over
                 kill_country_leader = yes
                 add_stability = -0.10
             }

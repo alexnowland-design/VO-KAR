@@ -98,8 +98,10 @@ focus_tree = {
         completion_reward = {
             add_popularity = { ideology = communism popularity = 0.10 }
             # Blas Roca, the party's general secretary, leads the communists
+            # (Blas Roca, Marinello and Escalante are recruited at game start
+            #  in history/countries/CUB - Cuba.txt: the game only knows
+            #  characters that a history file recruits)
             retire_character = CUB_guillermo_cabral
-            recruit_character = CUB_blas_roca
         }
         ai_will_do = { factor = 1 }
     }
@@ -132,7 +134,7 @@ focus_tree = {
         completion_reward = {
             add_popularity = { ideology = communism popularity = 0.10 }
             add_stability = 0.03
-            recruit_character = CUB_lazaro_pena
+            custom_effect_tooltip = CUB_lazaro_pena_unlocked_tt
         }
         ai_will_do = { factor = 1 }
     }

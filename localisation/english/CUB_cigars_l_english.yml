@@ -16,11 +16,7 @@
  CUB_linea_maestra:0 "Línea Maestra"
  CUB_linea_maestra_desc:0 "At Partagás, the lectores read to the rollers while they work. The \"Master Line\" brings their methods to every workshop on the island."
  CUB_our_dear_friend_churchill:0 "Our Dear Friend, Churchill"
- CUB_our_dear_friend_churchill_desc:0 "Winston Churchill first smoked Cuban cigars as a young officer in 1895, watching the Spanish fight our independence army. Romeo y Julieta has supplied him ever since. A gift to the Prime Minister could win us a friend in London.
-
-§YDemocracy§!: a sincere gift and cigars named after him.
-§YNon-aligned§!: a simple gift.
-§YCommunism or fascism§!: we choose what goes into the box."
+ CUB_our_dear_friend_churchill_desc:0 "Winston Churchill first smoked Cuban cigars as a young officer in 1895, watching the Spanish fight our independence army. Romeo y Julieta has supplied him ever since. A gift to the Prime Minister could win us a friend in London.\n\n§YDemocracy§!: a sincere gift and cigars named after him.\n§YNon-aligned§!: a simple gift.\n§YCommunism or fascism§!: we choose what goes into the box."
  CUB_churchill_democratic_tt:0 "Send Churchill a box of Romeo y Julieta. If he accepts, Romeo y Julieta names the §YShort Churchill§! and the §YWide Churchill§! after him: Churchill gets §Y+5%§! stability and §Y+5%§! war support as a leader trait, and the UK gets §G+30§! opinion of Cuba."
  CUB_churchill_neutral_tt:0 "Send Churchill a box of Romeo y Julieta. If he accepts, the UK gets §G+30§! opinion of Cuba."
  CUB_churchill_radical_tt:0 "We decide what goes into the box."

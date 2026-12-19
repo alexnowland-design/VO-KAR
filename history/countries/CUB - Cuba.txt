@@ -127,6 +127,7 @@ recruit_character = CUB_salvador_garcia_aguero
 recruit_character = CUB_joaquin_ordoqui
 recruit_character = CUB_julio_lobo
 
+
 recruit_character = CUB_josé_agripino_barnet
 recruit_character = CUB_guillermo_cabral
 recruit_character = CUB_wenceslao_carmona
@@ -147,6 +148,15 @@ recruit_character = CUB_julio_sanguily
 recruit_character = CUB_carlos_prio
 recruit_character = CUB_gerardo_machado
 recruit_character = CUB_eugenio_molinet_castro
+
+# VO-KAR: communist leaders and Lazaro Pena. They must be recruited here or the
+# game does not know them. Guillermo Cabral (base game) stays the
+# communist leader until the focus Legalise the Communist Party retires
+# him; Pena can only be hired after the focus The CTC.
+recruit_character = CUB_blas_roca
+recruit_character = CUB_juan_marinello
+recruit_character = CUB_anibal_escalante
+recruit_character = CUB_lazaro_pena
 
 
 set_country_flag = monroe_doctrine
