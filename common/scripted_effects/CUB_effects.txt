@@ -74,10 +74,14 @@ CUB_update_influence = {
 
 # ---------------------------------------------------------
 # The communist takeover (event CUB_comm.1)
-# Blas Roca's communists take the government. If Batista
-# still holds 40 or more influence, the army revolts and a
-# civil war starts; the bigger his influence, the bigger the
-# revolt. The war (or the strike) ends his influence.
+# The communists take the government; event CUB_comm.6 then
+# picks the leader (Blas Roca, Juan Marinello, Anibal
+# Escalante or Fabio Grobart). The spirit "Revolutionary
+# Offensive" makes war goals 75% faster to justify.
+# If Batista still holds 40 or more influence, the army
+# revolts and a civil war starts; the bigger his influence,
+# the bigger the revolt. The war (or the strike) ends his
+# influence.
 # ---------------------------------------------------------
 CUB_communist_takeover = {
     set_politics = {
@@ -85,7 +89,8 @@ CUB_communist_takeover = {
         elections_allowed = no
     }
     add_popularity = { ideology = communism popularity = 0.25 }
-    promote_character = CUB_blas_roca
+    add_ideas = CUB_revolutionary_offensive
+    hidden_effect = { country_event = { id = CUB_comm.6 } }
     if = {
         limit = { check_variable = { CUB_batista_influence > 69 } }
         start_civil_war = { ideology = democratic size = 0.5 }
@@ -140,7 +145,9 @@ CUB_build_dock_in_capital = {
 
 # ---------------------------------------------------------
 # Stacking spirit "Habanos" (dynamic modifier CUB_habanos).
-# Each focus adds its values to the variables HAB: CUB_hab_<stat>.
+# Each focus adds its values to the variables CUB_hab_<stat>.
+# Totals with all 11 focuses: +40% factory output, +40% production
+# retention, -25% consumer goods (values raised 2026-12-19).
 # The spirit appears with the first focus of the branch.
 # ---------------------------------------------------------
 CUB_hab_activate = {
@@ -154,7 +161,8 @@ CUB_hab_activate = {
 CUB_habanos_vuelta_abajo = {
     custom_effect_tooltip = CUB_hab_vuelta_abajo_tt
     hidden_effect = {
-        add_to_variable = { CUB_hab_cg = -0.03 }
+        add_to_variable = { CUB_hab_cg = -0.05 }
+        add_to_variable = { CUB_hab_ic = 0.03 }
         set_country_flag = CUB_hab_vuelta_abajo
         CUB_hab_activate = yes
     }
@@ -163,7 +171,8 @@ CUB_habanos_vuelta_abajo = {
 CUB_habanos_larranaga = {
     custom_effect_tooltip = CUB_hab_larranaga_tt
     hidden_effect = {
-        add_to_variable = { CUB_hab_pp = 0.10 }
+        add_to_variable = { CUB_hab_pp = 0.15 }
+        add_to_variable = { CUB_hab_ic = 0.03 }
         set_country_flag = CUB_hab_larranaga
         CUB_hab_activate = yes
     }
@@ -172,7 +181,8 @@ CUB_habanos_larranaga = {
 CUB_habanos_bolivar = {
     custom_effect_tooltip = CUB_hab_bolivar_tt
     hidden_effect = {
-        add_to_variable = { CUB_hab_cg = -0.04 }
+        add_to_variable = { CUB_hab_cg = -0.05 }
+        add_to_variable = { CUB_hab_ret = 0.10 }
         set_country_flag = CUB_hab_bolivar
         CUB_hab_activate = yes
     }
@@ -181,7 +191,7 @@ CUB_habanos_bolivar = {
 CUB_habanos_montecristo = {
     custom_effect_tooltip = CUB_hab_montecristo_tt
     hidden_effect = {
-        add_to_variable = { CUB_hab_ic = 0.05 }
+        add_to_variable = { CUB_hab_ic = 0.07 }
         add_to_variable = { CUB_hab_build = 0.10 }
         set_country_flag = CUB_hab_montecristo
         CUB_hab_activate = yes
@@ -192,6 +202,7 @@ CUB_habanos_upmann = {
     custom_effect_tooltip = CUB_hab_upmann_tt
     hidden_effect = {
         add_to_variable = { CUB_hab_stab = 0.05 }
+        add_to_variable = { CUB_hab_ret = 0.10 }
         set_country_flag = CUB_hab_upmann
         CUB_hab_activate = yes
     }
@@ -200,7 +211,8 @@ CUB_habanos_upmann = {
 CUB_habanos_partagas = {
     custom_effect_tooltip = CUB_hab_partagas_tt
     hidden_effect = {
-        add_to_variable = { CUB_hab_ic = 0.05 }
+        add_to_variable = { CUB_hab_ic = 0.07 }
+        add_to_variable = { CUB_hab_ws = 0.05 }
         set_country_flag = CUB_hab_partagas
         CUB_hab_activate = yes
     }
@@ -209,7 +221,8 @@ CUB_habanos_partagas = {
 CUB_habanos_romeo = {
     custom_effect_tooltip = CUB_hab_romeo_tt
     hidden_effect = {
-        add_to_variable = { CUB_hab_ws = 0.05 }
+        add_to_variable = { CUB_hab_ws = 0.10 }
+        add_to_variable = { CUB_hab_ic = 0.03 }
         set_country_flag = CUB_hab_romeo
         CUB_hab_activate = yes
     }
@@ -218,7 +231,8 @@ CUB_habanos_romeo = {
 CUB_habanos_hoyo = {
     custom_effect_tooltip = CUB_hab_hoyo_tt
     hidden_effect = {
-        add_to_variable = { CUB_hab_effgain = 0.05 }
+        add_to_variable = { CUB_hab_effgain = 0.10 }
+        add_to_variable = { CUB_hab_ret = 0.10 }
         set_country_flag = CUB_hab_hoyo
         CUB_hab_activate = yes
     }
@@ -228,7 +242,8 @@ CUB_habanos_cohiba = {
     custom_effect_tooltip = CUB_hab_cohiba_tt
     hidden_effect = {
         add_to_variable = { CUB_hab_cg = -0.05 }
-        add_to_variable = { CUB_hab_eff = 0.05 }
+        add_to_variable = { CUB_hab_eff = 0.10 }
+        add_to_variable = { CUB_hab_ic = 0.05 }
         set_country_flag = CUB_hab_cohiba
         CUB_hab_activate = yes
     }
@@ -239,6 +254,7 @@ CUB_habanos_trinidad = {
     hidden_effect = {
         add_to_variable = { CUB_hab_res = 0.05 }
         add_to_variable = { CUB_hab_stab = 0.05 }
+        add_to_variable = { CUB_hab_ic = 0.02 }
         set_country_flag = CUB_hab_trinidad
         CUB_hab_activate = yes
     }
@@ -248,8 +264,9 @@ CUB_habanos_habanos_sa = {
     custom_effect_tooltip = CUB_hab_habanos_sa_tt
     hidden_effect = {
         add_to_variable = { CUB_hab_ic = 0.10 }
-        add_to_variable = { CUB_hab_cg = -0.05 }
+        add_to_variable = { CUB_hab_cg = -0.10 }
         add_to_variable = { CUB_hab_trade = 0.25 }
+        add_to_variable = { CUB_hab_ret = 0.10 }
         set_country_flag = CUB_hab_habanos_sa
         CUB_hab_activate = yes
     }

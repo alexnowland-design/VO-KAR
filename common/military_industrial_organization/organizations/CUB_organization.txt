@@ -1,0 +1,82 @@
+############################################################
+#  CUBA - MILITARY INDUSTRIAL ORGANIZATIONS
+#  File: common/military_industrial_organization/organizations/CUB_organization.txt
+#
+#  Six Cuban MIOs, each unlocked by a focus. They use the
+#  base-game generic MIO trait trees (include = ...).
+#  The Soviet MIOs open for Cuba with the focus Soviet Engineers
+#  (flag CUB_soviet_mios, see SOV_organization.txt).
+#  Icons are base-game generic ones until Alex sends pictures.
+############################################################
+
+# The navy yard at Casablanca, across the bay from Havana.
+CUB_astilleros_casablanca_organization = {
+	include = generic_escort_ship_organization
+	icon = GFX_idea_generic_naval_manufacturer_1
+	allowed = {
+		original_tag = CUB
+	}
+	available = {
+		owner = { has_completed_focus = CUB_the_cuban_navy }
+	}
+}
+
+# The army artillery workshops of Havana.
+CUB_maestranza_de_artilleria_organization = {
+	include = generic_artillery_organization
+	icon = GFX_idea_generic_artillery_manufacturer_2
+	allowed = {
+		original_tag = CUB
+	}
+	available = {
+		owner = { has_completed_focus = CUB_the_havana_arsenal }
+	}
+}
+
+# Small-arms workshop of the focus Santiago Armoury.
+CUB_armeria_de_santiago_organization = {
+	include = generic_infantry_equipment_organization
+	icon = GFX_idea_generic_infantry_equipment_manufacturer_2
+	allowed = {
+		original_tag = CUB
+	}
+	available = {
+		owner = { has_completed_focus = CUB_santiago_armoury }
+	}
+}
+
+# Compania Nacional Cubana de Aviacion Curtiss (founded 1929), the Cuban airline and its workshops.
+CUB_cubana_de_aviacion_organization = {
+	include = generic_general_aircraft_organization
+	icon = GFX_idea_generic_air_manufacturer_1
+	allowed = {
+		original_tag = CUB
+	}
+	available = {
+		owner = { has_completed_focus = CUB_san_antonio_airfield }
+	}
+}
+
+# Workshops of the Ferrocarriles Consolidados de Cuba in Camaguey (eastern railway).
+CUB_ferrocarriles_consolidados_organization = {
+	include = generic_motorized_mechanized_organization
+	icon = GFX_idea_generic_motorized_equipment_manufacturer_3
+	allowed = {
+		original_tag = CUB
+	}
+	available = {
+		owner = { has_completed_focus = CUB_the_cane_railways }
+	}
+}
+
+# Army workshops at Camp Columbia, Havana.
+CUB_talleres_de_columbia_organization = {
+	include = generic_tank_organization
+	icon = GFX_idea_generic_tank_manufacturer_1
+	allowed = {
+		original_tag = CUB
+	}
+	available = {
+		owner = { has_completed_focus = CUB_a_modern_army }
+	}
+}

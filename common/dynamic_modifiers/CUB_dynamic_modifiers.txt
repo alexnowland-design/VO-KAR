@@ -33,6 +33,7 @@ CUB_habanos = {
     production_factory_max_efficiency_factor = CUB_hab_eff
     research_speed_factor = CUB_hab_res
     trade_opinion_factor = CUB_hab_trade
+    line_change_production_efficiency_factor = CUB_hab_ret
 }
 
 # Stacking spirit "Ron Cubano" (variables CUB_ron_*, set by the CUB_ron_* effects)

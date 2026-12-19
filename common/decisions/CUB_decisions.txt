@@ -83,7 +83,10 @@ CUB_sergeant_and_eagle_category = {
         icon = generic_industry
         cost = 50
         days_re_enable = 90
-        visible = { check_variable = { CUB_us_influence > 0 } }
+        visible = {
+            check_variable = { CUB_us_influence > 0 }
+            NOT = { has_government = communism }
+        }
         complete_effect = {
             custom_effect_tooltip = CUB_us_influence_minus_10_tt
             hidden_effect = {
@@ -103,7 +106,10 @@ CUB_sergeant_and_eagle_category = {
         icon = generic_protection
         cost = 75
         days_re_enable = 180
-        visible = { check_variable = { CUB_us_influence > 0 } }
+        visible = {
+            check_variable = { CUB_us_influence > 0 }
+            NOT = { has_government = communism }
+        }
         complete_effect = {
             custom_effect_tooltip = CUB_us_influence_minus_15_tt
             hidden_effect = {
@@ -120,9 +126,13 @@ CUB_sergeant_and_eagle_category = {
         icon = generic_nationalism
         cost = 100
         fire_only_once = yes
-        visible = { check_variable = { CUB_us_influence > 0 } }
-        available = { check_variable = { CUB_us_influence < 51 } }
+        visible = {
+            check_variable = { CUB_us_influence > 0 }
+            NOT = { has_government = communism }
+        }
+        available = { check_variable = { CUB_us_influence < 51 } NOT = { has_country_flag = CUB_reciprocity_ended } }
         complete_effect = {
+            set_country_flag = CUB_reciprocity_ended
             custom_effect_tooltip = CUB_us_influence_minus_25_tt
             hidden_effect = {
                 add_to_variable = { CUB_us_influence = -25 }
@@ -131,6 +141,143 @@ CUB_sergeant_and_eagle_category = {
             if = {
                 limit = { country_exists = USA }
                 USA = { add_opinion_modifier = { target = ROOT modifier = CUB_us_property_seized } }
+            }
+        }
+        ai_will_do = { factor = 1 }
+    }
+
+    # --- United States, communist versions (cheaper) -------
+
+    # Bargain over the US sugar quota.
+    CUB_renegotiate_the_sugar_quota_comm = {
+        icon = generic_industry
+        cost = 25
+        days_re_enable = 90
+        visible = {
+            check_variable = { CUB_us_influence > 0 }
+            has_government = communism
+        }
+        complete_effect = {
+            custom_effect_tooltip = CUB_us_influence_minus_10_tt
+            hidden_effect = {
+                add_to_variable = { CUB_us_influence = -10 }
+                CUB_update_influence = yes
+            }
+            if = {
+                limit = { country_exists = USA }
+                USA = { add_opinion_modifier = { target = ROOT modifier = CUB_us_interests_hurt } }
+            }
+        }
+        ai_will_do = { factor = 1 }
+    }
+
+    # Buy the American-owned power and telephone companies.
+    CUB_buy_out_american_utilities_comm = {
+        icon = generic_protection
+        cost = 40
+        days_re_enable = 180
+        visible = {
+            check_variable = { CUB_us_influence > 0 }
+            has_government = communism
+        }
+        complete_effect = {
+            custom_effect_tooltip = CUB_us_influence_minus_15_tt
+            hidden_effect = {
+                add_to_variable = { CUB_us_influence = -15 }
+                CUB_update_influence = yes
+            }
+        }
+        ai_will_do = { factor = 1 }
+    }
+
+    # End the 1934 Reciprocity Treaty, once US influence is
+    # down to 50 or less.
+    CUB_end_the_reciprocity_treaty_comm = {
+        icon = generic_nationalism
+        cost = 50
+        fire_only_once = yes
+        visible = {
+            check_variable = { CUB_us_influence > 0 }
+            has_government = communism
+        }
+        available = { check_variable = { CUB_us_influence < 51 } NOT = { has_country_flag = CUB_reciprocity_ended } }
+        complete_effect = {
+            set_country_flag = CUB_reciprocity_ended
+            custom_effect_tooltip = CUB_us_influence_minus_25_tt
+            hidden_effect = {
+                add_to_variable = { CUB_us_influence = -25 }
+                CUB_update_influence = yes
+            }
+            if = {
+                limit = { country_exists = USA }
+                USA = { add_opinion_modifier = { target = ROOT modifier = CUB_us_property_seized } }
+            }
+        }
+        ai_will_do = { factor = 1 }
+    }
+
+    # --- United States, communist only: the hard way --------
+
+    # Seize the American mills, utilities and banks outright.
+    # Each time: -30 US influence and one seized plant becomes
+    # a civilian factory (with its 2 free slots).
+    CUB_expel_the_american_companies = {
+        icon = generic_confiscation
+        cost = 50
+        days_re_enable = 120
+        visible = {
+            check_variable = { CUB_us_influence > 0 }
+            has_government = communism
+        }
+        complete_effect = {
+            custom_effect_tooltip = CUB_us_influence_minus_30_tt
+            hidden_effect = {
+                add_to_variable = { CUB_us_influence = -30 }
+                CUB_update_influence = yes
+            }
+            random_owned_controlled_state = {
+                limit = { is_core_of = ROOT }
+                prioritize = { 315 1091 1085 1086 }
+                CUB_civ_here = yes
+            }
+            add_war_support = 0.03
+            add_stability = -0.02
+            if = {
+                limit = { country_exists = USA }
+                USA = { add_opinion_modifier = { target = ROOT modifier = CUB_companies_expelled } }
+            }
+        }
+        ai_will_do = { factor = 1 }
+    }
+
+    # Break off diplomatic relations with the United States.
+    CUB_sever_ties_with_washington = {
+        icon = generic_civil_support
+        cost = 75
+        fire_only_once = yes
+        visible = {
+            check_variable = { CUB_us_influence > 0 }
+            has_government = communism
+        }
+        available = {
+            NOT = { is_in_faction_with = USA }
+            NOT = { is_subject_of = USA }
+        }
+        complete_effect = {
+            custom_effect_tooltip = CUB_us_influence_minus_50_tt
+            hidden_effect = {
+                add_to_variable = { CUB_us_influence = -50 }
+                CUB_update_influence = yes
+            }
+            add_war_support = 0.05
+            add_stability = -0.05
+            if = {
+                limit = { country_exists = USA }
+                USA = { country_event = { id = CUB_comm.7 } }
+            }
+            if = {
+                limit = { country_exists = SOV SOV = { has_government = communism } }
+                SOV = { add_opinion_modifier = { target = ROOT modifier = CUB_revolutionary_brothers } }
             }
         }
         ai_will_do = { factor = 1 }

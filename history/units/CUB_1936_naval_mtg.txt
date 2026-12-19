@@ -1,0 +1,34 @@
+# Cuba starting navy, 1936 (Man the Guns)
+# Source: the Cuban navy list of 1 January 1935 (navypedia.org).
+units = {
+	fleet = {
+		name = "Marina de Guerra Constitucional"
+		naval_base = 7622 # Havana
+		task_force = {
+			name = "Escuadra de Cruceros"
+			location = 7622 # Havana
+			ship = { name = "ARC Cuba" definition = light_cruiser equipment = { ship_hull_cruiser_1 = { amount = 1 owner = CUB version_name = "Cuba Class" } } } # protected cruiser, 1911, 2,055 t
+			ship = { name = "ARC Patria" definition = light_cruiser equipment = { ship_hull_cruiser_1 = { amount = 1 owner = CUB version_name = "Patria Class" } } } # training cruiser, 1911, 1,200 t
+			ship = { name = "ARC Baire" definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = CUB version_name = "Cañonero Class" } } } # gunboat, 1906, 510 t
+			ship = { name = "ARC Diez de Octubre" definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = CUB version_name = "Cañonero Class" } } } # gunboat, 1911, 218 t
+		}
+		task_force = {
+			name = "Flotilla de Cañoneros"
+			location = 7622 # Havana
+			ship = { name = "ARC Veinticuatro de Febrero" definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = CUB version_name = "Cañonero Class" } } } # gunboat, 1911
+			ship = { name = "ARC Yara" definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = CUB version_name = "Cañonero Class" } } } # coast guard ship, 1895, 449 t
+			ship = { name = "ARC General Juan Bruno Zayas" definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = CUB version_name = "Cañonero Class" } } } # gunboat, 1914, 300 t
+			ship = { name = "ARC Veinte de Mayo" definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = CUB version_name = "Cañonero Class" } } } # coast guard ship, 1895, 203 t
+			ship = { name = "ARC Enrique Villuendas" definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = CUB version_name = "Cañonero Class" } } } # coast guard ship, 1899, 178 t
+			ship = { name = "ARC Capitán Fernández Quevedo" definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = CUB version_name = "Cañonero Class" } } } # coast guard ship, 1932, 130 t
+		}
+		task_force = {
+			name = "Escuadrilla de Cazasubmarinos"
+			location = 7622 # Havana
+			ship = { name = "ARC CS-1" definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = CUB version_name = "Cazasubmarinos Class" } } } # submarine chaser, 1918, 85 t
+			ship = { name = "ARC CS-2" definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = CUB version_name = "Cazasubmarinos Class" } } } # submarine chaser, 1918, 85 t
+			ship = { name = "ARC CS-3" definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = CUB version_name = "Cazasubmarinos Class" } } } # submarine chaser, 1918, 85 t
+			ship = { name = "ARC CS-4" definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = CUB version_name = "Cazasubmarinos Class" } } } # submarine chaser, 1918, 85 t
+		}
+	}
+}

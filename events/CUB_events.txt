@@ -7,6 +7,8 @@
 #  CUB_comm.3  (to the USA) Washington reacts to the seized mills
 #  CUB_comm.4  (to the Soviet Union) Cuba asks to join its faction
 #  CUB_comm.5  (to Cuba) Moscow's answer
+#  CUB_comm.6  Who leads the revolution? (leader choice after CUB_comm.1)
+#  CUB_comm.7  (to the USA) Cuba severs diplomatic relations
 #  CUB_batista.1  The Sergeant stirs (Batista hits back)
 #  CUB_batista.2  Batista leaves for Daytona Beach
 ############################################################
@@ -147,5 +149,72 @@ country_event = {
         set_variable = { CUB_batista_influence = 0 }
         CUB_update_influence = yes
         add_stability = 0.05
+    }
+}
+
+# Who leads the revolution? Fired by CUB_communist_takeover.
+country_event = {
+    id = CUB_comm.6
+    title = CUB_comm.6.t
+    desc = CUB_comm.6.d
+    picture = GFX_report_event_gathering_protest
+    is_triggered_only = yes
+
+    # Blas Roca, general secretary since 1934: the party line
+    option = {
+        name = CUB_comm.6.a
+        ai_chance = { factor = 40 }
+        if = { limit = { NOT = { has_character = CUB_blas_roca } } recruit_character = CUB_blas_roca }
+        promote_character = CUB_blas_roca
+        add_stability = 0.05
+        add_war_support = 0.05
+        add_political_power = 50
+    }
+    # Juan Marinello, the poet: a broad popular front
+    option = {
+        name = CUB_comm.6.b
+        ai_chance = { factor = 20 }
+        if = { limit = { NOT = { has_character = CUB_juan_marinello } } recruit_character = CUB_juan_marinello }
+        promote_character = CUB_juan_marinello
+        add_stability = 0.10
+        add_political_power = 75
+    }
+    # Anibal Escalante, the hard-liner: arm the revolution
+    option = {
+        name = CUB_comm.6.c
+        ai_chance = { factor = 20 }
+        if = { limit = { NOT = { has_character = CUB_anibal_escalante } } recruit_character = CUB_anibal_escalante }
+        promote_character = CUB_anibal_escalante
+        add_war_support = 0.10
+        army_experience = 25
+        add_stability = -0.05
+    }
+    # Fabio Grobart, the Comintern's man: closest to Moscow
+    option = {
+        name = CUB_comm.6.e
+        ai_chance = { factor = 20 }
+        if = { limit = { NOT = { has_character = CUB_fabio_grobart } } recruit_character = CUB_fabio_grobart }
+        promote_character = CUB_fabio_grobart
+        add_political_power = 50
+        add_tech_bonus = { name = CUB_comintern_know_how bonus = 0.5 uses = 1 category = industry }
+        if = {
+            limit = { country_exists = SOV }
+            SOV = { add_opinion_modifier = { target = ROOT modifier = CUB_revolutionary_brothers } }
+        }
+    }
+}
+
+# Cuba severs diplomatic relations (decision CUB_sever_ties_with_washington)
+country_event = {
+    id = CUB_comm.7
+    title = CUB_comm.7.t
+    desc = CUB_comm.7.d
+    picture = GFX_report_event_generic_sign_treaty1
+    is_triggered_only = yes
+
+    option = {
+        name = CUB_comm.7.a
+        add_opinion_modifier = { target = FROM modifier = CUB_ties_severed }
+        reverse_add_opinion_modifier = { target = FROM modifier = CUB_ties_severed }
     }
 }

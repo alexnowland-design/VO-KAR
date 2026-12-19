@@ -18,4 +18,12 @@ opinion_modifiers = {
     CUB_soviet_partners = {
         value = 25
     }
+    # Decision: Sever Ties with Washington
+    CUB_ties_severed = {
+        value = -100
+    }
+    # Decision: Expel the American Companies
+    CUB_companies_expelled = {
+        value = -40
+    }
 }

@@ -79,6 +79,7 @@ SOV_morozov_design_bureau_organization = {
 	
 	allowed = {	
 		OR = {
+			tag = CUB # Cuba (focus Soviet Engineers)
 			tag = SOV
 			AND = {
 				tag = MEX 
@@ -101,6 +102,11 @@ SOV_morozov_design_bureau_organization = {
 	}
 
 	available = {
+		# Cuba: opened by the focus Soviet Engineers
+		IF = {
+			limit = { FROM = { original_tag = CUB } }
+			FROM = { has_country_flag = CUB_soviet_mios NOT = { has_war_with = SOV } }
+		}
 		# When in a Foreign MIO, countries need to be at peace with original country
 		IF = {
 			limit = {
@@ -205,6 +211,11 @@ SOV_morozov_design_bureau_organization = {
 		}
 	}
 	visible = {
+		# Cuba: opened by the focus Soviet Engineers
+		IF = {
+			limit = { FROM = { original_tag = CUB } }
+			FROM = { has_country_flag = CUB_soviet_mios NOT = { has_war_with = SOV } }
+		}
 		IF = {
 			limit = {
 				has_dlc = "No Compromise, No Surrender"
@@ -341,6 +352,7 @@ SOV_astrov_design_bureau_organization = {
 	
 	allowed = {
 		OR = {
+			tag = CUB # Cuba (focus Soviet Engineers)
 			original_tag = SOV
 			AND = {
 				original_tag = CHI
@@ -349,6 +361,11 @@ SOV_astrov_design_bureau_organization = {
 		}	
 	}
 	available = {
+		# Cuba: opened by the focus Soviet Engineers
+		IF = {
+			limit = { FROM = { original_tag = CUB } }
+			FROM = { has_country_flag = CUB_soviet_mios NOT = { has_war_with = SOV } }
+		}
 		IF = {
 			limit = {
 				FROM = { NOT = { original_tag = SOV } }
@@ -364,6 +381,11 @@ SOV_astrov_design_bureau_organization = {
 		}
 	}
 	visible = {
+		# Cuba: opened by the focus Soviet Engineers
+		IF = {
+			limit = { FROM = { original_tag = CUB } }
+			FROM = { has_country_flag = CUB_soviet_mios NOT = { has_war_with = SOV } }
+		}
 		IF = {
 			limit = {
 				has_dlc = "No Compromise, No Surrender"
@@ -502,6 +524,7 @@ SOV_okmo_organization = {
 	
 	allowed = {	
 		OR = {
+			tag = CUB # Cuba (focus Soviet Engineers)
 			tag = SOV 
 			AND = {
 				tag = BUL
@@ -516,6 +539,11 @@ SOV_okmo_organization = {
 
 
 	available = {
+		# Cuba: opened by the focus Soviet Engineers
+		IF = {
+			limit = { FROM = { original_tag = CUB } }
+			FROM = { has_country_flag = CUB_soviet_mios NOT = { has_war_with = SOV } }
+		}
 		IF = {
 			limit = { FROM = { original_tag = BUL } }
 			custom_trigger_tooltip = {
@@ -533,6 +561,11 @@ SOV_okmo_organization = {
 		}
 	}
 	visible = {
+		# Cuba: opened by the focus Soviet Engineers
+		IF = {
+			limit = { FROM = { original_tag = CUB } }
+			FROM = { has_country_flag = CUB_soviet_mios NOT = { has_war_with = SOV } }
+		}
 		IF = {
 			limit = {
 				has_dlc = "No Compromise, No Surrender"
@@ -673,6 +706,7 @@ SOV_mytishchy_machine_building_plant_organization = {
 	
 	allowed = {	
 		OR = {
+			tag = CUB # Cuba (focus Soviet Engineers)
 			tag = SOV
 			AND = {
 				tag = ETH 
@@ -682,6 +716,11 @@ SOV_mytishchy_machine_building_plant_organization = {
 	}
 
 	visible = {
+		# Cuba: opened by the focus Soviet Engineers
+		IF = {
+			limit = { FROM = { original_tag = CUB } }
+			FROM = { has_country_flag = CUB_soviet_mios NOT = { has_war_with = SOV } }
+		}
 		IF = { 
 			limit = { FROM = { original_tag = ETH } } 
 			FROM = { has_completed_focus = ETH_mytishchi-ababa_plant }
@@ -689,6 +728,11 @@ SOV_mytishchy_machine_building_plant_organization = {
 	}
 
 	available = {
+		# Cuba: opened by the focus Soviet Engineers
+		IF = {
+			limit = { FROM = { original_tag = CUB } }
+			FROM = { has_country_flag = CUB_soviet_mios NOT = { has_war_with = SOV } }
+		}
 		# When in a Foreign MIO, countries need to be at peace with original country
 		IF = {
 			limit = {
@@ -816,6 +860,7 @@ SOV_kirov_organization = {
 	
 	allowed = {	
 		OR = {
+			tag = CUB # Cuba (focus Soviet Engineers)
 			original_tag = SOV
 			AND = {
 				tag = BEL
@@ -823,8 +868,20 @@ SOV_kirov_organization = {
 			}
 		}
 	}
+	visible = {
+		# Cuba: opened by the focus Soviet Engineers
+		IF = {
+			limit = { FROM = { original_tag = CUB } }
+			FROM = { has_country_flag = CUB_soviet_mios NOT = { has_war_with = SOV } }
+		}
+	}
 
 	available = {
+		# Cuba: opened by the focus Soviet Engineers
+		IF = {
+			limit = { FROM = { original_tag = CUB } }
+			FROM = { has_country_flag = CUB_soviet_mios NOT = { has_war_with = SOV } }
+		}
 		IF = {
 			limit = {
 				FROM = { NOT = { original_tag = SOV } }
@@ -978,6 +1035,7 @@ SOV_nevskoye_design_bureau_organization = {
 	
 	allowed = {	
 		OR = {
+			tag = CUB # Cuba (focus Soviet Engineers)
 			tag = SOV 
 			AND = {
 				tag = BUL
@@ -985,8 +1043,20 @@ SOV_nevskoye_design_bureau_organization = {
 			}
 		}
 	}
+	visible = {
+		# Cuba: opened by the focus Soviet Engineers
+		IF = {
+			limit = { FROM = { original_tag = CUB } }
+			FROM = { has_country_flag = CUB_soviet_mios NOT = { has_war_with = SOV } }
+		}
+	}
 	
 	available = {
+		# Cuba: opened by the focus Soviet Engineers
+		IF = {
+			limit = { FROM = { original_tag = CUB } }
+			FROM = { has_country_flag = CUB_soviet_mios NOT = { has_war_with = SOV } }
+		}
 		# When in a Foreign MIO, countries need to be at peace with original country
 		IF = {
 			limit = {
@@ -1141,6 +1211,7 @@ SOV_rubin_design_bureau_organization = {
 	
 	allowed = {	
 		OR = {
+			tag = CUB # Cuba (focus Soviet Engineers)
 			tag = SOV
 			AND = {
 				tag = ETH 
@@ -1159,6 +1230,11 @@ SOV_rubin_design_bureau_organization = {
 	}
 
 	visible = {
+		# Cuba: opened by the focus Soviet Engineers
+		IF = {
+			limit = { FROM = { original_tag = CUB } }
+			FROM = { has_country_flag = CUB_soviet_mios NOT = { has_war_with = SOV } }
+		}
 		IF = { 
 			limit = { FROM = { original_tag = ETH } } 
 			FROM = { has_completed_focus = ETH_soviet-ethiopian_trade_agreement }
@@ -1166,6 +1242,11 @@ SOV_rubin_design_bureau_organization = {
 	}
 
 	available = {
+		# Cuba: opened by the focus Soviet Engineers
+		IF = {
+			limit = { FROM = { original_tag = CUB } }
+			FROM = { has_country_flag = CUB_soviet_mios NOT = { has_war_with = SOV } }
+		}
 		# When in a Foreign MIO, countries need to be at peace with original country
 		IF = {
 			limit = {
@@ -1357,8 +1438,25 @@ SOV_black_sea_shipyard_organization = {
 	include = generic_black_sea_fleet_organization
 	icon = GFX_idea_SOV_black_sea_shipyard
 	
-	allowed = {	
-		original_tag = SOV
+	allowed = {
+		OR = {
+			original_tag = SOV
+			tag = CUB # Cuba (focus Soviet Engineers)
+		}
+	}
+	visible = {
+		# Cuba: opened by the focus Soviet Engineers
+		IF = {
+			limit = { FROM = { original_tag = CUB } }
+			FROM = { has_country_flag = CUB_soviet_mios NOT = { has_war_with = SOV } }
+		}
+	}
+	available = {
+		# Cuba: opened by the focus Soviet Engineers
+		IF = {
+			limit = { FROM = { original_tag = CUB } }
+			FROM = { has_country_flag = CUB_soviet_mios NOT = { has_war_with = SOV } }
+		}
 	}
 
 	tree_header_text = {
@@ -1551,8 +1649,25 @@ SOV_sevastopol_marine_plant_organization = {
 	include = generic_refurbishment_repair_organization
 	icon = GFX_idea_SOV_sevastopol_marine_plant
 	
-	allowed = {	
-		original_tag = SOV
+	allowed = {
+		OR = {
+			original_tag = SOV
+			tag = CUB # Cuba (focus Soviet Engineers)
+		}
+	}
+	visible = {
+		# Cuba: opened by the focus Soviet Engineers
+		IF = {
+			limit = { FROM = { original_tag = CUB } }
+			FROM = { has_country_flag = CUB_soviet_mios NOT = { has_war_with = SOV } }
+		}
+	}
+	available = {
+		# Cuba: opened by the focus Soviet Engineers
+		IF = {
+			limit = { FROM = { original_tag = CUB } }
+			FROM = { has_country_flag = CUB_soviet_mios NOT = { has_war_with = SOV } }
+		}
 	}
 
 	tree_header_text = {
@@ -1717,6 +1832,7 @@ SOV_mig_design_bureau_organization = {
 	
 	allowed = {	
 		OR = {
+			tag = CUB # Cuba (focus Soviet Engineers)
 			tag = SOV
 			AND = {
 				tag = ETH 
@@ -1734,6 +1850,11 @@ SOV_mig_design_bureau_organization = {
 	}
 	
 	visible = {
+		# Cuba: opened by the focus Soviet Engineers
+		IF = {
+			limit = { FROM = { original_tag = CUB } }
+			FROM = { has_country_flag = CUB_soviet_mios NOT = { has_war_with = SOV } }
+		}
 		IF = { 
 			limit = { FROM = { original_tag = ETH } } 
 			FROM = { has_completed_focus = ETH_soviet-ethiopian_trade_agreement }
@@ -1747,6 +1868,11 @@ SOV_mig_design_bureau_organization = {
 	}
 
 	available = {
+		# Cuba: opened by the focus Soviet Engineers
+		IF = {
+			limit = { FROM = { original_tag = CUB } }
+			FROM = { has_country_flag = CUB_soviet_mios NOT = { has_war_with = SOV } }
+		}
 		IF = { #Dissolve Bureau Purge
 			limit = {
 				FROM = { original_tag = SOV }
@@ -1905,6 +2031,7 @@ SOV_ilyushin_design_bureau_organization = {
 	
 	allowed = {	
 		OR = {
+			tag = CUB # Cuba (focus Soviet Engineers)
 			tag = SOV 
 			AND = {
 				tag = BUL
@@ -1912,8 +2039,20 @@ SOV_ilyushin_design_bureau_organization = {
 			}
 		}
 	}
+	visible = {
+		# Cuba: opened by the focus Soviet Engineers
+		IF = {
+			limit = { FROM = { original_tag = CUB } }
+			FROM = { has_country_flag = CUB_soviet_mios NOT = { has_war_with = SOV } }
+		}
+	}
 	
 	available = {
+		# Cuba: opened by the focus Soviet Engineers
+		IF = {
+			limit = { FROM = { original_tag = CUB } }
+			FROM = { has_country_flag = CUB_soviet_mios NOT = { has_war_with = SOV } }
+		}
 		IF = { #Dissolve Bureau Purge
 			limit = {
 				FROM = { original_tag = SOV }
@@ -2076,11 +2215,26 @@ SOV_yakovlev_design_bureau_organization = {
 	include = generic_naval_aircraft_organization
 	icon = GFX_idea_yakovlev_design_bureau
 	
-	allowed = {	
-		original_tag = SOV
+	allowed = {
+		OR = {
+			original_tag = SOV
+			tag = CUB # Cuba (focus Soviet Engineers)
+		}
+	}
+	visible = {
+		# Cuba: opened by the focus Soviet Engineers
+		IF = {
+			limit = { FROM = { original_tag = CUB } }
+			FROM = { has_country_flag = CUB_soviet_mios NOT = { has_war_with = SOV } }
+		}
 	}
 
 	available = {
+		# Cuba: opened by the focus Soviet Engineers
+		IF = {
+			limit = { FROM = { original_tag = CUB } }
+			FROM = { has_country_flag = CUB_soviet_mios NOT = { has_war_with = SOV } }
+		}
 		IF = { #Dissolve Bureau Purge
 			limit = {
 				FROM = { original_tag = SOV }
@@ -2217,11 +2371,26 @@ SOV_yakovlev_design_bureau_organization = {
 SOV_tupolev_design_bureau_organization = {
 	include = generic_heavy_aircraft_organization
 	icon = GFX_idea_tupolev_design_bureau
-	allowed = {	
-		original_tag = SOV
+	allowed = {
+		OR = {
+			original_tag = SOV
+			tag = CUB # Cuba (focus Soviet Engineers)
+		}
+	}
+	visible = {
+		# Cuba: opened by the focus Soviet Engineers
+		IF = {
+			limit = { FROM = { original_tag = CUB } }
+			FROM = { has_country_flag = CUB_soviet_mios NOT = { has_war_with = SOV } }
+		}
 	}
 
 	available = {
+		# Cuba: opened by the focus Soviet Engineers
+		IF = {
+			limit = { FROM = { original_tag = CUB } }
+			FROM = { has_country_flag = CUB_soviet_mios NOT = { has_war_with = SOV } }
+		}
 		IF = { #Dissolve Bureau Purge
 			limit = {
 				FROM = { original_tag = SOV }
@@ -2440,6 +2609,7 @@ SOV_grabin_design_bureau_organization = {
 	
 	allowed = {	
 		OR = {
+			tag = CUB # Cuba (focus Soviet Engineers)
 			tag = SOV 
 			AND = {
 				tag = GRE
@@ -2447,8 +2617,20 @@ SOV_grabin_design_bureau_organization = {
 			}
 		}
 	}
+	visible = {
+		# Cuba: opened by the focus Soviet Engineers
+		IF = {
+			limit = { FROM = { original_tag = CUB } }
+			FROM = { has_country_flag = CUB_soviet_mios NOT = { has_war_with = SOV } }
+		}
+	}
 	
 	available = {
+		# Cuba: opened by the focus Soviet Engineers
+		IF = {
+			limit = { FROM = { original_tag = CUB } }
+			FROM = { has_country_flag = CUB_soviet_mios NOT = { has_war_with = SOV } }
+		}
 		# When in a Foreign MIO, countries need to be at peace with original country
 		IF = {
 			limit = {
@@ -2572,8 +2754,25 @@ SOV_tula_arms_plant_organization = {
 	include = generic_infantry_equipment_organization	
 	icon = GFX_idea_tula_arms_plant
 	
-	allowed = {	
-		original_tag = SOV
+	allowed = {
+		OR = {
+			original_tag = SOV
+			tag = CUB # Cuba (focus Soviet Engineers)
+		}
+	}
+	visible = {
+		# Cuba: opened by the focus Soviet Engineers
+		IF = {
+			limit = { FROM = { original_tag = CUB } }
+			FROM = { has_country_flag = CUB_soviet_mios NOT = { has_war_with = SOV } }
+		}
+	}
+	available = {
+		# Cuba: opened by the focus Soviet Engineers
+		IF = {
+			limit = { FROM = { original_tag = CUB } }
+			FROM = { has_country_flag = CUB_soviet_mios NOT = { has_war_with = SOV } }
+		}
 	}
 
 	tree_header_text = {
@@ -2716,6 +2915,7 @@ SOV_gaz_organization = {
 	
 	allowed = {	
 		OR = {
+			tag = CUB # Cuba (focus Soviet Engineers)
 			tag = SOV 
 			AND = {
 				tag = BUL
@@ -2742,6 +2942,11 @@ SOV_gaz_organization = {
 	}
 
 	visible = {
+		# Cuba: opened by the focus Soviet Engineers
+		IF = {
+			limit = { FROM = { original_tag = CUB } }
+			FROM = { has_country_flag = CUB_soviet_mios NOT = { has_war_with = SOV } }
+		}
 		IF = { 
 			limit = { FROM = { original_tag = ETH } } 
 			FROM = { has_completed_focus = ETH_soviet-ethiopian_trade_agreement }
@@ -2749,6 +2954,11 @@ SOV_gaz_organization = {
 	}
 	
 	available = {
+		# Cuba: opened by the focus Soviet Engineers
+		IF = {
+			limit = { FROM = { original_tag = CUB } }
+			FROM = { has_country_flag = CUB_soviet_mios NOT = { has_war_with = SOV } }
+		}
 		# When in a Foreign MIO, countries need to be at peace with original country
 		IF = {
 			limit = {
@@ -2911,6 +3121,23 @@ SOV_kolomna_organization = {
 	icon = GFX_idea_SOV_kolomna_alt
 	name = "[SOV_kolomna_locomotive_plant_name_dynamic]"
 	allowed = {
-		original_tag = SOV
+		OR = {
+			original_tag = SOV
+			tag = CUB # Cuba (focus Soviet Engineers)
+		}
+	}
+	visible = {
+		# Cuba: opened by the focus Soviet Engineers
+		IF = {
+			limit = { FROM = { original_tag = CUB } }
+			FROM = { has_country_flag = CUB_soviet_mios NOT = { has_war_with = SOV } }
+		}
+	}
+	available = {
+		# Cuba: opened by the focus Soviet Engineers
+		IF = {
+			limit = { FROM = { original_tag = CUB } }
+			FROM = { has_country_flag = CUB_soviet_mios NOT = { has_war_with = SOV } }
+		}
 	}
 }

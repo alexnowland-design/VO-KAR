@@ -40,4 +40,146 @@ characters = {
             ai_will_do = { factor = 1 }
         }
     }
+
+    # ---------------------------------------------------------
+    # Other communist leaders (choice in event CUB_comm.1, the
+    # general strike). Portraits are placeholders.
+    # ---------------------------------------------------------
+
+    # Juan Marinello (1898-1977): poet and essayist, president of
+    # the Partido Union Revolucionaria (1937) and of the Partido
+    # Socialista Popular; minister without portfolio 1942-1944.
+    CUB_juan_marinello = {
+        name = CUB_juan_marinello
+        portraits = {
+            civilian = { large = "gfx/leaders/South America/Portrait_South_America_Generic_2.dds" }
+        }
+        country_leader = {
+            ideology = marxism
+            expire = "1977.3.27.1"
+            id = -1
+        }
+    }
+
+    # Anibal Escalante (1909-1977): executive secretary of the
+    # party and editor of its paper Noticias de Hoy. A hard-liner;
+    # purged by Castro in 1962 ("sectarianism").
+    CUB_anibal_escalante = {
+        name = CUB_anibal_escalante
+        portraits = {
+            civilian = { large = "gfx/leaders/South America/Portrait_South_America_Generic_4.dds" }
+        }
+        country_leader = {
+            ideology = stalinism
+            expire = "1977.5.11.1"
+            id = -1
+        }
+    }
+
+    # Fabio Grobart (1905-1994): born Abraham Simkovitch in Poland,
+    # co-founder of the Communist Party of Cuba in 1925 and its
+    # link to the Comintern.
+    CUB_fabio_grobart = {
+        name = CUB_fabio_grobart
+        portraits = {
+            civilian = { large = "gfx/leaders/South America/Portrait_South_America_Generic_3.dds" }
+        }
+        country_leader = {
+            ideology = leninism
+            expire = "1994.10.21.1"
+            id = -1
+        }
+    }
+
+    # ---------------------------------------------------------
+    # Advisors at game start (history/countries/CUB - Cuba.txt)
+    # ---------------------------------------------------------
+
+    # Carlos Rafael Rodriguez (1913-1997): communist economist,
+    # later the revolution's head of agrarian reform and planning.
+    CUB_carlos_rafael_rodriguez = {
+        name = CUB_carlos_rafael_rodriguez
+        portraits = {
+            army = { small = GFX_idea_generic_political_advisor_south_america_1 }
+        }
+        advisor = {
+            slot = political_advisor
+            idea_token = CUB_carlos_rafael_rodriguez
+            allowed = { original_tag = CUB }
+            traits = { financial_expert }
+            cost = 150
+            ai_will_do = { factor = 1 }
+        }
+    }
+
+    # Salvador Garcia Aguero (1907-1965): Afro-Cuban communist,
+    # famous orator, delegate to the 1940 Constituent Assembly.
+    CUB_salvador_garcia_aguero = {
+        name = CUB_salvador_garcia_aguero
+        portraits = {
+            army = { small = GFX_idea_generic_political_advisor_south_america_3 }
+        }
+        advisor = {
+            slot = political_advisor
+            idea_token = CUB_salvador_garcia_aguero
+            allowed = { original_tag = CUB }
+            traits = { propaganda_expert }
+            cost = 150
+            ai_will_do = { factor = 1 }
+        }
+    }
+
+    # Joaquin Ordoqui (1901-1973): party organiser, delegate to the
+    # 1940 Constituent Assembly.
+    CUB_joaquin_ordoqui = {
+        name = CUB_joaquin_ordoqui
+        portraits = {
+            army = { small = GFX_idea_generic_political_advisor_south_america_2 }
+        }
+        advisor = {
+            slot = political_advisor
+            idea_token = CUB_joaquin_ordoqui
+            allowed = { original_tag = CUB }
+            traits = { silent_workhorse }
+            cost = 150
+            ai_will_do = { factor = 1 }
+        }
+    }
+
+    # Julio Lobo (1898-1983): the "Sugar King", owner of sixteen
+    # sugar mills and the richest man in Cuba. In 1960 Che Guevara
+    # offered him the running of the sugar industry; he refused.
+    CUB_julio_lobo = {
+        name = CUB_julio_lobo
+        portraits = {
+            army = { small = GFX_idea_generic_political_advisor_south_america_1 }
+        }
+        advisor = {
+            slot = political_advisor
+            idea_token = CUB_julio_lobo
+            allowed = { original_tag = CUB }
+            traits = { war_industrialist }
+            cost = 150
+            ai_will_do = { factor = 1 }
+        }
+    }
+
+    # ---------------------------------------------------------
+    # Scientist for the land warfare facility in Havana
+    # ---------------------------------------------------------
+
+    # Manuel Francisco Gran (1893-1962): physicist and engineer,
+    # professor of physics at the University of Havana.
+    CUB_manuel_gran = {
+        name = CUB_manuel_gran
+        portraits = {
+            civilian = { large = "gfx/leaders/South America/Portrait_South_America_Generic_land_1.dds" }
+        }
+        scientist = {
+            traits = { scientist_trait_brilliant_theorist scientist_trait_artillery_specialist }
+            skills = {
+                specialization_land = 2
+            }
+        }
+    }
 }
