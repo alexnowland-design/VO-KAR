@@ -34,13 +34,27 @@ FRA_mau_italy_with_germany = {
 }
 
 # Spain and Portugal are secured for the Latin Union: every Spanish
-# and Portuguese state owned or controlled by us or a puppet, or
+# and Portuguese state owned or controlled by us, a puppet or a
+# faction member, or
 # every Spanish faction and Portugal in our faction or our subject.
 FRA_mau_latin_secured = {
     custom_trigger_tooltip = {
         tooltip = FRA_mau_latin_secured_tt
         OR = {
-            FRA_owns_or_puppets_iberia = yes
+            # Every Spanish and Portuguese state in Europe (not
+            # Gibraltar) owned or controlled by us, a puppet or a
+            # member of our faction
+            all_state = {
+                OR = {
+                    state = 118
+                    NOT = { is_on_continent = europe }
+                    NOT = { OR = { is_core_of = SPR is_core_of = POR } }
+                    is_owned_by = ROOT
+                    is_controlled_by = ROOT
+                    owner = { OR = { is_subject_of = ROOT is_in_faction_with = ROOT } }
+                    controller = { OR = { is_subject_of = ROOT is_in_faction_with = ROOT } }
+                }
+            }
             AND = {
                 any_country = {
                     FRA_is_spanish_faction = yes
@@ -69,6 +83,8 @@ FRA_mau_is_restoration_target = {
     exists = yes
     is_ai = yes
     NOT = { tag = FRA }
+    # Anarchists count as "non-aligned", but never take a king
+    NOT = { has_country_leader_ideology = anarchism }
     NOT = { has_country_flag = FRA_mau_restored }
     NOT = { has_country_flag = FRA_mau_restoration_offered }
     is_subject = no

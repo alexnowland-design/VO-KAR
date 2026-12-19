@@ -781,6 +781,7 @@ country_event = {
 				}
 				promote_leader = yes 
 			}
+			FRA_petain_field_marshal = yes # VO-KAR: Petain also commands the army
 			# FRA Player Switches to Vichy
 			if = {
 				limit = { FRA = { has_country_flag = become_vichy } }

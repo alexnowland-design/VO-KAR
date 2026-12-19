@@ -2838,7 +2838,7 @@
  FRA_mau_plot_minus30_tt:0 "§YUnited Front plot strength§!: §G-30§!. §YThe National Emergency§! softens: §G+3%§! stability, §G+4%§! political power gain, §G+2%§! war support.\n"
  FRA_mau_emergency_over_tt:0 "The §YNational Emergency§! is over"
  FRA_mau_legit_50_tt:0 "§YRoyal Legitimacy§! is at least §Y50§! (now §Y[?FRA_mau_legit|0]§!)"
- FRA_mau_latin_secured_tt:0 "Spain and Portugal are secured: every Spanish and Portuguese state is owned or controlled by us or our puppets, or every Spanish government and Portugal is in our faction or our subject"
+ FRA_mau_latin_secured_tt:0 "Spain and Portugal are secured: every Spanish and Portuguese state is owned or controlled by us, our puppets or a member of our faction, or every Spanish government and Portugal is in our faction or our subject"
  FRA_mau_plot_broken_tt:0 "The §YUnited Front plot strength§! is down to §Y0§! (now §Y[?FRA_mau_plot|0]§!)"
  FRA_mau_royalists_50_tt:0 "The country has at least §Y50%§! non-aligned (royalist) support, or a non-aligned government"
  FRA_mau_holds_wallonia_tt:0 "We own or control §YWallonia§!"

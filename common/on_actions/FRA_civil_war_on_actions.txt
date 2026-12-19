@@ -40,6 +40,16 @@ on_actions = {
     # back what a disbanded division gives to the stockpile.
     on_weekly = {
         effect = {
+            # France (any path, also the civil war factions) has a war
+            # goal on Belgium: Britain drops its guarantee on Belgium
+            if = {
+                limit = {
+                    OR = { tag = FRA tag = FNS tag = FCM tag = FRR tag = FAC }
+                    country_exists = BEL
+                    has_wargoal_against = BEL
+                }
+                FRA_end_british_guarantee_on_belgium = yes
+            }
             # Foreign supporters send volunteers ONCE. As soon as their
             # first volunteers are in France, they lose the volunteer
             # spirit and the AI stops wanting to send more.
