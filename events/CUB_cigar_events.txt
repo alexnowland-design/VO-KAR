@@ -1,0 +1,185 @@
+############################################################
+#  CUBA - CIGAR DIPLOMACY EVENTS
+#  File: events/CUB_cigar_events.txt
+#
+#  Decision CUB_our_dear_friend_churchill (Habanos category):
+#   democratic  -> sincere gift; Churchill gets the leader trait
+#                  "Short and Wide Churchill" (+5% stability, +5% war support)
+#   neutrality  -> plain gift, opinion only
+#   communist / fascist -> CUB_cigar.2: sincere gift (as democratic)
+#                  or a poisoned box
+#  CUB_cigar.1  (to the UK) A gift from Havana. Looks the same in
+#               every case, so the British player gets no warning.
+#  CUB_cigar.2  (Cuba) What goes into Mr Churchill's box?
+#  CUB_cigar.3  (Cuba) The Churchill cigars
+#  CUB_cigar.4  (news, everyone) Churchill assassinated
+#  CUB_cigar.5  (Cuba) A letter from Downing Street
+#  CUB_cigar.6  (Cuba) The gift is returned
+############################################################
+
+add_namespace = CUB_cigar
+
+# A gift from Havana (to the UK)
+country_event = {
+    id = CUB_cigar.1
+    title = CUB_cigar.1.t
+    desc = CUB_cigar.1.d
+    picture = GFX_report_event_generic_sign_treaty1
+    is_triggered_only = yes
+
+    # Accept
+    option = {
+        name = CUB_cigar.1.a
+        ai_chance = { factor = 95 }
+        add_opinion_modifier = { target = FROM modifier = CUB_cigar_gift }
+        custom_effect_tooltip = CUB_cigar.1.a_tt
+        hidden_effect = {
+            FROM = { add_opinion_modifier = { target = ROOT modifier = CUB_cigar_gift } }
+            if = {
+                # The poisoned box
+                limit = {
+                    FROM = { has_country_flag = CUB_gift_poisoned }
+                    has_country_leader = { ruling_only = yes character = ENG_winston_churchill }
+                }
+                set_global_flag = CUB_churchill_assassinated
+                news_event = { id = CUB_cigar.4 hours = 12 }
+                # Make sure a British successor exists
+                if = {
+                    limit = {
+                        NOT = { has_character = ENG_neville_chamberlain }
+                        NOT = { has_character = ENG_stanley_baldwin }
+                    }
+                    recruit_character = ENG_neville_chamberlain
+                }
+                kill_country_leader = yes
+                add_stability = -0.10
+            }
+            else_if = {
+                limit = {
+                    FROM = { has_country_flag = CUB_gift_honoured }
+                    has_country_leader = { ruling_only = yes character = ENG_winston_churchill }
+                }
+                add_country_leader_trait = CUB_short_and_wide_churchill
+                FROM = { country_event = { id = CUB_cigar.3 days = 3 } }
+            }
+            else = {
+                FROM = { country_event = { id = CUB_cigar.5 days = 3 } }
+            }
+            FROM = {
+                clr_country_flag = CUB_gift_poisoned
+                clr_country_flag = CUB_gift_honoured
+                clr_country_flag = CUB_gift_plain
+            }
+        }
+    }
+    # Politely send it back
+    option = {
+        name = CUB_cigar.1.b
+        ai_chance = { factor = 5 }
+        hidden_effect = {
+            FROM = {
+                clr_country_flag = CUB_gift_poisoned
+                clr_country_flag = CUB_gift_honoured
+                clr_country_flag = CUB_gift_plain
+                country_event = { id = CUB_cigar.6 days = 3 }
+            }
+        }
+    }
+}
+
+# What goes into Mr Churchill's box? (Cuba, communist or fascist)
+country_event = {
+    id = CUB_cigar.2
+    title = CUB_cigar.2.t
+    desc = CUB_cigar.2.d
+    picture = GFX_report_event_generic_read_write
+    is_triggered_only = yes
+
+    # A sincere gift, to reward his loyalty to our cigars
+    option = {
+        name = CUB_cigar.2.a
+        ai_chance = { factor = 70 }
+        custom_effect_tooltip = CUB_churchill_democratic_tt
+        hidden_effect = {
+            set_country_flag = CUB_gift_honoured
+            ENG = { country_event = { id = CUB_cigar.1 days = 2 } }
+        }
+    }
+    # A special box from the party's chemists
+    option = {
+        name = CUB_cigar.2.b
+        ai_chance = { factor = 30 }
+        custom_effect_tooltip = CUB_churchill_poison_tt
+        hidden_effect = {
+            set_country_flag = CUB_gift_poisoned
+            ENG = { country_event = { id = CUB_cigar.1 days = 2 } }
+        }
+    }
+}
+
+# The Churchill cigars (Cuba)
+country_event = {
+    id = CUB_cigar.3
+    title = CUB_cigar.3.t
+    desc = CUB_cigar.3.d
+    picture = GFX_report_event_generic_read_write
+    is_triggered_only = yes
+
+    option = {
+        name = CUB_cigar.3.a
+        add_political_power = 50
+    }
+}
+
+# Churchill assassinated (news, everyone)
+news_event = {
+    id = CUB_cigar.4
+    title = CUB_cigar.4.t
+    desc = CUB_cigar.4.d
+    picture = GFX_news_event_generic_funeral
+    major = yes
+    is_triggered_only = yes
+
+    option = {
+        name = CUB_cigar.4.a
+        trigger = { tag = ENG }
+    }
+    option = {
+        name = CUB_cigar.4.b
+        trigger = { tag = CUB }
+    }
+    option = {
+        name = CUB_cigar.4.c
+        trigger = {
+            NOT = { tag = ENG }
+            NOT = { tag = CUB }
+        }
+    }
+}
+
+# A letter from Downing Street (Cuba, plain gift)
+country_event = {
+    id = CUB_cigar.5
+    title = CUB_cigar.5.t
+    desc = CUB_cigar.5.d
+    picture = GFX_report_event_generic_read_write
+    is_triggered_only = yes
+
+    option = {
+        name = CUB_cigar.5.a
+        add_political_power = 25
+    }
+}
+
+# The gift is returned (Cuba)
+country_event = {
+    id = CUB_cigar.6
+    title = CUB_cigar.6.t
+    desc = CUB_cigar.6.d
+    picture = GFX_report_event_generic_read_write
+    is_triggered_only = yes
+
+    option = {
+        name = CUB_cigar.6.a
+    }
+}

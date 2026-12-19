@@ -26,4 +26,17 @@ opinion_modifiers = {
     CUB_companies_expelled = {
         value = -40
     }
+    # Decision: Behike Gift (does not stack; a new box renews it)
+    CUB_behike_gift_opinion = {
+        value = 20
+        trade = yes
+    }
+    # Decision: Libertador (Latin American countries towards Cuba)
+    CUB_libertador_opinion = {
+        value = 25
+    }
+    # Decision: Our Dear Friend, Churchill (the UK accepts the gift)
+    CUB_cigar_gift = {
+        value = 30
+    }
 }

@@ -1,0 +1,7 @@
+spriteTypes = {
+	# Cuba national spirit icons (from Alex's Cuba icon pack)
+	spriteType = {
+		name = "GFX_idea_CUB_habanos"
+		texturefile = "gfx/interface/ideas/CUB_habanos.dds"
+	}
+}

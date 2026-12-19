@@ -22,7 +22,7 @@ CUB_yankee_influence = {
 
 # Stacking spirit "Habanos" (variables CUB_hab_*, set by the CUB_habanos_* effects)
 CUB_habanos = {
-    icon = GFX_idea_ETH_coffee_exports
+    icon = GFX_idea_CUB_habanos
     consumer_goods_factor = CUB_hab_cg
     political_power_factor = CUB_hab_pp
     industrial_capacity_factory = CUB_hab_ic

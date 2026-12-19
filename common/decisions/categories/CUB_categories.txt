@@ -15,3 +15,20 @@ CUB_sergeant_and_eagle_category = {
         }
     }
 }
+
+# Habanos: premium cigar lines and cigar diplomacy.
+# Shown once one of the cigar focuses that open a decision is done.
+CUB_habanos_category = {
+    icon = generic_economy
+    allowed = { original_tag = CUB }
+    visible = {
+        OR = {
+            has_completed_focus = CUB_el_laguito_cohiba
+            has_completed_focus = CUB_trinidad
+            has_completed_focus = CUB_montecristo
+            has_completed_focus = CUB_bolivar
+            has_completed_focus = CUB_the_lectores_of_partagas
+            has_completed_focus = CUB_romeo_y_julieta
+        }
+    }
+}

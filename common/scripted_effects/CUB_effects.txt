@@ -75,8 +75,8 @@ CUB_update_influence = {
 # ---------------------------------------------------------
 # The communist takeover (event CUB_comm.1)
 # The communists take the government; event CUB_comm.6 then
-# picks the leader (Blas Roca, Juan Marinello, Anibal
-# Escalante or Fabio Grobart). The spirit "Revolutionary
+# picks the leader (Blas Roca, Juan Marinello or Anibal
+# Escalante). The spirit "Revolutionary
 # Offensive" makes war goals 75% faster to justify.
 # If Batista still holds 40 or more influence, the army
 # revolts and a civil war starts; the bigger his influence,
@@ -268,6 +268,54 @@ CUB_habanos_habanos_sa = {
         add_to_variable = { CUB_hab_trade = 0.25 }
         add_to_variable = { CUB_hab_ret = 0.10 }
         set_country_flag = CUB_hab_habanos_sa
+        CUB_hab_activate = yes
+    }
+}
+
+# Premium lines (decisions in common/decisions/CUB_habanos_decisions.txt)
+CUB_habanos_behike = {
+    custom_effect_tooltip = CUB_hab_behike_tt
+    hidden_effect = {
+        add_to_variable = { CUB_hab_eff = 0.05 }
+        add_to_variable = { CUB_hab_trade = 0.10 }
+        set_country_flag = CUB_hab_behike
+        CUB_hab_activate = yes
+    }
+}
+
+CUB_habanos_fundadores = {
+    custom_effect_tooltip = CUB_hab_fundadores_tt
+    hidden_effect = {
+        add_to_variable = { CUB_hab_pp = 0.10 }
+        set_country_flag = CUB_hab_fundadores
+        CUB_hab_activate = yes
+    }
+}
+
+CUB_habanos_leyenda = {
+    custom_effect_tooltip = CUB_hab_leyenda_tt
+    hidden_effect = {
+        add_to_variable = { CUB_hab_ic = 0.05 }
+        set_country_flag = CUB_hab_leyenda
+        CUB_hab_activate = yes
+    }
+}
+
+CUB_habanos_libertador = {
+    custom_effect_tooltip = CUB_hab_libertador_tt
+    hidden_effect = {
+        add_to_variable = { CUB_hab_ws = 0.05 }
+        set_country_flag = CUB_hab_libertador
+        CUB_hab_activate = yes
+    }
+}
+
+CUB_habanos_linea_maestra = {
+    custom_effect_tooltip = CUB_hab_linea_maestra_tt
+    hidden_effect = {
+        add_to_variable = { CUB_hab_ret = 0.10 }
+        add_to_variable = { CUB_hab_effgain = 0.05 }
+        set_country_flag = CUB_hab_linea_maestra
         CUB_hab_activate = yes
     }
 }

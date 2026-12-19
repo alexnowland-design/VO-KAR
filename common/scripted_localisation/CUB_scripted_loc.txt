@@ -124,3 +124,33 @@ defined_text = {
     text = { trigger = { has_country_flag = CUB_ron_worldwide } localization_key = CUB_ron_line_worldwide_on }
     text = { localization_key = CUB_empty_line }
 }
+
+defined_text = {
+    name = CUB_hab_line_behike
+    text = { trigger = { has_country_flag = CUB_hab_behike } localization_key = CUB_hab_line_behike_on }
+    text = { localization_key = CUB_empty_line }
+}
+
+defined_text = {
+    name = CUB_hab_line_fundadores
+    text = { trigger = { has_country_flag = CUB_hab_fundadores } localization_key = CUB_hab_line_fundadores_on }
+    text = { localization_key = CUB_empty_line }
+}
+
+defined_text = {
+    name = CUB_hab_line_leyenda
+    text = { trigger = { has_country_flag = CUB_hab_leyenda } localization_key = CUB_hab_line_leyenda_on }
+    text = { localization_key = CUB_empty_line }
+}
+
+defined_text = {
+    name = CUB_hab_line_libertador
+    text = { trigger = { has_country_flag = CUB_hab_libertador } localization_key = CUB_hab_line_libertador_on }
+    text = { localization_key = CUB_empty_line }
+}
+
+defined_text = {
+    name = CUB_hab_line_linea_maestra
+    text = { trigger = { has_country_flag = CUB_hab_linea_maestra } localization_key = CUB_hab_line_linea_maestra_on }
+    text = { localization_key = CUB_empty_line }
+}

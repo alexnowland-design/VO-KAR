@@ -135,7 +135,7 @@
  CUB_hab_habanos_sa_tt:0 "Adds §YHabanos S.A.§! to the national spirit §YHabanos§!: §G+10%§! factory output, §G-10%§! consumer goods, §G+25%§! trade opinion, §G+10%§! production retention."
  CUB_hab_line_habanos_sa_on:0 "\n§YHabanos S.A.§!: §G+10%§! factory output, §G-10%§! consumer goods, §G+25%§! trade opinion, §G+10%§! production retention"
  CUB_habanos:0 "Habanos"
- CUB_habanos_desc:0 "The great cigar houses of Havana and Pinar del Río roll the finest tobacco in the world. Every brand we build up strengthens the whole island.\n[CUB_hab_line_vuelta_abajo][CUB_hab_line_larranaga][CUB_hab_line_bolivar][CUB_hab_line_montecristo][CUB_hab_line_upmann][CUB_hab_line_partagas][CUB_hab_line_romeo][CUB_hab_line_hoyo][CUB_hab_line_cohiba][CUB_hab_line_trinidad][CUB_hab_line_habanos_sa]"
+ CUB_habanos_desc:0 "The great cigar houses of Havana and Pinar del Río roll the finest tobacco in the world. Every brand we build up strengthens the whole island.\n[CUB_hab_line_vuelta_abajo][CUB_hab_line_larranaga][CUB_hab_line_bolivar][CUB_hab_line_montecristo][CUB_hab_line_upmann][CUB_hab_line_partagas][CUB_hab_line_romeo][CUB_hab_line_hoyo][CUB_hab_line_cohiba][CUB_hab_line_trinidad][CUB_hab_line_habanos_sa][CUB_hab_line_behike][CUB_hab_line_fundadores][CUB_hab_line_leyenda][CUB_hab_line_libertador][CUB_hab_line_linea_maestra]"
  CUB_ron_zafra_tt:0 "Adds §YThe Zafra§! to the national spirit §YRon Cubano§!: §G-3%§! consumer goods."
  CUB_ron_line_zafra_on:0 "\n§YThe Zafra§!: §G-3%§! consumer goods"
  CUB_ron_centrales_tt:0 "Adds §YModern Centrales§! to the national spirit §YRon Cubano§!: §G+10%§! factory efficiency growth."

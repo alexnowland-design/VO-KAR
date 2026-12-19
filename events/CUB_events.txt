@@ -189,19 +189,6 @@ country_event = {
         army_experience = 25
         add_stability = -0.05
     }
-    # Fabio Grobart, the Comintern's man: closest to Moscow
-    option = {
-        name = CUB_comm.6.e
-        ai_chance = { factor = 20 }
-        if = { limit = { NOT = { has_character = CUB_fabio_grobart } } recruit_character = CUB_fabio_grobart }
-        promote_character = CUB_fabio_grobart
-        add_political_power = 50
-        add_tech_bonus = { name = CUB_comintern_know_how bonus = 0.5 uses = 1 category = industry }
-        if = {
-            limit = { country_exists = SOV }
-            SOV = { add_opinion_modifier = { target = ROOT modifier = CUB_revolutionary_brothers } }
-        }
-    }
 }
 
 # Cuba severs diplomatic relations (decision CUB_sever_ties_with_washington)
