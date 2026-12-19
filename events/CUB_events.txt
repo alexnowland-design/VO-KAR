@@ -205,3 +205,16 @@ country_event = {
         reverse_add_opinion_modifier = { target = FROM modifier = CUB_ties_severed }
     }
 }
+
+# Fidel Castro comes to power (CUB_castro_takes_power, focus History Will Absolve Me)
+country_event = {
+    id = CUB_comm.8
+    title = CUB_comm.8.t
+    desc = CUB_comm.8.d
+    picture = GFX_report_event_CUB_castro_speech
+    is_triggered_only = yes
+
+    option = {
+        name = CUB_comm.8.a
+    }
+}

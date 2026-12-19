@@ -110,7 +110,8 @@ CUB_communist_takeover = {
 # Fidel Castro becomes leader (focus History Will Absolve Me).
 # In the base game he is only a high-command advisor; he
 # loses that role and becomes the country leader.
-# Portrait is a placeholder until Alex supplies one.
+# Portrait: Alex's photo, gfx/leaders/CUB/Fidel_Castro.dds.
+# Fires the speech event CUB_comm.8.
 # ---------------------------------------------------------
 CUB_castro_takes_power = {
     if = {
@@ -128,8 +129,9 @@ CUB_castro_takes_power = {
     }
     set_portraits = {
         character = CUB_fidel_castro
-        civilian = { large = GFX_portrait_south_america_generic_leader_1 }
+        civilian = { large = GFX_portrait_CUB_fidel_castro }
     }
+    country_event = { id = CUB_comm.8 }
 }
 
 # ---------------------------------------------------------

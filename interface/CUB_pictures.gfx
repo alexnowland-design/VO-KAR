@@ -1,0 +1,11 @@
+spriteTypes = {
+	# Cuba leader portraits and event pictures (photos supplied by Alex)
+	spriteType = {
+		name = "GFX_portrait_CUB_fidel_castro"
+		texturefile = "gfx/leaders/CUB/Fidel_Castro.dds"
+	}
+	spriteType = {
+		name = "GFX_report_event_CUB_castro_speech"
+		texturefile = "gfx/event_pictures/CUB/CUB_castro_speech.dds"
+	}
+}

@@ -472,8 +472,7 @@ focus_tree = {
         x = 32
         y = 10
         cost = 4.29 # 30 days
-        # Fidel Castro (born 1926) enters the University of Havana in 1945
-        available = { date > 1944.12.31 }
+        # No date lock (removed at Alex's request; historically Castro entered the university in 1945)
         search_filters = { FOCUS_FILTER_POLITICAL }
         completion_reward = {
             custom_effect_tooltip = CUB_the_university_militant_tt
