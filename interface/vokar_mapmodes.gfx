@@ -1,0 +1,11 @@
+spriteTypes = {
+	# Button icons for the scripted map mode clean_terrain (common/map_modes/vokar_clean_terrain.txt)
+	spriteType = {
+		name = "GFX_mapmode_buttons_deselected_small_clean_terrain"
+		texturefile = "gfx/interface/mapmode/vokar_clean_terrain_deselected_small.dds"
+	}
+	spriteType = {
+		name = "GFX_mapmode_buttons_selected_small_clean_terrain"
+		texturefile = "gfx/interface/mapmode/vokar_clean_terrain_selected_small.dds"
+	}
+}

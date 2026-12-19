@@ -1,0 +1,6 @@
+﻿l_english:
+ MAPMODE_CLEAN_TERRAIN:0 "Clean Terrain"
+ MAPMODE_CLEAN_TERRAIN_NAME:0 "Clean Terrain"
+ MAPMODE_CLEAN_TERRAIN_DESCRIPTION:0 "Shows only the terrain, units, battles, railways and victory points. No country colours and no country or state names."
+ clean_terrain_tooltip:0 "§YClean Terrain§!\nTerrain, units, battles, railways and victory points only."
+ clean_terrain_tooltip_delayed:0 "No country colours and no country or state names are drawn in this map mode. Frontlines are drawn by the game engine and cannot be hidden here."

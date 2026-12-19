@@ -1,0 +1,18 @@
+# VO-KAR: "Clean Terrain" map mode
+# Shows only the terrain: no country colours, no country or state names.
+# Units, planes, battles, railways and victory points are drawn by the game
+# in every map mode, so they stay visible. The vanilla terrain mode is untouched.
+# Format: see common/map_modes/documentation.md in the base game.
+scripted_map_modes = {
+	clean_terrain = {
+		top = {
+			type = none
+		}
+		bottom = {
+			type = none
+		}
+		far_text = none
+		near_text = none
+		update_daily = no
+	}
+}
