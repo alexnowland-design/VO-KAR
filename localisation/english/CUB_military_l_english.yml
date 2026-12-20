@@ -5,6 +5,8 @@
  CUB_against_the_colossus:0 "Against the Colossus"
  CUB_against_the_colossus_desc:0 "\"I lived in the monster, and I know its entrails.\" José Martí, 1895.\n\nThe Colossus of the North has come for Cuba at last. The whole island takes up arms.\n\n§YRemoved at peace with the United States, and added again if they go to war with us once more.§!"
  USA_havana_debacle:0 "The Havana Debacle"
+ USA_havana_shock:0 "Havana Shock"
+ USA_havana_shock_desc:0 "The army promised Havana in a month and failed. Until the war with Cuba is over, the nation will not bear a long and bloody fight.\n\n§RRemoved when the war with Cuba ends.§!"
  USA_havana_debacle_desc:0 "Ninety miles from Key West, a small island has humiliated the United States Army. Few Americans still believe the government knows what it is doing."
  # ---------- Focuses ----------
  CUB_central_american_revolution:0 "Revolución Centroamericana"
@@ -18,7 +20,7 @@
  # ---------- Effect tooltips ----------
  CUB_fortress_cuba_coastal_forts_tt:0 "Builds §Ynaval forts at the maximum level (10)§! on every coastal province of every state of the island that we own and control."
  CUB_spawn_island_defence_tt:0 "§Y12 divisions§! of the template §YDivisión de Defensa Insular§! (width 33) appear on the island:\n  Line: §Y13§! mechanized, §Y3§! anti-tank and §Y4§! anti-air battalions\n  Support: medium flame tanks, armored engineers, armored recon, anti-air and field hospital\nWe receive the technology and designs these units need, and reserve equipment for reinforcements."
- CUB_demand_sent_tt:0 "We send our demand. If it is §Grefused§!, we get a §Ywar goal§! on the demanded territory."
+ CUB_demand_sent_tt:0 "We send our demand. Countries with an opinion of us above §G30§! or the same ideology as ours §Gmust hand it over§!. Ceded states become §GCuban cores§!. If the demand is §Rrefused§!, we get a §Ywar goal§! on the demanded territory."
  # ---------- Decisions ----------
  USA_cuban_war_category:0 "The Cuban War"
  USA_cuban_war_category_desc:0 "The world is watching how quickly America can deal with a small island at its doorstep."

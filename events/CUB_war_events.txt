@@ -52,6 +52,7 @@ country_event = {
         name = CUB_war.10.a
         add_war_support = -0.15
         add_timed_idea = { idea = USA_havana_debacle days = 365 }
+        add_ideas = USA_havana_shock
         hidden_effect = {
             country_event = { id = CUB_war.11 days = 7 }
         }
@@ -146,7 +147,9 @@ country_event = {
     picture = GFX_report_event_generic_sign_treaty1
     is_triggered_only = yes
 
-    # Accept: the marked states go to Cuba
+    # Accept: the marked states go to Cuba, with Cuban cores.
+    # Countries with opinion of Cuba above 30 or the same ideology as
+    # Cuba have only this option (Alex 2026-12-20).
     option = {
         name = CUB_war.30.a
         ai_chance = {
@@ -158,6 +161,7 @@ country_event = {
         every_owned_state = {
             limit = { has_state_flag = CUB_demanded_by_cuba }
             CUB = { transfer_state = PREV }
+            add_core_of = CUB
         }
         hidden_effect = {
             every_state = {
@@ -170,6 +174,7 @@ country_event = {
     # Refuse: Cuba gets a war goal on them
     option = {
         name = CUB_war.30.b
+        trigger = { NOT = { CUB_must_cede_to_cuba = yes } }
         ai_chance = { base = 20 }
         CUB = {
             create_wargoal = {

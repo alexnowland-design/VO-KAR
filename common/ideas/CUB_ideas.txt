@@ -345,6 +345,20 @@ ideas = {
             }
         }
 
+        # For the USA (Alex 2026-12-20): Havana was not taken within 30 days.
+        # Surrender limit -30% until the war with Cuba ends.
+        USA_havana_shock = {
+            picture = generic_army_problems
+            allowed = { always = no }
+            allowed_civil_war = { always = yes }
+            cancel = {
+                NOT = { has_war_with = CUB }
+            }
+            modifier = {
+                surrender_limit = -0.30
+            }
+        }
+
         # For the USA: Havana was not taken within 30 days of a war
         # with Cuba (mission USA_take_havana timed out). 365 days.
         USA_havana_debacle = {

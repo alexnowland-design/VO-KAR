@@ -34,3 +34,16 @@ CUB_us_cuba_at_war = {
         AND = { tag = USA has_war_with = CUB }
     }
 }
+
+# Country scope: a country that receives a Cuban territorial demand
+# must hand it over (Alex 2026-12-20): its opinion of Cuba is above 30,
+# or it has the same ideology (government) as Cuba.
+CUB_must_cede_to_cuba = {
+    OR = {
+        has_opinion = { target = CUB value > 30 }
+        AND = { has_government = communism CUB = { has_government = communism } }
+        AND = { has_government = democratic CUB = { has_government = democratic } }
+        AND = { has_government = fascism CUB = { has_government = fascism } }
+        AND = { has_government = neutrality CUB = { has_government = neutrality } }
+    }
+}
