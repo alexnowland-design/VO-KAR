@@ -1,0 +1,13 @@
+# Cuba superevent music (Alex's CapCut mix, trimmed and normalised)
+sound = {
+	name = "CUB_se_dc_seized_snd"
+	file = "CUB_se_dc_seized.wav"
+}
+soundeffect = {
+	name = CUB_se_dc_seized_music
+	sounds = { sound = CUB_se_dc_seized_snd }
+	volume = 0.9
+	is3d = no
+	max_audible = 1
+	max_audible_behaviour = fail
+}

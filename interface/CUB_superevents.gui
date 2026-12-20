@@ -9,6 +9,7 @@ guiTypes = {
 		Origo = center
 		clipping = no
 		moveable = yes
+		show_sound = CUB_se_dc_seized_music
 
 		iconType = {
 			name = "CUB_se_picture"

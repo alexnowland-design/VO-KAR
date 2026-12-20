@@ -7,6 +7,8 @@ category = {
 	FRA_se_cw_start_music
 	FRA_se_commune_victory_music
 	FRA_se_national_victory_music
+	####### CUB superevents
+	CUB_se_dc_seized_music
 	peace_conference
 	peace_summary_message
 	world_news_effect
