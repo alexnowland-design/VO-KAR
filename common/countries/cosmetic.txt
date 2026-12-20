@@ -2008,6 +2008,28 @@ FRA_French_State_Fascist = {
 	color_ui = rgb { 5 0 105 }
 }
 
+# Fascist path roads (set by the road focuses; flags fall back to
+# the French fascist flag until own flags are added)
+FRA_Francist_State = {
+	color = rgb { 20 40 130 }
+	color_ui = rgb { 20 40 130 }
+}
+
+FRA_Popular_State = {
+	color = rgb { 30 30 90 }
+	color_ui = rgb { 30 30 90 }
+}
+
+FRA_Greater_French_State = {
+	color = rgb { 40 20 70 }
+	color_ui = rgb { 40 20 70 }
+}
+
+FRA_National_Popular_State = {
+	color = rgb { 15 50 110 }
+	color_ui = rgb { 15 50 110 }
+}
+
 FRA_FSSR = {
 	color = rgb { 90 0 0 }
 	color_ui = rgb { 90 0 0 }
