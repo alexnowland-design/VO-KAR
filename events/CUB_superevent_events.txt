@@ -1,0 +1,43 @@
+############################################################
+#  CUBA - SUPEREVENT AND NEWS EVENTS
+#  File: events/CUB_superevent_events.txt
+#
+#  CUB_se.1  D.C. Seized by Cuban Forces (news first; closing it
+#            opens the superevent window, interface/CUB_superevents.gui).
+#            Fired once for everyone by on_state_control_changed
+#            (common/on_actions/CUB_on_actions.txt).
+#  CUB_se.2  News: Fidel Castro takes power (from CUB_castro_takes_power)
+############################################################
+
+add_namespace = CUB_se
+
+news_event = {
+    id = CUB_se.1
+    title = CUB_se_dc_seized_title
+    desc = CUB_se.1.d
+    picture = GFX_news_event_CUB_castro
+    major = yes
+    is_triggered_only = yes
+
+    option = {
+        name = CUB_se_dc_seized_close
+        hidden_effect = {
+            set_country_flag = CUB_se_dc_seized_open
+            # One minute of silence on this player's radio while the superevent plays
+            scoped_play_song = "FRA_se_silence"
+        }
+    }
+}
+
+news_event = {
+    id = CUB_se.2
+    title = CUB_se.2.t
+    desc = CUB_se.2.d
+    picture = GFX_news_event_CUB_castro
+    major = yes
+    is_triggered_only = yes
+
+    option = {
+        name = CUB_se.2.a
+    }
+}

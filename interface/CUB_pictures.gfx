@@ -8,4 +8,8 @@ spriteTypes = {
 		name = "GFX_report_event_CUB_castro_speech"
 		texturefile = "gfx/event_pictures/CUB/CUB_castro_speech.dds"
 	}
+	spriteType = {
+		name = "GFX_news_event_CUB_castro"
+		texturefile = "gfx/event_pictures/CUB/CUB_news_castro.dds"
+	}
 }

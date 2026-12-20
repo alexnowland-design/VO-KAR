@@ -1,0 +1,19 @@
+spriteTypes = {
+	# Cuba superevents (frame and button widened from the FRA ones
+	# so the longer title, quote and button text fit)
+	spriteType = {
+		name = "GFX_CUB_se_frame"
+		texturefile = "gfx/interface/superevents/CUB_se_frame.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_CUB_se_button"
+		texturefile = "gfx/interface/superevents/CUB_se_button.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_CUB_se_pic_dc_seized"
+		texturefile = "gfx/interface/superevents/CUB_se_dc_seized.dds"
+		legacy_lazy_load = no
+	}
+}

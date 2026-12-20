@@ -1,0 +1,15 @@
+scripted_gui = {
+
+	# D.C. Seized by Cuban Forces: opens when the player closes news event CUB_se.1
+	CUB_se_dc_seized_gui = {
+		context_type = player_context
+		window_name = "CUB_se_dc_seized_window"
+		visible = {
+			has_country_flag = CUB_se_dc_seized_open
+			NOT = { has_country_flag = CUB_se_dc_seized_seen }
+		}
+		effects = {
+			CUB_se_close_click = { set_country_flag = CUB_se_dc_seized_seen }
+		}
+	}
+}

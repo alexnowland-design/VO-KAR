@@ -30,4 +30,25 @@ on_actions = {
             }
         }
     }
+
+    # A state changes controller (ROOT = new controller, FROM = old
+    # controller, FROM.FROM = the state).
+    # Superevent "D.C. Seized by Cuban Forces" (Alex 2026-12-20): communist
+    # Cuba takes Maryland (state 361, holds Washington D.C.) while at war
+    # with the USA. Fires once per game.
+    on_state_control_changed = {
+        effect = {
+            if = {
+                limit = {
+                    tag = CUB
+                    has_government = communism
+                    has_war_with = USA
+                    FROM.FROM = { state = 361 }
+                    NOT = { has_global_flag = CUB_se_dc_seized }
+                }
+                set_global_flag = CUB_se_dc_seized
+                every_country = { news_event = { id = CUB_se.1 } }
+            }
+        }
+    }
 }

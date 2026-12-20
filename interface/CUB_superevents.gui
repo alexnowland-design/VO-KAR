@@ -1,0 +1,56 @@
+guiTypes = {
+
+	# D.C. Seized by Cuban Forces (event CUB_se.1)
+	containerWindowType = {
+		name = "CUB_se_dc_seized_window"
+		size = { width = 512 height = 384 }
+		position = { x = 0 y = 0 }
+		Orientation = center
+		Origo = center
+		clipping = no
+		moveable = yes
+
+		iconType = {
+			name = "CUB_se_picture"
+			spriteType = "GFX_CUB_se_pic_dc_seized"
+			position = { x = 6 y = 36 }
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "CUB_se_frame"
+			spriteType = "GFX_CUB_se_frame"
+			position = { x = 0 y = 0 }
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "CUB_se_title"
+			position = { x = 60 y = 5 }
+			font = "FRA_se_font_24"
+			borderSize = { x = 0 y = 0 }
+			text = "CUB_se_dc_seized_title"
+			maxWidth = 392
+			maxHeight = 26
+			fixedsize = yes
+			format = center
+		}
+		instantTextBoxType = {
+			name = "CUB_se_quote"
+			position = { x = 20 y = 241 }
+			font = "FRA_se_font_16"
+			borderSize = { x = 0 y = 0 }
+			text = "CUB_se_dc_seized_quote"
+			maxWidth = 472
+			maxHeight = 86
+			fixedsize = yes
+			format = center
+		}
+		buttonType = {
+			name = "CUB_se_close"
+			position = { x = 106 y = 346 }
+			spriteType = "GFX_CUB_se_button"
+			buttonText = "CUB_se_dc_seized_close"
+			buttonFont = "FRA_se_font_16"
+			clicksound = click_ok
+		}
+	}
+}

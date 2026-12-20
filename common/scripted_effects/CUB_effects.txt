@@ -133,6 +133,12 @@ CUB_castro_takes_power = {
         civilian = { large = GFX_portrait_CUB_fidel_castro }
     }
     country_event = { id = CUB_comm.8 }
+    # News for the whole world, the day after (Alex 2026-12-20)
+    if = {
+        limit = { NOT = { has_global_flag = CUB_castro_news_fired } }
+        set_global_flag = CUB_castro_news_fired
+        every_country = { news_event = { id = CUB_se.2 days = 1 } }
+    }
     # Commanders of the Rebel Army (Alex 2026-12-20: generals)
     set_country_flag = CUB_castro_in_power   # shows Raul Castro (army chief) and Che (high command)
     if = {
