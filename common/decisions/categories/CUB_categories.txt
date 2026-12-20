@@ -32,3 +32,10 @@ CUB_habanos_category = {
         }
     }
 }
+
+# Riquezas de la Isla: develop Cuba's oil, manganese, iron, nickel,
+# chromite and cane-alcohol rubber (common/decisions/CUB_resource_decisions.txt)
+CUB_riches_category = {
+    icon = generic_prospect_for_resources
+    allowed = { original_tag = CUB }
+}

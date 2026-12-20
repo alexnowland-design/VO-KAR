@@ -1,0 +1,260 @@
+############################################################
+#  CUBA - RIQUEZAS DE LA ISLA (resource decisions)
+#  File: common/decisions/CUB_resource_decisions.txt
+#
+#  Each decision develops one real Cuban deposit. It costs political
+#  power, ties up civilian factories while the work runs, and adds the
+#  resource to the state when it ends (days_remove + remove_effect).
+############################################################
+
+CUB_riches_category = {
+
+    # Motembo (Las Villas): light natural naphtha, worked since 1881
+    CUB_motembo_oil = {
+        icon = oil
+        allowed = { original_tag = CUB }
+        highlight_states = { highlight_state_targets = { state = 1086 } }
+        available = {
+            owns_state = 1086
+            controls_state = 1086
+            num_of_civilian_factories_available_for_projects > 1
+        }
+        visible = { owns_state = 1086 }
+        fire_only_once = yes
+        cost = 50
+        days_remove = 90
+        modifier = {
+            civilian_factory_use = 2
+        }
+        remove_effect = {
+            1086 = { add_resource = { type = oil amount = 6 } }
+        }
+        ai_will_do = {
+            base = 1
+            modifier = { factor = 0.5 has_political_power < 80 }
+            modifier = { factor = 3 has_resources_in_country = { resource = oil amount < 1 } }
+        }
+    }
+
+    # Jarahueca (Yaguajay): oil field found in 1943
+    CUB_jarahueca_oil = {
+        icon = oil
+        allowed = { original_tag = CUB }
+        highlight_states = { highlight_state_targets = { state = 1093 } }
+        available = {
+            has_tech = excavation1
+            owns_state = 1093
+            controls_state = 1093
+            num_of_civilian_factories_available_for_projects > 2
+        }
+        visible = { owns_state = 1093 }
+        fire_only_once = yes
+        cost = 75
+        days_remove = 120
+        modifier = {
+            civilian_factory_use = 3
+        }
+        remove_effect = {
+            1093 = { add_resource = { type = oil amount = 6 } }
+        }
+        ai_will_do = {
+            base = 1
+            modifier = { factor = 0.5 has_political_power < 80 }
+            modifier = { factor = 3 has_resources_in_country = { resource = oil amount < 1 } }
+        }
+    }
+
+    # Varadero-Cardenas coast: heavy oil, really found in 1971
+    CUB_north_coast_heavy_oil = {
+        icon = oil
+        allowed = { original_tag = CUB }
+        highlight_states = { highlight_state_targets = { state = 1085 } }
+        available = {
+            has_tech = excavation3
+            owns_state = 1085
+            controls_state = 1085
+            num_of_civilian_factories_available_for_projects > 3
+        }
+        visible = { owns_state = 1085 }
+        fire_only_once = yes
+        cost = 100
+        days_remove = 180
+        modifier = {
+            civilian_factory_use = 4
+        }
+        remove_effect = {
+            1085 = { add_resource = { type = oil amount = 8 } }
+        }
+        ai_will_do = {
+            base = 1
+            modifier = { factor = 0.5 has_political_power < 80 }
+            modifier = { factor = 3 has_resources_in_country = { resource = oil amount < 1 } }
+        }
+    }
+
+    # Charco Redondo (Jiguani): Cuba's largest manganese mine, a key US supplier in WWII
+    CUB_charco_redondo_manganese = {
+        icon = steel
+        allowed = { original_tag = CUB }
+        highlight_states = { highlight_state_targets = { state = 1090 } }
+        available = {
+            owns_state = 1090
+            controls_state = 1090
+            num_of_civilian_factories_available_for_projects > 1
+        }
+        visible = { owns_state = 1090 }
+        fire_only_once = yes
+        cost = 50
+        days_remove = 90
+        modifier = {
+            civilian_factory_use = 2
+        }
+        remove_effect = {
+            1090 = { add_resource = { type = steel amount = 8 } }
+        }
+        ai_will_do = {
+            base = 1
+            modifier = { factor = 0.5 has_political_power < 80 }
+            modifier = { factor = 3 has_resources_in_country = { resource = steel amount < 1 } }
+        }
+    }
+
+    # Ponupo and El Cristo manganese mines near Santiago
+    CUB_ponupo_manganese = {
+        icon = steel
+        allowed = { original_tag = CUB }
+        highlight_states = { highlight_state_targets = { state = 1091 } }
+        available = {
+            owns_state = 1091
+            controls_state = 1091
+            num_of_civilian_factories_available_for_projects > 1
+        }
+        visible = { owns_state = 1091 }
+        fire_only_once = yes
+        cost = 50
+        days_remove = 90
+        modifier = {
+            civilian_factory_use = 2
+        }
+        remove_effect = {
+            1091 = { add_resource = { type = steel amount = 6 } }
+        }
+        ai_will_do = {
+            base = 1
+            modifier = { factor = 0.5 has_political_power < 80 }
+            modifier = { factor = 3 has_resources_in_country = { resource = steel amount < 1 } }
+        }
+    }
+
+    # Mayari laterite iron ore (Bethlehem Steel's Felton works)
+    CUB_mayari_iron = {
+        icon = steel
+        allowed = { original_tag = CUB }
+        highlight_states = { highlight_state_targets = { state = 1089 } }
+        available = {
+            has_tech = excavation1
+            owns_state = 1089
+            controls_state = 1089
+            num_of_civilian_factories_available_for_projects > 2
+        }
+        visible = { owns_state = 1089 }
+        fire_only_once = yes
+        cost = 75
+        days_remove = 120
+        modifier = {
+            civilian_factory_use = 3
+        }
+        remove_effect = {
+            1089 = { add_resource = { type = steel amount = 8 } }
+        }
+        ai_will_do = {
+            base = 1
+            modifier = { factor = 0.5 has_political_power < 80 }
+            modifier = { factor = 3 has_resources_in_country = { resource = steel amount < 1 } }
+        }
+    }
+
+    # Nicaro nickel plant, built 1943. HOI4 has no nickel: counted as steel (alloy steel)
+    CUB_nicaro_nickel = {
+        icon = steel
+        allowed = { original_tag = CUB }
+        highlight_states = { highlight_state_targets = { state = 1089 } }
+        available = {
+            has_tech = excavation1
+            owns_state = 1089
+            controls_state = 1089
+            num_of_civilian_factories_available_for_projects > 2
+        }
+        visible = { owns_state = 1089 }
+        fire_only_once = yes
+        cost = 75
+        days_remove = 120
+        modifier = {
+            civilian_factory_use = 3
+        }
+        remove_effect = {
+            1089 = { add_resource = { type = steel amount = 6 } }
+        }
+        ai_will_do = {
+            base = 1
+            modifier = { factor = 0.5 has_political_power < 80 }
+            modifier = { factor = 3 has_resources_in_country = { resource = steel amount < 1 } }
+        }
+    }
+
+    # Camaguey refractory chromite, shipped to the US in the 1940s
+    CUB_camaguey_refractory_chrome = {
+        icon = chromium
+        allowed = { original_tag = CUB }
+        highlight_states = { highlight_state_targets = { state = 1088 } }
+        available = {
+            owns_state = 1088
+            controls_state = 1088
+            num_of_civilian_factories_available_for_projects > 1
+        }
+        visible = { owns_state = 1088 }
+        fire_only_once = yes
+        cost = 50
+        days_remove = 90
+        modifier = {
+            civilian_factory_use = 2
+        }
+        remove_effect = {
+            1088 = { add_resource = { type = chromium amount = 8 } }
+        }
+        ai_will_do = {
+            base = 1
+            modifier = { factor = 0.5 has_political_power < 80 }
+            modifier = { factor = 3 has_resources_in_country = { resource = chromium amount < 1 } }
+        }
+    }
+
+    # Cane alcohol to butadiene, as US plants did in WWII; distilleries of Cardenas
+    CUB_alcohol_synthetic_rubber = {
+        icon = rubber
+        allowed = { original_tag = CUB }
+        highlight_states = { highlight_state_targets = { state = 1085 } }
+        available = {
+            has_completed_focus = CUB_sugar_chemistry
+            owns_state = 1085
+            controls_state = 1085
+            num_of_civilian_factories_available_for_projects > 2
+        }
+        visible = { owns_state = 1085 }
+        fire_only_once = yes
+        cost = 75
+        days_remove = 120
+        modifier = {
+            civilian_factory_use = 3
+        }
+        remove_effect = {
+            1085 = { add_resource = { type = rubber amount = 6 } }
+        }
+        ai_will_do = {
+            base = 1
+            modifier = { factor = 0.5 has_political_power < 80 }
+            modifier = { factor = 3 has_resources_in_country = { resource = rubber amount < 1 } }
+        }
+    }
+
+}

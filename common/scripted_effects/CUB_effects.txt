@@ -124,6 +124,7 @@ CUB_castro_takes_power = {
         promote_leader = yes
         country_leader = {
             ideology = leninism
+            traits = { CUB_el_comandante }
             expire = "2016.11.25.1"
         }
     }
@@ -148,8 +149,11 @@ CUB_build_dock_in_capital = {
 # ---------------------------------------------------------
 # Stacking spirit "Habanos" (dynamic modifier CUB_habanos).
 # Each focus adds its values to the variables CUB_hab_<stat>.
-# Totals with all 11 focuses: +40% factory output, +40% production
-# retention, -25% consumer goods (values raised 2026-12-19).
+# Totals with all 34 focuses and the 5 premium-line decisions
+# (region redesign 2026-12-20): +52% factory output, +55% production
+# retention, -42% consumer goods, +50% political power, +35% stability,
+# +43% war support, +30% construction, +30% efficiency growth,
+# +25% max efficiency, +11% research, +80% trade opinion.
 # The spirit appears with the first focus of the branch.
 # ---------------------------------------------------------
 CUB_hab_activate = {
@@ -265,11 +269,264 @@ CUB_habanos_trinidad = {
 CUB_habanos_habanos_sa = {
     custom_effect_tooltip = CUB_hab_habanos_sa_tt
     hidden_effect = {
-        add_to_variable = { CUB_hab_ic = 0.10 }
-        add_to_variable = { CUB_hab_cg = -0.10 }
+        add_to_variable = { CUB_hab_ic = 0.03 }
+        add_to_variable = { CUB_hab_cg = -0.05 }
         add_to_variable = { CUB_hab_trade = 0.25 }
-        add_to_variable = { CUB_hab_ret = 0.10 }
         set_country_flag = CUB_hab_habanos_sa
+        CUB_hab_activate = yes
+    }
+}
+
+# ---- Region and brand lines added with the region redesign (2026-12-20) ----
+# Semi Vuelta
+CUB_habanos_semi_vuelta = {
+    custom_effect_tooltip = CUB_hab_semi_vuelta_tt
+    hidden_effect = {
+        add_to_variable = { CUB_hab_cg = -0.03 }
+        add_to_variable = { CUB_hab_build = 0.05 }
+        set_country_flag = CUB_hab_semi_vuelta
+        CUB_hab_activate = yes
+    }
+}
+
+# Partido
+CUB_habanos_partido = {
+    custom_effect_tooltip = CUB_hab_partido_tt
+    hidden_effect = {
+        add_to_variable = { CUB_hab_ic = 0.02 }
+        add_to_variable = { CUB_hab_ret = 0.05 }
+        set_country_flag = CUB_hab_partido
+        CUB_hab_activate = yes
+    }
+}
+
+# Remedios
+CUB_habanos_remedios = {
+    custom_effect_tooltip = CUB_hab_remedios_tt
+    hidden_effect = {
+        add_to_variable = { CUB_hab_cg = -0.03 }
+        add_to_variable = { CUB_hab_stab = 0.03 }
+        set_country_flag = CUB_hab_remedios
+        CUB_hab_activate = yes
+    }
+}
+
+# Vuelta Arriba
+CUB_habanos_vuelta_arriba = {
+    custom_effect_tooltip = CUB_hab_vuelta_arriba_tt
+    hidden_effect = {
+        add_to_variable = { CUB_hab_pp = 0.05 }
+        add_to_variable = { CUB_hab_ws = 0.05 }
+        set_country_flag = CUB_hab_vuelta_arriba
+        CUB_hab_activate = yes
+    }
+}
+
+# San Luis
+CUB_habanos_san_luis = {
+    custom_effect_tooltip = CUB_hab_san_luis_tt
+    hidden_effect = {
+        add_to_variable = { CUB_hab_ic = 0.02 }
+        add_to_variable = { CUB_hab_eff = 0.05 }
+        set_country_flag = CUB_hab_san_luis
+        CUB_hab_activate = yes
+    }
+}
+
+# Vegueros
+CUB_habanos_vegueros = {
+    custom_effect_tooltip = CUB_hab_vegueros_tt
+    hidden_effect = {
+        add_to_variable = { CUB_hab_cg = -0.03 }
+        add_to_variable = { CUB_hab_build = 0.05 }
+        set_country_flag = CUB_hab_vegueros
+        CUB_hab_activate = yes
+    }
+}
+
+# San Juan y Martínez
+CUB_habanos_san_juan = {
+    custom_effect_tooltip = CUB_hab_san_juan_tt
+    hidden_effect = {
+        add_to_variable = { CUB_hab_ic = 0.02 }
+        add_to_variable = { CUB_hab_ret = 0.05 }
+        set_country_flag = CUB_hab_san_juan
+        CUB_hab_activate = yes
+    }
+}
+
+# Vegas Robaina
+CUB_habanos_robaina = {
+    custom_effect_tooltip = CUB_hab_robaina_tt
+    hidden_effect = {
+        add_to_variable = { CUB_hab_eff = 0.05 }
+        add_to_variable = { CUB_hab_effgain = 0.05 }
+        set_country_flag = CUB_hab_robaina
+        CUB_hab_activate = yes
+    }
+}
+
+# Saint Luis Rey
+CUB_habanos_saint_luis_rey = {
+    custom_effect_tooltip = CUB_hab_saint_luis_rey_tt
+    hidden_effect = {
+        add_to_variable = { CUB_hab_cg = -0.02 }
+        add_to_variable = { CUB_hab_ws = 0.05 }
+        set_country_flag = CUB_hab_saint_luis_rey
+        CUB_hab_activate = yes
+    }
+}
+
+# Punch
+CUB_habanos_punch = {
+    custom_effect_tooltip = CUB_hab_punch_tt
+    hidden_effect = {
+        add_to_variable = { CUB_hab_stab = 0.03 }
+        add_to_variable = { CUB_hab_trade = 0.10 }
+        set_country_flag = CUB_hab_punch
+        CUB_hab_activate = yes
+    }
+}
+
+# La Flor de Cano
+CUB_habanos_flor_de_cano = {
+    custom_effect_tooltip = CUB_hab_flor_de_cano_tt
+    hidden_effect = {
+        add_to_variable = { CUB_hab_cg = -0.03 }
+        add_to_variable = { CUB_hab_build = 0.05 }
+        set_country_flag = CUB_hab_flor_de_cano
+        CUB_hab_activate = yes
+    }
+}
+
+# Fonseca
+CUB_habanos_fonseca = {
+    custom_effect_tooltip = CUB_hab_fonseca_tt
+    hidden_effect = {
+        add_to_variable = { CUB_hab_pp = 0.05 }
+        add_to_variable = { CUB_hab_stab = 0.03 }
+        set_country_flag = CUB_hab_fonseca
+        CUB_hab_activate = yes
+    }
+}
+
+# Flor de Juan López
+CUB_habanos_juan_lopez = {
+    custom_effect_tooltip = CUB_hab_juan_lopez_tt
+    hidden_effect = {
+        add_to_variable = { CUB_hab_effgain = 0.05 }
+        add_to_variable = { CUB_hab_pp = 0.05 }
+        set_country_flag = CUB_hab_juan_lopez
+        CUB_hab_activate = yes
+    }
+}
+
+# Flor de Rafael González
+CUB_habanos_rafael_gonzalez = {
+    custom_effect_tooltip = CUB_hab_rafael_gonzalez_tt
+    hidden_effect = {
+        add_to_variable = { CUB_hab_ret = 0.05 }
+        add_to_variable = { CUB_hab_trade = 0.10 }
+        set_country_flag = CUB_hab_rafael_gonzalez
+        CUB_hab_activate = yes
+    }
+}
+
+# Ramón Allones
+CUB_habanos_ramon_allones = {
+    custom_effect_tooltip = CUB_hab_ramon_allones_tt
+    hidden_effect = {
+        add_to_variable = { CUB_hab_pp = 0.05 }
+        add_to_variable = { CUB_hab_ws = 0.03 }
+        set_country_flag = CUB_hab_ramon_allones
+        CUB_hab_activate = yes
+    }
+}
+
+# Sancho Panza
+CUB_habanos_sancho_panza = {
+    custom_effect_tooltip = CUB_hab_sancho_panza_tt
+    hidden_effect = {
+        add_to_variable = { CUB_hab_stab = 0.03 }
+        add_to_variable = { CUB_hab_ws = 0.05 }
+        set_country_flag = CUB_hab_sancho_panza
+        CUB_hab_activate = yes
+    }
+}
+
+# El Rey del Mundo
+CUB_habanos_rey_del_mundo = {
+    custom_effect_tooltip = CUB_hab_rey_del_mundo_tt
+    hidden_effect = {
+        add_to_variable = { CUB_hab_ic = 0.03 }
+        add_to_variable = { CUB_hab_trade = 0.05 }
+        set_country_flag = CUB_hab_rey_del_mundo
+        CUB_hab_activate = yes
+    }
+}
+
+# La Gloria Cubana
+CUB_habanos_gloria_cubana = {
+    custom_effect_tooltip = CUB_hab_gloria_cubana_tt
+    hidden_effect = {
+        add_to_variable = { CUB_hab_cg = -0.03 }
+        add_to_variable = { CUB_hab_stab = 0.05 }
+        set_country_flag = CUB_hab_gloria_cubana
+        CUB_hab_activate = yes
+    }
+}
+
+# San Cristóbal de La Habana
+CUB_habanos_san_cristobal = {
+    custom_effect_tooltip = CUB_hab_san_cristobal_tt
+    hidden_effect = {
+        add_to_variable = { CUB_hab_build = 0.05 }
+        add_to_variable = { CUB_hab_ws = 0.05 }
+        set_country_flag = CUB_hab_san_cristobal
+        CUB_hab_activate = yes
+    }
+}
+
+# José L. Piedra
+CUB_habanos_jose_l_piedra = {
+    custom_effect_tooltip = CUB_hab_jose_l_piedra_tt
+    hidden_effect = {
+        add_to_variable = { CUB_hab_cg = -0.05 }
+        add_to_variable = { CUB_hab_effgain = 0.05 }
+        set_country_flag = CUB_hab_jose_l_piedra
+        CUB_hab_activate = yes
+    }
+}
+
+# Diplomáticos
+CUB_habanos_diplomaticos = {
+    custom_effect_tooltip = CUB_hab_diplomaticos_tt
+    hidden_effect = {
+        add_to_variable = { CUB_hab_pp = 0.05 }
+        add_to_variable = { CUB_hab_trade = 0.10 }
+        set_country_flag = CUB_hab_diplomaticos
+        CUB_hab_activate = yes
+    }
+}
+
+# Quai d'Orsay
+CUB_habanos_quai_dorsay = {
+    custom_effect_tooltip = CUB_hab_quai_dorsay_tt
+    hidden_effect = {
+        add_to_variable = { CUB_hab_res = 0.03 }
+        add_to_variable = { CUB_hab_trade = 0.10 }
+        set_country_flag = CUB_hab_quai_dorsay
+        CUB_hab_activate = yes
+    }
+}
+
+# Cuaba
+CUB_habanos_cuaba = {
+    custom_effect_tooltip = CUB_hab_cuaba_tt
+    hidden_effect = {
+        add_to_variable = { CUB_hab_stab = 0.03 }
+        add_to_variable = { CUB_hab_res = 0.03 }
+        set_country_flag = CUB_hab_cuaba
         CUB_hab_activate = yes
     }
 }
@@ -280,6 +537,8 @@ CUB_habanos_behike = {
     hidden_effect = {
         add_to_variable = { CUB_hab_eff = 0.05 }
         add_to_variable = { CUB_hab_trade = 0.10 }
+        add_to_variable = { CUB_hab_ic = 0.05 }
+        add_to_variable = { CUB_hab_stab = 0.05 }
         set_country_flag = CUB_hab_behike
         CUB_hab_activate = yes
     }

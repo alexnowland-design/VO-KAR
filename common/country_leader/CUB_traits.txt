@@ -17,4 +17,20 @@ leader_traits = {
 			factor = 0
 		}
 	}
+
+	# Fidel Castro's leader trait, given when he takes power
+	# (scripted effect CUB_castro_takes_power, focus History Will Absolve Me)
+	CUB_el_comandante = {
+		random = no
+		sprite = 7
+
+		political_power_factor = 0.15
+		stability_factor = 0.10
+		war_support_factor = 0.10
+		army_morale_factor = 0.10
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
 }

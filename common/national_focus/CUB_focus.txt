@@ -8,24 +8,24 @@
 #  come later.
 #
 #  Whole tree, left to right (x = column, y = row):
-#    x 0-6    Economy: tobacco and cigars (Habanos spirit)
-#    x 10-14  Economy: sugar and rum (Ron Cubano spirit)
-#    x 18     Economy: industry and roads
-#    x 21-25  Economy: cooperation with Russia
-#    x 28-36  Political (centre)
-#    x 40-46  Army
-#    x 49-53  Navy
+#    x 1-19   Economy: Habanos, tobacco regions and cigar brands
+#    x 22-26  Economy: sugar and rum (Ron Cubano spirit)
+#    x 30     Economy: industry and roads
+#    x 33-37  Economy: cooperation with Russia
+#    x 40-48  Political (centre)
+#    x 52-58  Army
+#    x 61-65  Navy
 #  Every economy, army and navy branch has its own root focus,
 #  so they can all be started at game start.
 #
 #  Political branch (x numbers below are +26 in the file):
-#    y0  The Sergeants' Republic (x 6)
+#    y0  The Sergeants' Republic (x 18)
 #    y1  The Generation of 1930
-#    y2  Legalise the Party (x 4) | The Sugar Mill Soviets (x 8)
-#    y3  The CTC (x 4)            | Realengo 18 (x 8)
+#    y2  Legalise the Party (x 16) | The Sugar Mill Soviets (x 20)
+#    y3  The CTC (x 16)            | Realengo 18 (x 20)
 #    y4  The Revolutionary General Strike (takeover)
 #    y5  The Republic of Workers and Peasants
-#    y6+ army (x 2) | land and economy (x 5-7) | abroad (x 10)
+#    y6+ army (x 14) | land and economy (x 17-19) | abroad (x 22)
 #    y10-13 Castro's rise
 ############################################################
 
@@ -45,7 +45,7 @@ focus_tree = {
     continuous_focus_position = { x = 50 y = 1900 }
 
     initial_show_position = {
-        x = 32
+        x = 44
         y = 0
     }
 
@@ -55,7 +55,7 @@ focus_tree = {
     focus = {
         id = CUB_the_sergeants_republic
         icon = GFX_CUB_the_batista_regime
-        x = 32
+        x = 44
         y = 0
         cost = 4.29 # 30 days
         search_filters = { FOCUS_FILTER_POLITICAL }
@@ -74,7 +74,7 @@ focus_tree = {
         id = CUB_the_generation_of_1930
         icon = GFX_CUB_student_politicians
         prerequisite = { focus = CUB_the_sergeants_republic }
-        x = 32
+        x = 44
         y = 1
         cost = 4.29 # 30 days
         search_filters = { FOCUS_FILTER_POLITICAL }
@@ -91,7 +91,7 @@ focus_tree = {
         id = CUB_legalise_the_communist_party
         icon = GFX_CUB_remove_restrictions_on_communist_groups
         prerequisite = { focus = CUB_the_generation_of_1930 }
-        x = 30
+        x = 42
         y = 2
         cost = 4.29 # 30 days
         search_filters = { FOCUS_FILTER_POLITICAL }
@@ -110,7 +110,7 @@ focus_tree = {
         id = CUB_the_sugar_mill_soviets
         icon = GFX_CUB_power_to_the_people
         prerequisite = { focus = CUB_the_generation_of_1930 }
-        x = 34
+        x = 46
         y = 2
         cost = 4.29 # 30 days
         search_filters = { FOCUS_FILTER_POLITICAL }
@@ -127,7 +127,7 @@ focus_tree = {
         id = CUB_the_ctc_unions
         icon = GFX_CUB_organized_strikes
         prerequisite = { focus = CUB_legalise_the_communist_party }
-        x = 30
+        x = 42
         y = 3
         cost = 4.29 # 30 days
         search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
@@ -143,7 +143,7 @@ focus_tree = {
         id = CUB_realengo_18
         icon = GFX_CUB_farmruralprograms
         prerequisite = { focus = CUB_the_sugar_mill_soviets }
-        x = 34
+        x = 46
         y = 3
         cost = 4.29 # 30 days
         search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_MANPOWER }
@@ -161,7 +161,7 @@ focus_tree = {
         icon = GFX_CUB_march_on_havana
         prerequisite = { focus = CUB_the_ctc_unions }
         prerequisite = { focus = CUB_realengo_18 }
-        x = 32
+        x = 44
         y = 4
         cost = 4.29 # 30 days
         available = {
@@ -180,7 +180,7 @@ focus_tree = {
         id = CUB_the_republic_of_workers_and_peasants
         icon = GFX_CUB_a_proletariat_republic
         prerequisite = { focus = CUB_the_revolutionary_general_strike }
-        x = 32
+        x = 44
         y = 5
         cost = 4.29 # 30 days
         available = { has_government = communism }
@@ -192,13 +192,13 @@ focus_tree = {
     }
 
     # ---------------------------------------------------------
-    # Army (x 2)
+    # Army (x 14)
     # ---------------------------------------------------------
     focus = {
         id = CUB_purge_the_sergeants
         icon = GFX_CUB_limitbatistasinfluence
         prerequisite = { focus = CUB_the_republic_of_workers_and_peasants }
-        x = 28
+        x = 40
         y = 6
         cost = 4.29 # 30 days
         search_filters = { FOCUS_FILTER_POLITICAL }
@@ -215,7 +215,7 @@ focus_tree = {
         id = CUB_the_rebel_army
         icon = GFX_CUB_revolutionary_army
         prerequisite = { focus = CUB_purge_the_sergeants }
-        x = 28
+        x = 40
         y = 7
         cost = 4.29 # 30 days
         search_filters = { FOCUS_FILTER_RESEARCH }
@@ -236,7 +236,7 @@ focus_tree = {
         id = CUB_militias_of_the_people
         icon = GFX_CUB_every_man_a_gun
         prerequisite = { focus = CUB_the_rebel_army }
-        x = 28
+        x = 40
         y = 8
         cost = 4.29 # 30 days
         search_filters = { FOCUS_FILTER_MANPOWER FOCUS_FILTER_INDUSTRY }
@@ -251,7 +251,7 @@ focus_tree = {
         id = CUB_the_revolutionary_armed_forces
         icon = GFX_CUB_far
         prerequisite = { focus = CUB_militias_of_the_people }
-        x = 28
+        x = 40
         y = 9
         cost = 4.29 # 30 days
         search_filters = { FOCUS_FILTER_INDUSTRY }
@@ -265,13 +265,13 @@ focus_tree = {
     }
 
     # ---------------------------------------------------------
-    # Land and economy (x 5-7)
+    # Land and economy (x 17-19)
     # ---------------------------------------------------------
     focus = {
         id = CUB_first_agrarian_reform
         icon = GFX_CUB_land_reforms
         prerequisite = { focus = CUB_the_republic_of_workers_and_peasants }
-        x = 32
+        x = 44
         y = 6
         cost = 4.29 # 30 days
         search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
@@ -287,7 +287,7 @@ focus_tree = {
         id = CUB_nationalise_the_foreign_mills
         icon = GFX_CUB_productivity_is_first
         prerequisite = { focus = CUB_first_agrarian_reform }
-        x = 31
+        x = 43
         y = 7
         cost = 4.29 # 30 days
         search_filters = { FOCUS_FILTER_INDUSTRY }
@@ -308,7 +308,7 @@ focus_tree = {
         id = CUB_peoples_farms
         icon = GFX_focus_generic_farmland
         prerequisite = { focus = CUB_first_agrarian_reform }
-        x = 33
+        x = 45
         y = 7
         cost = 4.29 # 30 days
         search_filters = { FOCUS_FILTER_STABILITY FOCUS_FILTER_INDUSTRY }
@@ -325,7 +325,7 @@ focus_tree = {
         id = CUB_nationalise_bacardi
         icon = GFX_CUB_wealth_redistribution
         prerequisite = { focus = CUB_nationalise_the_foreign_mills }
-        x = 31
+        x = 43
         y = 8
         cost = 4.29 # 30 days
         search_filters = { FOCUS_FILTER_INDUSTRY }
@@ -344,7 +344,7 @@ focus_tree = {
         id = CUB_the_literacy_campaign
         icon = GFX_CUB_literacy_schools
         prerequisite = { focus = CUB_peoples_farms }
-        x = 33
+        x = 45
         y = 8
         cost = 4.29 # 30 days
         search_filters = { FOCUS_FILTER_RESEARCH }
@@ -359,7 +359,7 @@ focus_tree = {
         icon = GFX_CUB_new_economic_politics
         prerequisite = { focus = CUB_nationalise_bacardi }
         prerequisite = { focus = CUB_the_literacy_campaign }
-        x = 32
+        x = 44
         y = 9
         cost = 4.29 # 30 days
         search_filters = { FOCUS_FILTER_INDUSTRY }
@@ -370,13 +370,13 @@ focus_tree = {
     }
 
     # ---------------------------------------------------------
-    # Abroad (x 10)
+    # Abroad (x 22)
     # ---------------------------------------------------------
     focus = {
         id = CUB_delegation_to_moscow
         icon = GFX_CUB_apply_to_join_the_comintern
         prerequisite = { focus = CUB_the_republic_of_workers_and_peasants }
-        x = 36
+        x = 48
         y = 6
         cost = 4.29 # 30 days
         available = { country_exists = SOV }
@@ -393,7 +393,7 @@ focus_tree = {
         id = CUB_comrades_across_the_ocean
         icon = GFX_CUB_deals_with_communists
         prerequisite = { focus = CUB_delegation_to_moscow }
-        x = 36
+        x = 48
         y = 7
         cost = 4.29 # 30 days
         available = {
@@ -420,7 +420,7 @@ focus_tree = {
         icon = GFX_CUB_back_caribbean_independence
         # Either: Cuba can go on without a communist Soviet Union
         prerequisite = { focus = CUB_comrades_across_the_ocean focus = CUB_delegation_to_moscow }
-        x = 36
+        x = 48
         y = 8
         cost = 4.29 # 30 days
         search_filters = { FOCUS_FILTER_POLITICAL }
@@ -443,7 +443,7 @@ focus_tree = {
         id = CUB_export_the_revolution
         icon = GFX_CUB_the_revolution_elsewhere
         prerequisite = { focus = CUB_the_caribbean_bureau }
-        x = 36
+        x = 48
         y = 9
         cost = 4.29 # 30 days
         search_filters = { FOCUS_FILTER_ANNEXATION }
@@ -469,7 +469,7 @@ focus_tree = {
         id = CUB_the_university_militant
         icon = GFX_CUB_castro_brothers
         prerequisite = { focus = CUB_the_inra }
-        x = 32
+        x = 44
         y = 10
         cost = 4.29 # 30 days
         # No date lock (removed at Alex's request; historically Castro entered the university in 1945)
@@ -485,7 +485,7 @@ focus_tree = {
         id = CUB_history_will_absolve_me
         icon = GFX_CUB_fidel_castro
         prerequisite = { focus = CUB_the_university_militant }
-        x = 32
+        x = 44
         y = 11
         cost = 4.29 # 30 days
         search_filters = { FOCUS_FILTER_POLITICAL }
@@ -501,7 +501,7 @@ focus_tree = {
         id = CUB_committees_for_the_defence_of_the_revolution
         icon = GFX_CUB_territorial_defence
         prerequisite = { focus = CUB_history_will_absolve_me }
-        x = 30
+        x = 42
         y = 12
         cost = 4.29 # 30 days
         search_filters = { FOCUS_FILTER_STABILITY }
@@ -515,7 +515,7 @@ focus_tree = {
         id = CUB_the_new_man
         icon = GFX_CUB_che_guevara
         prerequisite = { focus = CUB_history_will_absolve_me }
-        x = 32
+        x = 44
         y = 12
         cost = 4.29 # 30 days
         search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_WAR_SUPPORT }
@@ -529,7 +529,7 @@ focus_tree = {
         id = CUB_the_first_secretary
         icon = GFX_CUB_pcc_reforms
         prerequisite = { focus = CUB_history_will_absolve_me }
-        x = 34
+        x = 46
         y = 12
         cost = 4.29 # 30 days
         search_filters = { FOCUS_FILTER_POLITICAL }
@@ -546,7 +546,7 @@ focus_tree = {
         prerequisite = { focus = CUB_committees_for_the_defence_of_the_revolution }
         prerequisite = { focus = CUB_the_new_man }
         prerequisite = { focus = CUB_the_first_secretary }
-        x = 32
+        x = 44
         y = 13
         cost = 4.29 # 30 days
         search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_STABILITY }
@@ -558,16 +558,37 @@ focus_tree = {
     }
 
     # =========================================================
-    # ECONOMY: TOBACCO AND CIGARS (x 0-6)
-    # Each brand adds a line to the stacking spirit "Habanos"
+    # ECONOMY: HABANOS, THE TOBACCO TREE (x 1-19)
+    # Root Habanos S.A., then one branch per tobacco region:
+    #   Vuelta Abajo (with San Luis and San Juan y Martinez),
+    #   Semi Vuelta, Partido, Remedios, Vuelta Arriba.
+    # Each focus adds a line to the stacking spirit "Habanos"
     # (dynamic modifier CUB_habanos). Values: CUB_habanos_* in
     # common/scripted_effects/CUB_effects.txt.
     # =========================================================
+
+    focus = {
+        id = CUB_habanos_sa
+        icon = GFX_CUB_habanos_sa
+        x = 10
+        y = 0
+        cost = 2.86 # 20 days
+        search_filters = { FOCUS_FILTER_INDUSTRY }
+        completion_reward = {
+            CUB_habanos_habanos_sa = yes
+            CUB_build_civ_in_capital = yes
+            1082 = { if = { limit = { is_owned_and_controlled_by = ROOT } CUB_civ_here = yes } }
+            1092 = { if = { limit = { is_owned_and_controlled_by = ROOT } CUB_civ_here = yes } }
+        }
+        ai_will_do = { factor = 1 }
+    }
+
     focus = {
         id = CUB_vuelta_abajo_leaf
         icon = GFX_CUB_sugar_and_tobacco
+        prerequisite = { focus = CUB_habanos_sa }
         x = 3
-        y = 0
+        y = 1
         cost = 2.86 # 20 days
         search_filters = { FOCUS_FILTER_INDUSTRY }
         completion_reward = {
@@ -579,108 +600,126 @@ focus_tree = {
     }
 
     focus = {
-        id = CUB_por_larranaga
-        icon = GFX_CUB_por_larranaga
-        prerequisite = { focus = CUB_vuelta_abajo_leaf }
-        x = 1
+        id = CUB_tob_semi_vuelta
+        prerequisite = { focus = CUB_habanos_sa }
+        x = 8
         y = 1
         cost = 2.86 # 20 days
         search_filters = { FOCUS_FILTER_INDUSTRY }
         completion_reward = {
-            CUB_habanos_larranaga = yes
-            CUB_build_civ_in_capital = yes
+            CUB_habanos_semi_vuelta = yes
+            1082 = { if = { limit = { is_owned_and_controlled_by = ROOT } CUB_civ_here = yes } }
         }
         ai_will_do = { factor = 1 }
     }
 
     focus = {
-        id = CUB_bolivar
-        icon = GFX_CUB_bolivar
-        prerequisite = { focus = CUB_vuelta_abajo_leaf }
-        x = 5
+        id = CUB_tob_partido
+        prerequisite = { focus = CUB_habanos_sa }
+        x = 12
         y = 1
         cost = 2.86 # 20 days
         search_filters = { FOCUS_FILTER_INDUSTRY }
         completion_reward = {
-            CUB_habanos_bolivar = yes
-            CUB_build_civ_in_capital = yes
+            CUB_habanos_partido = yes
+            1092 = { if = { limit = { is_owned_and_controlled_by = ROOT } CUB_civ_here = yes } }
         }
         ai_will_do = { factor = 1 }
     }
 
     focus = {
-        id = CUB_montecristo
-        icon = GFX_CUB_montecristo
-        prerequisite = { focus = CUB_por_larranaga }
+        id = CUB_tob_remedios
+        prerequisite = { focus = CUB_habanos_sa }
+        x = 16
+        y = 1
+        cost = 2.86 # 20 days
+        search_filters = { FOCUS_FILTER_INDUSTRY }
+        completion_reward = {
+            CUB_habanos_remedios = yes
+            1086 = { if = { limit = { is_owned_and_controlled_by = ROOT } CUB_civ_here = yes } }
+        }
+        ai_will_do = { factor = 1 }
+    }
+
+    focus = {
+        id = CUB_tob_vuelta_arriba
+        prerequisite = { focus = CUB_habanos_sa }
+        x = 19
+        y = 1
+        cost = 2.86 # 20 days
+        search_filters = { FOCUS_FILTER_INDUSTRY }
+        completion_reward = {
+            CUB_habanos_vuelta_arriba = yes
+            1089 = { if = { limit = { is_owned_and_controlled_by = ROOT } CUB_civ_here = yes } }
+        }
+        ai_will_do = { factor = 1 }
+    }
+
+    focus = {
+        id = CUB_tob_san_luis
+        prerequisite = { focus = CUB_vuelta_abajo_leaf }
         x = 1
         y = 2
         cost = 2.86 # 20 days
         search_filters = { FOCUS_FILTER_INDUSTRY }
         completion_reward = {
-            CUB_habanos_montecristo = yes
-            CUB_build_civ_in_capital = yes
-            CUB_build_civ_in_capital = yes
+            CUB_habanos_san_luis = yes
+            1082 = { if = { limit = { is_owned_and_controlled_by = ROOT } CUB_civ_here = yes } }
         }
         ai_will_do = { factor = 1 }
     }
 
     focus = {
-        id = CUB_h_upmann
-        icon = GFX_CUB_h_upmann
-        prerequisite = { focus = CUB_bolivar }
-        x = 5
-        y = 2
-        cost = 2.86 # 20 days
-        search_filters = { FOCUS_FILTER_INDUSTRY }
-        completion_reward = {
-            CUB_habanos_upmann = yes
-            CUB_build_civ_in_capital = yes
-        }
-        ai_will_do = { factor = 1 }
-    }
-
-    focus = {
-        id = CUB_the_lectores_of_partagas
-        icon = GFX_CUB_the_lectores_of_partagas
-        prerequisite = { focus = CUB_montecristo }
-        prerequisite = { focus = CUB_h_upmann }
+        id = CUB_vegueros
+        prerequisite = { focus = CUB_vuelta_abajo_leaf }
         x = 3
+        y = 2
+        cost = 2.86 # 20 days
+        search_filters = { FOCUS_FILTER_INDUSTRY }
+        completion_reward = {
+            CUB_habanos_vegueros = yes
+            1082 = { if = { limit = { is_owned_and_controlled_by = ROOT } CUB_civ_here = yes } }
+        }
+        ai_will_do = { factor = 1 }
+    }
+
+    focus = {
+        id = CUB_tob_san_juan_y_martinez
+        prerequisite = { focus = CUB_vuelta_abajo_leaf }
+        x = 5
+        y = 2
+        cost = 2.86 # 20 days
+        search_filters = { FOCUS_FILTER_INDUSTRY }
+        completion_reward = {
+            CUB_habanos_san_juan = yes
+            1082 = { if = { limit = { is_owned_and_controlled_by = ROOT } CUB_civ_here = yes } }
+        }
+        ai_will_do = { factor = 1 }
+    }
+
+    focus = {
+        id = CUB_vegas_robaina
+        prerequisite = { focus = CUB_tob_san_luis }
+        x = 1
         y = 3
         cost = 2.86 # 20 days
         search_filters = { FOCUS_FILTER_INDUSTRY }
         completion_reward = {
-            CUB_habanos_partagas = yes
-            CUB_build_civ_in_capital = yes
-            1084 = { if = { limit = { is_owned_and_controlled_by = ROOT } CUB_civ_here = yes } }
+            CUB_habanos_robaina = yes
+            1082 = { if = { limit = { is_owned_and_controlled_by = ROOT } CUB_civ_here = yes } }
         }
         ai_will_do = { factor = 1 }
     }
 
     focus = {
-        id = CUB_romeo_y_julieta
-        icon = GFX_CUB_romeo_y_julieta
-        prerequisite = { focus = CUB_the_lectores_of_partagas }
+        id = CUB_saint_luis_rey
+        prerequisite = { focus = CUB_vegas_robaina }
         x = 1
         y = 4
         cost = 2.86 # 20 days
         search_filters = { FOCUS_FILTER_INDUSTRY }
         completion_reward = {
-            CUB_habanos_romeo = yes
-            CUB_build_civ_in_capital = yes
-        }
-        ai_will_do = { factor = 1 }
-    }
-
-    focus = {
-        id = CUB_hoyo_de_monterrey
-        icon = GFX_CUB_hoyo_de_monterrey
-        prerequisite = { focus = CUB_the_lectores_of_partagas }
-        x = 5
-        y = 4
-        cost = 2.86 # 20 days
-        search_filters = { FOCUS_FILTER_INDUSTRY }
-        completion_reward = {
-            CUB_habanos_hoyo = yes
+            CUB_habanos_saint_luis_rey = yes
             1082 = { if = { limit = { is_owned_and_controlled_by = ROOT } CUB_civ_here = yes } }
         }
         ai_will_do = { factor = 1 }
@@ -689,7 +728,7 @@ focus_tree = {
     focus = {
         id = CUB_el_laguito_cohiba
         icon = GFX_CUB_el_laguito_cohiba
-        prerequisite = { focus = CUB_romeo_y_julieta }
+        prerequisite = { focus = CUB_saint_luis_rey }
         x = 1
         y = 5
         cost = 2.86 # 20 days
@@ -702,11 +741,273 @@ focus_tree = {
     }
 
     focus = {
-        id = CUB_trinidad
-        icon = GFX_CUB_trinidad
+        id = CUB_hoyo_de_monterrey
+        icon = GFX_CUB_hoyo_de_monterrey
+        prerequisite = { focus = CUB_tob_san_juan_y_martinez }
+        x = 5
+        y = 3
+        cost = 2.86 # 20 days
+        search_filters = { FOCUS_FILTER_INDUSTRY }
+        completion_reward = {
+            CUB_habanos_hoyo = yes
+            1082 = { if = { limit = { is_owned_and_controlled_by = ROOT } CUB_civ_here = yes } }
+        }
+        ai_will_do = { factor = 1 }
+    }
+
+    focus = {
+        id = CUB_punch
         prerequisite = { focus = CUB_hoyo_de_monterrey }
         x = 5
+        y = 4
+        cost = 2.86 # 20 days
+        search_filters = { FOCUS_FILTER_INDUSTRY }
+        completion_reward = {
+            CUB_habanos_punch = yes
+            CUB_build_civ_in_capital = yes
+        }
+        ai_will_do = { factor = 1 }
+    }
+
+    focus = {
+        id = CUB_the_lectores_of_partagas
+        icon = GFX_CUB_the_lectores_of_partagas
+        prerequisite = { focus = CUB_punch }
+        x = 5
         y = 5
+        cost = 2.86 # 20 days
+        search_filters = { FOCUS_FILTER_INDUSTRY }
+        completion_reward = {
+            CUB_habanos_partagas = yes
+            CUB_build_civ_in_capital = yes
+            1084 = { if = { limit = { is_owned_and_controlled_by = ROOT } CUB_civ_here = yes } }
+        }
+        ai_will_do = { factor = 1 }
+    }
+
+    focus = {
+        id = CUB_la_flor_de_cano
+        prerequisite = { focus = CUB_tob_semi_vuelta }
+        x = 8
+        y = 2
+        cost = 2.86 # 20 days
+        search_filters = { FOCUS_FILTER_INDUSTRY }
+        completion_reward = {
+            CUB_habanos_flor_de_cano = yes
+            CUB_build_civ_in_capital = yes
+        }
+        ai_will_do = { factor = 1 }
+    }
+
+    focus = {
+        id = CUB_fonseca
+        prerequisite = { focus = CUB_la_flor_de_cano }
+        x = 8
+        y = 3
+        cost = 2.86 # 20 days
+        search_filters = { FOCUS_FILTER_INDUSTRY }
+        completion_reward = {
+            CUB_habanos_fonseca = yes
+            CUB_build_civ_in_capital = yes
+        }
+        ai_will_do = { factor = 1 }
+    }
+
+    focus = {
+        id = CUB_juan_lopez
+        prerequisite = { focus = CUB_fonseca }
+        x = 8
+        y = 4
+        cost = 2.86 # 20 days
+        search_filters = { FOCUS_FILTER_INDUSTRY }
+        completion_reward = {
+            CUB_habanos_juan_lopez = yes
+            CUB_build_civ_in_capital = yes
+        }
+        ai_will_do = { factor = 1 }
+    }
+
+    focus = {
+        id = CUB_rafael_gonzalez
+        prerequisite = { focus = CUB_juan_lopez }
+        x = 8
+        y = 5
+        cost = 2.86 # 20 days
+        search_filters = { FOCUS_FILTER_INDUSTRY }
+        completion_reward = {
+            CUB_habanos_rafael_gonzalez = yes
+            CUB_build_civ_in_capital = yes
+        }
+        ai_will_do = { factor = 1 }
+    }
+
+    focus = {
+        id = CUB_por_larranaga
+        icon = GFX_CUB_por_larranaga
+        prerequisite = { focus = CUB_tob_partido }
+        x = 11
+        y = 2
+        cost = 2.86 # 20 days
+        search_filters = { FOCUS_FILTER_INDUSTRY }
+        completion_reward = {
+            CUB_habanos_larranaga = yes
+            CUB_build_civ_in_capital = yes
+        }
+        ai_will_do = { factor = 1 }
+    }
+
+    focus = {
+        id = CUB_ramon_allones
+        prerequisite = { focus = CUB_por_larranaga }
+        x = 11
+        y = 3
+        cost = 2.86 # 20 days
+        search_filters = { FOCUS_FILTER_INDUSTRY }
+        completion_reward = {
+            CUB_habanos_ramon_allones = yes
+            CUB_build_civ_in_capital = yes
+        }
+        ai_will_do = { factor = 1 }
+    }
+
+    focus = {
+        id = CUB_h_upmann
+        icon = GFX_CUB_h_upmann
+        prerequisite = { focus = CUB_ramon_allones }
+        x = 11
+        y = 4
+        cost = 2.86 # 20 days
+        search_filters = { FOCUS_FILTER_INDUSTRY }
+        completion_reward = {
+            CUB_habanos_upmann = yes
+            CUB_build_civ_in_capital = yes
+        }
+        ai_will_do = { factor = 1 }
+    }
+
+    focus = {
+        id = CUB_sancho_panza
+        prerequisite = { focus = CUB_h_upmann }
+        x = 11
+        y = 5
+        cost = 2.86 # 20 days
+        search_filters = { FOCUS_FILTER_INDUSTRY }
+        completion_reward = {
+            CUB_habanos_sancho_panza = yes
+            CUB_build_civ_in_capital = yes
+        }
+        ai_will_do = { factor = 1 }
+    }
+
+    focus = {
+        id = CUB_el_rey_del_mundo
+        prerequisite = { focus = CUB_sancho_panza }
+        x = 11
+        y = 6
+        cost = 2.86 # 20 days
+        search_filters = { FOCUS_FILTER_INDUSTRY }
+        completion_reward = {
+            CUB_habanos_rey_del_mundo = yes
+            CUB_build_civ_in_capital = yes
+        }
+        ai_will_do = { factor = 1 }
+    }
+
+    focus = {
+        id = CUB_romeo_y_julieta
+        icon = GFX_CUB_romeo_y_julieta
+        prerequisite = { focus = CUB_tob_partido }
+        x = 13
+        y = 2
+        cost = 2.86 # 20 days
+        search_filters = { FOCUS_FILTER_INDUSTRY }
+        completion_reward = {
+            CUB_habanos_romeo = yes
+            CUB_build_civ_in_capital = yes
+        }
+        ai_will_do = { factor = 1 }
+    }
+
+    focus = {
+        id = CUB_la_gloria_cubana
+        prerequisite = { focus = CUB_romeo_y_julieta }
+        x = 13
+        y = 3
+        cost = 2.86 # 20 days
+        search_filters = { FOCUS_FILTER_INDUSTRY }
+        completion_reward = {
+            CUB_habanos_gloria_cubana = yes
+            CUB_build_civ_in_capital = yes
+        }
+        ai_will_do = { factor = 1 }
+    }
+
+    focus = {
+        id = CUB_bolivar
+        icon = GFX_CUB_bolivar
+        prerequisite = { focus = CUB_la_gloria_cubana }
+        x = 13
+        y = 4
+        cost = 2.86 # 20 days
+        search_filters = { FOCUS_FILTER_INDUSTRY }
+        completion_reward = {
+            CUB_habanos_bolivar = yes
+            CUB_build_civ_in_capital = yes
+        }
+        ai_will_do = { factor = 1 }
+    }
+
+    focus = {
+        id = CUB_montecristo
+        icon = GFX_CUB_montecristo
+        prerequisite = { focus = CUB_bolivar }
+        prerequisite = { focus = CUB_h_upmann }
+        x = 13
+        y = 5
+        cost = 2.86 # 20 days
+        search_filters = { FOCUS_FILTER_INDUSTRY }
+        completion_reward = {
+            CUB_habanos_montecristo = yes
+            CUB_build_civ_in_capital = yes
+            CUB_build_civ_in_capital = yes
+        }
+        ai_will_do = { factor = 1 }
+    }
+
+    focus = {
+        id = CUB_san_cristobal
+        prerequisite = { focus = CUB_montecristo }
+        x = 13
+        y = 6
+        cost = 2.86 # 20 days
+        search_filters = { FOCUS_FILTER_INDUSTRY }
+        completion_reward = {
+            CUB_habanos_san_cristobal = yes
+            CUB_build_civ_in_capital = yes
+        }
+        ai_will_do = { factor = 1 }
+    }
+
+    focus = {
+        id = CUB_jose_l_piedra
+        prerequisite = { focus = CUB_tob_remedios }
+        x = 15
+        y = 2
+        cost = 2.86 # 20 days
+        search_filters = { FOCUS_FILTER_INDUSTRY }
+        completion_reward = {
+            CUB_habanos_jose_l_piedra = yes
+            1086 = { if = { limit = { is_owned_and_controlled_by = ROOT } CUB_civ_here = yes } }
+        }
+        ai_will_do = { factor = 1 }
+    }
+
+    focus = {
+        id = CUB_trinidad
+        icon = GFX_CUB_trinidad
+        prerequisite = { focus = CUB_tob_remedios }
+        x = 17
+        y = 2
         cost = 2.86 # 20 days
         search_filters = { FOCUS_FILTER_INDUSTRY }
         completion_reward = {
@@ -717,32 +1018,56 @@ focus_tree = {
     }
 
     focus = {
-        id = CUB_habanos_sa
-        icon = GFX_CUB_habanos_sa
-        prerequisite = { focus = CUB_el_laguito_cohiba }
+        id = CUB_diplomaticos
         prerequisite = { focus = CUB_trinidad }
-        x = 3
-        y = 6
+        x = 17
+        y = 3
         cost = 2.86 # 20 days
         search_filters = { FOCUS_FILTER_INDUSTRY }
         completion_reward = {
-            CUB_habanos_habanos_sa = yes
+            CUB_habanos_diplomaticos = yes
             CUB_build_civ_in_capital = yes
-            1082 = { if = { limit = { is_owned_and_controlled_by = ROOT } CUB_civ_here = yes } }
-            1092 = { if = { limit = { is_owned_and_controlled_by = ROOT } CUB_civ_here = yes } }
+        }
+        ai_will_do = { factor = 1 }
+    }
+
+    focus = {
+        id = CUB_quai_dorsay
+        prerequisite = { focus = CUB_diplomaticos }
+        x = 17
+        y = 4
+        cost = 2.86 # 20 days
+        search_filters = { FOCUS_FILTER_INDUSTRY }
+        completion_reward = {
+            CUB_habanos_quai_dorsay = yes
+            CUB_build_civ_in_capital = yes
+        }
+        ai_will_do = { factor = 1 }
+    }
+
+    focus = {
+        id = CUB_cuaba
+        prerequisite = { focus = CUB_tob_vuelta_arriba }
+        x = 19
+        y = 2
+        cost = 2.86 # 20 days
+        search_filters = { FOCUS_FILTER_INDUSTRY }
+        completion_reward = {
+            CUB_habanos_cuaba = yes
+            CUB_build_civ_in_capital = yes
         }
         ai_will_do = { factor = 1 }
     }
 
     # =========================================================
-    # ECONOMY: SUGAR AND RUM (x 10-14)
+    # ECONOMY: SUGAR AND RUM (x 22-26)
     # Each rum focus adds a line to the stacking spirit
     # "Ron Cubano" (dynamic modifier CUB_ron_cubano).
     # =========================================================
     focus = {
         id = CUB_the_zafra
         icon = GFX_focus_BRA_support_sugar_barons
-        x = 12
+        x = 24
         y = 0
         cost = 2.86 # 20 days
         search_filters = { FOCUS_FILTER_INDUSTRY }
@@ -757,7 +1082,7 @@ focus_tree = {
         id = CUB_modernise_the_centrales
         icon = GFX_CUB_modernize
         prerequisite = { focus = CUB_the_zafra }
-        x = 10
+        x = 22
         y = 1
         cost = 2.86 # 20 days
         search_filters = { FOCUS_FILTER_INDUSTRY }
@@ -772,7 +1097,7 @@ focus_tree = {
         id = CUB_the_cane_railways
         icon = GFX_CUB_nationwide_public_transport
         prerequisite = { focus = CUB_the_zafra }
-        x = 14
+        x = 26
         y = 1
         cost = 2.86 # 20 days
         search_filters = { FOCUS_FILTER_INDUSTRY }
@@ -787,7 +1112,7 @@ focus_tree = {
         id = CUB_havana_club
         icon = GFX_CUB_havana_club
         prerequisite = { focus = CUB_modernise_the_centrales }
-        x = 10
+        x = 22
         y = 2
         cost = 2.86 # 20 days
         search_filters = { FOCUS_FILTER_INDUSTRY }
@@ -800,7 +1125,7 @@ focus_tree = {
     focus = {
         id = CUB_bacardi
         prerequisite = { focus = CUB_the_cane_railways }
-        x = 14
+        x = 26
         y = 2
         cost = 2.86 # 20 days
         search_filters = { FOCUS_FILTER_INDUSTRY }
@@ -814,7 +1139,7 @@ focus_tree = {
     focus = {
         id = CUB_conde_de_cuba
         prerequisite = { focus = CUB_havana_club }
-        x = 10
+        x = 22
         y = 3
         cost = 2.86 # 20 days
         search_filters = { FOCUS_FILTER_INDUSTRY }
@@ -827,7 +1152,7 @@ focus_tree = {
     focus = {
         id = CUB_matusalem
         prerequisite = { focus = CUB_bacardi }
-        x = 14
+        x = 26
         y = 3
         cost = 2.86 # 20 days
         search_filters = { FOCUS_FILTER_INDUSTRY }
@@ -842,7 +1167,7 @@ focus_tree = {
         icon = GFX_CUB_utilize_our_resources
         prerequisite = { focus = CUB_conde_de_cuba }
         prerequisite = { focus = CUB_matusalem }
-        x = 12
+        x = 24
         y = 4
         cost = 2.86 # 20 days
         search_filters = { FOCUS_FILTER_INDUSTRY }
@@ -860,7 +1185,7 @@ focus_tree = {
         id = CUB_ron_cubano_worldwide
         icon = GFX_CUB_foreign_civilian_markets
         prerequisite = { focus = CUB_sugar_chemistry }
-        x = 12
+        x = 24
         y = 5
         cost = 2.86 # 20 days
         search_filters = { FOCUS_FILTER_INDUSTRY }
@@ -872,12 +1197,12 @@ focus_tree = {
     }
 
     # =========================================================
-    # ECONOMY: INDUSTRY AND ROADS (x 18)
+    # ECONOMY: INDUSTRY AND ROADS (x 30)
     # =========================================================
     focus = {
         id = CUB_the_carretera_central
         icon = GFX_CUB_central_road
-        x = 18
+        x = 30
         y = 0
         cost = 4.29 # 30 days
         search_filters = { FOCUS_FILTER_INDUSTRY }
@@ -892,7 +1217,7 @@ focus_tree = {
         id = CUB_electrify_the_island
         icon = GFX_CUB_continued_electrification
         prerequisite = { focus = CUB_the_carretera_central }
-        x = 18
+        x = 30
         y = 1
         cost = 4.29 # 30 days
         search_filters = { FOCUS_FILTER_INDUSTRY }
@@ -907,7 +1232,7 @@ focus_tree = {
         id = CUB_havana_industrial_belt
         icon = GFX_CUB_infra_havana
         prerequisite = { focus = CUB_electrify_the_island }
-        x = 18
+        x = 30
         y = 2
         cost = 4.29 # 30 days
         search_filters = { FOCUS_FILTER_INDUSTRY }
@@ -922,7 +1247,7 @@ focus_tree = {
         id = CUB_import_substitution
         icon = GFX_CUB_introduce_protective_tariffs
         prerequisite = { focus = CUB_havana_industrial_belt }
-        x = 18
+        x = 30
         y = 3
         cost = 4.29 # 30 days
         search_filters = { FOCUS_FILTER_INDUSTRY }
@@ -935,7 +1260,7 @@ focus_tree = {
     }
 
     # =========================================================
-    # ECONOMY: COOPERATION WITH RUSSIA (x 21-25)
+    # ECONOMY: COOPERATION WITH RUSSIA (x 33-37)
     # Needs the Soviet Union to exist and not be at war with us.
     # Resources go to the capital state until Cuba is split
     # into new states.
@@ -943,7 +1268,7 @@ focus_tree = {
     focus = {
         id = CUB_open_relations_with_moscow
         icon = GFX_CUB_loyalty_to_moscow
-        x = 23
+        x = 35
         y = 0
         cost = 4.29 # 30 days
         available = {
@@ -963,7 +1288,7 @@ focus_tree = {
         id = CUB_sugar_for_oil
         icon = GFX_CUB_oil
         prerequisite = { focus = CUB_open_relations_with_moscow }
-        x = 21
+        x = 33
         y = 1
         cost = 4.29 # 30 days
         # Soviet oil for Cuban sugar also ends the American embargo
@@ -973,7 +1298,7 @@ focus_tree = {
         }
         search_filters = { FOCUS_FILTER_INDUSTRY }
         completion_reward = {
-            capital_scope = { add_resource = { type = oil amount = 8 } }
+            capital_scope = { add_resource = { type = oil amount = 14 } }
             if = {
                 limit = { has_idea = CUB_the_embargo }
                 remove_ideas = CUB_the_embargo
@@ -986,7 +1311,7 @@ focus_tree = {
         id = CUB_soviet_geological_mission
         icon = GFX_CUB_mining
         prerequisite = { focus = CUB_open_relations_with_moscow }
-        x = 25
+        x = 37
         y = 1
         cost = 4.29 # 30 days
         # Real tungsten on Isla de Pinos, iron at Mayari (Holguin)
@@ -996,8 +1321,8 @@ focus_tree = {
         }
         search_filters = { FOCUS_FILTER_INDUSTRY }
         completion_reward = {
-            1083 = { if = { limit = { is_owned_and_controlled_by = ROOT } add_resource = { type = tungsten amount = 6 } } }
-            1089 = { if = { limit = { is_owned_and_controlled_by = ROOT } add_resource = { type = steel amount = 8 } } }
+            1083 = { if = { limit = { is_owned_and_controlled_by = ROOT } add_resource = { type = tungsten amount = 10 } } }
+            1089 = { if = { limit = { is_owned_and_controlled_by = ROOT } add_resource = { type = steel amount = 14 } } }
         }
         ai_will_do = { factor = 1 }
     }
@@ -1006,7 +1331,7 @@ focus_tree = {
         id = CUB_antillana_de_acero
         icon = GFX_CUB_mass_industrializing
         prerequisite = { focus = CUB_sugar_for_oil }
-        x = 21
+        x = 33
         y = 2
         cost = 4.29 # 30 days
         available = {
@@ -1017,7 +1342,7 @@ focus_tree = {
         completion_reward = {
             CUB_build_civ_in_capital = yes
             CUB_build_civ_in_capital = yes
-            capital_scope = { add_resource = { type = steel amount = 8 } }
+            capital_scope = { add_resource = { type = steel amount = 14 } }
         }
         ai_will_do = { factor = 1 }
     }
@@ -1026,7 +1351,7 @@ focus_tree = {
         id = CUB_moa_nickel_and_chrome
         icon = GFX_CUB_mining_2
         prerequisite = { focus = CUB_soviet_geological_mission }
-        x = 25
+        x = 37
         y = 2
         cost = 4.29 # 30 days
         available = {
@@ -1035,7 +1360,7 @@ focus_tree = {
         }
         search_filters = { FOCUS_FILTER_INDUSTRY }
         completion_reward = {
-            1089 = { if = { limit = { is_owned_and_controlled_by = ROOT } add_resource = { type = chromium amount = 10 } } }
+            1089 = { if = { limit = { is_owned_and_controlled_by = ROOT } add_resource = { type = chromium amount = 16 } } }
         }
         ai_will_do = { factor = 1 }
     }
@@ -1045,7 +1370,7 @@ focus_tree = {
         icon = GFX_CUB_adopt_foreign_designs
         prerequisite = { focus = CUB_antillana_de_acero }
         prerequisite = { focus = CUB_moa_nickel_and_chrome }
-        x = 23
+        x = 35
         y = 3
         cost = 4.29 # 30 days
         available = {
@@ -1066,7 +1391,7 @@ focus_tree = {
         id = CUB_soviet_credit_lines
         icon = GFX_CUB_banks
         prerequisite = { focus = CUB_soviet_engineers }
-        x = 23
+        x = 35
         y = 4
         cost = 4.29 # 30 days
         available = {
@@ -1086,7 +1411,7 @@ focus_tree = {
         id = CUB_socialist_division_of_labour
         icon = GFX_CUB_peso
         prerequisite = { focus = CUB_soviet_credit_lines }
-        x = 23
+        x = 35
         y = 5
         cost = 4.29 # 30 days
         available = {
@@ -1103,12 +1428,12 @@ focus_tree = {
     }
 
     # =========================================================
-    # ARMY (x 40-46)
+    # ARMY (x 52-58)
     # =========================================================
     focus = {
         id = CUB_reform_the_army
         icon = GFX_CUB_army_reforms
-        x = 43
+        x = 55
         y = 0
         cost = 4.29 # 30 days
         search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_INDUSTRY }
@@ -1125,7 +1450,7 @@ focus_tree = {
         id = CUB_the_havana_arsenal
         icon = GFX_CUB_enlarge_weapon_caches
         prerequisite = { focus = CUB_reform_the_army }
-        x = 41
+        x = 53
         y = 1
         cost = 4.29 # 30 days
         search_filters = { FOCUS_FILTER_INDUSTRY }
@@ -1139,13 +1464,13 @@ focus_tree = {
     focus = {
         id = CUB_camaguey_chrome_mines
         prerequisite = { focus = CUB_reform_the_army }
-        x = 45
+        x = 57
         y = 1
         cost = 4.29 # 30 days
         # Camaguey shipped about 600,000 t of chromite to the US by 1940
         search_filters = { FOCUS_FILTER_INDUSTRY }
         completion_reward = {
-            1088 = { if = { limit = { is_owned_and_controlled_by = ROOT } add_resource = { type = chromium amount = 8 } } }
+            1088 = { if = { limit = { is_owned_and_controlled_by = ROOT } add_resource = { type = chromium amount = 14 } } }
         }
         ai_will_do = { factor = 1 }
     }
@@ -1154,7 +1479,7 @@ focus_tree = {
         id = CUB_santiago_armoury
         icon = GFX_CUB_expand_the_armies
         prerequisite = { focus = CUB_the_havana_arsenal }
-        x = 41
+        x = 53
         y = 2
         cost = 4.29 # 30 days
         search_filters = { FOCUS_FILTER_INDUSTRY }
@@ -1168,13 +1493,13 @@ focus_tree = {
     focus = {
         id = CUB_daiquiri_iron_mines
         prerequisite = { focus = CUB_camaguey_chrome_mines }
-        x = 45
+        x = 57
         y = 2
         cost = 4.29 # 30 days
         # The Daiquiri and Firmeza iron mines near Santiago
         search_filters = { FOCUS_FILTER_INDUSTRY }
         completion_reward = {
-            1091 = { if = { limit = { is_owned_and_controlled_by = ROOT } add_resource = { type = steel amount = 8 } } }
+            1091 = { if = { limit = { is_owned_and_controlled_by = ROOT } add_resource = { type = steel amount = 14 } } }
         }
         ai_will_do = { factor = 1 }
     }
@@ -1183,7 +1508,7 @@ focus_tree = {
         id = CUB_small_arms_of_the_republic
         icon = GFX_CUB_drills
         prerequisite = { focus = CUB_santiago_armoury }
-        x = 41
+        x = 53
         y = 3
         cost = 4.29 # 30 days
         search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_INDUSTRY }
@@ -1198,7 +1523,7 @@ focus_tree = {
         id = CUB_san_antonio_airfield
         icon = GFX_CUB_air_bases
         prerequisite = { focus = CUB_daiquiri_iron_mines }
-        x = 45
+        x = 57
         y = 3
         cost = 4.29 # 30 days
         # Real airfield, built with the US in 1942
@@ -1216,7 +1541,7 @@ focus_tree = {
         icon = GFX_CUB_modern_army
         prerequisite = { focus = CUB_small_arms_of_the_republic }
         prerequisite = { focus = CUB_san_antonio_airfield }
-        x = 43
+        x = 55
         y = 4
         cost = 4.29 # 30 days
         search_filters = { FOCUS_FILTER_ARMY_XP }
@@ -1232,7 +1557,7 @@ focus_tree = {
     focus = {
         id = CUB_artillery_of_the_republic
         prerequisite = { focus = CUB_a_modern_army }
-        x = 41
+        x = 53
         y = 5
         cost = 4.29 # 30 days
         search_filters = { FOCUS_FILTER_RESEARCH }
@@ -1247,7 +1572,7 @@ focus_tree = {
         id = CUB_sierra_maestra_warfare
         icon = GFX_CUB_special_forces
         prerequisite = { focus = CUB_a_modern_army }
-        x = 45
+        x = 57
         y = 5
         cost = 4.29 # 30 days
         search_filters = { FOCUS_FILTER_ARMY_XP }
@@ -1262,7 +1587,7 @@ focus_tree = {
         id = CUB_fortress_cuba
         prerequisite = { focus = CUB_artillery_of_the_republic }
         prerequisite = { focus = CUB_sierra_maestra_warfare }
-        x = 43
+        x = 55
         y = 6
         cost = 4.29 # 30 days
         search_filters = { FOCUS_FILTER_INDUSTRY }
@@ -1276,12 +1601,12 @@ focus_tree = {
     }
 
     # =========================================================
-    # NAVY (x 49-53)
+    # NAVY (x 61-65)
     # =========================================================
     focus = {
         id = CUB_the_cuban_navy
         icon = GFX_CUB_navy
-        x = 51
+        x = 63
         y = 0
         cost = 2.86 # 20 days
         search_filters = { FOCUS_FILTER_NAVY_XP }
@@ -1297,7 +1622,7 @@ focus_tree = {
         id = CUB_mariel_naval_base
         icon = GFX_CUB_naval_base
         prerequisite = { focus = CUB_the_cuban_navy }
-        x = 49
+        x = 61
         y = 1
         cost = 2.86 # 20 days
         search_filters = { FOCUS_FILTER_INDUSTRY }
@@ -1311,7 +1636,7 @@ focus_tree = {
         id = CUB_convoy_escorts
         icon = GFX_CUB_ships
         prerequisite = { focus = CUB_the_cuban_navy }
-        x = 53
+        x = 65
         y = 1
         cost = 2.86 # 20 days
         search_filters = { FOCUS_FILTER_NAVY_XP }
@@ -1324,7 +1649,7 @@ focus_tree = {
     focus = {
         id = CUB_cienfuegos_dockyards
         prerequisite = { focus = CUB_mariel_naval_base }
-        x = 49
+        x = 61
         y = 2
         cost = 2.86 # 20 days
         search_filters = { FOCUS_FILTER_INDUSTRY }
@@ -1338,7 +1663,7 @@ focus_tree = {
     focus = {
         id = CUB_hunt_the_u_boats
         prerequisite = { focus = CUB_convoy_escorts }
-        x = 53
+        x = 65
         y = 2
         cost = 2.86 # 20 days
         # The Cuban Navy sank U-176 in May 1943
@@ -1352,7 +1677,7 @@ focus_tree = {
     focus = {
         id = CUB_coastal_patrol_boats
         prerequisite = { focus = CUB_cienfuegos_dockyards }
-        x = 49
+        x = 61
         y = 3
         cost = 2.86 # 20 days
         search_filters = { FOCUS_FILTER_RESEARCH }
@@ -1366,7 +1691,7 @@ focus_tree = {
         id = CUB_naval_aviation
         icon = GFX_CUB_air_force
         prerequisite = { focus = CUB_hunt_the_u_boats }
-        x = 53
+        x = 65
         y = 3
         cost = 2.86 # 20 days
         search_filters = { FOCUS_FILTER_AIR_XP }
@@ -1381,7 +1706,7 @@ focus_tree = {
         id = CUB_the_caribbean_fleet
         prerequisite = { focus = CUB_coastal_patrol_boats }
         prerequisite = { focus = CUB_naval_aviation }
-        x = 51
+        x = 63
         y = 4
         cost = 2.86 # 20 days
         search_filters = { FOCUS_FILTER_NAVY_XP }

@@ -4,7 +4,7 @@
 #
 #  Each decision opens after its cigar focus, adds a line to
 #  the stacking spirit "Habanos" and has one special use:
-#    Project Behike  (Cohiba)       Behike diplomatic gifts to majors
+#    Project Behike  (Cohiba)       the strongest Habanos line (no gift)
 #    Fundadores      (Trinidad)     -10 US and Batista influence
 #    Leyenda         (Montecristo)  export money: 1 civilian factory
 #    Libertador      (Bolivar)      Latin American opinion +25
@@ -24,28 +24,6 @@ CUB_habanos_category = {
         visible = { has_completed_focus = CUB_el_laguito_cohiba }
         complete_effect = {
             CUB_habanos_behike = yes
-            custom_effect_tooltip = CUB_behike_gift_unlock_tt
-            set_country_flag = CUB_behike_gifts
-        }
-        ai_will_do = { factor = 1 }
-    }
-
-    # A box of Behikes for a great power's leader
-    CUB_behike_gift = {
-        icon = generic_civil_support
-        cost = 25
-        days_re_enable = 180
-        visible = { has_country_flag = CUB_behike_gifts }
-        target_trigger = {
-            FROM = {
-                is_major = yes
-                NOT = { tag = ROOT }
-                NOT = { has_war_with = ROOT }
-            }
-        }
-        complete_effect = {
-            FROM = { add_opinion_modifier = { target = ROOT modifier = CUB_behike_gift_opinion } }
-            add_political_power = 15
         }
         ai_will_do = { factor = 1 }
     }

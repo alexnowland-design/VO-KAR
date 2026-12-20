@@ -71,6 +71,144 @@ defined_text = {
 }
 
 defined_text = {
+    name = CUB_hab_line_semi_vuelta
+    text = { trigger = { has_country_flag = CUB_hab_semi_vuelta } localization_key = CUB_hab_line_semi_vuelta_on }
+    text = { localization_key = CUB_empty_line }
+}
+
+defined_text = {
+    name = CUB_hab_line_partido
+    text = { trigger = { has_country_flag = CUB_hab_partido } localization_key = CUB_hab_line_partido_on }
+    text = { localization_key = CUB_empty_line }
+}
+
+defined_text = {
+    name = CUB_hab_line_remedios
+    text = { trigger = { has_country_flag = CUB_hab_remedios } localization_key = CUB_hab_line_remedios_on }
+    text = { localization_key = CUB_empty_line }
+}
+
+defined_text = {
+    name = CUB_hab_line_vuelta_arriba
+    text = { trigger = { has_country_flag = CUB_hab_vuelta_arriba } localization_key = CUB_hab_line_vuelta_arriba_on }
+    text = { localization_key = CUB_empty_line }
+}
+
+defined_text = {
+    name = CUB_hab_line_san_luis
+    text = { trigger = { has_country_flag = CUB_hab_san_luis } localization_key = CUB_hab_line_san_luis_on }
+    text = { localization_key = CUB_empty_line }
+}
+
+defined_text = {
+    name = CUB_hab_line_vegueros
+    text = { trigger = { has_country_flag = CUB_hab_vegueros } localization_key = CUB_hab_line_vegueros_on }
+    text = { localization_key = CUB_empty_line }
+}
+
+defined_text = {
+    name = CUB_hab_line_san_juan
+    text = { trigger = { has_country_flag = CUB_hab_san_juan } localization_key = CUB_hab_line_san_juan_on }
+    text = { localization_key = CUB_empty_line }
+}
+
+defined_text = {
+    name = CUB_hab_line_robaina
+    text = { trigger = { has_country_flag = CUB_hab_robaina } localization_key = CUB_hab_line_robaina_on }
+    text = { localization_key = CUB_empty_line }
+}
+
+defined_text = {
+    name = CUB_hab_line_saint_luis_rey
+    text = { trigger = { has_country_flag = CUB_hab_saint_luis_rey } localization_key = CUB_hab_line_saint_luis_rey_on }
+    text = { localization_key = CUB_empty_line }
+}
+
+defined_text = {
+    name = CUB_hab_line_punch
+    text = { trigger = { has_country_flag = CUB_hab_punch } localization_key = CUB_hab_line_punch_on }
+    text = { localization_key = CUB_empty_line }
+}
+
+defined_text = {
+    name = CUB_hab_line_flor_de_cano
+    text = { trigger = { has_country_flag = CUB_hab_flor_de_cano } localization_key = CUB_hab_line_flor_de_cano_on }
+    text = { localization_key = CUB_empty_line }
+}
+
+defined_text = {
+    name = CUB_hab_line_fonseca
+    text = { trigger = { has_country_flag = CUB_hab_fonseca } localization_key = CUB_hab_line_fonseca_on }
+    text = { localization_key = CUB_empty_line }
+}
+
+defined_text = {
+    name = CUB_hab_line_juan_lopez
+    text = { trigger = { has_country_flag = CUB_hab_juan_lopez } localization_key = CUB_hab_line_juan_lopez_on }
+    text = { localization_key = CUB_empty_line }
+}
+
+defined_text = {
+    name = CUB_hab_line_rafael_gonzalez
+    text = { trigger = { has_country_flag = CUB_hab_rafael_gonzalez } localization_key = CUB_hab_line_rafael_gonzalez_on }
+    text = { localization_key = CUB_empty_line }
+}
+
+defined_text = {
+    name = CUB_hab_line_ramon_allones
+    text = { trigger = { has_country_flag = CUB_hab_ramon_allones } localization_key = CUB_hab_line_ramon_allones_on }
+    text = { localization_key = CUB_empty_line }
+}
+
+defined_text = {
+    name = CUB_hab_line_sancho_panza
+    text = { trigger = { has_country_flag = CUB_hab_sancho_panza } localization_key = CUB_hab_line_sancho_panza_on }
+    text = { localization_key = CUB_empty_line }
+}
+
+defined_text = {
+    name = CUB_hab_line_rey_del_mundo
+    text = { trigger = { has_country_flag = CUB_hab_rey_del_mundo } localization_key = CUB_hab_line_rey_del_mundo_on }
+    text = { localization_key = CUB_empty_line }
+}
+
+defined_text = {
+    name = CUB_hab_line_gloria_cubana
+    text = { trigger = { has_country_flag = CUB_hab_gloria_cubana } localization_key = CUB_hab_line_gloria_cubana_on }
+    text = { localization_key = CUB_empty_line }
+}
+
+defined_text = {
+    name = CUB_hab_line_san_cristobal
+    text = { trigger = { has_country_flag = CUB_hab_san_cristobal } localization_key = CUB_hab_line_san_cristobal_on }
+    text = { localization_key = CUB_empty_line }
+}
+
+defined_text = {
+    name = CUB_hab_line_jose_l_piedra
+    text = { trigger = { has_country_flag = CUB_hab_jose_l_piedra } localization_key = CUB_hab_line_jose_l_piedra_on }
+    text = { localization_key = CUB_empty_line }
+}
+
+defined_text = {
+    name = CUB_hab_line_diplomaticos
+    text = { trigger = { has_country_flag = CUB_hab_diplomaticos } localization_key = CUB_hab_line_diplomaticos_on }
+    text = { localization_key = CUB_empty_line }
+}
+
+defined_text = {
+    name = CUB_hab_line_quai_dorsay
+    text = { trigger = { has_country_flag = CUB_hab_quai_dorsay } localization_key = CUB_hab_line_quai_dorsay_on }
+    text = { localization_key = CUB_empty_line }
+}
+
+defined_text = {
+    name = CUB_hab_line_cuaba
+    text = { trigger = { has_country_flag = CUB_hab_cuaba } localization_key = CUB_hab_line_cuaba_on }
+    text = { localization_key = CUB_empty_line }
+}
+
+defined_text = {
     name = CUB_ron_line_zafra
     text = { trigger = { has_country_flag = CUB_ron_zafra } localization_key = CUB_ron_line_zafra_on }
     text = { localization_key = CUB_empty_line }
