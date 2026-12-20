@@ -1,0 +1,36 @@
+############################################################
+#  CUBA - SCRIPTED TRIGGERS
+#  File: common/scripted_triggers/CUB_triggers.txt
+############################################################
+
+# State scope: one of the 16 states of the Cuban island
+# (Isla de Pinos included).
+CUB_is_home_island_state = {
+    OR = {
+        state = 315   # La Habana (city)
+        state = 1082  # Pinar del Rio
+        state = 1083  # Isla de Pinos
+        state = 1084  # Mayabeque
+        state = 1085  # Matanzas
+        state = 1086  # Villa Clara
+        state = 1087  # Cienfuegos
+        state = 1088  # Camaguey
+        state = 1089  # Holguin
+        state = 1090  # Granma (Bayamo)
+        state = 1091  # Santiago de Cuba
+        state = 1092  # Artemisa
+        state = 1093  # Sancti Spiritus
+        state = 1094  # Ciego de Avila
+        state = 1095  # Las Tunas
+        state = 1096  # Guantanamo
+    }
+}
+
+# Country scope: the USA and Cuba are at war with each other
+# (works from either side).
+CUB_us_cuba_at_war = {
+    OR = {
+        AND = { tag = CUB has_war_with = USA }
+        AND = { tag = USA has_war_with = CUB }
+    }
+}

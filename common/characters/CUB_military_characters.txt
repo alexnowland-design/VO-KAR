@@ -1,0 +1,284 @@
+############################################################
+#  CUBA - GENERALS, CHIEFS OF ARMY AND HIGH COMMAND
+#  File: common/characters/CUB_military_characters.txt
+#  (Alex 2026-12-20: "Lets create generals, chief of army and
+#  military high command")
+#
+#  All are recruited in history/countries/CUB - Cuba.txt
+#  (otherwise the game does not know them).
+#  Portraits: base-game South American placeholders until Alex
+#  sends pictures.
+#  The base game already gives Cuba: army chiefs Batista and
+#  Castaneda Castro; high command Castro, Rolas, Blas Hernandez,
+#  Angel Gonzalez. They stay.
+#
+#  Fidel Castro path (CUB_castro_takes_power): Raul Castro and
+#  Che Guevara get their advisor posts and a general's role;
+#  Camilo Cienfuegos and Juan Almeida are created as generals.
+############################################################
+characters = {
+
+    # =========================================================
+    # FIELD MARSHALS
+    # =========================================================
+
+    # Alberto Bayo Giroud (1892-1967), born in Camaguey. Officer of
+    # the Spanish Legion in the Rif War, led the Republican landing on
+    # Mallorca in August 1936, later trained Castro's Granma
+    # expedition in Mexico (1956). Died a general of the Cuban armed
+    # forces.
+    CUB_alberto_bayo = {
+        name = CUB_alberto_bayo
+        portraits = {
+            army = { large = "gfx/leaders/South America/Portrait_South_America_Generic_land_2.dds" }
+        }
+        field_marshal = {
+            traits = { offensive_doctrine career_officer }
+            skill = 4
+            attack_skill = 4
+            defense_skill = 2
+            planning_skill = 4
+            logistics_skill = 3
+        }
+    }
+
+    # Francisco Tabernilla Dolz. One of Batista's officers
+    # from the 1933 Sergeants' Revolt, commander of La Cabana, chief of
+    # staff of the army 1952-1958.
+    CUB_francisco_tabernilla = {
+        name = CUB_francisco_tabernilla
+        portraits = {
+            army = { large = "gfx/leaders/South America/Portrait_South_America_Generic_land_3.dds" small = GFX_idea_generic_army_south_america_3 }
+        }
+        field_marshal = {
+            traits = { defensive_doctrine politically_connected }
+            skill = 3
+            attack_skill = 2
+            defense_skill = 3
+            planning_skill = 3
+            logistics_skill = 3
+        }
+        advisor = {
+            slot = army_chief
+            idea_token = CUB_francisco_tabernilla_chief
+            allowed = { original_tag = CUB }
+            traits = { army_chief_drill_2 }
+            cost = 150
+            ai_will_do = { factor = 1 }
+        }
+    }
+
+    # =========================================================
+    # CORPS COMMANDERS
+    # =========================================================
+
+    # Jose Eleuterio Pedraza. Sergeant in the 1933 revolt,
+    # chief of the Havana police, chief of staff of the army 1940-1941;
+    # exiled after his failed coup against Batista in February 1941.
+    CUB_jose_eleuterio_pedraza = {
+        name = CUB_jose_eleuterio_pedraza
+        portraits = {
+            army = { large = "gfx/leaders/South America/Portrait_South_America_Generic_land_4.dds" small = GFX_idea_generic_army_south_america_4 }
+        }
+        corps_commander = {
+            traits = { harsh_leader urban_assault_specialist }
+            skill = 3
+            attack_skill = 3
+            defense_skill = 2
+            planning_skill = 2
+            logistics_skill = 3
+        }
+        advisor = {
+            slot = army_chief
+            idea_token = CUB_jose_eleuterio_pedraza_chief
+            allowed = { original_tag = CUB }
+            traits = { army_chief_offensive_2 }
+            cost = 150
+            ai_will_do = { factor = 1 }
+        }
+    }
+
+    # Manuel Lopez Migoya. Chief of staff of the army 1941-1944
+    # (after Pedraza), under President Batista, during Cuba's war
+    # against the Axis.
+    CUB_manuel_lopez_migoya = {
+        name = CUB_manuel_lopez_migoya
+        portraits = {
+            army = { large = "gfx/leaders/South America/Portrait_South_America_Generic_land_5.dds" small = GFX_idea_generic_army_south_america_1 }
+        }
+        corps_commander = {
+            traits = { career_officer organizer }
+            skill = 3
+            attack_skill = 2
+            defense_skill = 3
+            planning_skill = 3
+            logistics_skill = 2
+        }
+        advisor = {
+            slot = army_chief
+            idea_token = CUB_manuel_lopez_migoya_chief
+            allowed = { original_tag = CUB }
+            traits = { army_chief_organizational_2 }
+            cost = 150
+            ai_will_do = { factor = 1 }
+        }
+    }
+
+    # Genovevo Perez Damera. Chief of staff of the army
+    # 1944-1948 under President Grau San Martin.
+    CUB_genovevo_perez_damera = {
+        name = CUB_genovevo_perez_damera
+        portraits = {
+            army = { large = "gfx/leaders/South America/Portrait_South_America_Generic_land_1.dds" small = GFX_idea_generic_army_south_america_3 }
+        }
+        corps_commander = {
+            traits = { politically_connected infantry_leader }
+            skill = 3
+            attack_skill = 3
+            defense_skill = 3
+            planning_skill = 2
+            logistics_skill = 2
+        }
+        advisor = {
+            slot = army_chief
+            idea_token = CUB_genovevo_perez_damera_chief
+            allowed = { original_tag = CUB }
+            traits = { army_chief_defensive_2 }
+            cost = 150
+            ai_will_do = { factor = 1 }
+        }
+    }
+
+    # Eulogio Cantillo. Commanded in Oriente against the
+    # Sierra Maestra guerrillas in 1958; briefly head of the army when
+    # Batista fled on 1 January 1959.
+    CUB_eulogio_cantillo = {
+        name = CUB_eulogio_cantillo
+        portraits = {
+            army = { large = "gfx/leaders/South America/Portrait_South_America_Generic_land_3.dds" }
+        }
+        corps_commander = {
+            traits = { career_officer jungle_rat }
+            skill = 3
+            attack_skill = 2
+            defense_skill = 3
+            planning_skill = 2
+            logistics_skill = 3
+        }
+    }
+
+    # Ramon Barquin (1914-2008). Military attache in Washington, the
+    # most respected professional officer of his generation; led the
+    # 1956 "Conspiracy of the Pure" against Batista and was jailed on
+    # Isla de Pinos.
+    CUB_ramon_barquin = {
+        name = CUB_ramon_barquin
+        portraits = {
+            army = { large = "gfx/leaders/South America/Portrait_South_America_Generic_land_5.dds" small = GFX_idea_generic_army_south_america_1 }
+        }
+        corps_commander = {
+            traits = { skilled_staffer infantry_officer }
+            skill = 3
+            attack_skill = 3
+            defense_skill = 3
+            planning_skill = 3
+            logistics_skill = 2
+        }
+        advisor = {
+            slot = high_command
+            ledger = army
+            idea_token = CUB_ramon_barquin_hc
+            allowed = { original_tag = CUB }
+            traits = { army_infantry_2 }
+            cost = 150
+            ai_will_do = { factor = 1 }
+        }
+    }
+
+    # Alberto del Rio Chaviano. Commander of the Moncada barracks in
+    # Santiago when Castro attacked them on 26 July 1953.
+    CUB_alberto_del_rio_chaviano = {
+        name = CUB_alberto_del_rio_chaviano
+        portraits = {
+            army = { large = "gfx/leaders/South America/Portrait_South_America_Generic_land_4.dds" small = GFX_idea_generic_army_south_america_4 }
+        }
+        corps_commander = {
+            traits = { harsh_leader hill_fighter }
+            skill = 2
+            attack_skill = 2
+            defense_skill = 3
+            planning_skill = 1
+            logistics_skill = 2
+        }
+        advisor = {
+            slot = high_command
+            ledger = army
+            idea_token = CUB_alberto_del_rio_chaviano_hc
+            allowed = { original_tag = CUB }
+            traits = { army_entrenchment_2 }
+            cost = 150
+            ai_will_do = { factor = 1 }
+        }
+    }
+
+    # Ruperto Cabrera. Chief of staff of the army 1949-1952 under
+    # President Prio Socarras, removed by Batista's coup.
+    CUB_ruperto_cabrera = {
+        name = CUB_ruperto_cabrera
+        portraits = {
+            army = { small = GFX_idea_generic_army_south_america_1 }
+        }
+        advisor = {
+            slot = high_command
+            ledger = army
+            idea_token = CUB_ruperto_cabrera_hc
+            allowed = { original_tag = CUB }
+            traits = { army_logistics_2 }
+            cost = 150
+            ai_will_do = { factor = 1 }
+        }
+    }
+
+    # =========================================================
+    # CASTRO PATH (hidden until Fidel Castro takes power)
+    # =========================================================
+
+    # Raul Castro (1931-), Fidel's brother. Led the Second Front
+    # "Frank Pais" in 1958, then minister of the armed forces (MINFAR)
+    # for almost fifty years.
+    CUB_raul_castro = {
+        name = CUB_raul_castro
+        portraits = {
+            army = { large = "gfx/leaders/South America/Portrait_South_America_Generic_land_1.dds" small = GFX_idea_generic_army_south_america_3 }
+        }
+        advisor = {
+            slot = army_chief
+            idea_token = CUB_raul_castro_chief
+            allowed = { original_tag = CUB }
+            visible = { has_country_flag = CUB_castro_in_power }
+            traits = { army_chief_organizational_3 }
+            cost = 100
+            ai_will_do = { factor = 1 }
+        }
+    }
+
+    # Ernesto "Che" Guevara (1928-1967), Argentine doctor. Commander
+    # of the 8th Column, won the Battle of Santa Clara (December 1958);
+    # wrote "Guerrilla Warfare" (1960).
+    CUB_che_guevara = {
+        name = CUB_che_guevara
+        portraits = {
+            army = { large = "gfx/leaders/South America/Portrait_South_America_Generic_land_2.dds" small = GFX_idea_generic_army_south_america_4 }
+        }
+        advisor = {
+            slot = high_command
+            ledger = army
+            idea_token = CUB_che_guevara_hc
+            allowed = { original_tag = CUB }
+            visible = { has_country_flag = CUB_castro_in_power }
+            traits = { army_guerilla_organizer_3 }
+            cost = 100
+            ai_will_do = { factor = 1 }
+        }
+    }
+}

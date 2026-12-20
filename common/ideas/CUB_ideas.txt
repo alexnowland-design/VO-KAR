@@ -309,5 +309,53 @@ ideas = {
                 attack_bonus_against = 0.25
             }
         }
+
+        # Game start (Alex 2026-12-20): +25% attack and defence on
+        # Cuba's own core territory (the island). Only Cuba has it.
+        CUB_defenders_of_the_island = {
+            picture = EST_republican_defence_league
+            allowed = { always = no }
+            allowed_civil_war = { always = yes }
+            modifier = {
+                army_core_attack_factor = 0.25
+                army_core_defence_factor = 0.25
+            }
+        }
+
+        # War with the USA (CUB_us_war_begins): added whenever Cuba and
+        # the USA go to war, whoever declared. Removed at peace,
+        # added again in the next war.
+        CUB_against_the_colossus = {
+            picture = generic_war_preparation
+            allowed = { always = no }
+            allowed_civil_war = { always = yes }
+            cancel = {
+                NOT = { has_war_with = USA }
+            }
+            targeted_modifier = {
+                tag = USA
+                attack_bonus_against = 0.25
+                defense_bonus_against = 0.25
+            }
+            modifier = {
+                war_support_factor = 0.20
+                stability_factor = 0.10
+                army_morale_factor = 0.10
+                conscription = 0.02
+            }
+        }
+
+        # For the USA: Havana was not taken within 30 days of a war
+        # with Cuba (mission USA_take_havana timed out). 365 days.
+        USA_havana_debacle = {
+            picture = generic_army_problems
+            allowed = { always = no }
+            allowed_civil_war = { always = yes }
+            modifier = {
+                war_support_factor = -0.25
+                stability_factor = -0.10
+                political_power_factor = -0.10
+            }
+        }
     }
 }

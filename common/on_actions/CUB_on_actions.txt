@@ -13,4 +13,21 @@ on_actions = {
             }
         }
     }
+
+    # A war starts between two countries (ROOT = attacker, FROM = defender).
+    # Cuba and the USA at war, whoever declared: spirit "Against the
+    # Colossus", 12 defence divisions, US mission "Take Havana".
+    on_war_relation_added = {
+        effect = {
+            if = {
+                limit = {
+                    OR = {
+                        AND = { tag = USA FROM = { tag = CUB } }
+                        AND = { tag = CUB FROM = { tag = USA } }
+                    }
+                }
+                CUB = { CUB_us_war_begins = yes }
+            }
+        }
+    }
 }

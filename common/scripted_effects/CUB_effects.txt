@@ -133,6 +133,48 @@ CUB_castro_takes_power = {
         civilian = { large = GFX_portrait_CUB_fidel_castro }
     }
     country_event = { id = CUB_comm.8 }
+    # Commanders of the Rebel Army (Alex 2026-12-20: generals)
+    set_country_flag = CUB_castro_in_power   # shows Raul Castro (army chief) and Che (high command)
+    if = {
+        limit = { NOT = { has_country_flag = CUB_rebel_army_generals } }
+        set_country_flag = CUB_rebel_army_generals
+        add_corps_commander_role = {
+            character = CUB_raul_castro
+            traits = { guerilla_fighter organizer }
+            skill = 3
+            attack_skill = 3
+            defense_skill = 3
+            planning_skill = 3
+            logistics_skill = 3
+        }
+        add_corps_commander_role = {
+            character = CUB_che_guevara
+            traits = { guerilla_fighter jungle_rat }
+            skill = 4
+            attack_skill = 4
+            defense_skill = 3
+            planning_skill = 3
+            logistics_skill = 2
+        }
+        create_corps_commander = {
+            name = "Camilo Cienfuegos"
+            traits = { guerilla_fighter hill_fighter }
+            skill = 3
+            attack_skill = 4
+            defense_skill = 2
+            planning_skill = 2
+            logistics_skill = 2
+        }
+        create_corps_commander = {
+            name = "Juan Almeida"
+            traits = { guerilla_fighter infantry_leader }
+            skill = 3
+            attack_skill = 3
+            defense_skill = 3
+            planning_skill = 2
+            logistics_skill = 2
+        }
+    }
 }
 
 # ---------------------------------------------------------
@@ -696,4 +738,212 @@ CUB_mil_here = {
 CUB_dock_here = {
     add_extra_state_shared_building_slots = 3
     add_building_construction = { type = dockyard level = 1 instant_build = yes }
+}
+
+# =========================================================
+# FORTRESS CUBA (Alex 2026-12-20): naval forts at the maximum
+# level (10) on every coastal province of every island state
+# that Cuba owns and controls.
+# =========================================================
+CUB_fortress_cuba_coastal_forts = {
+    custom_effect_tooltip = CUB_fortress_cuba_coastal_forts_tt
+    hidden_effect = {
+        every_owned_state = {
+            limit = {
+                CUB_is_home_island_state = yes
+                is_controlled_by = ROOT
+                is_coastal = yes
+            }
+            add_building_construction = {
+                type = coastal_bunker
+                level = 10
+                province = {
+                    all_provinces = yes
+                    limit_to_coastal = yes
+                }
+                instant_build = yes
+            }
+        }
+    }
+}
+
+# =========================================================
+# WAR WITH THE USA (Alex 2026-12-20)
+# Called from on_war_relation_added (common/on_actions/CUB_on_actions.txt)
+# in Cuba's scope, every time Cuba and the USA end up at war,
+# whoever declared:
+#  - spirit "Against the Colossus" (removes itself at peace,
+#    comes back with the next war)
+#  - event CUB_war.1: 12 defence divisions appear on the island
+#  - the USA gets the 30-day mission "Take Havana"
+# =========================================================
+CUB_us_war_begins = {
+    if = {
+        limit = { NOT = { has_idea = CUB_against_the_colossus } }
+        add_ideas = CUB_against_the_colossus
+    }
+    country_event = { id = CUB_war.1 }
+    if = {
+        limit = {
+            country_exists = USA
+            315 = {
+                NOT = { is_controlled_by = USA }
+            }
+        }
+        USA = { activate_mission = USA_take_havana }
+    }
+}
+
+# Event CUB_war.1: 12 divisions of 33 width.
+# Line: 13 mechanized, 3 anti-tank, 4 anti-air battalions.
+# Support: medium flame tanks, armored engineers (armored support
+# vehicles), armored recon (light tanks), anti-air, field hospital.
+# The 5 support slots are full, so the support anti-tank company Alex
+# listed does not fit (the game allows at most 5 support companies).
+CUB_spawn_island_defence = {
+    custom_effect_tooltip = CUB_spawn_island_defence_tt
+    hidden_effect = {
+        # Technology the units need (only what Cuba does not have yet)
+        set_technology = {
+            motorised_infantry = 1
+            mechanised_infantry = 1
+            interwar_antitank = 1
+            interwar_antiair = 1
+            tech_field_hospital = 1
+            tech_recon = 1
+            popup = no
+        }
+        if = {
+            limit = { has_dlc = "No Step Back" }
+            set_technology = {
+                basic_light_tank_chassis = 1
+                basic_medium_tank_chassis = 1
+                popup = no
+            }
+        }
+        # Flame tanks and armored engineers come from special projects
+        if = {
+            limit = {
+                has_dlc = "Gotterdammerung"
+                has_dlc = "No Step Back"
+                NOT = { is_special_project_completed = sp:sp_land_flamethrower_tank }
+            }
+            complete_special_project = sp:sp_land_flamethrower_tank
+        }
+        if = {
+            limit = {
+                has_dlc = "Gotterdammerung"
+                NOT = { is_special_project_completed = sp:sp_land_military_engineering_vehicles }
+            }
+            complete_special_project = sp:sp_land_military_engineering_vehicles
+        }
+        if = {
+            limit = { NOT = { has_tech = sp_armored_engineer_tech } }
+            set_technology = { sp_armored_engineer_tech = 1 popup = no }
+        }
+        # Tank designs (only the first time)
+        if = {
+            limit = {
+                has_dlc = "No Step Back"
+                NOT = { has_country_flag = CUB_defence_designs_made }
+            }
+            set_country_flag = CUB_defence_designs_made
+            create_equipment_variant = {
+                name = "Lanzallamas Insular"
+                type = medium_tank_flame_chassis_1
+                parent_version = 0
+                allow_without_tech = yes
+                modules = {
+                    main_armament_slot = flamethrower
+                    turret_type_slot = tank_medium_two_man_tank_turret
+                    suspension_type_slot = tank_bogie_suspension
+                    armor_type_slot = tank_riveted_armor
+                    engine_type_slot = tank_gasoline_engine
+                }
+            }
+            create_equipment_variant = {
+                name = "Explorador Mambí"
+                type = light_tank_chassis_1
+                parent_version = 0
+                allow_without_tech = yes
+                modules = {
+                    main_armament_slot = tank_heavy_machine_gun
+                    turret_type_slot = tank_light_two_man_tank_turret
+                    suspension_type_slot = tank_bogie_suspension
+                    armor_type_slot = tank_riveted_armor
+                    engine_type_slot = tank_gasoline_engine
+                }
+            }
+        }
+        # Division template (only the first time)
+        if = {
+            limit = { NOT = { has_template = "División de Defensa Insular" } }
+            division_template = {
+                name = "División de Defensa Insular"
+                regiments = {
+                    mechanized = { x = 0 y = 0 }
+                    mechanized = { x = 0 y = 1 }
+                    mechanized = { x = 0 y = 2 }
+                    mechanized = { x = 0 y = 3 }
+                    mechanized = { x = 0 y = 4 }
+                    mechanized = { x = 1 y = 0 }
+                    mechanized = { x = 1 y = 1 }
+                    mechanized = { x = 1 y = 2 }
+                    mechanized = { x = 1 y = 3 }
+                    mechanized = { x = 1 y = 4 }
+                    mechanized = { x = 2 y = 0 }
+                    mechanized = { x = 2 y = 1 }
+                    mechanized = { x = 2 y = 2 }
+                    anti_tank_brigade = { x = 3 y = 0 }
+                    anti_tank_brigade = { x = 3 y = 1 }
+                    anti_tank_brigade = { x = 3 y = 2 }
+                    anti_air_brigade = { x = 3 y = 3 }
+                    anti_air_brigade = { x = 3 y = 4 }
+                    anti_air_brigade = { x = 4 y = 0 }
+                    anti_air_brigade = { x = 4 y = 1 }
+                }
+                support = {
+                    medium_flame_tank = { x = 0 y = 0 }
+                    armored_engineer = { x = 0 y = 1 }
+                    light_tank_recon = { x = 0 y = 2 }
+                    anti_air = { x = 0 y = 3 }
+                    field_hospital = { x = 0 y = 4 }
+                }
+            }
+        }
+        # Reserve equipment for reinforcements (about a quarter of
+        # what the 12 divisions field; the divisions themselves
+        # appear fully equipped, like start-of-game units)
+        add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 3900 producer = CUB }
+        add_equipment_to_stockpile = { type = mechanized_equipment_1 amount = 1560 producer = CUB }
+        add_equipment_to_stockpile = { type = anti_tank_equipment_1 amount = 330 producer = CUB }
+        add_equipment_to_stockpile = { type = anti_air_equipment_1 amount = 500 producer = CUB }
+        add_equipment_to_stockpile = { type = support_equipment_1 amount = 150 producer = CUB }
+        add_equipment_to_stockpile = { type = motorized_equipment_1 amount = 60 producer = CUB }
+        # The 12 divisions, named after heroes of the wars of independence
+        create_unit = { division = "name = \"1ª División Antonio Maceo\" division_template = \"División de Defensa Insular\" start_experience_factor = 0.5" owner = CUB prioritize_location = 7622 }
+        create_unit = { division = "name = \"2ª División Máximo Gómez\" division_template = \"División de Defensa Insular\" start_experience_factor = 0.5" owner = CUB prioritize_location = 7622 }
+        create_unit = { division = "name = \"3ª División José Martí\" division_template = \"División de Defensa Insular\" start_experience_factor = 0.5" owner = CUB prioritize_location = 4600 }
+        create_unit = { division = "name = \"4ª División Calixto García\" division_template = \"División de Defensa Insular\" start_experience_factor = 0.5" owner = CUB prioritize_location = 13416 }
+        create_unit = { division = "name = \"5ª División Ignacio Agramonte\" division_template = \"División de Defensa Insular\" start_experience_factor = 0.5" owner = CUB prioritize_location = 13434 }
+        create_unit = { division = "name = \"6ª División Carlos Manuel de Céspedes\" division_template = \"División de Defensa Insular\" start_experience_factor = 0.5" owner = CUB prioritize_location = 13418 }
+        create_unit = { division = "name = \"7ª División Serafín Sánchez\" division_template = \"División de Defensa Insular\" start_experience_factor = 0.5" owner = CUB prioritize_location = 13420 }
+        create_unit = { division = "name = \"8ª División Quintín Banderas\" division_template = \"División de Defensa Insular\" start_experience_factor = 0.5" owner = CUB prioritize_location = 13422 }
+        create_unit = { division = "name = \"9ª División Vicente García\" division_template = \"División de Defensa Insular\" start_experience_factor = 0.5" owner = CUB prioritize_location = 4476 }
+        create_unit = { division = "name = \"10ª División Bartolomé Masó\" division_template = \"División de Defensa Insular\" start_experience_factor = 0.5" owner = CUB prioritize_location = 12347 }
+        create_unit = { division = "name = \"11ª División Guillermo Moncada\" division_template = \"División de Defensa Insular\" start_experience_factor = 0.5" owner = CUB prioritize_location = 7590 }
+        create_unit = { division = "name = \"12ª División Flor Crombet\" division_template = \"División de Defensa Insular\" start_experience_factor = 0.5" owner = CUB prioritize_location = 13431 }
+    }
+}
+
+# =========================================================
+# TERRITORIAL DEMANDS (Alex 2026-12-20)
+# A demand decision marks the demanded states with the state flag
+# CUB_demanded_by_cuba and sends event CUB_war.30 to their owner.
+# Accept = the marked states go to Cuba. Refuse = Cuba gets a war
+# goal on them.
+# =========================================================
+CUB_demand_marked_states_from = {
+    # country scope = the country that receives the demand
+    country_event = { id = CUB_war.30 }
 }

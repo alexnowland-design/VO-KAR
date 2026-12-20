@@ -12,7 +12,7 @@
 #    x 22-26  Economy: sugar and rum (Ron Cubano spirit)
 #    x 30     Economy: industry and roads
 #    x 33-37  Economy: cooperation with Russia
-#    x 40-48  Political (centre)
+#    x 40-50  Political (centre)
 #    x 52-58  Army
 #    x 61-65  Navy
 #  Every economy, army and navy branch has its own root focus,
@@ -27,6 +27,8 @@
 #    y5  The Republic of Workers and Peasants
 #    y6+ army (x 14) | land and economy (x 17-19) | abroad (x 22)
 #    y10-13 Castro's rise
+#    y10-11 abroad: Central American Revolution (x 22), Across the
+#           Yucatan Channel (x 24), La Patria Grande (x 22)
 ############################################################
 
 focus_tree = {
@@ -463,6 +465,78 @@ focus_tree = {
     }
 
     # ---------------------------------------------------------
+    # Revolutionary wars (Alex 2026-12-20). Same war goal type as
+    # Export the Revolution (puppet, against non-communist governments).
+    # ---------------------------------------------------------
+    focus = {
+        id = CUB_central_american_revolution
+        icon = GFX_CUB_push_into_central_america
+        prerequisite = { focus = CUB_export_the_revolution }
+        x = 48
+        y = 10
+        cost = 4.29 # 30 days
+        search_filters = { FOCUS_FILTER_ANNEXATION }
+        completion_reward = {
+            add_war_support = 0.05
+            every_country = {
+                limit = {
+                    OR = { tag = GUA tag = HON tag = ELS tag = NIC tag = COS tag = PAN }
+                    NOT = { has_government = communism }
+                    NOT = { is_subject_of = ROOT }
+                }
+                ROOT = { create_wargoal = { type = puppet_wargoal_focus target = PREV } }
+            }
+            custom_effect_tooltip = CUB_central_american_revolution_tt
+        }
+        ai_will_do = { factor = 1 }
+    }
+
+    focus = {
+        id = CUB_across_the_yucatan_channel
+        icon = GFX_CUB_mexico_map
+        prerequisite = { focus = CUB_export_the_revolution }
+        x = 50
+        y = 10
+        cost = 4.29 # 30 days
+        search_filters = { FOCUS_FILTER_ANNEXATION }
+        completion_reward = {
+            add_war_support = 0.05
+            every_country = {
+                limit = {
+                    OR = { tag = MEX }
+                    NOT = { has_government = communism }
+                    NOT = { is_subject_of = ROOT }
+                }
+                ROOT = { create_wargoal = { type = puppet_wargoal_focus target = PREV } }
+            }
+        }
+        ai_will_do = { factor = 1 }
+    }
+
+    focus = {
+        id = CUB_la_patria_grande
+        icon = GFX_CUB_patria_grande
+        prerequisite = { focus = CUB_central_american_revolution }
+        x = 48
+        y = 11
+        cost = 4.29 # 30 days
+        search_filters = { FOCUS_FILTER_ANNEXATION }
+        completion_reward = {
+            add_war_support = 0.05
+            every_country = {
+                limit = {
+                    OR = { tag = VEN tag = COL }
+                    NOT = { has_government = communism }
+                    NOT = { is_subject_of = ROOT }
+                }
+                ROOT = { create_wargoal = { type = puppet_wargoal_focus target = PREV } }
+            }
+            custom_effect_tooltip = CUB_la_patria_grande_tt
+        }
+        ai_will_do = { factor = 1 }
+    }
+
+    # ---------------------------------------------------------
     # Castro's rise (y 10-13)
     # ---------------------------------------------------------
     focus = {
@@ -601,6 +675,7 @@ focus_tree = {
 
     focus = {
         id = CUB_tob_semi_vuelta
+        icon = GFX_CUB_land_reforms # First Agrarian Reform icon (Alex 2026-12-20)
         prerequisite = { focus = CUB_habanos_sa }
         x = 8
         y = 1
@@ -615,6 +690,7 @@ focus_tree = {
 
     focus = {
         id = CUB_tob_partido
+        icon = GFX_CUB_land_reforms # First Agrarian Reform icon (Alex 2026-12-20)
         prerequisite = { focus = CUB_habanos_sa }
         x = 12
         y = 1
@@ -629,6 +705,7 @@ focus_tree = {
 
     focus = {
         id = CUB_tob_remedios
+        icon = GFX_CUB_land_reforms # First Agrarian Reform icon (Alex 2026-12-20)
         prerequisite = { focus = CUB_habanos_sa }
         x = 16
         y = 1
@@ -643,6 +720,7 @@ focus_tree = {
 
     focus = {
         id = CUB_tob_vuelta_arriba
+        icon = GFX_CUB_land_reforms # First Agrarian Reform icon (Alex 2026-12-20)
         prerequisite = { focus = CUB_habanos_sa }
         x = 19
         y = 1
@@ -657,6 +735,7 @@ focus_tree = {
 
     focus = {
         id = CUB_tob_san_luis
+        icon = GFX_CUB_land_reforms # First Agrarian Reform icon (Alex 2026-12-20)
         prerequisite = { focus = CUB_vuelta_abajo_leaf }
         x = 1
         y = 2
@@ -1617,6 +1696,8 @@ focus_tree = {
             add_ideas = CUB_fortress_cuba
             1090 = { if = { limit = { is_owned_and_controlled_by = ROOT } CUB_mil_here = yes } }
             1085 = { if = { limit = { is_owned_and_controlled_by = ROOT } CUB_mil_here = yes } }
+            # Alex 2026-12-20: maximum naval forts (level 10) on every coastal province of the island
+            CUB_fortress_cuba_coastal_forts = yes
         }
         ai_will_do = { factor = 1 }
     }

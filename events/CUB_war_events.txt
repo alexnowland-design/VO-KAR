@@ -1,0 +1,217 @@
+############################################################
+#  CUBA - WAR WITH THE USA AND TERRITORIAL DEMANDS
+#  File: events/CUB_war_events.txt   (Alex 2026-12-20)
+#
+#  CUB_war.1   (Cuba) The Colossus of the North: 12 defence
+#              divisions appear (every war with the USA)
+#  CUB_war.10  (USA) Havana Holds: the 30-day mission "Take
+#              Havana" failed. War support falls.
+#  CUB_war.11  (USA) The Committee on Military Affairs (+7 days)
+#  CUB_war.12  (USA) "Bring Our Boys Home" (+10 days)
+#  CUB_war.13  (news, everyone) The Pearl of the Antilles Holds
+#  CUB_war.30  (owner of demanded states) Cuba's demand
+#  CUB_war.31  (Cuba) Demand accepted
+#  CUB_war.32  (Cuba) Demand refused: war goal
+############################################################
+
+add_namespace = CUB_war
+
+# ---------------------------------------------------------
+# Cuba: the USA attacks (or is attacked)
+# ---------------------------------------------------------
+country_event = {
+    id = CUB_war.1
+    title = CUB_war.1.t
+    desc = CUB_war.1.d
+    picture = GFX_report_event_soldiers_marching
+    is_triggered_only = yes
+
+    option = {
+        name = CUB_war.1.a
+        CUB_spawn_island_defence = yes
+    }
+}
+
+# ---------------------------------------------------------
+# USA: Havana was not taken within 30 days
+# ---------------------------------------------------------
+country_event = {
+    id = CUB_war.10
+    title = CUB_war.10.t
+    desc = CUB_war.10.d
+    picture = GFX_report_event_soldiers_marching
+    is_triggered_only = yes
+
+    immediate = {
+        hidden_effect = {
+            news_event = { id = CUB_war.13 hours = 6 }
+        }
+    }
+
+    option = {
+        name = CUB_war.10.a
+        add_war_support = -0.15
+        add_timed_idea = { idea = USA_havana_debacle days = 365 }
+        hidden_effect = {
+            country_event = { id = CUB_war.11 days = 7 }
+        }
+    }
+}
+
+# USA: the Senate Committee on Military Affairs holds hearings
+country_event = {
+    id = CUB_war.11
+    title = CUB_war.11.t
+    desc = CUB_war.11.d
+    picture = GFX_news_event_generic_parliament
+    is_triggered_only = yes
+
+    # Blame the War Department and the generals
+    option = {
+        name = CUB_war.11.a
+        ai_chance = { base = 60 }
+        army_experience = -15
+        add_stability = 0.02
+        hidden_effect = { country_event = { id = CUB_war.12 days = 10 } }
+    }
+    # The President takes responsibility
+    option = {
+        name = CUB_war.11.b
+        ai_chance = { base = 40 }
+        add_stability = -0.05
+        add_political_power = -50
+        add_war_support = 0.03
+        hidden_effect = { country_event = { id = CUB_war.12 days = 10 } }
+    }
+}
+
+# USA: protests at home
+country_event = {
+    id = CUB_war.12
+    title = CUB_war.12.t
+    desc = CUB_war.12.d
+    picture = GFX_report_event_gathering_protest
+    is_triggered_only = yes
+
+    # Let them march
+    option = {
+        name = CUB_war.12.a
+        ai_chance = { base = 50 }
+        add_war_support = -0.05
+        add_stability = -0.03
+    }
+    # Fireside chat: rally the nation
+    option = {
+        name = CUB_war.12.b
+        ai_chance = { base = 50 }
+        add_political_power = -75
+        add_war_support = 0.03
+    }
+}
+
+# News for everyone
+news_event = {
+    id = CUB_war.13
+    title = CUB_war.13.t
+    desc = CUB_war.13.d
+    picture = GFX_news_event_soldiers_marching
+    major = yes
+    is_triggered_only = yes
+
+    option = {
+        name = CUB_war.13.a
+        trigger = { tag = CUB }
+    }
+    option = {
+        name = CUB_war.13.b
+        trigger = { tag = USA }
+    }
+    option = {
+        name = CUB_war.13.c
+        trigger = {
+            NOT = { tag = CUB }
+            NOT = { tag = USA }
+        }
+    }
+}
+
+# ---------------------------------------------------------
+# Territorial demands (decisions in common/decisions/CUB_war_decisions.txt)
+# ROOT = the country that owns the demanded states.
+# ---------------------------------------------------------
+country_event = {
+    id = CUB_war.30
+    title = CUB_war.30.t
+    desc = CUB_war.30.d
+    picture = GFX_report_event_generic_sign_treaty1
+    is_triggered_only = yes
+
+    # Accept: the marked states go to Cuba
+    option = {
+        name = CUB_war.30.a
+        ai_chance = {
+            base = 5
+            modifier = { factor = 4 has_war = yes }
+            modifier = { factor = 3 strength_ratio = { tag = CUB ratio < 1 } }
+            modifier = { factor = 0.25 is_major = yes has_war = no }
+        }
+        every_owned_state = {
+            limit = { has_state_flag = CUB_demanded_by_cuba }
+            CUB = { transfer_state = PREV }
+        }
+        hidden_effect = {
+            every_state = {
+                limit = { has_state_flag = CUB_demanded_by_cuba }
+                clr_state_flag = CUB_demanded_by_cuba
+            }
+            CUB = { country_event = { id = CUB_war.31 } }
+        }
+    }
+    # Refuse: Cuba gets a war goal on them
+    option = {
+        name = CUB_war.30.b
+        ai_chance = { base = 20 }
+        CUB = {
+            create_wargoal = {
+                type = take_state_focus
+                target = ROOT
+                generator = { 311 685 309 310 687 308 689 690 691 692 693 694 686 695 }
+            }
+        }
+        hidden_effect = {
+            every_state = {
+                limit = { has_state_flag = CUB_demanded_by_cuba }
+                clr_state_flag = CUB_demanded_by_cuba
+            }
+            CUB = { country_event = { id = CUB_war.32 } }
+        }
+    }
+}
+
+# Cuba: the demand was accepted
+country_event = {
+    id = CUB_war.31
+    title = CUB_war.31.t
+    desc = CUB_war.31.d
+    picture = GFX_report_event_generic_sign_treaty1
+    is_triggered_only = yes
+
+    option = {
+        name = CUB_war.31.a
+        add_political_power = 25
+    }
+}
+
+# Cuba: the demand was refused
+country_event = {
+    id = CUB_war.32
+    title = CUB_war.32.t
+    desc = CUB_war.32.d
+    picture = GFX_report_event_soldiers_marching
+    is_triggered_only = yes
+
+    option = {
+        name = CUB_war.32.a
+        add_war_support = 0.03
+    }
+}

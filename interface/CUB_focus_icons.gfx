@@ -351,4 +351,16 @@ spriteTypes = {
 		name = "GFX_CUB_matusalem"
 		texturefile = "gfx/interface/goals/CUB/CUB_matusalem.dds"
 	}
+	spriteType = {
+		name = "GFX_CUB_push_into_central_america"
+		texturefile = "gfx/interface/goals/CUB/CUB_push_into_central_america.dds"
+	}
+	spriteType = {
+		name = "GFX_CUB_mexico_map"
+		texturefile = "gfx/interface/goals/CUB/CUB_mexico_map.dds"
+	}
+	spriteType = {
+		name = "GFX_CUB_patria_grande"
+		texturefile = "gfx/interface/goals/CUB/CUB_patria_grande.dds"
+	}
 }

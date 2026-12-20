@@ -1,0 +1,318 @@
+############################################################
+#  CUBA - WAR WITH THE USA AND TERRITORIAL DEMANDS
+#  File: common/decisions/CUB_war_decisions.txt
+#  (Alex 2026-12-20)
+#
+#  USA_take_havana: mission for the USA, started by
+#  CUB_us_war_begins (common/scripted_effects/CUB_effects.txt) when
+#  Cuba and the USA go to war. If Havana (state 315) is not under US
+#  or allied control within 30 days: big war support loss and the
+#  event chain CUB_war.10 - CUB_war.13 (events/CUB_war_events.txt).
+#
+#  Demands: each decision marks the demanded states and sends
+#  event CUB_war.30 to their owner (accept = states go to Cuba,
+#  refuse = Cuba gets a war goal on them).
+############################################################
+
+USA_cuban_war_category = {
+
+    USA_take_havana = {
+        icon = generic_operation
+        allowed = { original_tag = USA }
+        activation = { always = no }
+        selectable_mission = no
+        days_mission_timeout = 30
+        is_good = yes
+        highlight_states = { highlight_state_targets = { state = 315 } }
+        available = {
+            315 = {
+                OR = {
+                    is_controlled_by = ROOT
+                    controller = { is_in_faction_with = ROOT }
+                    controller = { is_subject_of = ROOT }
+                }
+            }
+        }
+        cancel_trigger = {
+            NOT = { has_war_with = CUB }
+        }
+        complete_effect = {
+            add_war_support = 0.05
+        }
+        timeout_effect = {
+            country_event = { id = CUB_war.10 }
+        }
+        ai_will_do = { base = 1 }
+    }
+}
+
+CUB_demands_category = {
+
+    # British Honduras (Belize), after Revolucion Centroamericana
+    CUB_demand_belize = {
+        icon = generic_territorial_claim
+        allowed = { original_tag = CUB }
+        highlight_states = { highlight_state_targets = { state = 311 } }
+        visible = {
+            has_completed_focus = CUB_central_american_revolution
+            311 = {
+                NOT = { is_owned_by = ROOT }
+                owner = { NOT = { is_subject_of = ROOT } }
+            }
+        }
+        available = {
+            311 = { owner = { NOT = { has_war_with = ROOT } } }
+        }
+        fire_only_once = yes
+        cost = 50
+        complete_effect = {
+            custom_effect_tooltip = CUB_demand_sent_tt
+            hidden_effect = {
+                311 = {
+                    set_state_flag = CUB_demanded_by_cuba
+                    owner = { CUB_demand_marked_states_from = yes }
+                }
+            }
+        }
+        ai_will_do = { base = 1 }
+    }
+
+    # The Panama Canal Zone, after Revolucion Centroamericana
+    CUB_demand_panama_canal = {
+        icon = generic_territorial_claim
+        allowed = { original_tag = CUB }
+        highlight_states = { highlight_state_targets = { state = 685 } }
+        visible = {
+            has_completed_focus = CUB_central_american_revolution
+            685 = {
+                NOT = { is_owned_by = ROOT }
+                owner = { NOT = { is_subject_of = ROOT } }
+            }
+        }
+        available = {
+            685 = { owner = { NOT = { has_war_with = ROOT } } }
+        }
+        fire_only_once = yes
+        cost = 50
+        complete_effect = {
+            custom_effect_tooltip = CUB_demand_sent_tt
+            hidden_effect = {
+                685 = {
+                    set_state_flag = CUB_demanded_by_cuba
+                    owner = { CUB_demand_marked_states_from = yes }
+                }
+            }
+        }
+        ai_will_do = { base = 1 }
+    }
+
+    # Suriname (Dutch Guiana), after La Patria Grande
+    CUB_demand_suriname = {
+        icon = generic_territorial_claim
+        allowed = { original_tag = CUB }
+        highlight_states = { highlight_state_targets = { state = 309 } }
+        visible = {
+            has_completed_focus = CUB_la_patria_grande
+            309 = {
+                NOT = { is_owned_by = ROOT }
+                owner = { NOT = { is_subject_of = ROOT } }
+            }
+        }
+        available = {
+            309 = { owner = { NOT = { has_war_with = ROOT } } }
+        }
+        fire_only_once = yes
+        cost = 50
+        complete_effect = {
+            custom_effect_tooltip = CUB_demand_sent_tt
+            hidden_effect = {
+                309 = {
+                    set_state_flag = CUB_demanded_by_cuba
+                    owner = { CUB_demand_marked_states_from = yes }
+                }
+            }
+        }
+        ai_will_do = { base = 1 }
+    }
+
+    # British Guiana, after La Patria Grande
+    CUB_demand_british_guiana = {
+        icon = generic_territorial_claim
+        allowed = { original_tag = CUB }
+        highlight_states = { highlight_state_targets = { state = 687 } }
+        visible = {
+            has_completed_focus = CUB_la_patria_grande
+            687 = {
+                NOT = { is_owned_by = ROOT }
+                owner = { NOT = { is_subject_of = ROOT } }
+            }
+        }
+        available = {
+            687 = { owner = { NOT = { has_war_with = ROOT } } }
+        }
+        fire_only_once = yes
+        cost = 50
+        complete_effect = {
+            custom_effect_tooltip = CUB_demand_sent_tt
+            hidden_effect = {
+                687 = {
+                    set_state_flag = CUB_demanded_by_cuba
+                    owner = { CUB_demand_marked_states_from = yes }
+                }
+            }
+        }
+        ai_will_do = { base = 1 }
+    }
+
+    # French Guiana, after La Patria Grande
+    CUB_demand_french_guiana = {
+        icon = generic_territorial_claim
+        allowed = { original_tag = CUB }
+        highlight_states = { highlight_state_targets = { state = 310 } }
+        visible = {
+            has_completed_focus = CUB_la_patria_grande
+            310 = {
+                NOT = { is_owned_by = ROOT }
+                owner = { NOT = { is_subject_of = ROOT } }
+            }
+        }
+        available = {
+            310 = { owner = { NOT = { has_war_with = ROOT } } }
+        }
+        fire_only_once = yes
+        cost = 50
+        complete_effect = {
+            custom_effect_tooltip = CUB_demand_sent_tt
+            hidden_effect = {
+                310 = {
+                    set_state_flag = CUB_demanded_by_cuba
+                    owner = { CUB_demand_marked_states_from = yes }
+                }
+            }
+        }
+        ai_will_do = { base = 1 }
+    }
+
+    # Communist Cuba: the British Caribbean (Jamaica, both Bahamas states, Trinidad, Leeward and Windward Islands)
+    CUB_demand_british_caribbean = {
+        icon = generic_territorial_claim
+        allowed = { original_tag = CUB }
+        highlight_states = { OR = { state = 689 state = 690 state = 693 state = 691 state = 308 state = 692 } }
+        visible = {
+            has_government = communism
+            country_exists = ENG
+            NOT = { tag = ENG }
+            any_state = {
+                OR = { state = 689 state = 690 state = 693 state = 691 state = 308 state = 692 }
+                is_owned_by = ENG
+            }
+        }
+        available = {
+            NOT = { has_war_with = ENG }
+            ENG = { NOT = { is_subject_of = ROOT } }
+        }
+        fire_only_once = yes
+        cost = 50
+        complete_effect = {
+            custom_effect_tooltip = CUB_demand_sent_tt
+            hidden_effect = {
+                every_state = {
+                    limit = {
+                        OR = { state = 689 state = 690 state = 693 state = 691 state = 308 state = 692 }
+                        is_owned_by = ENG
+                    }
+                    set_state_flag = CUB_demanded_by_cuba
+                }
+                ENG = { CUB_demand_marked_states_from = yes }
+            }
+        }
+        ai_will_do = { base = 1 }
+    }
+
+    # Communist Cuba: the French Caribbean (Guadeloupe and Martinique). Goes to whoever owns it (France may be split by the civil war).
+    CUB_demand_french_caribbean = {
+        icon = generic_territorial_claim
+        allowed = { original_tag = CUB }
+        highlight_states = { highlight_state_targets = { state = 694 } }
+        visible = {
+            has_government = communism
+            694 = {
+                NOT = { is_owned_by = ROOT }
+                owner = { NOT = { is_subject_of = ROOT } }
+            }
+        }
+        available = {
+            694 = { owner = { NOT = { has_war_with = ROOT } } }
+        }
+        fire_only_once = yes
+        cost = 50
+        complete_effect = {
+            custom_effect_tooltip = CUB_demand_sent_tt
+            hidden_effect = {
+                694 = {
+                    set_state_flag = CUB_demanded_by_cuba
+                    owner = { CUB_demand_marked_states_from = yes }
+                }
+            }
+        }
+        ai_will_do = { base = 1 }
+    }
+
+    # Communist Cuba: the American Caribbean (Puerto Rico)
+    CUB_demand_american_caribbean = {
+        icon = generic_territorial_claim
+        allowed = { original_tag = CUB }
+        highlight_states = { highlight_state_targets = { state = 686 } }
+        visible = {
+            has_government = communism
+            686 = {
+                NOT = { is_owned_by = ROOT }
+                owner = { NOT = { is_subject_of = ROOT } }
+            }
+        }
+        available = {
+            686 = { owner = { NOT = { has_war_with = ROOT } } }
+        }
+        fire_only_once = yes
+        cost = 50
+        complete_effect = {
+            custom_effect_tooltip = CUB_demand_sent_tt
+            hidden_effect = {
+                686 = {
+                    set_state_flag = CUB_demanded_by_cuba
+                    owner = { CUB_demand_marked_states_from = yes }
+                }
+            }
+        }
+        ai_will_do = { base = 1 }
+    }
+
+    # Communist Cuba: the Dutch Caribbean (Curacao, Aruba, Bonaire)
+    CUB_demand_dutch_caribbean = {
+        icon = generic_territorial_claim
+        allowed = { original_tag = CUB }
+        highlight_states = { highlight_state_targets = { state = 695 } }
+        visible = {
+            has_government = communism
+            695 = {
+                NOT = { is_owned_by = ROOT }
+                owner = { NOT = { is_subject_of = ROOT } }
+            }
+        }
+        available = {
+            695 = { owner = { NOT = { has_war_with = ROOT } } }
+        }
+        fire_only_once = yes
+        cost = 50
+        complete_effect = {
+            custom_effect_tooltip = CUB_demand_sent_tt
+            hidden_effect = {
+                695 = {
+                    set_state_flag = CUB_demanded_by_cuba
+                    owner = { CUB_demand_marked_states_from = yes }
+                }
+            }
+        }
+        ai_will_do = { base = 1 }
+    }
+}

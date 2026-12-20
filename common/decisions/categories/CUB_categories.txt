@@ -39,3 +39,25 @@ CUB_riches_category = {
     icon = generic_prospect_for_resources
     allowed = { original_tag = CUB }
 }
+
+# For the USA: the 30-day mission "Take Havana" when Cuba and the
+# USA are at war (common/decisions/CUB_war_decisions.txt)
+USA_cuban_war_category = {
+    icon = generic_operation
+    allowed = { original_tag = USA }
+    visible = { has_war_with = CUB }
+}
+
+# Cuban territorial demands: Belize, the Panama Canal, the Guianas
+# and (communist Cuba only) the Caribbean colonies
+CUB_demands_category = {
+    icon = generic_territorial_claim
+    allowed = { original_tag = CUB }
+    visible = {
+        OR = {
+            has_completed_focus = CUB_central_american_revolution
+            has_completed_focus = CUB_la_patria_grande
+            has_government = communism
+        }
+    }
+}

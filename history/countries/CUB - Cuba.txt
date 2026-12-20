@@ -7,7 +7,7 @@
 #   - starting navy (history/units/CUB_1936_naval_mtg.txt and
 #     CUB_1936_naval_legacy.txt) and its ship designs (bottom)
 #   - more starting technology (list below)
-#   - national spirit "The Island of Freedom"
+#   - national spirits "The Island of Freedom" and "Defenders of the Island"
 #   - land warfare facility in Havana and scientist Manuel F. Gran
 #   - communist advisors and a war industrialist
 #     (common/characters/CUB_castro_characters.txt)
@@ -106,6 +106,7 @@ if = {
 }
 
 add_ideas = CUB_island_of_freedom
+add_ideas = CUB_defenders_of_the_island	# +25% core attack and defence (Alex 2026-12-20)
 
 # Land warfare facility in Havana (special projects need Gotterdammerung)
 if = {
@@ -157,6 +158,20 @@ recruit_character = CUB_blas_roca
 recruit_character = CUB_juan_marinello
 recruit_character = CUB_anibal_escalante
 recruit_character = CUB_lazaro_pena
+
+# VO-KAR: generals, army chiefs and high command (common/characters/CUB_military_characters.txt).
+# Raul Castro and Che Guevara stay hidden until Fidel Castro takes power.
+recruit_character = CUB_alberto_bayo
+recruit_character = CUB_francisco_tabernilla
+recruit_character = CUB_jose_eleuterio_pedraza
+recruit_character = CUB_manuel_lopez_migoya
+recruit_character = CUB_genovevo_perez_damera
+recruit_character = CUB_eulogio_cantillo
+recruit_character = CUB_ramon_barquin
+recruit_character = CUB_alberto_del_rio_chaviano
+recruit_character = CUB_ruperto_cabrera
+recruit_character = CUB_raul_castro
+recruit_character = CUB_che_guevara
 
 
 set_country_flag = monroe_doctrine
