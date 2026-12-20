@@ -271,6 +271,92 @@ ideas = {
         # ---------------------------------------------------------
         # Starting spirit (history/countries/CUB - Cuba.txt)
         # ---------------------------------------------------------
+        # Game rule "Cuba Strength" (Alex 2026-12-20): one of these at
+        # game start, depending on the rule (CUB_apply_strength_rule).
+        CUB_rule_strength_1 = {
+            picture = PHI_island_nation
+            allowed = { always = no }
+            allowed_civil_war = { always = yes }
+            modifier = {
+                industrial_capacity_factory = 0.10
+                industrial_capacity_dockyard = 0.10
+                production_factory_max_efficiency_factor = 0.05
+                production_speed_buildings_factor = 0.10
+                local_resources_factor = 0.10
+                consumer_goods_factor = -0.05
+                research_speed_factor = 0.05
+                political_power_factor = 0.10
+                stability_factor = 0.05
+                war_support_factor = 0.05
+                conscription = 0.01
+                army_attack_factor = 0.05
+                army_defence_factor = 0.05
+            }
+        }
+
+        CUB_rule_strength_2 = {
+            picture = PHI_island_nation
+            allowed = { always = no }
+            allowed_civil_war = { always = yes }
+            modifier = {
+                industrial_capacity_factory = 0.20
+                industrial_capacity_dockyard = 0.20
+                production_factory_max_efficiency_factor = 0.10
+                production_speed_buildings_factor = 0.20
+                local_resources_factor = 0.20
+                consumer_goods_factor = -0.10
+                research_speed_factor = 0.10
+                political_power_factor = 0.20
+                stability_factor = 0.10
+                war_support_factor = 0.10
+                conscription = 0.02
+                army_attack_factor = 0.10
+                army_defence_factor = 0.10
+            }
+        }
+
+        CUB_rule_strength_3 = {
+            picture = PHI_island_nation
+            allowed = { always = no }
+            allowed_civil_war = { always = yes }
+            modifier = {
+                industrial_capacity_factory = 0.35
+                industrial_capacity_dockyard = 0.35
+                production_factory_max_efficiency_factor = 0.15
+                production_speed_buildings_factor = 0.35
+                local_resources_factor = 0.35
+                consumer_goods_factor = -0.15
+                research_speed_factor = 0.15
+                political_power_factor = 0.30
+                stability_factor = 0.15
+                war_support_factor = 0.15
+                conscription = 0.03
+                army_attack_factor = 0.15
+                army_defence_factor = 0.15
+            }
+        }
+
+        CUB_rule_strength_4 = {
+            picture = PHI_island_nation
+            allowed = { always = no }
+            allowed_civil_war = { always = yes }
+            modifier = {
+                industrial_capacity_factory = 0.50
+                industrial_capacity_dockyard = 0.50
+                production_factory_max_efficiency_factor = 0.25
+                production_speed_buildings_factor = 0.50
+                local_resources_factor = 0.50
+                consumer_goods_factor = -0.20
+                research_speed_factor = 0.25
+                political_power_factor = 0.50
+                stability_factor = 0.20
+                war_support_factor = 0.20
+                conscription = 0.05
+                army_attack_factor = 0.25
+                army_defence_factor = 0.25
+            }
+        }
+
         CUB_island_of_freedom = {
             picture = PHI_island_nation
             allowed = { always = no }

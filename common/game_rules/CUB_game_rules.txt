@@ -1,0 +1,41 @@
+############################################################
+#  CUBA - GAME RULE
+#  File: common/game_rules/CUB_game_rules.txt  (Alex 2026-12-20)
+#  "Cuba Strength": extra strength for Cuba, chosen before the
+#  game starts. Applied at game start by CUB_apply_strength_rule
+#  (common/scripted_effects/CUB_effects.txt, called from
+#  on_startup in common/on_actions/CUB_on_actions.txt).
+#  Standard = the normal Cuba of this mod (no change).
+############################################################
+
+CUB_strength = {
+	name = "RULE_CUB_STRENGTH"
+	desc = "RULE_CUB_STRENGTH_DESC"
+	group = "RULE_GROUP_COUNTRY_SPECIFIC"
+	icon = "GFX_volunteers"
+	default = {
+		name = DEFAULT
+		text = "RULE_OPTION_CUB_STRENGTH_DEFAULT"
+		desc = "RULE_OPTION_CUB_STRENGTH_DEFAULT_DESC"
+	}
+	option = {
+		name = REINFORCED
+		text = "RULE_OPTION_CUB_STRENGTH_1"
+		desc = "RULE_OPTION_CUB_STRENGTH_1_DESC"
+	}
+	option = {
+		name = STRONG
+		text = "RULE_OPTION_CUB_STRENGTH_2"
+		desc = "RULE_OPTION_CUB_STRENGTH_2_DESC"
+	}
+	option = {
+		name = VERY_STRONG
+		text = "RULE_OPTION_CUB_STRENGTH_3"
+		desc = "RULE_OPTION_CUB_STRENGTH_3_DESC"
+	}
+	option = {
+		name = SUPERPOWER
+		text = "RULE_OPTION_CUB_STRENGTH_4"
+		desc = "RULE_OPTION_CUB_STRENGTH_4_DESC"
+	}
+}

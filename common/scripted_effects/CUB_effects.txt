@@ -1072,3 +1072,118 @@ CUB_uca_finish_joining = {
         }
     }
 }
+
+# =========================================================
+# GAME RULE "CUBA STRENGTH" (Alex 2026-12-20)
+# Scope: Cuba, at game start (on_startup). Standard = nothing.
+# Each level: one spirit (CUB_rule_strength_1-4 in CUB_ideas.txt)
+# plus extra factories, dockyards and research slots. New buildings
+# come with their own extra building slots, so nothing is blocked.
+# State ids: 315
+# Havana, 1082 Pinar, 1085 Matanzas, 1086 Villa Clara, 1087
+# Cienfuegos, 1088 Camaguey, 1089 Holguin, 1091 Santiago).
+# =========================================================
+CUB_apply_strength_rule = {
+    if = {
+        limit = { has_game_rule = { rule = CUB_strength option = REINFORCED } }
+        add_ideas = CUB_rule_strength_1
+        315 = {
+            add_extra_state_shared_building_slots = 2
+            add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+        }
+        1091 = {
+            add_extra_state_shared_building_slots = 2
+            add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+        }
+    }
+    else_if = {
+        limit = { has_game_rule = { rule = CUB_strength option = STRONG } }
+        add_ideas = CUB_rule_strength_2
+        315 = {
+            add_extra_state_shared_building_slots = 3
+            add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+            add_building_construction = { type = dockyard level = 1 instant_build = yes }
+        }
+        1086 = {
+            add_extra_state_shared_building_slots = 2
+            add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+        }
+        1091 = {
+            add_extra_state_shared_building_slots = 2
+            add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+        }
+        1085 = {
+            add_extra_state_shared_building_slots = 2
+            add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+        }
+    }
+    else_if = {
+        limit = { has_game_rule = { rule = CUB_strength option = VERY_STRONG } }
+        add_ideas = CUB_rule_strength_3
+        add_research_slot = 1
+        315 = {
+            add_extra_state_shared_building_slots = 4
+            add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+            add_building_construction = { type = dockyard level = 2 instant_build = yes }
+        }
+        1086 = {
+            add_extra_state_shared_building_slots = 2
+            add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+        }
+        1088 = {
+            add_extra_state_shared_building_slots = 2
+            add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+        }
+        1091 = {
+            add_extra_state_shared_building_slots = 2
+            add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+        }
+        1085 = {
+            add_extra_state_shared_building_slots = 2
+            add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+        }
+        1089 = {
+            add_extra_state_shared_building_slots = 2
+            add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+        }
+    }
+    else_if = {
+        limit = { has_game_rule = { rule = CUB_strength option = SUPERPOWER } }
+        add_ideas = CUB_rule_strength_4
+        add_research_slot = 2
+        315 = {
+            add_extra_state_shared_building_slots = 6
+            add_building_construction = { type = industrial_complex level = 3 instant_build = yes }
+            add_building_construction = { type = dockyard level = 3 instant_build = yes }
+        }
+        1086 = {
+            add_extra_state_shared_building_slots = 3
+            add_building_construction = { type = industrial_complex level = 3 instant_build = yes }
+        }
+        1088 = {
+            add_extra_state_shared_building_slots = 2
+            add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+        }
+        1082 = {
+            add_extra_state_shared_building_slots = 2
+            add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+        }
+        1091 = {
+            add_extra_state_shared_building_slots = 4
+            add_building_construction = { type = arms_factory level = 3 instant_build = yes }
+            add_building_construction = { type = dockyard level = 1 instant_build = yes }
+        }
+        1085 = {
+            add_extra_state_shared_building_slots = 3
+            add_building_construction = { type = arms_factory level = 3 instant_build = yes }
+        }
+        1089 = {
+            add_extra_state_shared_building_slots = 2
+            add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+        }
+        1087 = {
+            add_extra_state_shared_building_slots = 2
+            add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+        }
+    }
+}

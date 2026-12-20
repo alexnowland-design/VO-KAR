@@ -10,6 +10,8 @@ on_actions = {
             if = {
                 limit = { country_exists = CUB }
                 CUB = { CUB_init_influence = yes }
+                # Game rule "Cuba Strength" (Alex 2026-12-20)
+                CUB = { CUB_apply_strength_rule = yes }
             }
         }
     }
