@@ -20,3 +20,6 @@
  CUB_rule_strength_3_desc:0 "Chosen in the game rules: Cuba starts the game as a regional power."
  CUB_rule_strength_4:0 "Caribbean Superpower"
  CUB_rule_strength_4_desc:0 "Chosen in the game rules: Cuba starts the game as a power the whole world must reckon with."
+ # ---------- Difficulty slider (Major Nation Buffs) ----------
+ custom_diff_strong_cub:0 "Strengthen Cuba"
+ custom_diff_strong_cub_desc:0 "Gives Cuba the same bonuses as the other Strengthen sliders."
