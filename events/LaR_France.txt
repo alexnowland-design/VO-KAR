@@ -334,6 +334,7 @@ country_event = {
 		original_tag = FRA
 		NOT = {
 			has_completed_focus = FRA_ban_communism
+			has_completed_focus = FRA_ctr_ban_communism # VO-KAR centre path copy
 			has_completed_focus = FRA_ban_the_leagues
 		}
 		not = { has_idea = FRA_political_violence }

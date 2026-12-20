@@ -26,7 +26,8 @@ focus_tree = {
 
     # Where the camera starts when the tree is opened: on the
     # political focuses. Before a path: Political Violence (x 16).
-    # Left or Centre path: their political tree (x 22).
+    # Left path: its political tree (x 22). Centre path: Revive the
+    # National Bloc (x 44).
     # Right path: the National State's political tree (x 28).
     initial_show_position = {
         x = 16
@@ -37,6 +38,16 @@ focus_tree = {
             trigger = {
                 has_country_flag = FRA_path_taken
                 NOT = { has_completed_focus = FRA_path_right }
+                NOT = { has_completed_focus = FRA_path_center }
+            }
+        }
+        # Centre path: on its political focuses (Revive the National Bloc, x 44)
+        offset = {
+            x = 28
+            y = 0
+            trigger = {
+                has_country_flag = FRA_path_taken
+                has_completed_focus = FRA_path_center
             }
         }
         offset = {
@@ -9135,7 +9146,518 @@ focus_tree = {
     }
 
     ############################################################
-    #  PATH OF THE CENTER - ECONOMIC SECTION (x 0-8, y 0-4)
+    #  PATH OF THE CENTER - NAVY (x 16-24, y 0-5)
+    #  The base game's France navy branch ("Naval Rearmament"),
+    #  copied with new ids (FRA_ctr_...). Names, descriptions, icons
+    #  and ideas are the vanilla ones. Only change: Naval Rearmament
+    #  and The Old School build dockyards in European core states
+    #  only. Hidden unless "The Center" was completed.
+    ############################################################
+
+    focus = {
+        id = FRA_ctr_naval_rearmament
+        icon = GFX_goal_generic_construct_naval_dockyard
+        x = 19
+        y = 0
+        cost = 10
+
+        # Only after the civil war was averted ("The Center").
+        # Hides every focus below this one too.
+        allow_branch = { has_completed_focus = FRA_path_center }
+        available_if_capitulated = yes
+        search_filters = { FOCUS_FILTER_INDUSTRY }
+        complete_tooltip = {
+            navy_experience = 25
+            every_state = {
+                limit = { has_state_flag = FRA_naval_rearmament_2NB }
+                add_building_construction = {
+                    type = dockyard
+                    level = 2
+                    instant_build = yes
+                }
+            }
+        }
+
+        completion_reward = {
+            navy_experience = 25
+
+            random_owned_controlled_state = {
+                limit = {
+                    ROOT = { has_full_control_of_state = PREV }
+                    is_core_of = ROOT
+                    is_on_continent = europe # VO-KAR: dockyards only in mainland Europe
+                    free_building_slots = {
+                        building = dockyard
+                        size > 0
+                        include_locked = yes
+                    }
+                }
+                prioritize = { 21 } #Bouches du Rhone
+                add_extra_state_shared_building_slots = 2
+                add_building_construction = {
+                    type = dockyard
+                    level = 2
+                    instant_build = yes
+                }
+                set_state_flag = FRA_naval_rearmament_2NB
+            }
+
+            random_owned_controlled_state = {
+                limit = {
+                    ROOT = { has_full_control_of_state = PREV }
+                    is_core_of = ROOT
+                    is_on_continent = europe # VO-KAR: dockyards only in mainland Europe
+                    free_building_slots = {
+                        building = dockyard
+                        size > 0
+                        include_locked = yes
+                    }
+                }
+                prioritize = { 14 } #Brittany
+
+                add_extra_state_shared_building_slots = 2
+                add_building_construction = {
+                    type = dockyard
+                    level = 2
+                    instant_build = yes
+                }
+                set_state_flag = FRA_naval_rearmament_2NB
+            }
+        }
+    }
+
+    focus = {
+        id = FRA_ctr_colonial_naval_bases
+        icon = GFX_goal_generic_build_navy
+        prerequisite = { focus = FRA_ctr_naval_rearmament }
+        x = 16
+        y = 1
+        cost = 10
+
+        available_if_capitulated = yes
+
+        completion_reward = {
+            459 = {
+                if = {
+                    limit = { is_controlled_by = ROOT }
+                    add_building_construction = {
+                        type = naval_base
+                        level = 3
+                        province = 1145
+                        instant_build = yes
+                    }
+                    set_state_flag = FRA_colonial_naval_bases
+                }
+            }
+            272 = {
+                if = {
+                    limit = { is_controlled_by = ROOT }
+                    add_building_construction = {
+                        type = naval_base
+                        level = 3
+                        province = 4948
+                        instant_build = yes
+                    }
+                    set_state_flag = FRA_colonial_naval_bases
+                }
+            }
+            539 = {
+                if = {
+                    limit = { is_controlled_by = ROOT }
+                    add_building_construction = {
+                        type = naval_base
+                        level = 3
+                        province = 5139
+                        instant_build = yes
+                    }
+                    set_state_flag = FRA_colonial_naval_bases
+                }
+            }
+            286 = {
+                if = {
+                    limit = { is_controlled_by = ROOT }
+                    add_building_construction = {
+                        type = naval_base
+                        level = 3
+                        province = 4401
+                        instant_build = yes
+                    }
+                    set_state_flag = FRA_colonial_naval_bases
+                }
+            }
+        }
+    }
+
+    focus = {
+        id = FRA_ctr_develop_colonial_dockyards
+        icon = GFX_goal_generic_construct_naval_dockyard
+        prerequisite = { focus = FRA_ctr_colonial_naval_bases }
+        x = 16
+        y = 2
+        cost = 10
+
+        available_if_capitulated = yes
+        search_filters = { FOCUS_FILTER_INDUSTRY }
+        completion_reward = {
+            459 = {
+                if = {
+                    limit = { is_controlled_by = ROOT }
+                    add_extra_state_shared_building_slots = 2
+                    add_building_construction = {
+                        type = dockyard
+                        level = 2
+                        instant_build = yes
+                    }
+                    set_state_flag = FRA_colonial_dockyards
+                }
+            }
+            272 = {
+                if = {
+                    limit = { is_controlled_by = ROOT }
+                    add_extra_state_shared_building_slots = 2
+                    add_building_construction = {
+                        type = dockyard
+                        level = 2
+                        instant_build = yes
+                    }
+                    set_state_flag = FRA_colonial_dockyards
+                }
+            }
+            286 = {
+                if = {
+                    limit = { is_controlled_by = ROOT }
+                    add_extra_state_shared_building_slots = 2
+                    add_building_construction = {
+                        type = dockyard
+                        level = 2
+                        instant_build = yes
+                    }
+                    set_state_flag = FRA_colonial_dockyards
+                }
+            }
+        }
+    }
+
+    focus = {
+        id = FRA_ctr_the_old_school
+        icon = GFX_focus_generic_navy_battleship2
+        prerequisite = { focus = FRA_ctr_naval_rearmament }
+        mutually_exclusive = { focus = FRA_ctr_the_young_school }
+        x = 19
+        y = 1
+        cost = 10
+
+        available_if_capitulated = yes
+        search_filters = { FOCUS_FILTER_INDUSTRY }
+        completion_reward = {
+            random_owned_state = {
+                limit = {
+                    is_core_of = ROOT
+                    is_on_continent = europe # VO-KAR: dockyards only in mainland Europe
+                    is_coastal = yes
+                    is_controlled_by = ROOT
+                }
+                add_extra_state_shared_building_slots = 2
+                add_building_construction = {
+                    type = dockyard
+                    level = 3
+                    instant_build = yes
+                }
+            }
+        }
+    }
+
+    focus = {
+        id = FRA_ctr_capital_ship_focus
+        icon = GFX_goal_generic_navy_battleship
+        mutually_exclusive = { focus = FRA_ctr_carrier_focus }
+        prerequisite = { focus = FRA_ctr_the_old_school }
+        x = 18
+        y = 2
+        cost = 10
+
+        available_if_capitulated = yes
+
+        completion_reward = {
+            add_tech_bonus = {
+                name = FRA_capital_ship_focus
+                bonus = 1.0
+                uses = 2
+                category = bb_tech
+                category = bc_tech
+            }
+        }
+    }
+
+    focus = {
+        id = FRA_ctr_carrier_focus
+        icon = GFX_goal_generic_navy_carrier
+        mutually_exclusive = { focus = FRA_ctr_capital_ship_focus }
+        prerequisite = { focus = FRA_ctr_the_old_school }
+        x = 20
+        y = 2
+        cost = 10
+
+        available_if_capitulated = yes
+
+        completion_reward = {
+            add_tech_bonus = {
+                name = FRA_carrier_focus
+                bonus = 1.0
+                uses = 2
+                category = cv_tech
+            }
+        }
+    }
+
+    focus = {
+        id = FRA_ctr_carrier_planes
+        icon = GFX_goal_generic_air_fighter
+
+        prerequisite = { focus = FRA_ctr_carrier_focus }
+        x = 19
+        y = 3
+        cost = 10
+
+        available_if_capitulated = yes
+
+        completion_reward = {
+            add_tech_bonus = {
+                name = FRA_carrier_focus
+                bonus = 1.0
+                uses = 2
+                category = naval_air
+            }
+        }
+    }
+
+    focus = {
+        id = FRA_ctr_rush_the_richelieus
+        icon = GFX_focus_generic_cruiser2
+
+        prerequisite = { focus = FRA_ctr_capital_ship_focus }
+        x = 18
+        y = 4
+        cost = 10
+
+        available_if_capitulated = no
+
+        completion_reward = {
+            if = {
+                limit = {
+                    has_dlc = "Man the Guns"
+                }
+                add_equipment_production = {
+                    equipment = {
+                        type = ship_hull_heavy_2
+                        creator = "FRA"
+                        version_name = "Richelieu Class"
+                    }
+                    requested_factories = 1
+                    progress = 0.50
+                    amount = 1
+                }
+                add_equipment_production = {
+                    equipment = {
+                        type = ship_hull_heavy_2
+                        creator = "FRA"
+                        version_name = "Richelieu Class"
+                    }
+                    requested_factories = 1
+                    progress = 0.35
+                    amount = 1
+                }
+            }
+            else = {
+                add_equipment_production = {
+                    equipment = {
+                        type = battleship_2
+                        creator = "FRA"
+                    }
+                    requested_factories = 1
+                    progress = 0.50
+                    amount = 1
+                }
+                add_equipment_production = {
+                    equipment = {
+                        type = battleship_2
+                        creator = "FRA"
+                    }
+                    requested_factories = 1
+                    progress = 0.35
+                    amount = 1
+                }
+            }
+        }
+    }
+
+    focus = {
+        id = FRA_ctr_prioritize_the_joffre
+        icon = GFX_goal_generic_navy_carrier
+
+        prerequisite = { focus = FRA_ctr_carrier_focus }
+        x = 20
+        y = 4
+        cost = 10
+
+        available_if_capitulated = no
+
+        completion_reward = {
+            if = {
+                limit = {
+                    has_dlc = "Man the Guns"
+                }
+                set_technology = { basic_ship_hull_carrier = 1 }
+                custom_effect_tooltip = FRA_prioritize_the_joffre_tt
+                hidden_effect = {
+                    create_equipment_variant = {
+                        name = "Joffre Class"
+                        type = ship_hull_carrier_1
+                        name_group = FRA_CV_HISTORICAL
+                        parent_version = 0
+                        modules = {
+                            fixed_ship_deck_slot_1 = ship_deck_space
+                            fixed_ship_deck_slot_2 = ship_deck_space
+                            fixed_ship_anti_air_slot = ship_anti_air_1
+                            fixed_ship_radar_slot = empty
+                            fixed_ship_engine_slot = carrier_ship_engine_2
+                            fixed_ship_secondaries_slot = dp_ship_secondaries_2
+                            front_1_custom_slot = empty
+                        }
+                    }
+                    add_equipment_production = {
+                        equipment = {
+                            type = ship_hull_carrier_1
+                            creator = "FRA"
+                            version_name = "Joffre Class"
+                        }
+                        requested_factories = 1
+                        progress = 0.40
+                        amount = 1
+                    }
+                }
+            }
+            else = {
+                add_equipment_production = {
+                    equipment = {
+                        type = carrier_2
+                        creator = "FRA"
+                    }
+                    requested_factories = 1
+                    progress = 0.40
+                    amount = 1
+                }
+            }
+        }
+    }
+
+    focus = {
+        id = FRA_ctr_the_young_school
+        icon = GFX_goal_generic_navy_cruiser
+        prerequisite = { focus = FRA_ctr_naval_rearmament }
+        mutually_exclusive = { focus = FRA_ctr_the_old_school }
+        x = 23
+        y = 1
+        cost = 10
+
+        available_if_capitulated = yes
+        search_filters = { FOCUS_FILTER_INDUSTRY }
+        completion_reward = {
+            add_ideas = FRA_the_young_school
+        }
+    }
+
+    focus = {
+        id = FRA_ctr_undersea_combat
+        icon = GFX_goal_generic_navy_submarine
+        prerequisite = { focus = FRA_ctr_the_young_school }
+        x = 22
+        y = 2
+        cost = 10
+
+        available_if_capitulated = yes
+
+        completion_reward = {
+            navy_experience = 25
+            add_tech_bonus = {
+                name = FRA_undersea_combat
+                bonus = 1.0
+                uses = 2
+                category = ss_tech
+            }
+        }
+    }
+
+    focus = {
+        id = FRA_ctr_surface_combat
+        icon = GFX_focus_generic_destroyer
+        prerequisite = { focus = FRA_ctr_the_young_school }
+        x = 24
+        y = 2
+        cost = 10
+
+        available_if_capitulated = yes
+
+        completion_reward = {
+            navy_experience = 25
+            add_tech_bonus = {
+                name = FRA_surface_combat
+                bonus = 2.0
+                uses = 1
+                category = dd_tech
+            }
+        }
+    }
+
+    focus = {
+        id = FRA_ctr_improved_screen_ships
+        icon = GFX_goal_generic_navy_cruiser
+        prerequisite = { focus = FRA_ctr_surface_combat }
+        prerequisite = { focus = FRA_ctr_undersea_combat }
+        x = 24
+        y = 4
+        cost = 10
+
+        available_if_capitulated = yes
+
+        completion_reward = {
+            navy_experience = 25
+            add_tech_bonus = {
+                name = FRA_improved_screen_ships
+                bonus = 2.0
+                uses = 1
+                category = ca_tech
+            }
+        }
+    }
+
+    focus = {
+        id = FRA_ctr_naval_doctrine
+        icon = GFX_goal_generic_navy_doctrines_tactics
+        prerequisite = {
+            focus = FRA_ctr_prioritize_the_joffre
+            focus = FRA_ctr_rush_the_richelieus
+            focus = FRA_ctr_improved_screen_ships
+        }
+        x = 21
+        y = 5
+        cost = 10
+        search_filters = { FOCUS_FILTER_RESEARCH }
+        available_if_capitulated = yes
+
+        completion_reward = {
+
+            add_doctrine_cost_reduction = {
+                name = FRA_naval_doctrine
+                cost_reduction = 0.5
+                uses = 2
+                category = naval_doctrine
+            }
+        }
+    }
+
+    ############################################################
+    #  PATH OF THE CENTER - ECONOMIC SECTION (x 26-34, y 0-4)
     #  For now: the base game's France economy tree (common/
     #  national_focus/france.txt, "Devalue the Franc"), copied with
     #  new ids (FRA_ctr_...) so they don't clash with the vanilla
@@ -9149,7 +9671,7 @@ focus_tree = {
     focus = {
         id = FRA_ctr_devalue_the_franc
         icon = GFX_focus_fra_devalue_the_franc
-        x = 0
+        x = 26
         y = 0
         cost = 10
 
@@ -9181,7 +9703,7 @@ focus_tree = {
     focus = {
         id = FRA_ctr_autoroutes
         icon = GFX_goal_generic_construct_infrastructure
-        x = 2
+        x = 28
         y = 1
 
         prerequisite = { focus = FRA_ctr_devalue_the_franc }
@@ -9267,7 +9789,7 @@ focus_tree = {
     focus = {
         id = FRA_ctr_invest_in_the_metropole
         icon = GFX_goal_generic_construct_civilian
-        x = 0
+        x = 26
         y = 1
 
         prerequisite = { focus = FRA_ctr_devalue_the_franc }
@@ -9309,7 +9831,7 @@ focus_tree = {
                 }
             }
         }
-        x = 0
+        x = 26
         y = 2
         cost = 10
         ai_will_do = {
@@ -9366,7 +9888,7 @@ focus_tree = {
         available = {
         }
         prerequisite = { focus = FRA_ctr_metropolitan_france focus = FRA_ctr_algerie_france }
-        x = 0
+        x = 26
         y = 3
         cost = 10
         ai_will_do = {
@@ -9416,7 +9938,7 @@ focus_tree = {
         available = {
         }
         prerequisite = { focus = FRA_ctr_industrial_expansion focus = FRA_ctr_colonial_industry }
-        x = 2
+        x = 28
         y = 4
         cost = 10
         ai_will_do = {
@@ -9489,7 +10011,7 @@ focus_tree = {
                 }
             }
         }
-        x = 2
+        x = 28
         y = 2
         cost = 10
         ai_will_do = {
@@ -9562,7 +10084,7 @@ focus_tree = {
     focus = {
         id = FRA_ctr_invest_in_the_colonies
         icon = GFX_goal_generic_construct_civilian
-        x = 4
+        x = 30
         y = 1
 
         prerequisite = { focus = FRA_ctr_devalue_the_franc }
@@ -9603,7 +10125,7 @@ focus_tree = {
     focus = {
         id = FRA_ctr_invest_in_west_africa
         icon = GFX_focus_generic_industry_1
-        x = 4
+        x = 30
         y = 2
 
         prerequisite = {focus = FRA_ctr_invest_in_the_colonies }
@@ -9657,7 +10179,7 @@ focus_tree = {
     focus = {
         id = FRA_ctr_invest_in_indochina
         icon = GFX_focus_generic_industry_1
-        x = 6
+        x = 32
         y = 2
 
         prerequisite = { focus = FRA_ctr_invest_in_the_colonies }
@@ -9754,7 +10276,7 @@ focus_tree = {
     focus = {
         id = FRA_ctr_invest_in_syria
         icon = GFX_focus_generic_industry_1
-        x = 8
+        x = 34
         y = 2
 
         prerequisite = {focus = FRA_ctr_invest_in_the_colonies }
@@ -9835,7 +10357,7 @@ focus_tree = {
         available = {
         }
         prerequisite = { focus = FRA_ctr_algerie_france focus = FRA_ctr_invest_in_west_africa focus = FRA_ctr_invest_in_indochina focus = FRA_ctr_invest_in_syria }
-        x = 4
+        x = 30
         y = 3
         cost = 10
         ai_will_do = {
@@ -9879,7 +10401,7 @@ focus_tree = {
             focus = FRA_ctr_industrial_expansion
 
         }
-        x = 0
+        x = 26
         y = 4
         cost = 10
 
@@ -9907,7 +10429,7 @@ focus_tree = {
             }
             amount_research_slots < 5
         }
-        x = 4
+        x = 30
         y = 4
         cost = 10
 
@@ -9921,7 +10443,7 @@ focus_tree = {
     focus = {
         id = FRA_ctr_global_integration
         icon = GFX_goal_generic_construction
-        x = 6
+        x = 32
         y = 4
 
         prerequisite = {focus = FRA_ctr_colonial_industry }
@@ -11526,214 +12048,6 @@ focus_tree = {
     }
 
     ############################################################
-    #  PATH OF THE CENTER - POLITICAL SECTION (x 8-14)
-    #  Not connected to FRA_path_center. The first focus has
-    #  allow_branch, so the whole section is invisible unless
-    #  FRA_path_center was completed. All three political
-    #  sections sit in the same spot: only one is ever shown.
-    ############################################################
-
-    focus = {
-        id = FRA_center_republic_survives
-        icon = GFX_FRA_center_republic_survives
-        x = 22
-        y = 0
-        cost = 10
-
-        # Hidden unless this condition is true. Hides every
-        # focus below this one too.
-        allow_branch = {
-            has_completed_focus = FRA_path_center
-        }
-
-        search_filters = { FOCUS_FILTER_POLITICAL }
-
-        completion_reward = {
-            add_stability = 0.1
-            add_political_power = 100
-        }
-    }
-
-    focus = {
-        id = FRA_center_national_unity
-        icon = GFX_FRA_center_national_unity
-        x = 18
-        y = 1
-        cost = 10
-        prerequisite = { focus = FRA_center_republic_survives }
-
-        search_filters = { FOCUS_FILTER_POLITICAL }
-
-        completion_reward = {
-            add_stability = 0.05
-            add_popularity = { ideology = democratic popularity = 0.1 }
-        }
-    }
-
-    focus = {
-        id = FRA_center_disarm_leagues
-        icon = GFX_FRA_center_disarm_leagues
-        x = 26
-        y = 1
-        cost = 10
-        prerequisite = { focus = FRA_center_republic_survives }
-
-        search_filters = { FOCUS_FILTER_POLITICAL }
-
-        completion_reward = {
-            add_popularity = { ideology = fascism popularity = -0.1 }
-            add_popularity = { ideology = communism popularity = -0.05 }
-            add_stability = 0.05
-        }
-    }
-
-    focus = {
-        id = FRA_center_constitutional_reform
-        icon = GFX_FRA_center_constitutional_reform
-        x = 16
-        y = 2
-        cost = 10
-        prerequisite = { focus = FRA_center_national_unity }
-
-        search_filters = { FOCUS_FILTER_POLITICAL }
-
-        completion_reward = {
-            add_political_power = 150
-        }
-    }
-
-    focus = {
-        id = FRA_center_strengthen_senate
-        icon = GFX_FRA_center_strengthen_senate
-        x = 20
-        y = 2
-        cost = 10
-        prerequisite = { focus = FRA_center_national_unity }
-
-        search_filters = { FOCUS_FILTER_POLITICAL }
-
-        completion_reward = {
-            add_stability = 0.08
-        }
-    }
-
-    focus = {
-        id = FRA_center_police_reform
-        icon = GFX_FRA_center_police_reform
-        x = 24
-        y = 2
-        cost = 10
-        prerequisite = { focus = FRA_center_disarm_leagues }
-
-        search_filters = { FOCUS_FILTER_POLITICAL }
-
-        completion_reward = {
-            add_stability = 0.05
-            add_political_power = 75
-        }
-    }
-
-    focus = {
-        id = FRA_center_amnesty
-        icon = GFX_FRA_center_amnesty
-        x = 28
-        y = 2
-        cost = 10
-        prerequisite = { focus = FRA_center_disarm_leagues }
-
-        search_filters = { FOCUS_FILTER_POLITICAL }
-
-        completion_reward = {
-            add_stability = 0.05
-            add_popularity = { ideology = democratic popularity = 0.05 }
-        }
-    }
-
-    focus = {
-        id = FRA_center_stronger_executive
-        icon = GFX_FRA_center_stronger_executive
-        x = 18
-        y = 3
-        cost = 10
-        prerequisite = { focus = FRA_center_constitutional_reform }
-        prerequisite = { focus = FRA_center_strengthen_senate }
-
-        search_filters = { FOCUS_FILTER_POLITICAL }
-
-        completion_reward = {
-            add_ideas = FRA_idea_stronger_executive
-        }
-    }
-
-    focus = {
-        id = FRA_center_social_peace
-        icon = GFX_FRA_center_social_peace
-        x = 26
-        y = 3
-        cost = 10
-        prerequisite = { focus = FRA_center_police_reform }
-        prerequisite = { focus = FRA_center_amnesty }
-
-        search_filters = { FOCUS_FILTER_POLITICAL }
-
-        completion_reward = {
-            add_stability = 0.1
-        }
-    }
-
-    focus = {
-        id = FRA_center_left_compromise
-        icon = GFX_FRA_center_left_compromise
-        x = 20
-        y = 4
-        cost = 10
-        prerequisite = { focus = FRA_center_stronger_executive }
-        mutually_exclusive = { focus = FRA_center_right_compromise }
-
-        search_filters = { FOCUS_FILTER_POLITICAL }
-
-        completion_reward = {
-            add_popularity = { ideology = democratic popularity = 0.05 }
-            add_popularity = { ideology = communism popularity = 0.05 }
-            add_stability = 0.1
-            add_war_support = -0.05
-        }
-    }
-
-    focus = {
-        id = FRA_center_right_compromise
-        icon = GFX_FRA_center_right_compromise
-        x = 24
-        y = 4
-        cost = 10
-        prerequisite = { focus = FRA_center_social_peace }
-        mutually_exclusive = { focus = FRA_center_left_compromise }
-
-        search_filters = { FOCUS_FILTER_POLITICAL }
-
-        completion_reward = {
-            add_popularity = { ideology = democratic popularity = 0.05 }
-            add_popularity = { ideology = neutrality popularity = 0.05 }
-            add_war_support = 0.1
-        }
-    }
-
-    focus = {
-        id = FRA_center_republic_reborn
-        icon = GFX_FRA_center_republic_reborn
-        x = 22
-        y = 5
-        cost = 10
-        prerequisite = { focus = FRA_center_left_compromise focus = FRA_center_right_compromise }
-
-        search_filters = { FOCUS_FILTER_POLITICAL }
-
-        completion_reward = {
-            add_ideas = FRA_idea_republic_reborn
-        }
-    }
-
-    ############################################################
     #  FASCIST FRANCE AT WAR WITH ITALY - HIDDEN BRANCH (x 16-20)
     #  Invisible until France (on the right path) is at war with
     #  Italy. Every focus can only be taken during that war.
@@ -11912,6 +12226,37 @@ focus_tree = {
 
         }
     }
+    focus = {
+        id = FRA_ctr_ban_communism
+        icon = GFX_goal_anti_comintern_pact
+        x = 41
+        y = 1
+        prerequisite = {
+            focus = FRA_ctr_revive_the_national_bloc
+        }
+        cost = 10
+        ai_will_do = {
+            factor = 1
+        }
+        available = {
+            has_idea = FRA_political_violence
+            NOT = { has_government = communism }
+        }
+        bypass = {
+        }
+        cancel_if_invalid = yes
+        continue_if_invalid = no
+        available_if_capitulated = no
+        search_filters = { FOCUS_FILTER_FRA_POLITICAL_VIOLENCE }
+        completion_reward = {
+            add_ideas = { FRA_communism_banned }
+            set_temp_variable = { communism_temp = party_popularity@communism }
+            multiply_temp_variable = { communism_temp = -0.25 }
+            add_stability = communism_temp
+            remove_ideas = FRA_political_violence
+        }
+    }
+
     focus = {
         id = FRA_ctr_laissez_faire
         x = 43
