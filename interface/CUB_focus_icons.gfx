@@ -266,4 +266,89 @@ spriteTypes = {
 		name = "GFX_CUB_trinidad"
 		texturefile = "gfx/interface/goals/CUB/CUB_trinidad.dds"
 	}
+	# Brand logos and region arms supplied by Alex (2026-12-20), framed like the other brand icons
+	spriteType = {
+		name = "GFX_CUB_vegueros"
+		texturefile = "gfx/interface/goals/CUB/CUB_vegueros.dds"
+	}
+	spriteType = {
+		name = "GFX_CUB_vegas_robaina"
+		texturefile = "gfx/interface/goals/CUB/CUB_vegas_robaina.dds"
+	}
+	spriteType = {
+		name = "GFX_CUB_saint_luis_rey"
+		texturefile = "gfx/interface/goals/CUB/CUB_saint_luis_rey.dds"
+	}
+	spriteType = {
+		name = "GFX_CUB_punch"
+		texturefile = "gfx/interface/goals/CUB/CUB_punch.dds"
+	}
+	spriteType = {
+		name = "GFX_CUB_la_flor_de_cano"
+		texturefile = "gfx/interface/goals/CUB/CUB_la_flor_de_cano.dds"
+	}
+	spriteType = {
+		name = "GFX_CUB_fonseca"
+		texturefile = "gfx/interface/goals/CUB/CUB_fonseca.dds"
+	}
+	spriteType = {
+		name = "GFX_CUB_juan_lopez"
+		texturefile = "gfx/interface/goals/CUB/CUB_juan_lopez.dds"
+	}
+	spriteType = {
+		name = "GFX_CUB_rafael_gonzalez"
+		texturefile = "gfx/interface/goals/CUB/CUB_rafael_gonzalez.dds"
+	}
+	spriteType = {
+		name = "GFX_CUB_ramon_allones"
+		texturefile = "gfx/interface/goals/CUB/CUB_ramon_allones.dds"
+	}
+	spriteType = {
+		name = "GFX_CUB_sancho_panza"
+		texturefile = "gfx/interface/goals/CUB/CUB_sancho_panza.dds"
+	}
+	spriteType = {
+		name = "GFX_CUB_el_rey_del_mundo"
+		texturefile = "gfx/interface/goals/CUB/CUB_el_rey_del_mundo.dds"
+	}
+	spriteType = {
+		name = "GFX_CUB_la_gloria_cubana"
+		texturefile = "gfx/interface/goals/CUB/CUB_la_gloria_cubana.dds"
+	}
+	spriteType = {
+		name = "GFX_CUB_san_cristobal"
+		texturefile = "gfx/interface/goals/CUB/CUB_san_cristobal.dds"
+	}
+	spriteType = {
+		name = "GFX_CUB_jose_l_piedra"
+		texturefile = "gfx/interface/goals/CUB/CUB_jose_l_piedra.dds"
+	}
+	spriteType = {
+		name = "GFX_CUB_diplomaticos"
+		texturefile = "gfx/interface/goals/CUB/CUB_diplomaticos.dds"
+	}
+	spriteType = {
+		name = "GFX_CUB_quai_dorsay"
+		texturefile = "gfx/interface/goals/CUB/CUB_quai_dorsay.dds"
+	}
+	spriteType = {
+		name = "GFX_CUB_cuaba"
+		texturefile = "gfx/interface/goals/CUB/CUB_cuaba.dds"
+	}
+	spriteType = {
+		name = "GFX_CUB_tob_san_juan_y_martinez"
+		texturefile = "gfx/interface/goals/CUB/CUB_tob_san_juan_y_martinez.dds"
+	}
+	spriteType = {
+		name = "GFX_CUB_bacardi"
+		texturefile = "gfx/interface/goals/CUB/CUB_bacardi.dds"
+	}
+	spriteType = {
+		name = "GFX_CUB_conde_de_cuba"
+		texturefile = "gfx/interface/goals/CUB/CUB_conde_de_cuba.dds"
+	}
+	spriteType = {
+		name = "GFX_CUB_matusalem"
+		texturefile = "gfx/interface/goals/CUB/CUB_matusalem.dds"
+	}
 }

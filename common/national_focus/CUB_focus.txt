@@ -671,6 +671,7 @@ focus_tree = {
 
     focus = {
         id = CUB_vegueros
+        icon = GFX_CUB_vegueros
         prerequisite = { focus = CUB_vuelta_abajo_leaf }
         x = 3
         y = 2
@@ -685,6 +686,7 @@ focus_tree = {
 
     focus = {
         id = CUB_tob_san_juan_y_martinez
+        icon = GFX_CUB_tob_san_juan_y_martinez
         prerequisite = { focus = CUB_vuelta_abajo_leaf }
         x = 5
         y = 2
@@ -699,6 +701,7 @@ focus_tree = {
 
     focus = {
         id = CUB_vegas_robaina
+        icon = GFX_CUB_vegas_robaina
         prerequisite = { focus = CUB_tob_san_luis }
         x = 1
         y = 3
@@ -713,6 +716,7 @@ focus_tree = {
 
     focus = {
         id = CUB_saint_luis_rey
+        icon = GFX_CUB_saint_luis_rey
         prerequisite = { focus = CUB_vegas_robaina }
         x = 1
         y = 4
@@ -757,6 +761,7 @@ focus_tree = {
 
     focus = {
         id = CUB_punch
+        icon = GFX_CUB_punch
         prerequisite = { focus = CUB_hoyo_de_monterrey }
         x = 5
         y = 4
@@ -787,6 +792,7 @@ focus_tree = {
 
     focus = {
         id = CUB_la_flor_de_cano
+        icon = GFX_CUB_la_flor_de_cano
         prerequisite = { focus = CUB_tob_semi_vuelta }
         x = 8
         y = 2
@@ -801,6 +807,7 @@ focus_tree = {
 
     focus = {
         id = CUB_fonseca
+        icon = GFX_CUB_fonseca
         prerequisite = { focus = CUB_la_flor_de_cano }
         x = 8
         y = 3
@@ -815,6 +822,7 @@ focus_tree = {
 
     focus = {
         id = CUB_juan_lopez
+        icon = GFX_CUB_juan_lopez
         prerequisite = { focus = CUB_fonseca }
         x = 8
         y = 4
@@ -829,6 +837,7 @@ focus_tree = {
 
     focus = {
         id = CUB_rafael_gonzalez
+        icon = GFX_CUB_rafael_gonzalez
         prerequisite = { focus = CUB_juan_lopez }
         x = 8
         y = 5
@@ -858,6 +867,7 @@ focus_tree = {
 
     focus = {
         id = CUB_ramon_allones
+        icon = GFX_CUB_ramon_allones
         prerequisite = { focus = CUB_por_larranaga }
         x = 11
         y = 3
@@ -887,6 +897,7 @@ focus_tree = {
 
     focus = {
         id = CUB_sancho_panza
+        icon = GFX_CUB_sancho_panza
         prerequisite = { focus = CUB_h_upmann }
         x = 11
         y = 5
@@ -901,6 +912,7 @@ focus_tree = {
 
     focus = {
         id = CUB_el_rey_del_mundo
+        icon = GFX_CUB_el_rey_del_mundo
         prerequisite = { focus = CUB_sancho_panza }
         x = 11
         y = 6
@@ -930,6 +942,7 @@ focus_tree = {
 
     focus = {
         id = CUB_la_gloria_cubana
+        icon = GFX_CUB_la_gloria_cubana
         prerequisite = { focus = CUB_romeo_y_julieta }
         x = 13
         y = 3
@@ -976,6 +989,7 @@ focus_tree = {
 
     focus = {
         id = CUB_san_cristobal
+        icon = GFX_CUB_san_cristobal
         prerequisite = { focus = CUB_montecristo }
         x = 13
         y = 6
@@ -990,6 +1004,7 @@ focus_tree = {
 
     focus = {
         id = CUB_jose_l_piedra
+        icon = GFX_CUB_jose_l_piedra
         prerequisite = { focus = CUB_tob_remedios }
         x = 15
         y = 2
@@ -1019,6 +1034,7 @@ focus_tree = {
 
     focus = {
         id = CUB_diplomaticos
+        icon = GFX_CUB_diplomaticos
         prerequisite = { focus = CUB_trinidad }
         x = 17
         y = 3
@@ -1033,6 +1049,7 @@ focus_tree = {
 
     focus = {
         id = CUB_quai_dorsay
+        icon = GFX_CUB_quai_dorsay
         prerequisite = { focus = CUB_diplomaticos }
         x = 17
         y = 4
@@ -1047,6 +1064,7 @@ focus_tree = {
 
     focus = {
         id = CUB_cuaba
+        icon = GFX_CUB_cuaba
         prerequisite = { focus = CUB_tob_vuelta_arriba }
         x = 19
         y = 2
@@ -1124,6 +1142,7 @@ focus_tree = {
 
     focus = {
         id = CUB_bacardi
+        icon = GFX_CUB_bacardi
         prerequisite = { focus = CUB_the_cane_railways }
         x = 26
         y = 2
@@ -1138,6 +1157,7 @@ focus_tree = {
 
     focus = {
         id = CUB_conde_de_cuba
+        icon = GFX_CUB_conde_de_cuba
         prerequisite = { focus = CUB_havana_club }
         x = 22
         y = 3
@@ -1151,6 +1171,7 @@ focus_tree = {
 
     focus = {
         id = CUB_matusalem
+        icon = GFX_CUB_matusalem
         prerequisite = { focus = CUB_bacardi }
         x = 26
         y = 3
