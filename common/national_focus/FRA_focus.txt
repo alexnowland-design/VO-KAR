@@ -12630,7 +12630,6 @@ focus_tree = {
         prerequisite = {
             focus = FRA_ctr_review_foreign_policy
         }
-        mutually_exclusive = { focus = FRA_ctr_buy_time }
         cost = 10
 
         ai_will_do = {
@@ -12655,7 +12654,6 @@ focus_tree = {
         prerequisite = {
             focus = FRA_ctr_review_foreign_policy
         }
-        mutually_exclusive = { focus = FRA_ctr_confirm_eastern_commitments }
         cost = 10
 
         ai_will_do = {
