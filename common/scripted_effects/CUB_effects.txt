@@ -784,11 +784,17 @@ CUB_fortress_cuba_coastal_forts = {
 #  - the USA gets the 30-day mission "Take Havana"
 # =========================================================
 CUB_us_war_begins = {
+    # Only once per war: the spirit stays until peace, so a second call
+    # during the same war does nothing.
     if = {
         limit = { NOT = { has_idea = CUB_against_the_colossus } }
         add_ideas = CUB_against_the_colossus
+        country_event = { id = CUB_war.1 }
+        CUB_us_war_mission = yes
     }
-    country_event = { id = CUB_war.1 }
+}
+
+CUB_us_war_mission = {
     if = {
         limit = {
             country_exists = USA
@@ -927,18 +933,19 @@ CUB_spawn_island_defence = {
         add_equipment_to_stockpile = { type = support_equipment_1 amount = 150 producer = CUB }
         add_equipment_to_stockpile = { type = motorized_equipment_1 amount = 60 producer = CUB }
         # The 12 divisions, named after heroes of the wars of independence
-        create_unit = { division = "name = \"1ª División Antonio Maceo\" division_template = \"División de Defensa Insular\" start_experience_factor = 0.5" owner = CUB prioritize_location = 7622 }
-        create_unit = { division = "name = \"2ª División Máximo Gómez\" division_template = \"División de Defensa Insular\" start_experience_factor = 0.5" owner = CUB prioritize_location = 7622 }
-        create_unit = { division = "name = \"3ª División José Martí\" division_template = \"División de Defensa Insular\" start_experience_factor = 0.5" owner = CUB prioritize_location = 4600 }
-        create_unit = { division = "name = \"4ª División Calixto García\" division_template = \"División de Defensa Insular\" start_experience_factor = 0.5" owner = CUB prioritize_location = 13416 }
-        create_unit = { division = "name = \"5ª División Ignacio Agramonte\" division_template = \"División de Defensa Insular\" start_experience_factor = 0.5" owner = CUB prioritize_location = 13434 }
-        create_unit = { division = "name = \"6ª División Carlos Manuel de Céspedes\" division_template = \"División de Defensa Insular\" start_experience_factor = 0.5" owner = CUB prioritize_location = 13418 }
-        create_unit = { division = "name = \"7ª División Serafín Sánchez\" division_template = \"División de Defensa Insular\" start_experience_factor = 0.5" owner = CUB prioritize_location = 13420 }
-        create_unit = { division = "name = \"8ª División Quintín Banderas\" division_template = \"División de Defensa Insular\" start_experience_factor = 0.5" owner = CUB prioritize_location = 13422 }
-        create_unit = { division = "name = \"9ª División Vicente García\" division_template = \"División de Defensa Insular\" start_experience_factor = 0.5" owner = CUB prioritize_location = 4476 }
-        create_unit = { division = "name = \"10ª División Bartolomé Masó\" division_template = \"División de Defensa Insular\" start_experience_factor = 0.5" owner = CUB prioritize_location = 12347 }
-        create_unit = { division = "name = \"11ª División Guillermo Moncada\" division_template = \"División de Defensa Insular\" start_experience_factor = 0.5" owner = CUB prioritize_location = 7590 }
-        create_unit = { division = "name = \"12ª División Flor Crombet\" division_template = \"División de Defensa Insular\" start_experience_factor = 0.5" owner = CUB prioritize_location = 13431 }
+        # (create_unit only works in a state scope)
+        315 = { create_unit = { division = "name = \"1ª División Antonio Maceo\" division_template = \"División de Defensa Insular\" start_experience_factor = 0.5" owner = ROOT prioritize_location = 7622 } }
+        315 = { create_unit = { division = "name = \"2ª División Máximo Gómez\" division_template = \"División de Defensa Insular\" start_experience_factor = 0.5" owner = ROOT prioritize_location = 7622 } }
+        1082 = { create_unit = { division = "name = \"3ª División José Martí\" division_template = \"División de Defensa Insular\" start_experience_factor = 0.5" owner = ROOT prioritize_location = 4600 } }
+        1092 = { create_unit = { division = "name = \"4ª División Calixto García\" division_template = \"División de Defensa Insular\" start_experience_factor = 0.5" owner = ROOT prioritize_location = 13416 } }
+        1084 = { create_unit = { division = "name = \"5ª División Ignacio Agramonte\" division_template = \"División de Defensa Insular\" start_experience_factor = 0.5" owner = ROOT prioritize_location = 13434 } }
+        1085 = { create_unit = { division = "name = \"6ª División Carlos Manuel de Céspedes\" division_template = \"División de Defensa Insular\" start_experience_factor = 0.5" owner = ROOT prioritize_location = 13418 } }
+        1086 = { create_unit = { division = "name = \"7ª División Serafín Sánchez\" division_template = \"División de Defensa Insular\" start_experience_factor = 0.5" owner = ROOT prioritize_location = 13420 } }
+        1087 = { create_unit = { division = "name = \"8ª División Quintín Banderas\" division_template = \"División de Defensa Insular\" start_experience_factor = 0.5" owner = ROOT prioritize_location = 13422 } }
+        1088 = { create_unit = { division = "name = \"9ª División Vicente García\" division_template = \"División de Defensa Insular\" start_experience_factor = 0.5" owner = ROOT prioritize_location = 4476 } }
+        1089 = { create_unit = { division = "name = \"10ª División Bartolomé Masó\" division_template = \"División de Defensa Insular\" start_experience_factor = 0.5" owner = ROOT prioritize_location = 12347 } }
+        1091 = { create_unit = { division = "name = \"11ª División Guillermo Moncada\" division_template = \"División de Defensa Insular\" start_experience_factor = 0.5" owner = ROOT prioritize_location = 7590 } }
+        1096 = { create_unit = { division = "name = \"12ª División Flor Crombet\" division_template = \"División de Defensa Insular\" start_experience_factor = 0.5" owner = ROOT prioritize_location = 13431 } }
     }
 }
 

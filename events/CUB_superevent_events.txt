@@ -16,7 +16,6 @@ news_event = {
     title = CUB_se_dc_seized_title
     desc = CUB_se.1.d
     picture = GFX_news_event_CUB_castro
-    major = yes
     is_triggered_only = yes
 
     option = {
@@ -34,7 +33,6 @@ news_event = {
     title = CUB_se.2.t
     desc = CUB_se.2.d
     picture = GFX_news_event_CUB_castro
-    major = yes
     is_triggered_only = yes
 
     option = {

@@ -197,7 +197,6 @@ CUB_demands_category = {
     CUB_demand_british_caribbean = {
         icon = generic_territorial_claim
         allowed = { original_tag = CUB }
-        highlight_states = { OR = { state = 689 state = 690 state = 693 state = 691 state = 308 state = 692 } }
         visible = {
             has_government = communism
             country_exists = ENG
