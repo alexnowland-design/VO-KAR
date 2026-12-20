@@ -1,0 +1,10 @@
+############################################################
+#  NEW COUNTRY TAGS - CUBA CONTENT
+#  File: common/country_tags/CUB_tags.txt
+#  UCA = Union of Central American States (Alex 2026-12-20).
+#  Does not exist at game start; created by the Cuban focus
+#  Revolucion Centroamericana (CUB_create_central_american_union
+#  in common/scripted_effects/CUB_effects.txt).
+############################################################
+
+UCA = "countries/Union of Central American States.txt"

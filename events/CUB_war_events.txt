@@ -10,6 +10,10 @@
 #  CUB_war.12  (USA) "Bring Our Boys Home" (+10 days)
 #  CUB_war.13  (news, everyone) The Pearl of the Antilles Holds
 #  CUB_war.30  (owner of demanded states) Cuba's demand
+#  CUB_war.40  (Central American republics) Cuba offers the
+#              Union of Central American States
+#  CUB_war.41/42 (Cuba) the offer was accepted / refused
+#  CUB_war.43  (news) the Union is proclaimed
 #  CUB_war.31  (Cuba) Demand accepted
 #  CUB_war.32  (Cuba) Demand refused: war goal
 ############################################################
@@ -218,5 +222,99 @@ country_event = {
     option = {
         name = CUB_war.32.a
         add_war_support = 0.03
+    }
+}
+
+# =========================================================
+# UNION OF CENTRAL AMERICAN STATES (Alex 2026-12-20)
+# =========================================================
+
+# A Central American republic: Cuba offers the Union
+# (sent by the focus CUB_central_american_revolution)
+country_event = {
+    id = CUB_war.40
+    title = CUB_war.40.t
+    desc = CUB_war.40.d
+    picture = GFX_report_event_generic_sign_treaty1
+    is_triggered_only = yes
+
+    # Accept: we are annexed by the Union (created now if needed)
+    option = {
+        name = CUB_war.40.a
+        ai_chance = {
+            base = 10
+            modifier = { factor = 10 has_government = communism }
+            modifier = { factor = 3 has_opinion = { target = CUB value > 30 } }
+            modifier = { factor = 2 strength_ratio = { tag = CUB ratio < 0.5 } }
+            modifier = {
+                factor = 0.2
+                is_in_faction = yes
+                NOT = { is_in_faction_with = CUB }
+            }
+        }
+        custom_effect_tooltip = CUB_war.40.a_tt
+        hidden_effect = {
+            CUB = { country_event = { id = CUB_war.41 } }
+            CUB_join_central_american_union = yes
+        }
+    }
+    # Refuse: Cuba gets a war goal on us
+    option = {
+        name = CUB_war.40.b
+        ai_chance = { base = 40 }
+        CUB = { create_wargoal = { type = puppet_wargoal_focus target = ROOT } }
+        hidden_effect = {
+            CUB = { country_event = { id = CUB_war.42 } }
+        }
+    }
+}
+
+# Cuba: a republic joined the Union
+country_event = {
+    id = CUB_war.41
+    title = CUB_war.41.t
+    desc = CUB_war.41.d
+    picture = GFX_report_event_generic_sign_treaty1
+    is_triggered_only = yes
+
+    option = {
+        name = CUB_war.41.a
+        add_political_power = 25
+    }
+}
+
+# Cuba: a republic refused the Union
+country_event = {
+    id = CUB_war.42
+    title = CUB_war.42.t
+    desc = CUB_war.42.d
+    picture = GFX_report_event_soldiers_marching
+    is_triggered_only = yes
+
+    option = {
+        name = CUB_war.42.a
+        add_war_support = 0.02
+    }
+}
+
+# News: the Union is proclaimed (once)
+news_event = {
+    id = CUB_war.43
+    title = CUB_war.43.t
+    desc = CUB_war.43.d
+    picture = GFX_news_event_generic_sign_treaty1
+    is_triggered_only = yes
+
+    option = {
+        name = CUB_war.43.a
+        trigger = { OR = { tag = CUB tag = UCA } }
+    }
+    option = {
+        name = CUB_war.43.b
+        trigger = { tag = USA }
+    }
+    option = {
+        name = CUB_war.43.c
+        trigger = { NOT = { tag = CUB tag = UCA tag = USA } }
     }
 }

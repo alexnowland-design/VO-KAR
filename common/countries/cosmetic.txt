@@ -2135,3 +2135,8 @@ NSS = {
 	color = rgb { 170 30 50 }
 	color_ui = rgb { 170 30 50 }
 }
+
+UCA = {
+	color = rgb { 24 74 160 }
+	color_ui = rgb { 60 110 200 }
+}

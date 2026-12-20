@@ -47,3 +47,25 @@ CUB_must_cede_to_cuba = {
         AND = { has_government = neutrality CUB = { has_government = neutrality } }
     }
 }
+
+# State scope: part of Central America (Alex 2026-12-20). The Union of
+# Central American States (UCA) gets a core on every such state.
+# Cores of Guatemala, Honduras, El Salvador, Nicaragua, Costa Rica and
+# Panama, plus British Honduras (311) and the Panama Canal Zone (685).
+CUB_is_central_american_state = {
+    OR = {
+        is_core_of = GUA
+        is_core_of = HON
+        is_core_of = ELS
+        is_core_of = NIC
+        is_core_of = COS
+        is_core_of = PAN
+        state = 311
+        state = 685
+    }
+}
+
+# Country scope: one of the six Central American republics.
+CUB_is_central_american_republic = {
+    OR = { tag = GUA tag = HON tag = ELS tag = NIC tag = COS tag = PAN }
+}

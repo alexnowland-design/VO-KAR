@@ -1,0 +1,33 @@
+# History file: the starting setup of the country.
+# UCA does not exist at game start. Cuba creates it with the focus
+# Revolucion Centroamericana (CUB_create_central_american_union in
+# common/scripted_effects/CUB_effects.txt). Its capital is moved to
+# Guatemala City (313) or the next member capital when it is created.
+capital = 313
+
+set_research_slots = 3
+set_stability = 0.6
+set_war_support = 0.5
+
+set_politics = {
+    ruling_party = communism
+    elections_allowed = no
+}
+set_popularities = {
+    communism = 70
+    democratic = 15
+    neutrality = 10
+    fascism = 5
+}
+
+# Manuel Mora Valverde (1909-1994): founder (1931) and leader of the
+# Communist Party of Costa Rica, the strongest communist party of
+# Central America in the 1930s and 1940s.
+create_country_leader = {
+    name = "Manuel Mora Valverde"
+    picture = "gfx/leaders/South America/Portrait_South_America_Generic_3.dds"
+    desc = ""
+    expire = "1965.1.1"
+    ideology = marxism
+    traits = { }
+}

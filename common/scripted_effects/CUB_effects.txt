@@ -960,3 +960,115 @@ CUB_demand_marked_states_from = {
     # country scope = the country that receives the demand
     country_event = { id = CUB_war.30 }
 }
+
+# =========================================================
+# UNION OF CENTRAL AMERICAN STATES (UCA)  (Alex 2026-12-20)
+# Offered by the focus Revolucion Centroamericana (event CUB_war.40).
+# The Union is an integrated puppet of Cuba with cores on all of
+# Central America. A country that joins is annexed by the Union and
+# hands over its units, generals, admirals, stockpile and technology.
+# =========================================================
+
+# Country scope = the Central American country that joins.
+CUB_join_central_american_union = {
+    every_state = {
+        limit = {
+            CUB_is_central_american_state = yes
+            NOT = { is_core_of = UCA }
+        }
+        add_core_of = UCA
+    }
+    if = {
+        limit = { NOT = { country_exists = UCA } }
+        CUB_create_central_american_union = yes
+    }
+    if = {
+        limit = { country_exists = UCA }
+        # All units, unit leaders (generals, admirals) and the stockpile
+        transfer_units_fraction = {
+            target = UCA
+            size = 1
+        }
+        UCA = {
+            inherit_technology = PREV
+            annex_country = { target = PREV transfer_troops = yes }
+            CUB_uca_finish_joining = yes
+        }
+    }
+}
+
+# Country scope = the first country that joins (any scope works).
+# A country needs land to exist: the Union is born for a moment on a
+# Cuban state (Isla de Pinos if possible, never the capital). That
+# state goes back to Cuba as soon as the first member has joined
+# (CUB_uca_finish_joining).
+CUB_create_central_american_union = {
+    CUB = {
+        random_owned_controlled_state = {
+            limit = { is_capital = no }
+            prioritize = { 1083 }
+            set_state_flag = CUB_uca_temp_seat
+            UCA = { transfer_state = PREV }
+        }
+    }
+    if = {
+        limit = { country_exists = UCA }
+        UCA = {
+            set_politics = { ruling_party = communism elections_allowed = no }
+            add_ideas = UCA_cuban_direction
+        }
+        CUB = {
+            set_autonomy = {
+                target = UCA
+                autonomy_state = autonomy_integrated_puppet
+            }
+        }
+        if = {
+            limit = { NOT = { has_global_flag = CUB_uca_founded } }
+            set_global_flag = CUB_uca_founded
+            every_country = { news_event = { id = CUB_war.43 hours = 6 } }
+        }
+    }
+}
+
+# Scope = the Union, after a member was annexed.
+CUB_uca_finish_joining = {
+    # Capital: Guatemala City, the old federal capital, or the next
+    # member capital the Union owns
+    if = {
+        limit = { owns_state = 313 }
+        set_capital = { state = 313 remember_old_capital = no }
+    }
+    else_if = {
+        limit = { owns_state = 314 }
+        set_capital = { state = 314 remember_old_capital = no }
+    }
+    else_if = {
+        limit = { owns_state = 312 }
+        set_capital = { state = 312 remember_old_capital = no }
+    }
+    else_if = {
+        limit = { owns_state = 317 }
+        set_capital = { state = 317 remember_old_capital = no }
+    }
+    else_if = {
+        limit = { owns_state = 316 }
+        set_capital = { state = 316 remember_old_capital = no }
+    }
+    else_if = {
+        limit = { owns_state = 304 }
+        set_capital = { state = 304 remember_old_capital = no }
+    }
+    # The temporary Cuban seat goes back to Cuba (only if the Union
+    # now owns land of its own)
+    if = {
+        limit = {
+            any_owned_state = { NOT = { has_state_flag = CUB_uca_temp_seat } }
+        }
+        every_owned_state = {
+            limit = { has_state_flag = CUB_uca_temp_seat }
+            clr_state_flag = CUB_uca_temp_seat
+            CUB = { transfer_state = PREV }
+        }
+    }
+}

@@ -1,0 +1,5 @@
+# Country file: graphics style and map colour (red green blue, 0-255)
+graphical_culture = south_american_gfx
+graphical_culture_2d = south_american_2d
+
+color = rgb { 24 74 160 }

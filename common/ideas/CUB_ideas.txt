@@ -345,6 +345,22 @@ ideas = {
             }
         }
 
+        # For the Union of Central American States (UCA), Cuba's
+        # integrated puppet (Alex 2026-12-20). On top of the integrated
+        # puppet rules (100% manpower and resources to the overlord,
+        # 25% of civilian and 75% of military factories): all factories
+        # go to Cuba, and the Union does not drift towards autonomy.
+        UCA_cuban_direction = {
+            picture = generic_communism_drift_bonus
+            allowed = { always = no }
+            allowed_civil_war = { always = yes }
+            modifier = {
+                cic_to_overlord_factor = 0.75
+                mic_to_overlord_factor = 0.25
+                autonomy_gain_global_factor = -1
+            }
+        }
+
         # For the USA (Alex 2026-12-20): Havana was not taken within 30 days.
         # Surrender limit -30% until the war with Cuba ends.
         USA_havana_shock = {

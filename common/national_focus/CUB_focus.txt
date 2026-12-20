@@ -476,17 +476,33 @@ focus_tree = {
         y = 10
         cost = 4.29 # 30 days
         search_filters = { FOCUS_FILTER_ANNEXATION }
+        # Alex 2026-12-20: offer of the Union of Central American States
+        # (event CUB_war.40). Accept = annexed by the Union (Cuba's
+        # integrated puppet), refuse = Cuba gets a puppet war goal.
+        # Republics that are subjects of another country get the war
+        # goal directly. Cuba's own subjects are brought in with the
+        # decision CUB_bring_into_the_union.
         completion_reward = {
             add_war_support = 0.05
-            every_country = {
-                limit = {
-                    OR = { tag = GUA tag = HON tag = ELS tag = NIC tag = COS tag = PAN }
-                    NOT = { has_government = communism }
-                    NOT = { is_subject_of = ROOT }
-                }
-                ROOT = { create_wargoal = { type = puppet_wargoal_focus target = PREV } }
-            }
             custom_effect_tooltip = CUB_central_american_revolution_tt
+            hidden_effect = {
+                every_country = {
+                    limit = {
+                        CUB_is_central_american_republic = yes
+                        is_subject = no
+                        NOT = { has_war_with = ROOT }
+                    }
+                    country_event = { id = CUB_war.40 days = 1 }
+                }
+                every_country = {
+                    limit = {
+                        CUB_is_central_american_republic = yes
+                        is_subject = yes
+                        NOT = { is_subject_of = ROOT }
+                    }
+                    ROOT = { create_wargoal = { type = puppet_wargoal_focus target = PREV } }
+                }
+            }
         }
         ai_will_do = { factor = 1 }
     }

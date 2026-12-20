@@ -315,3 +315,50 @@ CUB_demands_category = {
         ai_will_do = { base = 1 }
     }
 }
+
+# =========================================================
+# THE UNION OF CENTRAL AMERICAN STATES (Alex 2026-12-20)
+# =========================================================
+CUB_central_america_category = {
+
+    # A Central American republic that is already Cuba's subject
+    # joins the Union (same effect as accepting the offer)
+    CUB_bring_into_the_union = {
+        icon = generic_political_discourse
+        allowed = { original_tag = CUB }
+        targets = { GUA HON ELS NIC COS PAN }
+        target_trigger = {
+            FROM = {
+                exists = yes
+                is_subject_of = ROOT
+            }
+        }
+        visible = { has_completed_focus = CUB_central_american_revolution }
+        cost = 25
+        complete_effect = {
+            custom_effect_tooltip = CUB_bring_into_the_union_tt
+            hidden_effect = {
+                FROM = { CUB_join_central_american_union = yes }
+            }
+        }
+        ai_will_do = { base = 1 }
+    }
+
+    # Cuba annexes the Union and gets cores on all its states
+    CUB_annex_the_union = {
+        icon = generic_territorial_claim
+        allowed = { original_tag = CUB }
+        visible = {
+            country_exists = UCA
+            UCA = { is_subject_of = ROOT }
+        }
+        cost = 100
+        complete_effect = {
+            UCA = {
+                every_owned_state = { add_core_of = ROOT }
+            }
+            annex_country = { target = UCA transfer_troops = yes }
+        }
+        ai_will_do = { base = 1 }
+    }
+}

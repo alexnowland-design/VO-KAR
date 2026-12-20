@@ -61,3 +61,10 @@ CUB_demands_category = {
         }
     }
 }
+
+# The Union of Central American States (Alex 2026-12-20)
+CUB_central_america_category = {
+    icon = generic_political_discourse
+    allowed = { original_tag = CUB }
+    visible = { has_completed_focus = CUB_central_american_revolution }
+}
