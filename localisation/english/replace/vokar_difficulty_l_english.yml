@@ -1,0 +1,7 @@
+﻿l_english:
+ # VO-KAR (Alex 2026-12-27): difficulty names. Files in "replace" override
+ # the base game's text. Regular, Veteran and Elite keep their names.
+ FE_DIFFICULTY_VERY_EASY:0 "Noob Alta"
+ FE_DIFFICULTY_EASY:0 "Easy Sir"
+ diff_very_easy_player:0 "Noob Alta Difficulty"
+ diff_easy_player:0 "Easy Sir Difficulty"
