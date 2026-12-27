@@ -4,7 +4,7 @@ scripted_gui = {
 		context_type = player_context
 		window_name = "FRA_se_cw_start_window"
 		visible = {
-			has_country_flag = FRA_se_cw_start_open
+			has_country_flag = { flag = FRA_se_cw_start_open days < 30 }   # old saves: ignore stale flags
 			NOT = { has_country_flag = FRA_se_cw_start_seen }
 		}
 		effects = {
@@ -16,7 +16,7 @@ scripted_gui = {
 		context_type = player_context
 		window_name = "FRA_se_commune_victory_window"
 		visible = {
-			has_country_flag = FRA_se_commune_victory_open
+			has_country_flag = { flag = FRA_se_commune_victory_open days < 30 }   # old saves: ignore stale flags
 			NOT = { has_country_flag = FRA_se_commune_victory_seen }
 		}
 		effects = {
@@ -28,7 +28,7 @@ scripted_gui = {
 		context_type = player_context
 		window_name = "FRA_se_national_victory_window"
 		visible = {
-			has_country_flag = FRA_se_national_victory_open
+			has_country_flag = { flag = FRA_se_national_victory_open days < 30 }   # old saves: ignore stale flags
 			NOT = { has_country_flag = FRA_se_national_victory_seen }
 		}
 		effects = {

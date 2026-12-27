@@ -21,9 +21,16 @@ news_event = {
     option = {
         name = CUB_se_dc_seized_close
         hidden_effect = {
-            set_country_flag = CUB_se_dc_seized_open
-            # One minute of silence on this player's radio while the superevent plays
-            scoped_play_song = "FRA_se_silence"
+            # Only a human player gets the window. AI countries pick this
+            # option too; without this check their flags pile up and every
+            # superevent opens at once for a player who hotjoins that country.
+            # The flag also expires after 30 days if never closed.
+            if = {
+                limit = { is_ai = no }
+                set_country_flag = { flag = CUB_se_dc_seized_open value = 1 days = 30 }
+                # One minute of silence on this player's radio while the superevent plays
+                scoped_play_song = "FRA_se_silence"
+            }
         }
     }
 }

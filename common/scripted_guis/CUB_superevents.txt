@@ -5,7 +5,7 @@ scripted_gui = {
 		context_type = player_context
 		window_name = "CUB_se_dc_seized_window"
 		visible = {
-			has_country_flag = CUB_se_dc_seized_open
+			has_country_flag = { flag = CUB_se_dc_seized_open days < 30 }   # old saves: ignore stale flags
 			NOT = { has_country_flag = CUB_se_dc_seized_seen }
 		}
 		effects = {
