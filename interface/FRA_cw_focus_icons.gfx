@@ -1769,7 +1769,7 @@ spriteTypes = {
 	}
 	spriteType = {
 		name = "GFX_FRA_mau_cagoule_question"
-		texturefile = "gfx/interface/goals/FRA_cw/stamp_out_the_maquis.dds"
+		texturefile = "gfx/interface/goals/FRA_cw/utilize_the_leagues.dds"
 	}
 	spriteType = {
 		name = "GFX_FRA_mau_eldest_daughter"

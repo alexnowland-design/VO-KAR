@@ -13261,10 +13261,10 @@ spriteTypes = {
 	}
 	SpriteType = {
 		name = "GFX_FRA_mau_cagoule_question_shine"
-		texturefile = "gfx/interface/goals/FRA_cw/stamp_out_the_maquis.dds"
+		texturefile = "gfx/interface/goals/FRA_cw/utilize_the_leagues.dds"
 		effectFile = "gfx/FX/buttonstate.lua"
 		animation = {
-			animationmaskfile = "gfx/interface/goals/FRA_cw/stamp_out_the_maquis.dds"
+			animationmaskfile = "gfx/interface/goals/FRA_cw/utilize_the_leagues.dds"
 			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
 			animationrotation = -90.0
 			animationlooping = no
